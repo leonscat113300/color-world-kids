@@ -84,6 +84,12 @@ const DEFAULT_LANG: Lang | null =
     ? (process.env.NEXT_PUBLIC_DEFAULT_LANG as Lang)
     : null
 
+/**
+ * Single-language APKs lock the language: no chooser, no switcher.
+ * The hosted web build (no baked lang) stays fully bilingual.
+ */
+export const LOCKED_LANG: Lang | null = DEFAULT_LANG
+
 interface AppState {
   screen: Screen
   lang: Lang
@@ -133,7 +139,11 @@ export const useApp = create<AppState>()(
         set({ screen: s })
         syncHistory(s)
       },
-      setLang: (l) => set({ lang: l, langChosen: true }),
+      setLang: (l) => {
+        // single-language APKs: the language is baked in and can never change
+        if (DEFAULT_LANG) return
+        set({ lang: l, langChosen: true })
+      },
       setKidName: (n) => set({ kidName: n.trim().slice(0, 20), nameChosen: true }),
       setStarTotal: (n) => set({ starTotal: n }),
       updateSettings: (p) =>

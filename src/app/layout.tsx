@@ -5,11 +5,11 @@ import "@fontsource-variable/baloo-2/wght.css";
 import { Toaster } from "@/components/ui/toaster";
 
 export const metadata: Metadata = {
-  title: "دنیای رنگ‌ها | Color World Kids",
+  title: "من نقاش میشه | I Can Paint!",
   description:
     "بازی رنگ‌آمیزی شاد و امن برای کودکان ۳ تا ۱۲ سال — با رنگو آشنا شو، نقاشی بکش، استیکر بچسبون و گالری خودت رو بساز!",
-  keywords: ["رنگ‌آمیزی", "کودکان", "نقاشی", "coloring", "kids", "Color World"],
-  applicationName: "دنیای رنگ‌ها",
+  keywords: ["رنگ‌آمیزی", "کودکان", "نقاشی", "coloring", "kids", "I Can Paint"],
+  applicationName: "من نقاش میشه",
   manifest: "/manifest.json",
   icons: {
     icon: [
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
   appleWebApp: {
     capable: true,
     statusBarStyle: "default",
-    title: "رنگ‌ها",
+    title: "من نقاش میشه",
   },
 };
 

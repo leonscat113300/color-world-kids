@@ -3,11 +3,11 @@
 import { motion } from 'framer-motion'
 import { useEffect, useRef, useState } from 'react'
 import {
-  Music, Volume2, Mic2, Vibrate, Sparkles, BookOpen, Info, ShieldCheck,
+  Music, Volume2, Mic2, Vibrate, BookOpen, Info, ShieldCheck,
   Languages, ArrowRight, Trash2, Share2, Lock, UserRound, Pencil,
   Mail, Copy, Check, X,
 } from 'lucide-react'
-import { useApp, buzz } from '@/lib/store'
+import { useApp, buzz, LOCKED_LANG } from '@/lib/store'
 import { makeT, num, type TKey } from '@/lib/i18n'
 import { initAudio, sfx } from '@/lib/sound'
 import { Rango } from './Rango'
@@ -134,27 +134,29 @@ export function SettingsPage() {
         <h1 className="text-center text-2xl font-black text-[#35445B]">{t('settingsTitle')}</h1>
 
         <div className="mt-5 space-y-3">
-          {/* language */}
-          <Row icon={Languages} label={t('language')} tint="#78C8F8">
-            <div className="flex gap-1.5">
-              {(['fa', 'en'] as const).map((l) => (
-                <motion.button
-                  key={l}
-                  whileTap={{ scale: 0.9 }}
-                  onClick={() => {
-                    sfx.tap()
-                    setLang(l)
-                  }}
-                  className={cn(
-                    'rounded-xl px-3 py-1.5 text-sm font-black',
-                    lang === l ? 'bg-[#78C8F8] text-[#35445B] shadow-[0_2px_0_rgba(53,68,91,0.2)]' : 'bg-[#35445B]/8 text-[#35445B]/60'
-                  )}
-                >
-                  {l === 'fa' ? 'فارسی' : 'English'}
-                </motion.button>
-              ))}
-            </div>
-          </Row>
+          {/* language — hidden in single-language APK builds */}
+          {!LOCKED_LANG && (
+            <Row icon={Languages} label={t('language')} tint="#78C8F8">
+              <div className="flex gap-1.5">
+                {(['fa', 'en'] as const).map((l) => (
+                  <motion.button
+                    key={l}
+                    whileTap={{ scale: 0.9 }}
+                    onClick={() => {
+                      sfx.tap()
+                      setLang(l)
+                    }}
+                    className={cn(
+                      'rounded-xl px-3 py-1.5 text-sm font-black',
+                      lang === l ? 'bg-[#78C8F8] text-[#35445B] shadow-[0_2px_0_rgba(53,68,91,0.2)]' : 'bg-[#35445B]/8 text-[#35445B]/60'
+                    )}
+                  >
+                    {l === 'fa' ? 'فارسی' : 'English'}
+                  </motion.button>
+                ))}
+              </div>
+            </Row>
+          )}
 
           {/* kid name */}
           <Row icon={UserRound} label={t('nameRow')} tint="#FFAA62">
@@ -232,28 +234,6 @@ export function SettingsPage() {
               }}
               label={t('vibration')}
             />
-          </Row>
-
-          {/* quality */}
-          <Row icon={Sparkles} label={t('quality')} tint="#B9A0F5">
-            <div className="flex gap-1.5">
-              {(['high', 'low'] as const).map((q) => (
-                <motion.button
-                  key={q}
-                  whileTap={{ scale: 0.9 }}
-                  onClick={() => {
-                    sfx.tap()
-                    updateSettings({ quality: q })
-                  }}
-                  className={cn(
-                    'rounded-xl px-3 py-1.5 text-xs font-black',
-                    settings.quality === q ? 'bg-[#B9A0F5] text-[#35445B] shadow-[0_2px_0_rgba(53,68,91,0.2)]' : 'bg-[#35445B]/8 text-[#35445B]/60'
-                  )}
-                >
-                  {q === 'high' ? t('qualityHigh') : t('qualityLow')}
-                </motion.button>
-              ))}
-            </div>
           </Row>
 
           {/* guide */}
@@ -494,26 +474,28 @@ export function ParentsPage() {
             <ColorSwitch label={t('sharingAllowed')} checked={settings.sharing} onCheckedChange={(v) => { sfx.tap(); updateSettings({ sharing: v }) }} />
           </div>
 
-          <div className="flex items-center justify-between rounded-[1.3rem] bg-white/10 px-4 py-3.5">
-            <span className="flex items-center gap-2 text-sm font-black">
-              <Languages className="h-5 w-5" />
-              {t('language')}
-            </span>
-            <div className="flex gap-1.5">
-              {(['fa', 'en'] as const).map((l) => (
-                <button
-                  key={l}
-                  onClick={() => { sfx.tap(); setLang(l) }}
-                  className={cn(
-                    'rounded-xl px-3 py-1.5 text-xs font-black',
-                    lang === l ? 'bg-white text-[#35445B]' : 'bg-white/10 text-white/70'
-                  )}
-                >
-                  {l === 'fa' ? 'فارسی' : 'English'}
-                </button>
-              ))}
+          {!LOCKED_LANG && (
+            <div className="flex items-center justify-between rounded-[1.3rem] bg-white/10 px-4 py-3.5">
+              <span className="flex items-center gap-2 text-sm font-black">
+                <Languages className="h-5 w-5" />
+                {t('language')}
+              </span>
+              <div className="flex gap-1.5">
+                {(['fa', 'en'] as const).map((l) => (
+                  <button
+                    key={l}
+                    onClick={() => { sfx.tap(); setLang(l) }}
+                    className={cn(
+                      'rounded-xl px-3 py-1.5 text-xs font-black',
+                      lang === l ? 'bg-white text-[#35445B]' : 'bg-white/10 text-white/70'
+                    )}
+                  >
+                    {l === 'fa' ? 'فارسی' : 'English'}
+                  </button>
+                ))}
+              </div>
             </div>
-          </div>
+          )}
 
           <div className="flex items-center justify-between rounded-[1.3rem] bg-white/10 px-4 py-3.5">
             <span className="flex items-center gap-2 text-sm font-black">

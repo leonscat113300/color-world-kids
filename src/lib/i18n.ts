@@ -4,8 +4,8 @@ export type Lang = 'fa' | 'en'
 
 const fa = {
   // brand
-  appName: 'دنیای رنگ‌ها',
-  appNameEn: 'Color World Kids',
+  appName: 'من نقاش میشه',
+  appNameEn: 'I Can Paint!',
   slogan: 'دنیای کوچولوی من، پر از رنگ‌های قشنگ!',
   loading: 'داریم آماده میشیم...',
 
@@ -136,7 +136,7 @@ const fa = {
   badge1: 'اولین نقاشی',
   badge2: 'هنرمند کوچک',
   badge3: 'استاد رنگ‌ها',
-  badge4: 'ستاره‌ی دنیای رنگ‌ها',
+  badge4: 'ستاره‌ی نقاش کوچولو',
   badge5: 'افسانه‌ی رنگ‌ها',
   badge6: 'شکارچی ستاره',
   badge7: 'کهکشان ستاره‌ها',
@@ -159,9 +159,6 @@ const fa = {
   sfx: 'افکت‌های صوتی',
   voice: 'صدای رنگو',
   vibration: 'لرزش',
-  quality: 'کیفیت انیمیشن',
-  qualityHigh: 'زیاد',
-  qualityLow: 'عادی',
   guide: 'راهنمای استفاده',
   about: 'درباره‌ی ما',
   parentsArea: 'بخش والدین',
@@ -170,7 +167,7 @@ const fa = {
   guideText2: 'با قلم‌مو و مداد هر چی دوست داری بکش.',
   guideText3: 'استیکرهای بامزه رو بردار و روی نقاشیت بچسبون.',
   guideText4: 'دکمه‌ی ذخیره رو بزن تا نقاشیت توی گالری‌ات بمونه.',
-  aboutText: 'دنیای رنگ‌ها یه بازی رنگ‌آمیزی شاد و امن برای کودکان ۳ تا ۱۲ ساله. با رنگو آشنا شو، نقاشی بکش، استیکر بچسبون و گالری خودت رو بساز!',
+  aboutText: 'من نقاش میشه یه بازی رنگ‌آمیزی شاد و امن برای کودکان ۳ تا ۱۲ ساله. با رنگو آشنا شو، نقاشی بکش، استیکر بچسبون و گالری خودت رو بساز!',
   emailUs: 'ایمیل ما:',
   contactEmail: 'leonscatnft@gmail.com',
   version: 'نسخه ۱.۰.۰',
@@ -188,7 +185,6 @@ const fa = {
 
   // rango dialogues (short & punchy, colloquial spoken Persian)
   rReady: 'بریم نقاشی بکشیم!',
-  rColor: 'چه رنگ قشنگی!',
   rGood: 'آفرین! عالی شد!',
   rWow: 'وای! چقدر قشنگ!',
   rAnother: 'یه رنگ دیگه!',
@@ -213,8 +209,8 @@ const fa = {
 export type TKey = keyof typeof fa
 
 const en: Record<TKey, string> = {
-  appName: 'Color World Kids',
-  appNameEn: 'دنیای رنگ‌ها',
+  appName: 'I Can Paint!',
+  appNameEn: 'من نقاش میشه',
   slogan: 'My Little World, Full of Colors!',
   loading: 'Getting ready...',
 
@@ -336,7 +332,7 @@ const en: Record<TKey, string> = {
   badge1: 'First Artwork',
   badge2: 'Little Artist',
   badge3: 'Color Master',
-  badge4: 'Color World Star',
+  badge4: 'Little Painter Star',
   badge5: 'Color Legend',
   badge6: 'Star Catcher',
   badge7: 'Star Galaxy',
@@ -358,9 +354,6 @@ const en: Record<TKey, string> = {
   sfx: 'Sound Effects',
   voice: "Rango's Voice",
   vibration: 'Vibration',
-  quality: 'Animation Quality',
-  qualityHigh: 'High',
-  qualityLow: 'Normal',
   guide: 'How to Play',
   about: 'About Us',
   parentsArea: 'Parents Area',
@@ -369,7 +362,7 @@ const en: Record<TKey, string> = {
   guideText2: 'Draw anything you like with the brush and pencil.',
   guideText3: 'Grab cute stickers and decorate your art.',
   guideText4: 'Press Save so your artwork lives in your gallery.',
-  aboutText: 'Color World Kids is a happy and safe coloring game for children aged 3-12. Meet Rango, draw, stick stickers and build your own gallery!',
+  aboutText: 'I Can Paint! is a happy and safe coloring game for children aged 3-12. Meet Rango, draw, stick stickers and build your own gallery!',
   emailUs: 'Email us:',
   contactEmail: 'leonscatnft@gmail.com',
   version: 'Version 1.0.0',
@@ -385,7 +378,6 @@ const en: Record<TKey, string> = {
   backToSettings: 'Back to Settings',
 
   rReady: "Let's paint!",
-  rColor: 'What a pretty color!',
   rGood: 'Great job!',
   rWow: "Wow! That's amazing!",
   rAnother: 'Another color!',

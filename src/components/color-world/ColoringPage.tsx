@@ -1,6 +1,6 @@
 'use client'
 
-import { motion, AnimatePresence } from 'framer-motion'
+import { motion } from 'framer-motion'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import {
   ArrowRight, PaintBucket, Brush, Pencil, Highlighter as Crayon, Eraser, Undo2, Redo2,
@@ -14,7 +14,7 @@ import { MAIN_COLORS, PALETTES, paletteTitle } from '@/lib/palettes'
 import { STICKERS, stickerById, stickerDataUrl } from '@/lib/stickers'
 import { initAudio, sfx, playVoice } from '@/lib/sound'
 import { saveArtwork } from '@/lib/artwork-store'
-import { Rango, SpeechBubble } from './Rango'
+import { Rango } from './Rango'
 import { StarBurst } from './Fx'
 import { cn } from '@/lib/utils'
 import {
@@ -86,7 +86,6 @@ export function ColoringPage() {
   const [stickerVersion, bumpStickers] = useReducerPlus()
   const [selectedSticker, setSelectedSticker] = useState<string | null>(null)
   const [pendingSticker, setPendingSticker] = useState<string | null>(null)
-  const [rangoLine, setRangoLine] = useState<TKey | null>(null)
 
   const svgFillRef = useRef<HTMLDivElement>(null)
   const svgLineRef = useRef<HTMLDivElement>(null)
@@ -434,11 +433,6 @@ export function ColoringPage() {
     pushHistory()
     sfx.fill()
     buzz(settings.vibration, 18)
-    if (Math.random() < 0.35) {
-      setRangoLine('rColor')
-      playVoice(lang, 'rColor', settings.voice)
-      setTimeout(() => setRangoLine(null), 2600)
-    }
   }
 
   // ------------------------------------------------------------- sticker helpers
@@ -575,7 +569,6 @@ export function ColoringPage() {
   const pickColor = (c: string) => {
     setColor(c)
     sfx.pick()
-    if (Math.random() < 0.3) playVoice(lang, 'rColor', settings.voice)
   }
 
   const diffLabel = (d: 1 | 2 | 3): string => t((d === 1 ? 'easy' : d === 2 ? 'medium' : 'hard') as TKey)
@@ -745,20 +738,8 @@ export function ColoringPage() {
 
           {/* mini rango */}
           <div className="pointer-events-none absolute -bottom-2 start-3 z-10">
-            <Rango mood={isPainting ? 'paint' : rangoLine ? 'happy' : 'idle'} size={62} />
+            <Rango mood={isPainting ? 'paint' : 'idle'} size={62} />
           </div>
-          <AnimatePresence>
-            {rangoLine && (
-              <motion.div
-                initial={{ opacity: 0, y: 6 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0 }}
-                className="pointer-events-none absolute bottom-10 start-16 z-10"
-              >
-                <SpeechBubble text={t(rangoLine)} visible className="!px-3 !py-1.5 text-xs" />
-              </motion.div>
-            )}
-          </AnimatePresence>
         </div>
       </div>
 
