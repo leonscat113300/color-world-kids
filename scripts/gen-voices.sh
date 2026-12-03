@@ -1,27 +1,23 @@
 #!/bin/bash
 # Generates Rango voice lines (fa + en) via z-ai TTS, converts to mp3.
 set -u
-cd /home/z/my-project
-OUT="/home/z/my-project/public/voice"
+cd "$(dirname "$0")/.."
+OUT="$(dirname "$0")/../public/voice"
 mkdir -p "$OUT/fa" "$OUT/en"
 TMP=$(mktemp -d)
 
 # NOTE: legacy script — canonical generator is gen_voices_fa.py (edge-tts).
-# rHello («سلام هنرمند کوچولو!») and rSaved («نقاشیت ذخیره شد!») were removed
-# on purpose; do not re-add them.
+# rHello («سلام هنرمند کوچولو!»), rSaved («نقاشیت ذخیره شد!»), rColor
+# («چه رنگ قشنگی!») and rWow were removed on purpose; do not re-add them.
 declare -A FA=(
   [rReady]="بریم نقاشی بکشیم!"
-  [rColor]="چه رنگ قشنگی!"
   [rGood]="آفرین! عالی شد!"
-  [rWow]="وای! چقدر قشنگ!"
   [rAnother]="یه رنگ دیگه!"
   [rGreat]="کارت عالی بود!"
 )
 declare -A EN=(
   [rReady]="Let's paint!"
-  [rColor]="What a pretty color!"
   [rGood]="Great job!"
-  [rWow]="Wow! That's amazing!"
   [rAnother]="Another color!"
   [rGreat]="You're doing great!"
 )

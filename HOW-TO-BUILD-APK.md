@@ -1,4 +1,4 @@
-# ساخت فایل APK از «من نقاش میشه» / Build the APK
+# ساخت فایل APK از «استیک‌من نقاش» / Build the APK
 
 The game now ships as a **fully-offline Android APK**: all pages, sounds, the
 20 categories (2000 drawings) and artwork storage live **inside the APK** —
@@ -10,8 +10,8 @@ Downloads) and the native share sheet are handled by native Capacitor plugins.
 
 | فایل | زبان | نام روی گوشی | package (applicationId) |
 |---|---|---|---|
-| `download/color-world-fa.apk` | فارسی — مخصوص ایران | من نقاش میشه | `com.candyteam.colorworld` |
-| `download/color-world-en.apk` | English — international | I Can Paint! | `com.candyteam.colorworld.en` |
+| `download/color-world-fa.apk` | فارسی — مخصوص ایران | استیک‌من نقاش | `com.candyteam.colorworld` |
+| `download/color-world-en.apk` | English — international | Stickman Painter | `com.candyteam.colorworld.en` |
 
 - هر دو نسخه **تک‌زبانه** هستند: نسخه‌ی فارسی فقط فارسی است و نسخه‌ی انگلیسی فقط
   انگلیسی — نه صفحه‌ی انتخاب زبان، نه دکمه‌ی تعویض زبان در تنظیمات، و صداهای
@@ -20,7 +20,7 @@ Downloads) and the native share sheet are handled by native Capacitor plugins.
   می‌توانند همزمان روی یک گوشی نصب باشند. نسخه‌ی فارسی روی نصب قبلی آپدیت
   می‌شود و نقاشی‌های ذخیره‌شده حفظ می‌شوند.
 - در شروع اجرا ابتدا **لوگوی Candy Team Game Studio** روی پس‌زمینه‌ی **مشکی** نشان
-  داده می‌شود (اینتروی استودیو)، بعد صفحه‌ی آبی «من نقاش میشه» می‌آید؛ اسپلش بومی
+  داده می‌شود (اینتروی استودیو)، بعد صفحه‌ی آبی «استیک‌من نقاش» می‌آید؛ اسپلش بومی
   سیستم‌عامل (قبل از باز شدن وب‌ویو) یک صفحه‌ی ساده‌ی آبی بدون لوگو است.
 
 ---

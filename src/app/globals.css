@@ -124,7 +124,7 @@
   }
 }
 
-/* ================= Color World Kids ================= */
+/* ================= Stickman Painter (استیک‌من نقاش) ================= */
 
 .kid-font {
   font-family: var(--font-vazir), var(--font-baloo), ui-rounded, "Segoe UI", system-ui, sans-serif;
@@ -188,11 +188,6 @@ body {
 }
 .kid-scroll-x::-webkit-scrollbar {
   display: none;
-}
-
-/* low animation quality mode */
-.fx-low [data-fx] {
-  display: none !important;
 }
 
 /* number inputs / color input styling */

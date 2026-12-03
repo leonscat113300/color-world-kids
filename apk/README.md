@@ -2,8 +2,8 @@
 
 | فایل / File | زبان / Language | نام روی گوشی / App name | توضیح |
 |---|---|---|---|
-| `color-world-fa.apk` | فارسی | من نقاش میشه | مخصوص ایران — فقط فارسی |
-| `color-world-en.apk` | English | I Can Paint! | International — English-only |
+| `color-world-fa.apk` | فارسی | استیک‌من نقاش | مخصوص ایران — فقط فارسی |
+| `color-world-en.apk` | English | Stickman Painter | International — English-only |
 
 - نسخه‌ی فارسی: `applicationId = com.candyteam.colorworld` (روی نصب قبلی آپدیت می‌شود و نقاشی‌های ذخیره‌شده حفظ می‌ماند)
 - English build: `applicationId = com.candyteam.colorworld.en` (can be installed side-by-side with the Persian one)

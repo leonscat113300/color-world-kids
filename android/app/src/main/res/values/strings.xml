@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <string name="app_name">من نقاش میشه</string>
-    <string name="title_activity_main">من نقاش میشه</string>
+    <string name="app_name">استیک‌من نقاش</string>
+    <string name="title_activity_main">استیک‌من نقاش</string>
     <string name="package_name">com.candyteam.colorworld</string>
     <string name="custom_url_scheme">com.candyteam.colorworld</string>
 </resources>

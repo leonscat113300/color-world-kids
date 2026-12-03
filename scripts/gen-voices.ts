@@ -1,25 +1,21 @@
 // One-shot script: generates missing Rango voice lines via z-ai TTS.
 import { mkdirSync, writeFileSync, existsSync, readFileSync } from 'fs'
 
-const OUT = '/home/z/my-project/public/voice'
+const OUT = new URL('../public/voice', import.meta.url).pathname
 
 // NOTE: legacy script — canonical generator is gen_voices_fa.py (edge-tts).
-// rHello («سلام هنرمند کوچولو!») and rSaved («نقاشیت ذخیره شد!») were removed
-// on purpose; do not re-add them.
+// rHello («سلام هنرمند کوچولو!»), rSaved («نقاشیت ذخیره شد!»), rColor
+// («چه رنگ قشنگی!») and rWow were removed on purpose; do not re-add them.
 const LINES = {
   fa: {
     rReady: 'بریم نقاشی بکشیم!',
-    rColor: 'چه رنگ قشنگی!',
     rGood: 'آفرین! عالی شد!',
-    rWow: 'وای! چقدر قشنگ!',
     rAnother: 'یه رنگ دیگه!',
     rGreat: 'کارت عالی بود!',
   },
   en: {
     rReady: "Let's paint!",
-    rColor: 'What a pretty color!',
     rGood: 'Great job!',
-    rWow: "Wow! That's amazing!",
     rAnother: 'Another color!',
     rGreat: "You're doing great!",
   },

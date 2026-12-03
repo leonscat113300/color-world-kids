@@ -6,6 +6,9 @@ with diacritics so the TTS reads them naturally, like a real person talking.
 English: en-US-AnaNeural (real child voice) — sounds like a kid, not a robot.
 Lines are intentionally SHORT & punchy so kids don't lose attention.
 Output: public/voice/<lang>/<key>.mp3  (24 kHz mono mp3)
+
+NOTE: rColor («چه رنگ قشنگی») and rWow were removed from the game on purpose
+(user request) — do not re-add them.
 """
 import asyncio
 import subprocess
@@ -26,9 +29,7 @@ LANGS = {
         # colloquial Persian, written phonetically with diacritics for natural speech
         "lines": {
             "rReady": "بِریم نَقّاشی بِکِشیم!",
-            "rColor": "چه رَنگِ قَشَنگی!",
             "rGood": "آفَرین! عالی شُد!",
-            "rWow": "وای! چِقَدِر قَشَنگ!",
             "rAnother": "یِه رَنگِ دیگِه!",
             "rPick": "یِه نَقّاشی اِنتِخاب کُن!",
             "rStar": "آفَرین! یِه سِتارِه گِرِفتی!",
@@ -40,9 +41,7 @@ LANGS = {
         "pitch": "+0Hz",
         "lines": {
             "rReady": "Let's paint!",
-            "rColor": "What a pretty color!",
             "rGood": "Great job!",
-            "rWow": "Wow! That's amazing!",
             "rAnother": "Another color!",
             "rPick": "Pick a drawing!",
             "rStar": "Yay! A new star!",

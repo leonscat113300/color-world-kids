@@ -4,8 +4,8 @@ export type Lang = 'fa' | 'en'
 
 const fa = {
   // brand
-  appName: 'من نقاش میشه',
-  appNameEn: 'I Can Paint!',
+  appName: 'استیک‌من نقاش',
+  appNameEn: 'Stickman Painter',
   slogan: 'دنیای کوچولوی من، پر از رنگ‌های قشنگ!',
   loading: 'داریم آماده میشیم...',
 
@@ -167,7 +167,7 @@ const fa = {
   guideText2: 'با قلم‌مو و مداد هر چی دوست داری بکش.',
   guideText3: 'استیکرهای بامزه رو بردار و روی نقاشیت بچسبون.',
   guideText4: 'دکمه‌ی ذخیره رو بزن تا نقاشیت توی گالری‌ات بمونه.',
-  aboutText: 'من نقاش میشه یه بازی رنگ‌آمیزی شاد و امن برای کودکان ۳ تا ۱۲ ساله. با رنگو آشنا شو، نقاشی بکش، استیکر بچسبون و گالری خودت رو بساز!',
+  aboutText: 'استیک‌من نقاش یه بازی رنگ‌آمیزی شاد و امن برای کودکان ۳ تا ۱۲ ساله. با رنگو آشنا شو، نقاشی بکش، استیکر بچسبون و گالری خودت رو بساز!',
   emailUs: 'ایمیل ما:',
   contactEmail: 'leonscatnft@gmail.com',
   version: 'نسخه ۱.۰.۰',
@@ -186,7 +186,6 @@ const fa = {
   // rango dialogues (short & punchy, colloquial spoken Persian)
   rReady: 'بریم نقاشی بکشیم!',
   rGood: 'آفرین! عالی شد!',
-  rWow: 'وای! چقدر قشنگ!',
   rAnother: 'یه رنگ دیگه!',
   rPick: 'یه نقاشی انتخاب کن!',
   rStar: 'آفرین! یه ستاره گرفتی!',
@@ -209,8 +208,8 @@ const fa = {
 export type TKey = keyof typeof fa
 
 const en: Record<TKey, string> = {
-  appName: 'I Can Paint!',
-  appNameEn: 'من نقاش میشه',
+  appName: 'Stickman Painter',
+  appNameEn: 'استیک‌من نقاش',
   slogan: 'My Little World, Full of Colors!',
   loading: 'Getting ready...',
 
@@ -362,7 +361,7 @@ const en: Record<TKey, string> = {
   guideText2: 'Draw anything you like with the brush and pencil.',
   guideText3: 'Grab cute stickers and decorate your art.',
   guideText4: 'Press Save so your artwork lives in your gallery.',
-  aboutText: 'I Can Paint! is a happy and safe coloring game for children aged 3-12. Meet Rango, draw, stick stickers and build your own gallery!',
+  aboutText: 'Stickman Painter is a happy and safe coloring game for children aged 3-12. Meet Rango, draw, stick stickers and build your own gallery!',
   emailUs: 'Email us:',
   contactEmail: 'leonscatnft@gmail.com',
   version: 'Version 1.0.0',
@@ -379,7 +378,6 @@ const en: Record<TKey, string> = {
 
   rReady: "Let's paint!",
   rGood: 'Great job!',
-  rWow: "Wow! That's amazing!",
   rAnother: 'Another color!',
   rPick: 'Pick a drawing!',
   rStar: 'Yay! A new star!',

@@ -2,8 +2,8 @@
 # Build a fully-offline LOCALIZED APK: static web bundle → Capacitor sync → debug APK.
 #
 # Usage:  bash scripts/build-apk.sh [fa|en]
-#   fa (default) → download/color-world-fa.apk   «من نقاش میشه» — فارسی، مخصوص ایران
-#   en           → download/color-world-en.apk   I Can Paint! — English, international
+#   fa (default) → download/color-world-fa.apk   «استیک‌من نقاش» — فارسی، مخصوص ایران
+#   en           → download/color-world-en.apk   Stickman Painter — English, international
 #
 # The two APKs differ in:
 #   • baked-in default language — NO language chooser and NO language switcher:
@@ -20,12 +20,12 @@ cd "$(dirname "$0")/.."
 L="${1:-fa}"
 case "$L" in
   fa)
-    APP_NAME='من نقاش میشه'
+    APP_NAME='استیک‌من نقاش'
     APP_ID='com.candyteam.colorworld'
     OTHER='en'
     ;;
   en)
-    APP_NAME='I Can Paint!'
+    APP_NAME='Stickman Painter'
     APP_ID='com.candyteam.colorworld.en'
     OTHER='fa'
     ;;
@@ -40,8 +40,8 @@ GRADLE="android/app/build.gradle"
 
 # put the neutral values back so the git sources stay clean
 restore() {
-  sed -i 's|<string name="app_name">.*</string>|<string name="app_name">من نقاش میشه</string>|' "$STRINGS"
-  sed -i 's|<string name="title_activity_main">.*</string>|<string name="title_activity_main">من نقاش میشه</string>|' "$STRINGS"
+  sed -i 's|<string name="app_name">.*</string>|<string name="app_name">استیک‌من نقاش</string>|' "$STRINGS"
+  sed -i 's|<string name="title_activity_main">.*</string>|<string name="title_activity_main">استیک‌من نقاش</string>|' "$STRINGS"
   sed -i 's|applicationId ".*"|applicationId "com.candyteam.colorworld"|' "$GRADLE"
 }
 trap restore EXIT

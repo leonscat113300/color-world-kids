@@ -25,7 +25,6 @@ export interface Settings {
   sfxVolume: number
   voice: boolean
   vibration: boolean
-  quality: 'high' | 'low'
   sharing: boolean
 }
 
@@ -129,7 +128,6 @@ export const useApp = create<AppState>()(
         sfxVolume: 0.8,
         voice: true,
         vibration: true,
-        quality: 'high',
         sharing: true,
       },
       pickerCategory: 'animals',

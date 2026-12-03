@@ -1,11 +1,11 @@
-# من نقاش میشه — I Can Paint!
+# استیک‌من نقاش — Stickman Painter
 
 A fully-offline coloring game for kids (2000 drawings across 20 categories), built with
 Next.js 16 + TypeScript + Tailwind + shadcn/ui, shipped as **two localized Android APKs**
 via Capacitor.
 
 <p>
-  <img src="public/icons/icon-512.png" width="120" alt="I Can Paint! icon" />
+  <img src="public/icons/icon-512.png" width="120" alt="Stickman Painter icon" />
   <img src="public/candy-team-logo.webp" width="180" alt="Candy Team Game Studio logo" />
 </p>
 
@@ -13,8 +13,8 @@ via Capacitor.
 
 | File | Language | App name on phone | applicationId |
 |---|---|---|---|
-| [`download/color-world-fa.apk`](download/color-world-fa.apk) | فارسی | من نقاش میشه | `com.candyteam.colorworld` |
-| [`download/color-world-en.apk`](download/color-world-en.apk) | English | I Can Paint! | `com.candyteam.colorworld.en` |
+| [`download/color-world-fa.apk`](download/color-world-fa.apk) | فارسی | استیک‌من نقاش | `com.candyteam.colorworld` |
+| [`download/color-world-en.apk`](download/color-world-en.apk) | English | Stickman Painter | `com.candyteam.colorworld.en` |
 
 - Fully offline: all 20 categories / 2000 drawings, sounds and artwork storage live inside the APK.
 - Single-language builds: the Persian APK is Persian-only and the English APK is English-only (no language chooser, no switcher, other-language voice packs stripped).

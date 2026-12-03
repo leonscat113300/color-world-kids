@@ -166,11 +166,6 @@ export function ColorWorldApp() {
     return () => window.removeEventListener('pointerdown', unlock)
   }, [])
 
-  // animation quality gate
-  useEffect(() => {
-    document.documentElement.classList.toggle('fx-low', settings.quality === 'low')
-  }, [settings.quality])
-
   let page: React.ReactNode = null
   switch (screen) {
     case 'studio':

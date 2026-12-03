@@ -5,11 +5,11 @@ import "@fontsource-variable/baloo-2/wght.css";
 import { Toaster } from "@/components/ui/toaster";
 
 export const metadata: Metadata = {
-  title: "من نقاش میشه | I Can Paint!",
+  title: "استیک‌من نقاش | Stickman Painter",
   description:
     "بازی رنگ‌آمیزی شاد و امن برای کودکان ۳ تا ۱۲ سال — با رنگو آشنا شو، نقاشی بکش، استیکر بچسبون و گالری خودت رو بساز!",
-  keywords: ["رنگ‌آمیزی", "کودکان", "نقاشی", "coloring", "kids", "I Can Paint"],
-  applicationName: "من نقاش میشه",
+  keywords: ["رنگ‌آمیزی", "کودکان", "نقاشی", "استیک‌من", "stickman", "coloring", "kids", "painter"],
+  applicationName: "استیک‌من نقاش",
   manifest: "/manifest.json",
   icons: {
     icon: [
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
   appleWebApp: {
     capable: true,
     statusBarStyle: "default",
-    title: "من نقاش میشه",
+    title: "استیک‌من نقاش",
   },
 };
 
