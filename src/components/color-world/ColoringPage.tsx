@@ -12,7 +12,7 @@ import { makeT, tf, num, type TKey } from '@/lib/i18n'
 import { templateById, dailyTemplate } from '@/lib/templates'
 import { MAIN_COLORS, PALETTES, paletteTitle } from '@/lib/palettes'
 import { STICKERS, stickerById, stickerDataUrl } from '@/lib/stickers'
-import { initAudio, sfx, playVoice } from '@/lib/sound'
+import { initAudio, sfx, playVoice, playColorVoice, playVoiceSequence } from '@/lib/sound'
 import { saveArtwork } from '@/lib/artwork-store'
 import { Rango } from './Rango'
 import { StarBurst } from './Fx'
@@ -531,6 +531,9 @@ export function ColoringPage() {
       setEarned(stars)
       setSaveStep('done')
       sfx.achievement()
+      // star praise + the number of stars earned; sometimes Rango shares a fun fact
+      const factKeys = Math.random() < 0.3 ? [`fact-${tpl.category}`] : []
+      playVoiceSequence(lang, ['rStar', `num-${Math.min(20, stars)}`, ...factKeys], settings.voice)
       const st = useApp.getState()
       st.setStarTotal((st.starTotal ?? 0) + stars)
       clearEdit()
@@ -569,6 +572,7 @@ export function ColoringPage() {
   const pickColor = (c: string) => {
     setColor(c)
     sfx.pick()
+    playColorVoice(lang, c, settings.voice)
   }
 
   const diffLabel = (d: 1 | 2 | 3): string => t((d === 1 ? 'easy' : d === 2 ? 'medium' : 'hard') as TKey)

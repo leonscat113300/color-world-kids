@@ -1,0 +1,52 @@
+{
+  "rReady": [
+    "rReady1",
+    "rReady2",
+    "rReady3",
+    "rReady4",
+    "rReady5",
+    "rReady6",
+    "rReady7",
+    "rReady8"
+  ],
+  "rGood": [
+    "rGood1",
+    "rGood2",
+    "rGood3",
+    "rGood4",
+    "rGood5",
+    "rGood6",
+    "rGood7",
+    "rGood8",
+    "rGood9",
+    "rGood10"
+  ],
+  "rAnother": [
+    "rAnother1",
+    "rAnother2",
+    "rAnother3",
+    "rAnother4",
+    "rAnother5",
+    "rAnother6",
+    "rAnother7",
+    "rAnother8"
+  ],
+  "rPick": [
+    "rPick1",
+    "rPick2",
+    "rPick3",
+    "rPick4",
+    "rPick5",
+    "rPick6"
+  ],
+  "rStar": [
+    "rStar1",
+    "rStar2",
+    "rStar3",
+    "rStar4",
+    "rStar5",
+    "rStar6",
+    "rStar7",
+    "rStar8"
+  ]
+}

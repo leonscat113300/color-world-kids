@@ -1,12 +1,12 @@
-// Kid-friendly Web Audio sound engine: synthesized SFX + background music loop.
+// Kid-friendly sound engine: synthesized SFX + background music playlist + voice packs.
+// Music: the 10-track studio album in /music (track-1.mp3 … track-10.mp3) plays as a
+// looping playlist. Voice lines live in /voice/{lang}/ with random variant rotation
+// driven by manifest.json, plus color-name / category / fun-fact / number clips.
 'use client'
 
 let ctx: AudioContext | null = null
 let master: GainNode | null = null
-let musicGain: GainNode | null = null
 let sfxGain: GainNode | null = null
-let musicTimer: ReturnType<typeof setInterval> | null = null
-let nextNoteTime = 0
 let musicWanted = false
 let sfxWanted = true
 let sfxVol = 0.8
@@ -20,9 +20,6 @@ export function initAudio() {
     master = ctx.createGain()
     master.gain.value = 1
     master.connect(ctx.destination)
-    musicGain = ctx.createGain()
-    musicGain.gain.value = 0.055
-    musicGain.connect(master)
     sfxGain = ctx.createGain()
     sfxGain.gain.value = sfxWanted ? sfxVol : 0
     sfxGain.connect(master)
@@ -33,7 +30,7 @@ export function initAudio() {
 
 export function setMusicEnabled(on: boolean) {
   musicWanted = on
-  if (!ctx) return
+  if (typeof window === 'undefined') return
   if (on) startMusic()
   else stopMusic()
 }
@@ -148,60 +145,92 @@ export const sfx = {
   },
 }
 
-// ------------------------------------------------------------- music loop
-// Cheerful pentatonic marimba loop, scheduled ahead of time.
-const MELODY: (number | null)[] = [
-  523, null, 659, 784, null, 880, 784, null,
-  659, null, 784, 523, null, 587, 659, null,
-  784, null, 880, 1046, null, 880, 784, null,
-  659, 587, 523, null, 659, null, 523, null,
-]
-const BASS: (number | null)[] = [
-  131, null, null, null, 196, null, null, null,
-  165, null, null, null, 220, null, null, null,
-  131, null, null, null, 196, null, null, null,
-  175, null, null, null, 131, null, null, null,
-]
-const STEP = 0.23
+// ------------------------------------------------------------- music playlist
+// The Candy Team album: /music/track-1.mp3 … track-10.mp3, played back-to-back
+// and looping forever. HTMLAudio keeps playing reliably in the Android WebView.
+const MUSIC_TRACKS = 10
 
-function scheduler() {
-  if (!ctx || !musicGain) return
-  const ahead = 0.35
-  while (nextNoteTime < ctx.currentTime + ahead) {
-    const step = Math.round((nextNoteTime - musicStartTime) / STEP) % MELODY.length
-    const m = MELODY[step]
-    const b = BASS[step]
-    if (m) marimba(m, nextNoteTime - ctx.currentTime, 0.5, musicGain)
-    if (b) tone({ freq: b, dur: 0.4, type: 'triangle', gain: 0.55, at: nextNoteTime - ctx.currentTime, dest: musicGain })
-    nextNoteTime += STEP
-  }
+let musicAudio: HTMLAudioElement | null = null
+let musicIndex = 0
+
+function playMusicTrack(i: number) {
+  if (!musicAudio) return
+  const idx = ((i % MUSIC_TRACKS) + MUSIC_TRACKS) % MUSIC_TRACKS
+  musicIndex = idx
+  musicAudio.src = `/music/track-${idx + 1}.mp3`
+  void musicAudio.play().catch(() => {
+    /* user gesture required or file missing — stay silent */
+  })
 }
 
-let musicStartTime = 0
+function onTrackEnded() {
+  if (!musicWanted) return
+  playMusicTrack(musicIndex + 1)
+}
 
 function startMusic() {
-  if (!ctx || !musicGain || musicTimer) return
-  musicStartTime = ctx.currentTime + 0.1
-  nextNoteTime = musicStartTime
-  musicTimer = setInterval(scheduler, 120)
+  if (typeof window === 'undefined') return
+  if (!musicAudio) {
+    musicAudio = new Audio()
+    musicAudio.volume = 0.42
+    musicAudio.preload = 'auto'
+    musicAudio.addEventListener('ended', onTrackEnded)
+    musicAudio.addEventListener('error', onTrackEnded)
+  }
+  if (musicAudio.paused) playMusicTrack(musicIndex)
 }
 
 function stopMusic() {
-  if (musicTimer) {
-    clearInterval(musicTimer)
-    musicTimer = null
+  if (musicAudio) {
+    musicAudio.pause()
+    try {
+      musicAudio.currentTime = 0
+    } catch {
+      /* noop */
+    }
   }
 }
 
-// ------------------------------------------------------------- voice lines
+// ------------------------------------------------------------- voice packs
 const voiceCache = new Map<string, HTMLAudioElement>()
 
-export function playVoice(lang: 'fa' | 'en', key: string, enabled: boolean) {
-  if (!enabled || typeof window === 'undefined') return
-  const id = `${lang}/${key}`
+type VoiceManifest = Record<string, string[]>
+const manifestCache = new Map<string, VoiceManifest>()
+
+async function loadManifest(lang: 'fa' | 'en'): Promise<VoiceManifest> {
+  const cached = manifestCache.get(lang)
+  if (cached) return cached
+  try {
+    const res = await fetch(`/voice/${lang}/manifest.json`)
+    const m: VoiceManifest = res.ok ? await res.json() : {}
+    manifestCache.set(lang, m)
+    return m
+  } catch {
+    const empty: VoiceManifest = {}
+    manifestCache.set(lang, empty)
+    return empty
+  }
+}
+
+let lastVariantKey = ''
+
+function pickVariant(list: string[] | undefined): string | null {
+  if (!list || !list.length) return null
+  if (list.length === 1) return list[0]
+  let v = list[Math.floor(Math.random() * list.length)]
+  let guard = 0
+  while (v === lastVariantKey && guard++ < 4) {
+    v = list[Math.floor(Math.random() * list.length)]
+  }
+  lastVariantKey = v
+  return v
+}
+
+function playAudio(id: string, url: string) {
+  if (typeof window === 'undefined') return
   let a = voiceCache.get(id)
   if (!a) {
-    a = new Audio(`/voice/${lang}/${key}.mp3`)
+    a = new Audio(url)
     a.volume = 0.9
     voiceCache.set(id, a)
   }
@@ -213,4 +242,73 @@ export function playVoice(lang: 'fa' | 'en', key: string, enabled: boolean) {
   a.play().catch(() => {
     /* file missing or autoplay blocked — silent fallback */
   })
+}
+
+/** Play a voice line by key; if manifest.json lists variants for the key, a
+ * random variant (e.g. rReady3 for rReady) is chosen so lines stay fresh. */
+export function playVoice(lang: 'fa' | 'en', key: string, enabled: boolean) {
+  if (!enabled || typeof window === 'undefined') return
+  void loadManifest(lang).then((m) => {
+    const chosen = pickVariant(m[key]) ?? key
+    playAudio(`${lang}/${chosen}`, `/voice/${lang}/${chosen}.mp3`)
+  })
+}
+
+/** Play voice lines back-to-back (e.g. star praise, then the number of stars). */
+export function playVoiceSequence(lang: 'fa' | 'en', keys: string[], enabled: boolean) {
+  if (!enabled || !keys.length || typeof window === 'undefined') return
+  void loadManifest(lang).then((m) => {
+    const urls: string[] = []
+    for (const key of keys) {
+      const chosen = pickVariant(m[key]) ?? key
+      urls.push(`/voice/${lang}/${chosen}.mp3`)
+    }
+    let i = 0
+    const next = () => {
+      if (i >= urls.length) return
+      const url = urls[i++]
+      const id = `${lang}-${i}-${url}`
+      const a = new Audio(url)
+      a.volume = 0.9
+      a.addEventListener('ended', next, { once: true })
+      a.addEventListener('error', next, { once: true })
+      voiceCache.set(id, a)
+      if (voiceCache.size > 24) {
+        // keep the cache from growing unbounded on long sessions
+        const first = voiceCache.keys().next().value
+        if (first) voiceCache.delete(first)
+      }
+      a.play().catch(() => {
+        /* missing clip — move on */
+        next()
+      })
+    }
+    next()
+  })
+}
+
+/** Say the color name the kid just picked (voice/color-<hex>.mp3). */
+export function playColorVoice(lang: 'fa' | 'en', hex: string, enabled: boolean) {
+  if (!enabled || typeof window === 'undefined') return
+  const key = `color-${hex.replace('#', '').toLowerCase()}`
+  playAudio(`${lang}/${key}`, `/voice/${lang}/${key}.mp3`)
+}
+
+/** Say the category name when a gallery opens (voice/cat-<id>.mp3). */
+export function playCatVoice(lang: 'fa' | 'en', catId: string, enabled: boolean) {
+  if (!enabled || typeof window === 'undefined') return
+  playAudio(`${lang}/cat-${catId}`, `/voice/${lang}/cat-${catId}.mp3`)
+}
+
+/** Say a fun fact about the category (voice/fact-<id>.mp3). */
+export function playFactVoice(lang: 'fa' | 'en', catId: string, enabled: boolean) {
+  if (!enabled || typeof window === 'undefined') return
+  playAudio(`${lang}/fact-${catId}`, `/voice/${lang}/fact-${catId}.mp3`)
+}
+
+/** Say a number from 1 to 20 (voice/num-<n>.mp3). */
+export function playNumVoice(lang: 'fa' | 'en', n: number, enabled: boolean) {
+  if (!enabled || typeof window === 'undefined') return
+  const clamped = Math.max(1, Math.min(20, Math.round(n)))
+  playAudio(`${lang}/num-${clamped}`, `/voice/${lang}/num-${clamped}.mp3`)
 }
