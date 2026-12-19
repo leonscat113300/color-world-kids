@@ -1,7 +1,7 @@
-// Kid-friendly sound engine: synthesized SFX + background music playlist + voice packs.
-// Music: the 10-track studio album in /music (track-1.mp3 … track-10.mp3) plays as a
-// looping playlist. Voice lines live in /voice/{lang}/ with random variant rotation
-// driven by manifest.json, plus color-name / category / fun-fact / number clips.
+// Kid-friendly Web Audio sound engine: synthesized SFX + background music album.
+// Music: the studio album /music/track-1.mp3 … track-16.mp3 plays as a looping
+// playlist. Voice lines live in /voice/{lang}/ (rAnother, rGood, rPick,
+// rReady, rStar) — one clip per line, exactly like the classic build.
 'use client'
 
 let ctx: AudioContext | null = null
@@ -145,10 +145,10 @@ export const sfx = {
   },
 }
 
-// ------------------------------------------------------------- music playlist
-// The Candy Team album: /music/track-1.mp3 … track-10.mp3, played back-to-back
+// ------------------------------------------------------------- music album
+// The Candy Team album: /music/track-1.mp3 … track-16.mp3 played back-to-back
 // and looping forever. HTMLAudio keeps playing reliably in the Android WebView.
-const MUSIC_TRACKS = 10
+const MUSIC_TRACKS = 16
 
 let musicAudio: HTMLAudioElement | null = null
 let musicIndex = 0
@@ -191,46 +191,15 @@ function stopMusic() {
   }
 }
 
-// ------------------------------------------------------------- voice packs
+// ------------------------------------------------------------- voice lines
 const voiceCache = new Map<string, HTMLAudioElement>()
 
-type VoiceManifest = Record<string, string[]>
-const manifestCache = new Map<string, VoiceManifest>()
-
-async function loadManifest(lang: 'fa' | 'en'): Promise<VoiceManifest> {
-  const cached = manifestCache.get(lang)
-  if (cached) return cached
-  try {
-    const res = await fetch(`/voice/${lang}/manifest.json`)
-    const m: VoiceManifest = res.ok ? await res.json() : {}
-    manifestCache.set(lang, m)
-    return m
-  } catch {
-    const empty: VoiceManifest = {}
-    manifestCache.set(lang, empty)
-    return empty
-  }
-}
-
-let lastVariantKey = ''
-
-function pickVariant(list: string[] | undefined): string | null {
-  if (!list || !list.length) return null
-  if (list.length === 1) return list[0]
-  let v = list[Math.floor(Math.random() * list.length)]
-  let guard = 0
-  while (v === lastVariantKey && guard++ < 4) {
-    v = list[Math.floor(Math.random() * list.length)]
-  }
-  lastVariantKey = v
-  return v
-}
-
-function playAudio(id: string, url: string) {
-  if (typeof window === 'undefined') return
+export function playVoice(lang: 'fa' | 'en', key: string, enabled: boolean) {
+  if (!enabled || typeof window === 'undefined') return
+  const id = `${lang}/${key}`
   let a = voiceCache.get(id)
   if (!a) {
-    a = new Audio(url)
+    a = new Audio(`/voice/${lang}/${key}.mp3`)
     a.volume = 0.9
     voiceCache.set(id, a)
   }
@@ -242,73 +211,4 @@ function playAudio(id: string, url: string) {
   a.play().catch(() => {
     /* file missing or autoplay blocked — silent fallback */
   })
-}
-
-/** Play a voice line by key; if manifest.json lists variants for the key, a
- * random variant (e.g. rReady3 for rReady) is chosen so lines stay fresh. */
-export function playVoice(lang: 'fa' | 'en', key: string, enabled: boolean) {
-  if (!enabled || typeof window === 'undefined') return
-  void loadManifest(lang).then((m) => {
-    const chosen = pickVariant(m[key]) ?? key
-    playAudio(`${lang}/${chosen}`, `/voice/${lang}/${chosen}.mp3`)
-  })
-}
-
-/** Play voice lines back-to-back (e.g. star praise, then the number of stars). */
-export function playVoiceSequence(lang: 'fa' | 'en', keys: string[], enabled: boolean) {
-  if (!enabled || !keys.length || typeof window === 'undefined') return
-  void loadManifest(lang).then((m) => {
-    const urls: string[] = []
-    for (const key of keys) {
-      const chosen = pickVariant(m[key]) ?? key
-      urls.push(`/voice/${lang}/${chosen}.mp3`)
-    }
-    let i = 0
-    const next = () => {
-      if (i >= urls.length) return
-      const url = urls[i++]
-      const id = `${lang}-${i}-${url}`
-      const a = new Audio(url)
-      a.volume = 0.9
-      a.addEventListener('ended', next, { once: true })
-      a.addEventListener('error', next, { once: true })
-      voiceCache.set(id, a)
-      if (voiceCache.size > 24) {
-        // keep the cache from growing unbounded on long sessions
-        const first = voiceCache.keys().next().value
-        if (first) voiceCache.delete(first)
-      }
-      a.play().catch(() => {
-        /* missing clip — move on */
-        next()
-      })
-    }
-    next()
-  })
-}
-
-/** Say the color name the kid just picked (voice/color-<hex>.mp3). */
-export function playColorVoice(lang: 'fa' | 'en', hex: string, enabled: boolean) {
-  if (!enabled || typeof window === 'undefined') return
-  const key = `color-${hex.replace('#', '').toLowerCase()}`
-  playAudio(`${lang}/${key}`, `/voice/${lang}/${key}.mp3`)
-}
-
-/** Say the category name when a gallery opens (voice/cat-<id>.mp3). */
-export function playCatVoice(lang: 'fa' | 'en', catId: string, enabled: boolean) {
-  if (!enabled || typeof window === 'undefined') return
-  playAudio(`${lang}/cat-${catId}`, `/voice/${lang}/cat-${catId}.mp3`)
-}
-
-/** Say a fun fact about the category (voice/fact-<id>.mp3). */
-export function playFactVoice(lang: 'fa' | 'en', catId: string, enabled: boolean) {
-  if (!enabled || typeof window === 'undefined') return
-  playAudio(`${lang}/fact-${catId}`, `/voice/${lang}/fact-${catId}.mp3`)
-}
-
-/** Say a number from 1 to 20 (voice/num-<n>.mp3). */
-export function playNumVoice(lang: 'fa' | 'en', n: number, enabled: boolean) {
-  if (!enabled || typeof window === 'undefined') return
-  const clamped = Math.max(1, Math.min(20, Math.round(n)))
-  playAudio(`${lang}/num-${clamped}`, `/voice/${lang}/num-${clamped}.mp3`)
 }

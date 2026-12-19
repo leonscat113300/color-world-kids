@@ -178,7 +178,7 @@ const fa = {
   youtubeRow: 'یوتیوب ما',
   contactYoutube: '@candystudiogame',
   opensInApp: 'باز می‌شه',
-  version: 'نسخه ۱.۴.۰',
+  version: 'نسخه ۱.۵.۰',
 
   // parents
   parentsTitle: 'بخش والدین',
@@ -380,7 +380,7 @@ const en: Record<TKey, string> = {
   youtubeRow: 'YouTube',
   contactYoutube: '@candystudiogame',
   opensInApp: 'opens',
-  version: 'Version 1.4.0',
+  version: 'Version 1.5.0',
 
   parentsTitle: 'Parents Area',
   parentsWelcome: 'Grown-ups Zone',

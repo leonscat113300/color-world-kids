@@ -1,120 +1,79 @@
-// Generates the Rango voice packs (public/voice/{fa,en}/*.wav -> .mp3) with the
-// z-ai TTS SDK + ffmpeg. Resumable: existing mp3s are skipped.
-//
-// Usage: bun scripts/gen-voices.ts [fa|en|all]
-import { execSync } from 'node:child_process'
-import { mkdirSync, writeFileSync, unlinkSync, existsSync, statSync } from 'node:fs'
-import path from 'node:path'
-import ZAI from 'z-ai-web-dev-sdk'
-import { VOICE_TEXTS, EN_NUMS } from './voice-texts'
+// One-shot script: generates missing Rango voice lines via z-ai TTS.
+import { mkdirSync, writeFileSync, existsSync, readFileSync } from 'fs'
 
-const LANGS = (process.argv[2] === 'en' ? ['en'] : process.argv[2] === 'fa' ? ['fa'] : ['fa', 'en']) as ('fa' | 'en')[]
-const BITRATE = '256k'
-const VOICE = 'chuichui' // lively & cute — best fit for Rango
-const CONCURRENCY = 1
+const OUT = new URL('../public/voice', import.meta.url).pathname
 
-interface Job { lang: 'fa' | 'en'; key: string; text: string }
-
-const jobs: Job[] = []
-for (const lang of LANGS) {
-  for (const [base, arr] of Object.entries(VOICE_TEXTS.variants)) {
-    arr.forEach((text, i) => jobs.push({ lang, key: `${base}${i + 1}`, text }))
-  }
-  for (const [hex, [fa, en]] of Object.entries(VOICE_TEXTS.colors)) {
-    jobs.push({ lang, key: `color-${hex.slice(1).toLowerCase()}`, text: lang === 'fa' ? fa : en })
-  }
-  for (const [id, [fa, en]] of Object.entries(VOICE_TEXTS.cats)) {
-    jobs.push({ lang, key: `cat-${id}`, text: (lang === 'fa' ? fa : en) + '!' })
-  }
-  for (const [id, [fa, en]] of Object.entries(VOICE_TEXTS.facts)) {
-    jobs.push({ lang, key: `fact-${id}`, text: lang === 'fa' ? fa : en })
-  }
-  VOICE_TEXTS.nums.forEach((faText, i) => {
-    jobs.push({ lang, key: `num-${i + 1}`, text: lang === 'fa' ? faText : EN_NUMS[i] })
-  })
-}
-
-async function tts(zai: Awaited<ReturnType<typeof ZAI.create>>, text: string, out: string): Promise<boolean> {
-  for (let attempt = 0; attempt < 10; attempt++) {
-    try {
-      const res = await zai.audio.tts.create({
-        input: text,
-        voice: VOICE,
-        speed: 1.0,
-        response_format: 'wav',
-        stream: false,
-      })
-      const ab = await res.arrayBuffer()
-      const buf = Buffer.from(new Uint8Array(ab))
-      if (buf.length < 2000) throw new Error(`suspiciously small audio (${buf.length}B)`)
-      writeFileSync(out, buf)
-      return true
-    } catch (e) {
-      const msg = String(e)
-      const wait = msg.includes('429') ? Math.min(20000 * (attempt + 1), 120000) : 3000 * (attempt + 1)
-      console.warn(`  retry ${attempt + 1} for ${path.basename(out)}: ${msg.slice(0, 80)} — wait ${wait}ms`)
-      await new Promise((r) => setTimeout(r, wait))
-    }
-  }
-  return false
+// NOTE: legacy script — canonical generator is gen_voices_fa.py (edge-tts).
+// rHello («سلام هنرمند کوچولو!»), rSaved («نقاشیت ذخیره شد!»), rColor
+// («چه رنگ قشنگی!») and rWow were removed on purpose; do not re-add them.
+const LINES = {
+  fa: {
+    rReady: 'بریم نقاشی بکشیم!',
+    rGood: 'آفرین! عالی شد!',
+    rAnother: 'یه رنگ دیگه!',
+    rGreat: 'کارت عالی بود!',
+  },
+  en: {
+    rReady: "Let's paint!",
+    rGood: 'Great job!',
+    rAnother: 'Another color!',
+    rGreat: "You're doing great!",
+  },
 }
 
 async function main() {
+  const { default: ZAI } = await import('z-ai-web-dev-sdk')
   const zai = await ZAI.create()
-  let ok = 0
-  let fail = 0
-  let skipped = 0
-
-  const queue = [...jobs]
-  const workers = Array.from({ length: CONCURRENCY }, async () => {
-    while (queue.length) {
-      const job = queue.shift()
-      if (!job) break
-      const dir = path.join(process.cwd(), 'public', 'voice', job.lang)
-      mkdirSync(dir, { recursive: true })
-      const wav = `/tmp/voice-${job.lang}-${job.key}.wav`
-      const mp3 = path.join(dir, `${job.key}.mp3`)
-      if (existsSync(mp3) && statSync(mp3).size > 8000) {
-        skipped++
-        continue
+  for (const lang of ['fa', 'en'] as const) {
+    mkdirSync(`${OUT}/${lang}`, { recursive: true })
+    for (const [key, text] of Object.entries(LINES[lang])) {
+      const mp3 = `${OUT}/${lang}/${key}.mp3`
+      if (existsSync(mp3)) continue
+      let done = false
+      for (let attempt = 0; attempt < 3 && !done; attempt++) {
+        try {
+          const res = await zai.audio.tts.create({
+            input: text,
+            voice: 'chuichui',
+            speed: 1.0,
+            response_format: 'wav',
+            stream: false,
+          })
+          const buf = Buffer.from(new Uint8Array(await res.arrayBuffer()))
+          if (buf.length < 1000) throw new Error('empty audio')
+          writeFileSync(`/tmp/tts-${lang}-${key}.wav`, buf)
+          done = true
+          console.log(`wav ok: ${lang}/${key} (${buf.length}b)`)
+        } catch (e) {
+          console.log(`retry ${lang}/${key}:`, (e as Error).message)
+          await new Promise((r) => setTimeout(r, 1500))
+        }
       }
-      const done = await tts(zai, job.text, wav)
-      if (!done) {
-        fail++
-        console.error(`✗ ${job.lang}/${job.key}`)
-        continue
-      }
-      try {
-        execSync(`ffmpeg -y -v error -i "${wav}" -codec:a libmp3lame -b:a ${BITRATE} -ar 24000 "${mp3}"`)
-        unlinkSync(wav)
-        ok++
-        if (ok % 10 === 0) console.log(`  … ${ok} done, ${queue.length} left`)
-      } catch (e) {
-        fail++
-        console.error(`✗ ffmpeg ${job.lang}/${job.key}: ${String(e).slice(0, 80)}`)
+      if (done) {
+        // convert via ffmpeg
+        const { execSync } = await import('child_process')
+        try {
+          execSync(
+            `ffmpeg -y -i /tmp/tts-${lang}-${key}.wav -codec:a libmp3lame -b:a 64k -ac 1 "${mp3}"`,
+            { stdio: 'ignore' }
+          )
+          console.log(`mp3 ok: ${lang}/${key}`)
+        } catch {
+          console.log(`ffmpeg failed for ${lang}/${key}`)
+        }
       }
     }
-  })
-  await Promise.all(workers)
-
-  // manifest of praise/greeting variant groups so playVoice() can rotate them
-  for (const lang of LANGS) {
-    const manifest: Record<string, string[]> = {}
-    for (const [base, arr] of Object.entries(VOICE_TEXTS.variants)) {
-      const existing: string[] = []
-      arr.forEach((_, i) => {
-        const f = path.join(process.cwd(), 'public', 'voice', lang, `${base}${i + 1}.mp3`)
-        if (existsSync(f) && statSync(f).size > 8000) existing.push(`${base}${i + 1}`)
-      })
-      if (existing.length) manifest[base] = existing
-    }
-    const mf = path.join(process.cwd(), 'public', 'voice', lang, 'manifest.json')
-    writeFileSync(mf, JSON.stringify(manifest, null, 2))
-    console.log(`manifest → ${mf}`)
   }
-
-  console.log(`finished: ok=${ok} skipped=${skipped} fail=${fail} total=${jobs.length}`)
-  if (fail > 0) process.exitCode = 1
+  // summary
+  for (const lang of ['fa', 'en']) {
+    for (const key of Object.keys(LINES[lang as 'fa' | 'en'])) {
+      const p = `${OUT}/${lang}/${key}.mp3`
+      console.log(existsSync(p) ? `OK ${lang}/${key} ${readFileSync(p).length}b` : `MISSING ${lang}/${key}`)
+    }
+  }
 }
 
-main()
+main().catch((e) => {
+  console.error(e)
+  process.exit(1)
+})

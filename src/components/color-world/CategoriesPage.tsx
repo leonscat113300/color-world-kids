@@ -5,19 +5,18 @@ import { ArrowRight } from 'lucide-react'
 import { useApp, buzz } from '@/lib/store'
 import { makeT, tf } from '@/lib/i18n'
 import { CATEGORIES, templatesByCategory, categoryPreview } from '@/lib/templates'
-import { initAudio, sfx, playCatVoice } from '@/lib/sound'
+import { initAudio, sfx } from '@/lib/sound'
 import { FloatingDecor } from './Fx'
 import { TemplatePreview } from './TemplatePreview'
 
 export function CategoriesPage() {
-  const { lang, openPicker, go, settings } = useApp()
+  const { lang, openPicker, go } = useApp()
   const t = makeT(lang)
 
   const open = (id: string) => {
     initAudio()
     sfx.pop()
     buzz(true)
-    playCatVoice(lang, id, settings.voice)
     openPicker(id)
   }
 
