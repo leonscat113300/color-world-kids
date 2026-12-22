@@ -65,3 +65,7 @@ db/
 /android/app/src/main/assets/public/
 .api-tmp/
 .firebase
+
+# release signing (never commit the release key!)
+/android/keystore/
+/android/keystore.properties

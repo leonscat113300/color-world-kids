@@ -94,3 +94,35 @@ artworks accordingly.
 | سورس کامل پروژه | `GET /api/download` (ZIP file) |
 | کاتالوگ JSON همه‌ی ۲۰ دسته و ۲۰۰۰ نقاشی | `GET /api/catalog` |
 | API ذخیره/لیست نقاشی‌ها (نسخه‌ی وب) | `GET/POST /api/artworks` |
+
+---
+
+## امضای Release (Release signing) — از نسخه ۱.۵ به بعد
+
+هر دو APK با **Release Key رسمی Candy Team** امضا می‌شوند (نه کلید debug).
+
+### کلید
+| مورد | مقدار |
+|---|---|
+| Keystore | `android/keystore/color-world-release.jks` |
+| Alias | `colorworld` |
+| Store password | `CandyColor2025Key` |
+| Key password | `CandyColor2025Key` |
+| SHA-256 | `87c7efd8188ad5a9f1626b6e11e4f62aadb597247571b4176985da41adc19dc9` |
+
+⚠️ فایل keystore و `android/keystore.properties` در `.gitignore` هستند و هرگز به گیت کامیت نمی‌شوند.
+⚠️ اگر keystore گم شود، هیچ به‌روزرسانی‌ای روی نسخه‌های قبلی نصب نخواهد شد — حتماً نسخه پشتیبان نگه دارید.
+
+### ساخت APK امضاشده
+```bash
+pkill -f "next dev" || true
+export JAVA_HOME=$HOME/jdk21
+NEXT_PUBLIC_DEFAULT_LANG=fa bash scripts/build-apk-release.sh fa
+NEXT_PUBLIC_DEFAULT_LANG=en bash scripts/build-apk-release.sh en
+# → download/color-world-fa.apk , download/color-world-en.apk  (release-signed, v2 scheme)
+```
+
+`android/app/build.gradle` به‌صورت خودکار `android/keystore.properties` را می‌خواند؛ اگر موجود نباشد build بدون امضا می‌ماند.
+
+### تذکر مهم برای بیلد‌های بعدی
+پوشه‌ی `public/apk-download/` فقط برای دانلود موقت فایل‌هاست — قبل از هر build وب/APK آن را خالی کنید تا داخل APK نشود.
