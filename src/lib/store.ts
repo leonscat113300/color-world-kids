@@ -6,6 +6,7 @@ import { Lang } from './i18n'
 import { setMusicEnabled, setSfxEnabled } from './sound'
 
 export type Screen =
+  | 'publisher'
   | 'studio'
   | 'splash'
   | 'language'
@@ -44,7 +45,7 @@ export interface EditRef {
 //   • every screen change just replaces the top entry (stack never grows)
 //   • on popstate (back pressed) we re-push the semantic parent screen
 //   • Capacitor APK builds additionally register a native backButton listener
-const ONBOARDING_SCREENS: Screen[] = ['studio', 'splash', 'language', 'name']
+const ONBOARDING_SCREENS: Screen[] = ['publisher', 'studio', 'splash', 'language', 'name']
 
 export const isOnboardingScreen = (s: Screen): boolean => ONBOARDING_SCREENS.includes(s)
 
@@ -114,7 +115,9 @@ interface AppState {
 export const useApp = create<AppState>()(
   persist(
     (set) => ({
-      screen: 'studio',
+      // English APK starts with the GameTopia publisher splash first;
+      // Persian APK and the hosted web build start at the studio intro.
+      screen: DEFAULT_LANG === 'en' ? 'publisher' : 'studio',
       lang: DEFAULT_LANG ?? 'fa',
       // localized APKs skip the language chooser (the APK is already in the
       // right language); the hosted web build still asks.

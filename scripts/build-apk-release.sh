@@ -42,8 +42,19 @@ restore() {
   sed -i 's|<string name="app_name">.*</string>|<string name="app_name">استیک‌من نقاش</string>|' "$STRINGS"
   sed -i 's|<string name="title_activity_main">.*</string>|<string name="title_activity_main">استیک‌من نقاش</string>|' "$STRINGS"
   sed -i 's|applicationId ".*"|applicationId "com.candyteam.colorworld"|' "$GRADLE"
+  # the GameTopia publisher logo ships ONLY in the EN APK — put it back for git
+  if [ -f "public/.gametopia-logo-tmp" ]; then
+    mv "public/.gametopia-logo-tmp" "public/gametopia-logo.jpg"
+  fi
 }
 trap restore EXIT
+
+# FA builds: hide the publisher logo entirely so it never lands in the APK
+PUBLOGO="public/gametopia-logo.jpg"
+if [ "$L" = "fa" ] && [ -f "$PUBLOGO" ]; then
+  mv "$PUBLOGO" "public/.gametopia-logo-tmp"
+  echo "→ publisher logo hidden for FA build (EN-only)"
+fi
 
 echo "→ building ${L} RELEASE APK (${APP_NAME} / ${APP_ID})…"
 

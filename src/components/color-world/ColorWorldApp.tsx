@@ -5,7 +5,7 @@ import { useApp, backTargetOf, syncHistory, isOnboardingScreen, type Screen } fr
 import { makeT } from '@/lib/i18n'
 import { initAudio, setMusicEnabled, setSfxEnabled } from '@/lib/sound'
 import { toast } from '@/hooks/use-toast'
-import { Splash, StudioIntro, LanguageSelect, NameAsk } from './Intro'
+import { Splash, StudioIntro, PublisherIntro, LanguageSelect, NameAsk } from './Intro'
 import { BottomNav } from './BottomNav'
 import { HomePage } from './HomePage'
 import { CategoriesPage } from './CategoriesPage'
@@ -168,6 +168,9 @@ export function ColorWorldApp() {
 
   let page: React.ReactNode = null
   switch (screen) {
+    case 'publisher':
+      page = <PublisherIntro />
+      break
     case 'studio':
       page = <StudioIntro />
       break

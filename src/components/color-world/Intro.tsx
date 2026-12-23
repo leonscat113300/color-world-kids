@@ -8,6 +8,47 @@ import { useApp } from '@/lib/store'
 import { makeT } from '@/lib/i18n'
 import { initAudio, sfx } from '@/lib/sound'
 
+/**
+ * GameTopia Studio — publisher logo splash.
+ * Shown at the very first screen of the English APK only (before the
+ * Candy Team studio intro). Tapping it skips ahead to the studio intro.
+ */
+export function PublisherIntro() {
+  const { go } = useApp()
+
+  useEffect(() => {
+    const timer = setTimeout(() => go('studio'), 3000)
+    return () => clearTimeout(timer)
+  }, [go])
+
+  return (
+    <div
+      className="relative grid min-h-dvh place-items-center overflow-hidden bg-black px-6"
+      onPointerDown={() => go('studio')}
+      role="button"
+      aria-label="GameTopia Studio"
+    >
+      {/* the publisher logo itself — full-bleed on black, edges blend in */}
+      <motion.div
+        className="relative w-[min(94vw,760px)]"
+        initial={{ opacity: 0, scale: 1.06 }}
+        animate={{ opacity: 1, scale: 1 }}
+        transition={{ duration: 1.1, ease: 'easeOut' }}
+      >
+        <Image
+          src="/gametopia-logo.jpg"
+          alt="GameTopia Studio"
+          width={1280}
+          height={720}
+          priority
+          unoptimized
+          className="h-auto w-full object-contain"
+        />
+      </motion.div>
+    </div>
+  )
+}
+
 /** Candy Team Game Studio logo intro — plays once at the very start of the app. */
 export function StudioIntro() {
   const { go } = useApp()
