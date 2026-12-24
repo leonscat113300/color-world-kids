@@ -202,3 +202,128 @@ input[type="color"]::-webkit-color-swatch {
   border: none;
   border-radius: 0.75rem;
 }
+
+/* ==========================================================================
+   GPU-friendly continuous animations — compositor-driven CSS keyframes.
+   These replaced the old framer-motion infinite loops (JS rAF per frame)
+   so the game stays smooth on low-end Android WebView devices.
+   ========================================================================== */
+
+/* ---- Rango the painter ---- */
+.rango .rango-body,
+.rango .rango-arm-l,
+.rango .rango-arm-r,
+.rango .rango-head {
+  transform-box: view-box;
+}
+.rango .rango-arm-l { transform-origin: 74px 168px; }
+.rango .rango-arm-r { transform-origin: 126px 168px; }
+.rango .rango-head  { transform-origin: 100px 100px; }
+
+.rango[data-mood='idle'] .rango-body,
+.rango[data-mood='think'] .rango-body {
+  animation: rango-bob 2.6s ease-in-out infinite;
+}
+.rango[data-mood='wave'] .rango-body {
+  animation: rango-bob 2.4s ease-in-out infinite;
+}
+.rango[data-mood='wave'] .rango-arm-r {
+  animation: rango-wave 1.6s ease-in-out infinite;
+}
+.rango[data-mood='happy'] .rango-body {
+  animation: rango-hop 0.5s ease-in-out infinite;
+}
+.rango[data-mood='celebrate'] .rango-body {
+  animation: rango-celebrate 0.45s ease-in-out infinite;
+}
+.rango[data-mood='sad'] .rango-body {
+  animation: rango-sad 2.6s ease-in-out infinite;
+}
+.rango[data-mood='paint'] .rango-body {
+  animation: rango-bob 2.6s ease-in-out infinite;
+}
+.rango[data-mood='paint'] .rango-arm-r {
+  animation: rango-paint 0.9s ease-in-out infinite;
+}
+
+/* static arm/head poses */
+.rango[data-mood='happy'] .rango-arm-l,
+.rango[data-mood='celebrate'] .rango-arm-l { transform: rotate(55deg); }
+.rango[data-mood='happy'] .rango-arm-r,
+.rango[data-mood='celebrate'] .rango-arm-r { transform: rotate(-55deg); }
+.rango[data-mood='sad'] .rango-arm-l { transform: rotate(12deg); }
+.rango[data-mood='sad'] .rango-arm-r { transform: rotate(-12deg); }
+.rango[data-mood='think'] .rango-arm-r { transform: rotate(-108deg); }
+.rango[data-mood='sad'] .rango-head { transform: rotate(8deg); }
+.rango[data-mood='think'] .rango-head { transform: rotate(-7deg); }
+
+@keyframes rango-bob {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-3px); }
+}
+@keyframes rango-hop {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-9px); }
+}
+@keyframes rango-celebrate {
+  0%, 100% { transform: translateY(0) rotate(0); }
+  25%      { transform: translateY(-10px) rotate(-2deg); }
+  75%      { transform: translateY(-10px) rotate(2deg); }
+}
+@keyframes rango-sad {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(3px); }
+}
+@keyframes rango-wave {
+  0%, 100% { transform: rotate(0deg); }
+  25%      { transform: rotate(-30deg); }
+  50%      { transform: rotate(-75deg); }
+  75%      { transform: rotate(-30deg); }
+}
+@keyframes rango-paint {
+  0%, 100% { transform: rotate(0deg); }
+  50%      { transform: rotate(-16deg); }
+}
+
+/* ---- floating background decor (clouds & blobs) ---- */
+.decor-cloud { animation: decor-drift 10s ease-in-out infinite; }
+@keyframes decor-drift {
+  0%, 100% { transform: translateX(0); }
+  50%      { transform: translateX(14px); }
+}
+.decor-blob { animation: decor-float 8s ease-in-out infinite; }
+@keyframes decor-float {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-12px); }
+}
+
+/* ---- soft pulsing accents ---- */
+.pulse-soft { animation: pulse-soft 3s ease-in-out infinite; }
+.pulse-soft-fast { animation: pulse-soft 1.6s ease-in-out infinite; }
+@keyframes pulse-soft {
+  0%, 100% { transform: scale(1); }
+  50%      { transform: scale(1.15); }
+}
+
+/* ---- big star wobble on rewards hero ---- */
+.star-wobble { animation: star-wobble 2.4s ease-in-out infinite; }
+@keyframes star-wobble {
+  0%, 100% { transform: rotate(0deg) scale(1); }
+  25%      { transform: rotate(-8deg) scale(1.12); }
+  75%      { transform: rotate(8deg) scale(1); }
+}
+
+/* respect reduced-motion preference */
+@media (prefers-reduced-motion: reduce) {
+  .rango .rango-body,
+  .rango .rango-arm-l,
+  .rango .rango-arm-r,
+  .rango .rango-head,
+  .decor-cloud,
+  .decor-blob,
+  .pulse-soft,
+  .pulse-soft-fast,
+  .star-wobble {
+    animation: none !important;
+  }
+}

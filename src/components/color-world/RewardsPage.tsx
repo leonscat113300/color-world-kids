@@ -81,12 +81,9 @@ export function RewardsPage() {
         >
           <StarBurst count={12} />
           <div className="flex items-center justify-center gap-3">
-            <motion.span
-              animate={{ rotate: [0, -8, 8, 0], scale: [1, 1.12, 1] }}
-              transition={{ duration: 2.4, repeat: Infinity }}
-            >
+            <span className="star-wobble inline-block">
               <Star className="h-14 w-14 fill-white text-[#35445B] drop-shadow" />
-            </motion.span>
+            </span>
             <span className="text-5xl font-black text-[#35445B]">{num(stars, lang)}</span>
           </div>
           <p className="mt-1 text-sm font-black text-[#35445B]/70">{t('totalStars')}</p>
@@ -148,13 +145,9 @@ export function RewardsPage() {
                   </p>
                 )}
                 {unlocked && (
-                  <motion.span
-                    className="absolute end-2 top-2"
-                    animate={{ scale: [1, 1.2, 1] }}
-                    transition={{ duration: 1.6, repeat: Infinity }}
-                  >
+                  <span className="pulse-soft-fast absolute end-2 top-2">
                     <Star className="h-4 w-4 fill-[#FFD65A] text-[#35445B]/30" />
-                  </motion.span>
+                  </span>
                 )}
               </motion.div>
             )

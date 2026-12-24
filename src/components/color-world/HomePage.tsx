@@ -112,15 +112,12 @@ export function HomePage() {
             <span className="block text-lg font-black text-[#35445B] sm:text-xl">{t('startColoring')}</span>
             <span className="mt-0.5 block truncate text-sm font-bold text-[#35445B]/60">{t('slogan')}</span>
           </span>
-          <motion.span
-            className="absolute -right-3 -top-3 h-14 w-14 rounded-full bg-[#FF91B8]/50"
-            animate={{ scale: [1, 1.15, 1] }}
-            transition={{ duration: 3, repeat: Infinity }}
+          <span
+            className="pulse-soft absolute -right-3 -top-3 h-14 w-14 rounded-full bg-[#FF91B8]/50"
           />
-          <motion.span
-            className="absolute -bottom-4 start-[38%] h-10 w-10 rounded-full bg-[#8DDEB0]/50"
-            animate={{ scale: [1, 1.2, 1] }}
-            transition={{ duration: 4, repeat: Infinity }}
+          <span
+            className="pulse-soft absolute -bottom-4 start-[38%] h-10 w-10 rounded-full bg-[#8DDEB0]/50"
+            style={{ animationDuration: '4s' }}
           />
         </motion.button>
 

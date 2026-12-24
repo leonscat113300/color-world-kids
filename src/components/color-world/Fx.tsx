@@ -7,7 +7,6 @@ import { useApp } from '@/lib/store'
 import { makeT, num } from '@/lib/i18n'
 import { initAudio, sfx } from '@/lib/sound'
 import { totalStarsEarned } from '@/lib/artwork-store'
-
 const STAR_COLORS = ['#FFD65A', '#FF91B8', '#78C8F8', '#8DDEB0', '#B9A0F5', '#FFAA62']
 
 /** Always-visible star counter, pinned to the top-center so it never covers corner icons. */
@@ -101,7 +100,8 @@ export function StarBurst({ count = 14, active = true }: { count?: number; activ
   )
 }
 
-/** Soft floating background decorations: clouds, stars, paint blobs. */
+/** Soft floating background decorations: clouds, stars, paint blobs.
+ *  Pure CSS keyframe loops (compositor thread) — no JS per frame. */
 export function FloatingDecor({ dense = false }: { dense?: boolean }) {
   const items = useMemo(() => {
     const clouds = dense
@@ -124,12 +124,10 @@ export function FloatingDecor({ dense = false }: { dense?: boolean }) {
   return (
     <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden>
       {items.clouds.map((c, i) => (
-        <motion.div
+        <div
           key={`c${i}`}
-          className="absolute"
-          style={{ top: c.top, left: c.left, right: c.right, width: c.s, opacity: 0.5 }}
-          animate={{ x: [0, 14, 0] }}
-          transition={{ duration: c.d, repeat: Infinity, ease: 'easeInOut' }}
+          className="decor-cloud absolute"
+          style={{ top: c.top, left: c.left, right: c.right, width: c.s, opacity: 0.5, animationDuration: `${c.d}s` }}
         >
           <svg viewBox="0 0 100 60">
             <path
@@ -137,15 +135,13 @@ export function FloatingDecor({ dense = false }: { dense?: boolean }) {
               fill="#FFFFFF"
             />
           </svg>
-        </motion.div>
+        </div>
       ))}
       {items.blobs.map((b, i) => (
-        <motion.div
+        <div
           key={`b${i}`}
-          className="absolute rounded-full blur-md"
-          style={{ top: b.top, left: b.left, right: b.right, width: b.s, height: b.s, background: b.c, opacity: 0.35 }}
-          animate={{ y: [0, -12, 0] }}
-          transition={{ duration: 8 + i * 2, repeat: Infinity, ease: 'easeInOut' }}
+          className="decor-blob absolute rounded-full blur-md"
+          style={{ top: b.top, left: b.left, right: b.right, width: b.s, height: b.s, background: b.c, opacity: 0.35, animationDuration: `${8 + i * 2}s` }}
         />
       ))}
     </div>

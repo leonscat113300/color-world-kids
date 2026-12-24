@@ -1,7 +1,7 @@
 'use client'
 
 import { motion } from 'framer-motion'
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import {
   ArrowRight, PaintBucket, Brush, Pencil, Highlighter as Crayon, Eraser, Undo2, Redo2,
   Sticker as StickerIcon, Trash2, CircleHelp, Save, Minus, Plus, Maximize,
@@ -80,9 +80,17 @@ export function ColoringPage() {
   const [title, setTitle] = useState(editing?.title ?? '')
   const [earned, setEarned] = useState(0)
   const [isPainting, setIsPainting] = useState(false)
-  const [fills, setFillsState] = useState<Record<number, string>>({})
+  // PERFORMANCE: fills live ONLY in a ref — no React state. Every fill tap
+  // mutates the DOM attribute directly (instant) instead of re-serializing
+  // and re-parsing the whole template SVG through dangerouslySetInnerHTML.
   const [histLen, setHistLen] = useState(1)
   const [redoLen, setRedoLen] = useState(0)
+  // fills version counter — bumping re-renders (cheap: no SVG re-serialize) so
+  // the useLayoutEffect below can re-assert the fill attributes after commit.
+  // Needed because React 19 dev re-applies dangerouslySetInnerHTML even when
+  // the string is identical, which would otherwise wipe direct DOM fills.
+  const [fillsTick, setFillsTick] = useState(0)
+  const bumpFills = useCallback(() => setFillsTick((x) => x + 1), [])
   const [stickerVersion, bumpStickers] = useReducerPlus()
   const [selectedSticker, setSelectedSticker] = useState<string | null>(null)
   const [pendingSticker, setPendingSticker] = useState<string | null>(null)
@@ -98,26 +106,42 @@ export function ColoringPage() {
   const redoStackRef = useRef<Snapshot[]>([])
   const activeStrokeRef = useRef<Stroke | null>(null)
   const pointersRef = useRef<Map<number, { x: number; y: number }>>(new Map())
-  const gestureRef = useRef<{ d0: number; mx0: number; my0: number; s0: number; tx0: number; ty0: number } | null>(null)
-  const stickerDragRef = useRef<{ id: string; dx: number; dy: number } | null>(null)
+  const gestureRef = useRef<{
+    d0: number; mx0: number; my0: number; s0: number; tx0: number; ty0: number
+    cur?: { s: number; x: number; y: number }
+  } | null>(null)
+  const stickerDragRef = useRef<{ id: string; dx: number; dy: number; el: HTMLDivElement } | null>(null)
   const lastBrushSfxRef = useRef(0)
 
   const sizeValue = SIZES[tool === 'sticker' ? 'brush' : tool]?.[sizeIdx] ?? 16
 
-  const setFills = (next: Record<number, string>) => {
-    fillsRef.current = next
-    setFillsState(next)
-  }
+  // ------------------------------------------------- fill DOM helpers (fast path)
+  /** Paint one region directly on the live SVG DOM — no React re-render. */
+  const applyFillToDom = useCallback((i: number, color?: string) => {
+    svgFillRef.current
+      ?.querySelector(`[data-c="${i}"]`)
+      ?.setAttribute('fill', color ?? '#FFFFFF')
+  }, [])
 
-  // SVG string derived from fills state — innerHTML resets re-apply colors safely
+  /** Repaint every region from a fills snapshot (undo / redo / restore / clear). */
+  const applyAllFillsToDom = useCallback((fills: Record<number, string>) => {
+    const host = svgFillRef.current
+    if (!host) return
+    host.querySelectorAll('[data-c]').forEach((el) => {
+      const i = Number(el.getAttribute('data-c'))
+      el.setAttribute('fill', fills[i] ?? '#FFFFFF')
+    })
+  }, [])
+
+  // SVG string derived from the template — data-c indices are baked in ONCE
+  // per template (they never change), so re-parsing never happens on fill taps.
   const markedSvg = useMemo(() => {
     let i = 0
     return tpl.svg.replace(/fill="#FFFFFF"/g, () => {
       const idx = i++
-      const c = fills[idx]
-      return `fill="${c ?? '#FFFFFF'}" data-c="${idx}"`
+      return `fill="#FFFFFF" data-c="${idx}"`
     })
-  }, [tpl.svg, fills])
+  }, [tpl.svg])
 
   // split into a fill-only layer (below paint) and a line-only layer (above paint)
   const fillsLayer = useMemo(
@@ -140,10 +164,11 @@ export function ColoringPage() {
     fillsRef.current = { ...snap.fills }
     strokesRef.current = [...snap.strokes]
     stickersRef.current = [...snap.stickers]
-    setFillsState({ ...snap.fills })
+    applyAllFillsToDom(fillsRef.current)
+    bumpFills()
     redrawOverlay()
     bumpStickers()
-  }, [bumpStickers])
+  }, [bumpStickers, bumpFills, applyAllFillsToDom])
 
   const pushHistory = useCallback(() => {
     historyRef.current.push(snapshot())
@@ -224,13 +249,14 @@ export function ColoringPage() {
     ctx.restore()
   }
 
-  // ------------------------------------------------------------- mount effects
-  useEffect(() => {
+  // ------------------------------------------------- template mount (pre-paint)
+  // Layout effect: restore/initialize the drawing state and paint the fills
+  // BEFORE the first paint (no white flash when re-opening a saved artwork).
+  useLayoutEffect(() => {
     fillsRef.current = {}
     strokesRef.current = []
     stickersRef.current = []
 
-    // restore edit state if editing a saved artwork
     if (editing?.state) {
       try {
         const saved = JSON.parse(editing.state) as Partial<Snapshot>
@@ -241,7 +267,6 @@ export function ColoringPage() {
         /* ignore corrupt state */
       }
     }
-    setFillsState({ ...fillsRef.current })
     historyRef.current = [snapshot()]
     redoStackRef.current = []
     setHistLen(1)
@@ -249,23 +274,33 @@ export function ColoringPage() {
     bumpStickers()
   }, [tpl.id])
 
-  // resize canvas to element size (with DPR)
+  // after EVERY commit, re-assert fill attributes pre-paint — covers React 19
+  // dev re-applying dangerouslySetInnerHTML (identical string) and keeps the
+  // live SVG DOM in sync with fillsRef at all times.
+  useLayoutEffect(() => {
+    applyAllFillsToDom(fillsRef.current)
+  })
+
+  // resize canvas to element size (DPR-capped, independent of zoom —
+  // pinch-zoom is a pure CSS transform, so it never reallocates the canvas)
   useEffect(() => {
     const canvas = canvasRef.current
     const wrap = wrapRef.current
     if (!canvas || !wrap) return
-    const resize = () => {
-      const rect = wrap.getBoundingClientRect()
-      const dpr = Math.min(window.devicePixelRatio || 1, 2) * Math.max(zoom.s, 1)
-      canvas.width = Math.max(1, Math.round(rect.width * dpr))
-      canvas.height = Math.max(1, Math.round(rect.height * dpr))
+    const resize = (w: number, h: number) => {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2)
+      canvas.width = Math.max(1, Math.round(w * dpr))
+      canvas.height = Math.max(1, Math.round(h * dpr))
       redrawOverlay()
     }
-    resize()
-    const ro = new ResizeObserver(resize)
+    resize(wrap.clientWidth, wrap.clientHeight)
+    const ro = new ResizeObserver((entries) => {
+      const r = entries[0]?.contentRect
+      if (r && r.width > 0) resize(r.width, r.height)
+    })
     ro.observe(wrap)
     return () => ro.disconnect()
-  }, [zoom.s])
+  }, [])
 
   // ------------------------------------------------------------- coordinate helpers
   const tplPoint = (clientX: number, clientY: number): [number, number] | null => {
@@ -343,7 +378,8 @@ export function ColoringPage() {
     if (!pointersRef.current.has(e.pointerId)) return
     pointersRef.current.set(e.pointerId, { x: e.clientX, y: e.clientY })
 
-    // pinch / pan
+    // pinch / pan — smooth 60fps: mutate the CSS transform DIRECTLY on the
+    // DOM node (no React re-render per pointermove); commit to state on release
     if (pointersRef.current.size === 2 && gestureRef.current) {
       const pts = Array.from(pointersRef.current.values())
       const d = Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y)
@@ -356,15 +392,21 @@ export function ColoringPage() {
       const Ox = rect ? rect.left + rect.width / 2 : 0
       const Oy = rect ? rect.top + rect.height / 2 : 0
       // keep the content point under the fingers fixed while following the pan
-      setZoom({
+      const next = {
         s,
         x: mx - Ox - k * (g.mx0 - Ox) + k * g.tx0,
         y: my - Oy - k * (g.my0 - Oy) + k * g.ty0,
-      })
+      }
+      g.cur = next
+      const w = wrapRef.current
+      if (w) {
+        w.style.transition = 'none'
+        w.style.transform = `translate(${next.x}px, ${next.y}px) scale(${next.s})`
+      }
       return
     }
 
-    // sticker drag
+    // sticker drag — direct DOM mutation during the drag, state sync on release
     if (stickerDragRef.current && tool === 'sticker') {
       const p = tplPoint(e.clientX, e.clientY)
       if (p) {
@@ -372,7 +414,9 @@ export function ColoringPage() {
         if (st) {
           st.x = p[0] - stickerDragRef.current.dx
           st.y = p[1] - stickerDragRef.current.dy
-          bumpStickers()
+          const el = stickerDragRef.current.el
+          el.style.left = `${(st.x / 512) * 100}%`
+          el.style.top = `${(st.y / 512) * 100}%`
         }
       }
       return
@@ -405,10 +449,21 @@ export function ColoringPage() {
 
   const onPointerUp = (e: React.PointerEvent) => {
     pointersRef.current.delete(e.pointerId)
-    if (pointersRef.current.size < 2) gestureRef.current = null
+    if (pointersRef.current.size < 2 && gestureRef.current) {
+      // gesture finished — restore the CSS transition and sync React state
+      const g = gestureRef.current
+      gestureRef.current = null
+      const w = wrapRef.current
+      if (w) {
+        w.style.transition = ''
+        if (g.cur) w.style.transform = `translate(${g.cur.x}px, ${g.cur.y}px) scale(${g.cur.s})`
+      }
+      if (g.cur) setZoom(g.cur)
+    }
     if (stickerDragRef.current) {
       stickerDragRef.current = null
       pushHistory()
+      bumpStickers() // sync the (already-moved) DOM position into React
       return
     }
     const st = activeStrokeRef.current
@@ -423,25 +478,28 @@ export function ColoringPage() {
   }
 
   // ------------------------------------------------------------- fill tool
+  // instant: write into fillsRef + paint the DOM node directly (no re-render)
   const onSvgClick = (e: React.MouseEvent) => {
     if (tool !== 'fill') return
     const el = e.target as SVGElement
     const idx = el.getAttribute('data-c')
     if (idx === null) return
     const i = Number(idx)
-    setFills({ ...fillsRef.current, [i]: color })
+    fillsRef.current = { ...fillsRef.current, [i]: color }
+    applyFillToDom(i, color)
+    bumpFills() // re-render (no SVG re-serialize) so the layout effect re-asserts fills
     pushHistory()
     sfx.fill()
     buzz(settings.vibration, 18)
   }
 
   // ------------------------------------------------------------- sticker helpers
-  const startStickerDrag = (e: React.PointerEvent, st: Placed) => {
+  const startStickerDrag = (e: React.PointerEvent, st: Placed, el: HTMLDivElement) => {
     if (tool !== 'sticker') return
     e.stopPropagation()
     const p = tplPoint(e.clientX, e.clientY)
     if (!p) return
-    stickerDragRef.current = { id: st.id, dx: p[0] - st.x, dy: p[1] - st.y }
+    stickerDragRef.current = { id: st.id, dx: p[0] - st.x, dy: p[1] - st.y, el }
     setSelectedSticker(st.id)
     ;(e.target as Element).setPointerCapture?.(e.pointerId)
   }
@@ -643,8 +701,7 @@ export function ColoringPage() {
               style={{ pointerEvents: tool === 'fill' ? 'auto' : 'none' }}
               dangerouslySetInnerHTML={{ __html: fillsLayer }}
               aria-hidden
-            />
-            {/* paint overlay */}
+            />            {/* paint overlay */}
             <canvas
               ref={canvasRef}
               className="absolute inset-0 h-full w-full"
@@ -671,7 +728,7 @@ export function ColoringPage() {
                     pointerEvents: tool === 'sticker' ? 'auto' : 'none',
                     touchAction: 'none',
                   }}
-                  onPointerDown={(e) => startStickerDrag(e, st)}
+                  onPointerDown={(e) => startStickerDrag(e, st, e.currentTarget)}
                 >
                   <div
                     className={cn(
@@ -965,7 +1022,9 @@ export function ColoringPage() {
           <div className="mt-3 flex justify-center gap-3">
             <button
               onClick={() => {
-                setFills({})
+                fillsRef.current = {}
+                applyAllFillsToDom({})
+                bumpFills()
                 strokesRef.current = []
                 stickersRef.current = []
                 pushHistory()
@@ -1101,8 +1160,9 @@ export function ColoringPage() {
   )
 }
 
-/** tiny counter helper (useState-based version counter) */
+/** tiny counter helper (useState-based version counter, stable setter) */
 function useReducerPlus(): [number, () => void] {
   const [v, setV] = useState(0)
-  return [v, () => setV((x) => x + 1)]
+  const bump = useCallback(() => setV((x) => x + 1), [])
+  return [v, bump]
 }

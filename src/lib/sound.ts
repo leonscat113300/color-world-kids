@@ -172,7 +172,8 @@ function startMusic() {
   if (typeof window === 'undefined') return
   if (!musicAudio) {
     musicAudio = new Audio()
-    musicAudio.volume = 0.42
+    // v1.6: louder background music (was 0.42 — the album felt too quiet)
+    musicAudio.volume = 0.55
     musicAudio.preload = 'auto'
     musicAudio.addEventListener('ended', onTrackEnded)
     musicAudio.addEventListener('error', onTrackEnded)
