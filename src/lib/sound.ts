@@ -13,6 +13,7 @@ let sfxVol = 0.8
 
 export function initAudio() {
   if (typeof window === 'undefined') return
+  installBackgroundAudioGuard()
   if (!ctx) {
     const AC = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext
     if (!AC) return
@@ -194,6 +195,67 @@ function stopMusic() {
 
 // ------------------------------------------------------------- voice lines
 const voiceCache = new Map<string, HTMLAudioElement>()
+
+// --------------------------------------------------- background audio guard
+// v1.7: going home / screen-off must silence the game. Without this the
+// Android WebView happily keeps the music playing behind the launcher.
+// Pause = track position is kept, so music continues where it left off
+// when the app comes back to the foreground.
+let bgGuardInstalled = false
+
+function pauseAllAudio() {
+  if (musicAudio && !musicAudio.paused) musicAudio.pause()
+  voiceCache.forEach((a) => {
+    if (!a.paused) a.pause()
+  })
+  if (ctx && ctx.state === 'running') void ctx.suspend()
+}
+
+function resumeAllAudio() {
+  if (ctx && ctx.state === 'suspended') void ctx.resume()
+  if (musicWanted && musicAudio && musicAudio.paused) {
+    void musicAudio.play().catch(() => {
+      /* blocked — next gesture will re-enter via initAudio() */
+    })
+  }
+}
+
+/** Minimal shape of the @capacitor/app plugin when the APK build has it. */
+interface CapAppPluginLike {
+  addListener?: (
+    event: 'appStateChange',
+    cb: (state: { isActive: boolean }) => void,
+  ) => Promise<{ remove?: () => void } | undefined>
+}
+
+export function installBackgroundAudioGuard() {
+  if (typeof window === 'undefined' || bgGuardInstalled) return
+  bgGuardInstalled = true
+
+  // web standard signal (fires in the WebView when the activity pauses)
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) pauseAllAudio()
+    else resumeAllAudio()
+  })
+  window.addEventListener('blur', pauseAllAudio)
+  window.addEventListener('pagehide', pauseAllAudio)
+  window.addEventListener('pageshow', () => {
+    if (!document.hidden) resumeAllAudio()
+  })
+
+  // Capacitor signal (fires reliably on the home button / task switcher)
+  const capApp = (
+    window as unknown as { Capacitor?: { Plugins?: { App?: CapAppPluginLike } } }
+  ).Capacitor?.Plugins?.App
+  void capApp
+    ?.addListener?.('appStateChange', (state) => {
+      if (state.isActive) resumeAllAudio()
+      else pauseAllAudio()
+    })
+    ?.catch?.(() => {
+      /* plugin missing — the DOM events above still cover it */
+    })
+}
 
 export function playVoice(lang: 'fa' | 'en', key: string, enabled: boolean) {
   if (!enabled || typeof window === 'undefined') return

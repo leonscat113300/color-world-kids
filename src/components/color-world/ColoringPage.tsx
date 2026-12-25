@@ -59,6 +59,8 @@ const TOOLBAR: { tool: Tool; icon: typeof Brush; key: TKey; bg: string }[] = [
   { tool: 'pencil', icon: Pencil, key: 'toolPencil', bg: '#FFD65A' },
   { tool: 'crayon', icon: Crayon, key: 'toolCrayon', bg: '#B9A0F5' },
   { tool: 'eraser', icon: Eraser, key: 'toolEraser', bg: '#8DDEB0' },
+  // v1.7: sticker is a full tool now — lives with the other tools in the rail
+  { tool: 'sticker', icon: StickerIcon, key: 'toolSticker', bg: '#FFD65A' },
 ]
 
 export function ColoringPage() {
@@ -676,6 +678,20 @@ export function ColoringPage() {
         >
           <Save className="h-6 w-6 text-[#35445B]" />
         </motion.button>
+        {/* v1.7: clear-all moved to the header — away from the little fingers'
+            painting zone, next to the other "actions" */}
+        <motion.button
+          whileTap={{ scale: 0.85 }}
+          onClick={() => {
+            initAudio()
+            sfx.open()
+            setShowClear(true)
+          }}
+          className="grid h-11 w-11 place-items-center rounded-2xl border-[3px] border-[#35445B]/15 bg-white text-[#E63946]/80 shadow-[0_4px_0_rgba(53,68,91,0.12)]"
+          aria-label={t('toolClear')}
+        >
+          <Trash2 className="h-6 w-6" />
+        </motion.button>
       </header>
 
       {/* stage */}
@@ -850,7 +866,12 @@ export function ColoringPage() {
                 <motion.button
                   key={tb.tool}
                   whileTap={{ scale: 0.85 }}
-                  onClick={() => setToolWithSound(tb.tool)}
+                  onClick={() => {
+                    setToolWithSound(tb.tool)
+                    // picking the sticker tool opens the sticker tray so a
+                    // sticker is ready to place right away
+                    if (tb.tool === 'sticker') setSheet('stickers')
+                  }}
                   className={cn(
                     'relative grid h-11 w-11 place-items-center rounded-2xl transition-colors sm:h-12 sm:w-12',
                     active ? 'text-[#35445B]' : 'text-[#35445B]/70'
@@ -883,33 +904,6 @@ export function ColoringPage() {
               aria-label={t('toolRedo')}
             >
               <Redo2 className="h-6 w-6 rtl:-scale-x-100" />
-            </motion.button>
-            <motion.button
-              whileTap={{ scale: 0.85 }}
-              onClick={() => {
-                initAudio()
-                sfx.tap()
-                setSheet('stickers')
-              }}
-              className={cn(
-                'grid h-11 w-11 place-items-center rounded-2xl',
-                tool === 'sticker' ? 'bg-[#FFD65A] text-[#35445B]' : 'text-[#35445B]/70'
-              )}
-              aria-label={t('toolSticker')}
-            >
-              <StickerIcon className="h-6 w-6" />
-            </motion.button>
-            <motion.button
-              whileTap={{ scale: 0.85 }}
-              onClick={() => {
-                initAudio()
-                sfx.open()
-                setShowClear(true)
-              }}
-              className="grid h-11 w-11 place-items-center rounded-2xl text-[#E63946]/80"
-              aria-label={t('toolClear')}
-            >
-              <Trash2 className="h-6 w-6" />
             </motion.button>
           </div>
         </div>

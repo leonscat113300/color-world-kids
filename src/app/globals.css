@@ -136,7 +136,15 @@ html[lang="en"] .kid-font {
 html,
 body {
   height: 100%;
-  overscroll-behavior-y: contain;
+  /* kill the WebView overscroll glow / white flash on BOTH axes —
+     dragging the page sideways must never reveal the white WebView bg */
+  overscroll-behavior: none;
+}
+
+body {
+  /* block browser-generated horizontal panning (the game scrolls vertically
+     only); the drawing canvas overrides this locally with touch-action:none */
+  touch-action: pan-y pinch-zoom;
 }
 
 /* template previews: svg fills its box */

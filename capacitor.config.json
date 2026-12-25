@@ -2,6 +2,7 @@
   "appId": "com.candyteam.colorworld",
   "appName": "استیک‌من نقاش",
   "webDir": "out",
+  "backgroundColor": "#78C8F8",
   "android": {
     "allowMixedContent": false
   },
