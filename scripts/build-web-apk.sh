@@ -5,6 +5,13 @@
 set -e
 cd "$(dirname "$0")/.."
 
+# SAFETY: delivered APKs/keystore in public/apk-download would otherwise be
+# bundled INTO the app as web assets (v1.5 lesson) — clear it before export.
+if [ -d public/apk-download ]; then
+  rm -rf public/apk-download
+  echo "→ cleared public/apk-download (kept out of the app bundle)"
+fi
+
 echo "→ hiding API routes for static export…"
 rm -rf .api-tmp
 mv src/app/api .api-tmp
