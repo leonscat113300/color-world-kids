@@ -855,57 +855,56 @@ export function ColoringPage() {
         </div>
       </div>
 
-      {/* toolbar */}
+      {/* toolbar — v1.8: one flexible row. Every button (tools + the two
+          undo/redo arrows) shares the same flex width, so the arrows sit
+          snugly beside the sticker — equal-sized and always fully inside
+          the card frame on every screen width. */}
       <div className="relative z-10 mx-auto mt-2 w-full max-w-[560px] px-3 pb-[max(env(safe-area-inset-bottom),0.6rem)]">
-        <div className="flex items-center justify-between gap-1 rounded-3xl border-[3px] border-[#35445B]/10 bg-white/95 p-1.5 shadow-[0_5px_0_rgba(53,68,91,0.1)]">
-          <div className="flex flex-1 items-center justify-around gap-0.5">
-            {TOOLBAR.map((tb) => {
-              const Icon = tb.icon
-              const active = tool === tb.tool
-              return (
-                <motion.button
-                  key={tb.tool}
-                  whileTap={{ scale: 0.85 }}
-                  onClick={() => {
-                    setToolWithSound(tb.tool)
-                    // picking the sticker tool opens the sticker tray so a
-                    // sticker is ready to place right away
-                    if (tb.tool === 'sticker') setSheet('stickers')
-                  }}
-                  className={cn(
-                    'relative grid h-11 w-11 place-items-center rounded-2xl transition-colors sm:h-12 sm:w-12',
-                    active ? 'text-[#35445B]' : 'text-[#35445B]/70'
-                  )}
-                  style={active ? { backgroundColor: tb.bg, boxShadow: '0 3px 0 rgba(53,68,91,0.2)' } : undefined}
-                  aria-label={t(tb.key)}
-                  aria-pressed={active}
-                >
-                  <Icon className="h-6 w-6" />
-                </motion.button>
-              )
-            })}
-          </div>
-          <span className="mx-1 h-9 w-0.5 rounded bg-[#35445B]/10" />
-          <div className="flex items-center justify-around gap-0.5">
-            <motion.button
-              whileTap={{ scale: 0.85 }}
-              onClick={undo}
-              disabled={histLen <= 1}
-              className="grid h-11 w-11 place-items-center rounded-2xl text-[#35445B]/70 disabled:opacity-30"
-              aria-label={t('toolUndo')}
-            >
-              <Undo2 className="h-6 w-6 rtl:-scale-x-100" />
-            </motion.button>
-            <motion.button
-              whileTap={{ scale: 0.85 }}
-              onClick={redo}
-              disabled={redoLen === 0}
-              className="grid h-11 w-11 place-items-center rounded-2xl text-[#35445B]/70 disabled:opacity-30"
-              aria-label={t('toolRedo')}
-            >
-              <Redo2 className="h-6 w-6 rtl:-scale-x-100" />
-            </motion.button>
-          </div>
+        <div className="flex items-center justify-around gap-0.5 rounded-3xl border-[3px] border-[#35445B]/10 bg-white/95 p-1.5 shadow-[0_5px_0_rgba(53,68,91,0.1)]">
+          {TOOLBAR.map((tb) => {
+            const Icon = tb.icon
+            const active = tool === tb.tool
+            return (
+              <motion.button
+                key={tb.tool}
+                whileTap={{ scale: 0.85 }}
+                onClick={() => {
+                  setToolWithSound(tb.tool)
+                  // picking the sticker tool opens the sticker tray so a
+                  // sticker is ready to place right away
+                  if (tb.tool === 'sticker') setSheet('stickers')
+                }}
+                className={cn(
+                  'relative grid h-11 min-w-0 max-w-[52px] flex-1 place-items-center rounded-2xl transition-colors sm:h-12',
+                  active ? 'text-[#35445B]' : 'text-[#35445B]/70'
+                )}
+                style={active ? { backgroundColor: tb.bg, boxShadow: '0 3px 0 rgba(53,68,91,0.2)' } : undefined}
+                aria-label={t(tb.key)}
+                aria-pressed={active}
+              >
+                <Icon className="h-6 w-6" />
+              </motion.button>
+            )
+          })}
+          <span className="mx-0.5 h-9 w-0.5 shrink-0 rounded bg-[#35445B]/10" aria-hidden />
+          <motion.button
+            whileTap={{ scale: 0.85 }}
+            onClick={undo}
+            disabled={histLen <= 1}
+            className="grid h-11 min-w-0 max-w-[52px] flex-1 place-items-center rounded-2xl text-[#35445B]/70 disabled:opacity-30 sm:h-12"
+            aria-label={t('toolUndo')}
+          >
+            <Undo2 className="h-6 w-6 rtl:-scale-x-100" />
+          </motion.button>
+          <motion.button
+            whileTap={{ scale: 0.85 }}
+            onClick={redo}
+            disabled={redoLen === 0}
+            className="grid h-11 min-w-0 max-w-[52px] flex-1 place-items-center rounded-2xl text-[#35445B]/70 disabled:opacity-30 sm:h-12"
+            aria-label={t('toolRedo')}
+          >
+            <Redo2 className="h-6 w-6 rtl:-scale-x-100" />
+          </motion.button>
         </div>
       </div>
 
