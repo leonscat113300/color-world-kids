@@ -500,8 +500,8 @@ const xAstronaut: Recipe = (v) => (
   ell(316, 472, 30, 12) +
   rct(176, 284, 160, 126, 22, 6) +
   rct(232, 312, 48, 30, 8, 4) +
-  circ(244, 327, 5, 3) +
-  circ(268, 327, 5, 3) +
+  circ(244, 327, 5, 4) +
+  circ(268, 327, 5, 4) +
   circ(256, 188, 84, 6) +
   pathC('M 184 196 A 72 64 0 0 1 328 196 Q 328 246 256 246 Q 184 246 184 196 Z', 5) +
   face(v, 256, 204, { dx: 26, er: 11, my: 232, mw: 28, mh: 10 }) +
@@ -683,7 +683,7 @@ const mGuitar: Recipe = (v) => (
   circ(288, 72, 7, 4) +
   pathC('M 256 172 C 296 172 316 208 310 244 C 356 256 378 294 378 352 C 378 430 330 472 256 472 C 182 472 134 430 134 352 C 134 294 156 256 202 244 C 196 208 216 172 256 172 Z', 6) +
   circ(256, 348, 36, 5) +
-  line('M 246 80 L 246 344 M 256 80 L 256 348 M 266 80 L 266 344', 3) +
+  line('M 246 80 L 246 344 M 256 80 L 256 348 M 266 80 L 266 344', 4) +
   rct(234, 362, 44, 16, 6) +
   eyesBlush(v, 256, 396, 26, 12, 34, 14) +
   smile(256, 422, 26, 10) +
@@ -806,7 +806,7 @@ const CLOTHES: RecipeMeta[] = [
 const kBook: Recipe = (v) => (
   pathC('M 256 168 C 204 138 132 136 88 158 L 88 382 C 132 360 204 362 256 392 C 308 362 380 360 424 382 L 424 158 C 380 136 308 138 256 168 Z', 6) +
   line('M 256 168 L 256 392', 4) +
-  line('M 116 210 C 150 200 186 202 216 214 M 116 258 C 150 248 186 250 216 262 M 116 306 C 150 296 186 298 216 310', 3) +
+  line('M 116 210 C 150 200 186 202 216 214 M 116 258 C 150 248 186 250 216 262 M 116 306 C 150 296 186 298 216 310', 4) +
   poly([[296, 180], [322, 182], [322, 268], [309, 252], [296, 268]], 4) +
   face(v, 348, 280, { dx: 22, er: 10, my: 312, mw: 24, mh: 9 }) +
   accTop(v, 256, 142, 0.9)
@@ -818,7 +818,7 @@ const kPencil: Recipe = (v) => (
   rct(218, 164, 76, 218, 6, 6) +
   poly([[218, 382], [294, 382], [256, 458]], 5) +
   poly([[240, 420], [272, 420], [256, 458]], 4) +
-  line('M 244 172 L 244 374 M 268 172 L 268 374', 3) +
+  line('M 244 172 L 244 374 M 268 172 L 268 374', 4) +
   face(v, 256, 262, { dx: 24, er: 12, my: 300, mw: 28, mh: 10 }) +
   accTop(v, 256, 106, 0.8)
 )
@@ -1022,7 +1022,7 @@ const fScarecrow: Recipe = (v) => (
   circ(256, 178, 60, 6) +
   line('M 226 132 L 214 108 M 256 124 L 256 98 M 286 132 L 298 108', 4) +
   line('M 240 206 L 272 206', 4) +
-  line('M 246 198 L 246 214 M 256 198 L 256 214 M 266 198 L 266 214', 3) +
+  line('M 246 198 L 246 214 M 256 198 L 256 214 M 266 198 L 266 214', 4) +
   eyesBlush(v, 256, 162, 22, 11, 30, 13) +
   rct(198, 352, 116, 18, 6, 4) +
   circ(256, 361, 8, 4) +
@@ -1079,7 +1079,7 @@ const rCarriage: Recipe = (v) => (
   limb(140, 330, 82, 358, 14) +
   pathC('M 138 298 C 138 238 190 206 256 206 C 322 206 374 238 374 298 L 374 328 C 374 348 358 358 340 358 L 172 358 C 154 358 138 348 138 328 Z', 6) +
   rct(214, 238, 84, 72, 16, 5) +
-  line('M 236 238 L 236 310 M 280 238 L 280 310', 3) +
+  line('M 236 238 L 236 310 M 280 238 L 280 310', 4) +
   accTop(v, 256, 206, 0.85) +
   wheel(188, 392, 54) +
   wheel(324, 392, 54) +
@@ -1107,20 +1107,43 @@ const CASTLE: RecipeMeta[] = [
 ]
 
 // ================================================================ wiring
+import { GEN3_ITEMS } from './templates-gen3'
+
+const withNew = (key: string): RecipeMeta[] => [
+  ...(GEN3_ITEMS[key] ?? []),
+  ...(GEN2_CATS_SOURCE[key] ?? []),
+]
+
+const GEN2_CATS_SOURCE: Record<string, RecipeMeta[]> = {
+  birds: BIRDS,
+  sea: SEA,
+  insects: INSECTS,
+  dino: DINO,
+  weather: WEATHER,
+  space: SPACE,
+  sports: SPORTS,
+  music: MUSIC,
+  clothes: CLOTHES,
+  school: SCHOOL,
+  party: PARTY,
+  farm: FARM,
+  castle: CASTLE,
+}
+
 const GEN2_CATS: Array<{ key: string; items: RecipeMeta[] }> = [
-  { key: 'birds', items: BIRDS },
-  { key: 'sea', items: SEA },
-  { key: 'insects', items: INSECTS },
-  { key: 'dino', items: DINO },
-  { key: 'weather', items: WEATHER },
-  { key: 'space', items: SPACE },
-  { key: 'sports', items: SPORTS },
-  { key: 'music', items: MUSIC },
-  { key: 'clothes', items: CLOTHES },
-  { key: 'school', items: SCHOOL },
-  { key: 'party', items: PARTY },
-  { key: 'farm', items: FARM },
-  { key: 'castle', items: CASTLE },
+  { key: 'birds', items: withNew('birds') },
+  { key: 'sea', items: withNew('sea') },
+  { key: 'insects', items: withNew('insects') },
+  { key: 'dino', items: withNew('dino') },
+  { key: 'weather', items: withNew('weather') },
+  { key: 'space', items: withNew('space') },
+  { key: 'sports', items: withNew('sports') },
+  { key: 'music', items: withNew('music') },
+  { key: 'clothes', items: withNew('clothes') },
+  { key: 'school', items: withNew('school') },
+  { key: 'party', items: withNew('party') },
+  { key: 'farm', items: withNew('farm') },
+  { key: 'castle', items: withNew('castle') },
 ]
 
 /** 1300 more generated templates: 13 new categories x 100 (deterministic seeds offset by 100). */

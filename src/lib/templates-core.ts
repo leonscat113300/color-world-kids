@@ -277,7 +277,7 @@ const stickman = (o: StickOpts): string => {
     `<ellipse cx="${o.legR[0]}" cy="${o.legR[1]}" rx="20" ry="11" fill="#FFFFFF" stroke="${INK}" stroke-width="5"/>` +
     limb(cx - 12, shY + 4, o.armL[0], o.armL[1], 16) +
     limb(cx + 12, shY + 4, o.armR[0], o.armR[1], 16) +
-    `<path d="M ${cx - 13} ${hcy + hr - 8} L ${cx - 8} ${hipY + 4}" fill="none" stroke="${INK}" stroke-width="0"/>` +
+    `<path d="M ${cx - 13} ${hcy + hr - 8} L ${cx - 8} ${hipY + 4}" fill="none" stroke="${INK}" stroke-width="4"/>` +
     `<path d="M ${cx - 14} ${hcy + hr} Q ${cx} ${hcy + hr + 26} ${cx + 14} ${hcy + hr} L ${cx + 12} ${hipY} Q ${cx} ${hipY + 14} ${cx - 12} ${hipY} Z" fill="#FFFFFF" stroke="${INK}" stroke-width="6" stroke-linejoin="round"/>` +
     glove(o.armL[0], o.armL[1], 14) +
     glove(o.armR[0], o.armR[1], 14) +

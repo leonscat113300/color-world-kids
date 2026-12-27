@@ -2485,9 +2485,24 @@ const CATEGORIES: Array<{ key: string; items: RecipeMeta[] }> = [
   { key: 'shapes', items: SHAPES },
 ]
 
+/**
+ * Structural fingerprint of an SVG: every numeric literal is blanked out so
+ * two drawings that share the same shapes but differ only by PRNG jitter
+ * (or by mirroring) compare equal. Used to guarantee no near-duplicate
+ * drawings inside a category.
+ */
+export const skeletonOf = (svg: string): string =>
+  svg.replace(/-?\d+(\.\d+)?/g, 'N').replace(/\s+/g, ' ').trim()
+
 export const buildCategory = (catIndex: number, cat: string, items: RecipeMeta[]): ColoringTemplate[] => {
   const out: ColoringTemplate[] = []
-  for (let i = 0; i < 100; i++) {
+  const usedSkeletons = new Set<string>()
+  // Walk recipe x variant combos in order; skip any combo whose drawing is
+  // structurally identical (same skeleton) to one already emitted. The combo
+  // pool (items x 60) is far larger than the 100 slots so every category can
+  // always reach exactly 100 unique drawings.
+  const maxCombo = items.length * 60
+  for (let i = 0; out.length < 100 && i < maxCombo; i++) {
     const recipeIndex = i % items.length
     const variantIndex = Math.floor(i / items.length)
     const item = items[recipeIndex]
@@ -2506,15 +2521,19 @@ export const buildCategory = (catIndex: number, cat: string, items: RecipeMeta[]
     const wrapped = `<g transform="translate(0,${drop})">${subject}</g>`
     const sceneSvg = buildScene(v, item.scene2 ?? 'garden')
     const body = flip ? flipX(wrapped) : wrapped
+    const svg = svgWrap(sceneSvg + body)
+    const skel = skeletonOf(svg)
+    if (usedSkeletons.has(skel)) continue
+    usedSkeletons.add(skel)
     const name = nameFor(item.base, expr, acc, scene)
     const difficulty = Math.min(3, item.diff + (scene === 3 ? 1 : 0)) as Difficulty
     out.push({
-      id: `${cat}-g${i + 1}`,
+      id: `${cat}-g${out.length + 1}`,
       fa: name.fa,
       en: name.en,
       category: cat,
       difficulty,
-      svg: svgWrap(sceneSvg + body),
+      svg,
     })
   }
   return out
