@@ -321,7 +321,7 @@ const MAGIC_A: ColoringTemplate[] = [
     P('M 132 150 L 120 112 L 148 140 Z') + P('M 164 138 L 162 98 L 180 136 Z') +
     // beak
     P('M 108 208 L 66 226 L 110 244 Z') +
-    // ears... no, feather ear
+    // feather ear
     P('M 210 162 L 238 136 L 232 176 Z') +
     // face
     eye(140, 188, 12) + eye(186, 182, 12) +
@@ -426,7 +426,7 @@ const MAGIC_A: ColoringTemplate[] = [
   mk('magic-owl', 'جغد جادوگر', 'Wizard Owl', 1,
     // body
     E(256, 320, 92, 110, 6) +
-    // wing left folded
+    // wings folded
     P('M 176 260 C 158 300 156 356 172 402 C 188 388 200 368 204 340 C 200 308 190 280 176 260 Z') +
     P('M 336 260 C 354 300 356 356 340 402 C 324 388 312 368 308 340 C 312 308 322 280 336 260 Z') +
     // feather lines
