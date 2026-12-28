@@ -62,13 +62,15 @@ export const CATEGORIES: Category[] = [
 const buildAll = (): ColoringTemplate[] => {
   // 0. Magic World (دسته ۳ «دنیای پری‌ها») is fully hand-curated: 100 distinct
   //    single-shape drawings — every drawing is a different magic thing,
-  //    nothing is repeated. Provided first so the generator can't add any
-  //    generated magic drawing (fill target becomes 0).
-  // 1. Curated templates first, dropping any that are structural duplicates
-  //    of an earlier curated template of the same category.
+  //    nothing is repeated. MAGIC_TEMPLATES is the ONLY source for this
+  //    category; any stray 'magic' entries that might still exist in the
+  //    older curated lists are skipped so the category always holds exactly
+  //    these 100 drawings and the generator can't add more (fill target 0).
+  const MAGIC_IDS = new Set(MAGIC_TEMPLATES.map((t) => t.id))
   const curated: ColoringTemplate[] = []
   const curatedSeen = new Map<string, Set<string>>()
   for (const t of [...MAGIC_TEMPLATES, ...CORE_TEMPLATES, ...EXTRA_TEMPLATES]) {
+    if (t.category === 'magic' && !MAGIC_IDS.has(t.id)) continue
     const skel = skeletonOf(t.svg)
     const set = curatedSeen.get(t.category) ?? new Set<string>()
     if (set.has(skel)) continue
