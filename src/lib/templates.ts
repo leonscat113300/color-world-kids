@@ -4,6 +4,14 @@ import { EXTRA_TEMPLATES } from './templates-extra'
 import { GEN_TEMPLATES, skeletonOf } from './templates-gen'
 import { GEN2_TEMPLATES } from './templates-gen2'
 import { MAGIC_TEMPLATES } from './templates-magic'
+import { NATURE_TEMPLATES } from './templates-nature'
+import { FOOD_TEMPLATES } from './templates-food'
+import { SHAPES_TEMPLATES } from './templates-shapes'
+import { BIRDS_TEMPLATES } from './templates-birds'
+import { SEA_TEMPLATES } from './templates-sea'
+import { INSECTS_TEMPLATES } from './templates-insects'
+import { DINO_TEMPLATES } from './templates-dino'
+import { WEATHER_TEMPLATES } from './templates-weather'
 
 export type CategoryId =
   | 'animals'
@@ -60,17 +68,36 @@ export const CATEGORIES: Category[] = [
 
 /** Exactly 100 drawings per category (20 categories = 2000 drawings). */
 const buildAll = (): ColoringTemplate[] => {
-  // 0. Magic World (دسته ۳ «دنیای پری‌ها») is fully hand-curated: 100 distinct
-  //    single-shape drawings — every drawing is a different magic thing,
-  //    nothing is repeated. MAGIC_TEMPLATES is the ONLY source for this
-  //    category; any stray 'magic' entries that might still exist in the
-  //    older curated lists are skipped so the category always holds exactly
-  //    these 100 drawings and the generator can't add more (fill target 0).
+  // 0. Magic World (دسته ۳), Beautiful Nature (دسته ۴), Yummy Food (دسته ۵)
+  //    and Shapes & Free Draw (دسته ۸) are fully hand-curated: 100 distinct
+  //    single-shape drawings each — every drawing is a different thing,
+  //    nothing is repeated. MAGIC_TEMPLATES / NATURE_TEMPLATES /
+  //    FOOD_TEMPLATES / SHAPES_TEMPLATES are the ONLY sources for these four
+  //    categories; any stray entries from these categories that might still
+  //    exist in the older curated lists are skipped so each category always
+  //    holds exactly these 100 drawings and the generator can't add more
+  //    (fill target 0).
   const MAGIC_IDS = new Set(MAGIC_TEMPLATES.map((t) => t.id))
+  const NATURE_IDS = new Set(NATURE_TEMPLATES.map((t) => t.id))
+  const FOOD_IDS = new Set(FOOD_TEMPLATES.map((t) => t.id))
+  const SHAPES_IDS = new Set(SHAPES_TEMPLATES.map((t) => t.id))
+  const BIRDS_IDS = new Set(BIRDS_TEMPLATES.map((t) => t.id))
+  const SEA_IDS = new Set(SEA_TEMPLATES.map((t) => t.id))
+  const INSECTS_IDS = new Set(INSECTS_TEMPLATES.map((t) => t.id))
+  const DINO_IDS = new Set(DINO_TEMPLATES.map((t) => t.id))
+  const WEATHER_IDS = new Set(WEATHER_TEMPLATES.map((t) => t.id))
   const curated: ColoringTemplate[] = []
   const curatedSeen = new Map<string, Set<string>>()
-  for (const t of [...MAGIC_TEMPLATES, ...CORE_TEMPLATES, ...EXTRA_TEMPLATES]) {
+  for (const t of [...MAGIC_TEMPLATES, ...NATURE_TEMPLATES, ...FOOD_TEMPLATES, ...SHAPES_TEMPLATES, ...BIRDS_TEMPLATES, ...SEA_TEMPLATES, ...INSECTS_TEMPLATES, ...DINO_TEMPLATES, ...WEATHER_TEMPLATES, ...CORE_TEMPLATES, ...EXTRA_TEMPLATES]) {
     if (t.category === 'magic' && !MAGIC_IDS.has(t.id)) continue
+    if (t.category === 'nature' && !NATURE_IDS.has(t.id)) continue
+    if (t.category === 'food' && !FOOD_IDS.has(t.id)) continue
+    if (t.category === 'shapes' && !SHAPES_IDS.has(t.id)) continue
+    if (t.category === 'birds' && !BIRDS_IDS.has(t.id)) continue
+    if (t.category === 'sea' && !SEA_IDS.has(t.id)) continue
+    if (t.category === 'insects' && !INSECTS_IDS.has(t.id)) continue
+    if (t.category === 'dino' && !DINO_IDS.has(t.id)) continue
+    if (t.category === 'weather' && !WEATHER_IDS.has(t.id)) continue
     const skel = skeletonOf(t.svg)
     const set = curatedSeen.get(t.category) ?? new Set<string>()
     if (set.has(skel)) continue
@@ -99,7 +126,10 @@ const buildAll = (): ColoringTemplate[] => {
       }
     }
   }
-  return [...curated, ...gen, ...GEN2_TEMPLATES]
+  // GEN2 categories (birds/sea/...) are appended as-is — except 'birds',
+  // which is fully hand-curated (BIRDS_TEMPLATES) so no generated bird can
+  // sneak back into the category.
+  return [...curated, ...gen, ...GEN2_TEMPLATES.filter((t) => t.category !== 'birds' && t.category !== 'sea' && t.category !== 'insects' && t.category !== 'dino' && t.category !== 'weather')]
 }
 
 export const ALL_TEMPLATES: ColoringTemplate[] = buildAll()
@@ -116,13 +146,15 @@ export const categoryPreview = (cat: string): ColoringTemplate => {
     animals: 'cat',
     vehicles: 'race-car',
     magic: 'magic-unicorn',
-    nature: 'sun',
-    food: 'ice-cream',
+    nature: 'nature-sun-smile',
+    food: 'food-ice-cream-cone',
     stickman: 'stick-painter',
-    shapes: 'shape-circle',
-    birds: 'birds-g1',
-    sea: 'sea-g1',
-    insects: 'insects-g1',
+    shapes: 'shapes-circle-buddy',
+    birds: 'birds-sparrow',
+    sea: 'sea-clownfish',
+    insects: 'insects-ladybug',
+    dino: 'dino-t-rex',
+    weather: 'weather-rainbow',
     dino: 'dino-g1',
     weather: 'weather-g1',
     space: 'space-g1',

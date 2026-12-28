@@ -4,6 +4,96 @@ A fully-offline coloring game for kids (2000 drawings across 20 categories), bui
 Next.js 16 + TypeScript + Tailwind + shadcn/ui, shipped as **two localized Android APKs**
 via Capacitor.
 
+## What's new in v2.8 / تازه‌های نسخه ۲.۸
+
+- **دسته ۱۳ «آب‌وهوا و فصل‌ها» (Weather & Seasons) fully re-drawn**: all 100 drawings are now
+  hand-crafted, each one a **different thing** (sun, clouds, rain, rainbow, lightning, snow,
+  wind, tornado, moon & stars, seasons gear — umbrella, boots, snowman, sled, kite, igloo,
+  coat, scarf, skates, sled, cocoa, fireplace & more) — every drawing is a **single shape**
+  with **no duplicates** of any kind (ids, names and SVG structure are all unique).
+  Source: `src/lib/templates-weather.ts` (validated by `scripts/weather-check.ts`).
+- The GEN2 generator can no longer add generated weather items to this category.
+- versionCode 19 / versionName 2.8.
+
+## What's new in v2.7 / تازه‌های نسخه ۲.۷
+
+- **دسته ۱۲ «دنیای دایناسورها» (Dino World) fully re-drawn**: all 100 drawings are now
+  hand-crafted, each one a **different thing** (T-Rex, raptors, sauropods, armored &
+  horned dinos, duck-bills, pterosaurs, marine reptiles, plus eggs, nests, skeletons,
+  fossils & dig-site objects) — every drawing is a **single shape** with **no duplicates**
+  of any kind (ids, names and SVG structure are all unique).
+  Source: `src/lib/templates-dino.ts` (validated by `scripts/dino-check.ts`).
+- The GEN2 generator can no longer add generated dinos to this category.
+- versionCode 18 / versionName 2.7.
+
+## What's new in v2.6 / تازه‌های نسخه ۲.۶
+
+- **دسته ۱۱ «حشرات کوچولو» (Little Bugs) fully re-drawn**: all 100 drawings are now
+  hand-crafted, each one a **different thing** (butterflies & moths, beetles, bees &
+  wasps, flies, hoppers, mantis, dragonflies, spiders & scorpion, ants & termites,
+  centipede & millipede, worms & snail, plus hive/web/cocoon objects) — every drawing
+  is a **single shape** with **no duplicates** of any kind (ids, names and SVG
+  structure are all unique).
+  Source: `src/lib/templates-insects.ts` (validated by `scripts/insects-check.ts`).
+- The GEN2 generator can no longer add generated bugs to this category.
+- versionCode 17 / versionName 2.6.
+
+## What's new in v2.5 / تازه‌های نسخه ۲.۵
+
+- **دسته ۱۰ «زیر دریا» (Under the Sea) fully re-drawn**: all 100 drawings are now
+  hand-crafted, each one a **different thing** (fish, sharks & rays, whales &
+  dolphins, turtles, octopuses & jellies, crustaceans, shells, corals, sunken
+  pirate treasures) — every drawing is a **single shape** with **no duplicates**
+  of any kind (ids, names and SVG structure are all unique).
+  Source: `src/lib/templates-sea.ts` (validated by `scripts/sea-check.ts`).
+- The GEN2 generator can no longer add generated sea creatures to this category.
+- versionCode 16 / versionName 2.5.
+
+## What's new in v2.4 / تازه‌های نسخه ۲.۴
+
+- **دسته ۹ «پرنده‌های شاد» (Happy Birds) fully re-drawn**: all 100 drawings are now
+  hand-crafted, each one a **different thing** (songbirds, parrots, raptors, water
+  birds, flightless giants, farm birds, plus nest/feather/cage objects) — every
+  drawing is a **single shape** with **no duplicates** of any kind (ids, names and
+  SVG structure are all unique).
+  Source: `src/lib/templates-birds.ts` (validated by `scripts/birds-check.ts`).
+- The GEN2 generator can no longer add generated birds to this category.
+- versionCode 15 / versionName 2.4.
+
+## What's new in v2.3 / تازه‌های نسخه ۲.۳
+
+- **دسته ۸ «اشکال و نقاشی آزاد» (Shapes & Free Draw) fully re-drawn**: all 100 drawings
+  are now hand-crafted, each one a **different thing** (shape buddies, patterns,
+  mandalas & mazes, paper crafts & toys, doodles, geometric solids & pixel art) —
+  every drawing is a **single shape** with **no duplicates** of any kind (ids, names
+  and SVG structure are all unique).
+  Source: `src/lib/templates-shapes.ts` (validated by `scripts/shapes-check.ts`).
+- A hard guard in `templates.ts` guarantees the category always holds exactly these
+  100 drawings — no generated variant can sneak back in.
+- versionCode 14 / versionName 2.3.
+
+## What's new in v2.2 / تازه‌های نسخه ۲.۲
+
+- **دسته ۵ «خوراکی‌های خوشمزه» (Yummy Food) fully re-drawn**: all 100 drawings are now
+  hand-crafted, each one a **different thing** (fruits, veggies, meals, breads, sweets,
+  drinks) — every drawing is a **single shape** with **no duplicates** of any kind
+  (ids, names and SVG structure are all unique).
+  Source: `src/lib/templates-food.ts` (validated by `scripts/food-check.ts`).
+- A hard guard in `templates.ts` guarantees the category always holds exactly these
+  100 drawings — no generated variant can sneak back in.
+- versionCode 13 / versionName 2.2.
+
+## What's new in v2.1 / تازه‌های نسخه ۲.۱
+
+- **دسته ۴ «طبیعت زیبا» (Beautiful Nature) fully re-drawn**: all 100 drawings are now
+  hand-crafted, each one a **different thing** (trees of many kinds, flowers, mushrooms,
+  leaves, landscapes, waters, gardens, sky) — every drawing is a **single shape** with
+  **no duplicates** of any kind (ids, names and SVG structure are all unique).
+  Source: `src/lib/templates-nature.ts` (validated by `scripts/nature-check.ts`).
+- A hard guard in `templates.ts` guarantees the category always holds exactly these
+  100 drawings — no generated variant can sneak back in.
+- versionCode 12 / versionName 2.1.
+
 ## What's new in v2.0 / تازه‌های نسخه ۲.۰
 
 - **دسته ۳ «دنیای پری‌ها» (Magic World) fully re-drawn**: all 100 drawings are now

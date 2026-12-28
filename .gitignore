@@ -72,3 +72,9 @@ db/
 
 # sandbox delivery folder (keystore backup + built APKs stay out of git)
 /public/apk-download/
+
+# local builds & heavy artifacts
+android/app/build
+android/.gradle
+.gradle
+color-world-source.zip
