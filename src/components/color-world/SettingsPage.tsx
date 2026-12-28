@@ -6,6 +6,7 @@ import {
   Music, Volume2, Mic2, Vibrate, BookOpen, Info, ShieldCheck,
   Languages, ArrowRight, Trash2, Share2, Lock, UserRound, Pencil,
   Mail, Copy, Check, X, Globe, Instagram, Youtube, ExternalLink, Heart,
+  Download,
 } from 'lucide-react'
 import { useApp, buzz, LOCKED_LANG } from '@/lib/store'
 import { makeT, num, type TKey } from '@/lib/i18n'
@@ -79,6 +80,9 @@ export function SettingsPage() {
   const t = makeT(lang)
   const [showGuide, setShowGuide] = useState(false)
   const [showAbout, setShowAbout] = useState(false)
+  // Download section only makes sense in the hosted web app, not inside the
+  // installed Capacitor APK where those API routes don't exist.
+  const isWeb = typeof window === 'undefined' || !('Capacitor' in window)
   const [showName, setShowName] = useState(false)
   const [nameValue, setNameValue] = useState(kidName)
   const [copied, setCopied] = useState(false)
@@ -256,6 +260,41 @@ export function SettingsPage() {
             </span>
             <span className="min-w-0 flex-1 truncate text-sm font-black text-[#35445B]">{t('about')}</span>
           </button>
+
+          {/* download (browser only — not inside the installed app) */}
+          {isWeb && (
+            <div className="rounded-[1.3rem] border-[3px] border-[#35445B]/10 bg-white px-4 py-3 shadow-[0_4px_0_rgba(53,68,91,0.08)]">
+              <div className="flex items-center gap-3">
+                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-[#8DDEB0]/40">
+                  <Download className="h-5 w-5 text-[#35445B]" />
+                </span>
+                <div className="min-w-0 flex-1">
+                  <p className="text-sm font-black text-[#35445B]">{t('downloadTitle')}</p>
+                  <p className="truncate text-[11px] font-bold text-[#35445B]/50">{t('downloadHint')}</p>
+                </div>
+              </div>
+              <div className="mt-3 grid gap-2">
+                {([
+                  { href: '/api/apk/fa', label: t('downloadApkFa'), tint: '#FF91B8' },
+                  { href: '/api/apk/en', label: t('downloadApkEn'), tint: '#78C8F8' },
+                  { href: '/api/download', label: t('downloadSource'), tint: '#8DDEB0' },
+                ] as const).map((d) => (
+                  <a
+                    key={d.href}
+                    href={d.href}
+                    download
+                    onClick={() => sfx.tap()}
+                    className="flex items-center gap-2 rounded-2xl border-[3px] px-3 py-2 text-sm font-black text-[#35445B] transition-transform active:scale-[0.98]"
+                    style={{ borderColor: `${d.tint}66`, backgroundColor: `${d.tint}26` }}
+                  >
+                    <ExternalLink className="h-4 w-4" />
+                    <span className="min-w-0 flex-1 truncate">{d.label}</span>
+                    <Download className="h-4 w-4 opacity-60" />
+                  </a>
+                ))}
+              </div>
+            </div>
+          )}
 
           {/* parents hold button */}
           <div className="rounded-[1.3rem] border-[3px] border-dashed border-[#35445B]/20 bg-white/70 px-4 py-3">
