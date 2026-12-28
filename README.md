@@ -4,6 +4,20 @@ A fully-offline coloring game for kids (2000 drawings across 20 categories), bui
 Next.js 16 + TypeScript + Tailwind + shadcn/ui, shipped as **two localized Android APKs**
 via Capacitor.
 
+## What's new in v2.0 / تازه‌های نسخه ۲.۰
+
+- **دسته ۳ «دنیای پری‌ها» (Magic World) fully re-drawn**: all 100 drawings are now
+  hand-crafted, each one a **different thing** (creatures, castles, wizard items,
+  magical rides, magical nature) — every drawing is a **single shape** with **no
+  duplicates** of any kind (ids, names and SVG structure are all unique).
+  Source: `src/lib/templates-magic.ts` (validated by `scripts/magic-check.ts`).
+- A hard guard in `templates.ts` guarantees the category always holds exactly these
+  100 drawings — no generated variant can sneak back in.
+- New in-app **Download section** (web version, Settings page): Persian APK,
+  English APK and the full source ZIP are served from `/api/apk/fa`, `/api/apk/en`
+  and `/api/download`.
+- versionCode 11 / versionName 2.0.
+
 <p>
   <img src="public/icons/icon-512.png" width="120" alt="Stickman Painter icon" />
   <img src="public/candy-team-logo.webp" width="180" alt="Candy Team Game Studio logo" />
