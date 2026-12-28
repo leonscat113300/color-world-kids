@@ -1,8 +1,9 @@
 import { ColoringTemplate } from './template-types'
 import { CORE_TEMPLATES } from './templates-core'
 import { EXTRA_TEMPLATES } from './templates-extra'
-import { GEN_TEMPLATES } from './templates-gen'
+import { GEN_TEMPLATES, skeletonOf } from './templates-gen'
 import { GEN2_TEMPLATES } from './templates-gen2'
+import { MAGIC_TEMPLATES } from './templates-magic'
 
 export type CategoryId =
   | 'animals'
@@ -59,16 +60,41 @@ export const CATEGORIES: Category[] = [
 
 /** Exactly 100 drawings per category (20 categories = 2000 drawings). */
 const buildAll = (): ColoringTemplate[] => {
-  const curated = [...CORE_TEMPLATES, ...EXTRA_TEMPLATES]
+  // 0. Magic World (دسته ۳ «دنیای پری‌ها») is fully hand-curated: 100 distinct
+  //    single-shape drawings — every drawing is a different magic thing,
+  //    nothing is repeated. Provided first so the generator can't add any
+  //    generated magic drawing (fill target becomes 0).
+  // 1. Curated templates first, dropping any that are structural duplicates
+  //    of an earlier curated template of the same category.
+  const curated: ColoringTemplate[] = []
+  const curatedSeen = new Map<string, Set<string>>()
+  for (const t of [...MAGIC_TEMPLATES, ...CORE_TEMPLATES, ...EXTRA_TEMPLATES]) {
+    const skel = skeletonOf(t.svg)
+    const set = curatedSeen.get(t.category) ?? new Set<string>()
+    if (set.has(skel)) continue
+    set.add(skel)
+    curatedSeen.set(t.category, set)
+    curated.push(t)
+  }
+  // 2. Fill the rest of each category from the generated pool, skipping any
+  //    generated drawing that structurally duplicates an already-emitted one.
   const perCat: Record<string, number> = {}
   for (const t of curated) perCat[t.category] = (perCat[t.category] ?? 0) + 1
+  const usedSkeletons = new Map<string, Set<string>>()
+  for (const [cat, set] of curatedSeen) usedSkeletons.set(cat, new Set(set))
   const genUsed: Record<string, number> = {}
   const gen: ColoringTemplate[] = []
   for (const t of GEN_TEMPLATES) {
     const target = 100 - (perCat[t.category] ?? 0)
     if ((genUsed[t.category] ?? 0) < target) {
-      gen.push(t)
-      genUsed[t.category] = (genUsed[t.category] ?? 0) + 1
+      const set = usedSkeletons.get(t.category) ?? new Set<string>()
+      const skel = skeletonOf(t.svg)
+      if (!set.has(skel)) {
+        set.add(skel)
+        usedSkeletons.set(t.category, set)
+        gen.push(t)
+        genUsed[t.category] = (genUsed[t.category] ?? 0) + 1
+      }
     }
   }
   return [...curated, ...gen, ...GEN2_TEMPLATES]
@@ -87,7 +113,7 @@ export const categoryPreview = (cat: string): ColoringTemplate => {
   const preferred: Record<string, string> = {
     animals: 'cat',
     vehicles: 'race-car',
-    magic: 'unicorn',
+    magic: 'magic-unicorn',
     nature: 'sun',
     food: 'ice-cream',
     stickman: 'stick-painter',
