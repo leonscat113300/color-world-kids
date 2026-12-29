@@ -4,6 +4,27 @@ A fully-offline coloring game for kids (2000 drawings across 20 categories), bui
 Next.js 16 + TypeScript + Tailwind + shadcn/ui, shipped as **two localized Android APKs**
 via Capacitor.
 
+## What's new in v2.11 / تازه‌های نسخه ۲.۱۱
+
+- **دسته ۱۶ «آلات موسیقی» (Music & Instruments) fully re-drawn**: all 100 drawings are now
+  hand-crafted, each one a **different thing** (16 strings — guitar, electric guitar,
+  violin, cello, harp, banjo, ukulele, piano, grand piano, keyboard, accordion, double
+  bass, sitar, lyre, mandolin, balalaika; 14 wind — trumpet, saxophone, flute, clarinet,
+  trombone, french horn, harmonica, pan flute, recorder, ocarina, didgeridoo, bagpipes,
+  tuba, kazoo; 16 percussion — drum kit, snare, bass drum, timpani, bongos, conga, djembe,
+  tambourine, xylophone, triangle, cymbals, cowbell, metronome, chimes, gong, maracas;
+  16 musicians — guitarist, pianist, violinist, drummer, singer, conductor, flutist,
+  trumpeter, DJ, choir kid, dancer, harpist, saxophonist, opera singer, rapper, street
+  performer; 16 gear — microphone, headphones, speaker, amplifier, boombox, turntable,
+  vinyl, CD, cassette, radio, notes, clefs, sheet music, equalizer; 22 extras — concert
+  stage, spotlight, piano keys, pick, drumsticks, tuning fork, jukebox, gramophone, music
+  box, bell, melodica, ticket, violin case, bench, stand, steel drum, karaoke, note heart,
+  dancing notes, crowd, curtains, sound wave) — every drawing is a **single shape** with
+  **no duplicates** of any kind (ids, names and SVG structure are all unique).
+  Source: `src/lib/templates-music.ts` (validated by `scripts/music-check.ts`).
+- The GEN2 generator can no longer add generated music items to this category.
+- versionCode 22 / versionName 2.11.
+
 ## What's new in v2.10 / تازه‌های نسخه ۲.۱۰
 
 - **دسته ۱۵ «ورزش و بازی» (Sports & Play) fully re-drawn**: all 100 drawings are now
