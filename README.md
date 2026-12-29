@@ -4,7 +4,31 @@ A fully-offline coloring game for kids (2000 drawings across 20 categories), bui
 Next.js 16 + TypeScript + Tailwind + shadcn/ui, shipped as **two localized Android APKs**
 via Capacitor.
 
+## What's new in v2.12 / تازه‌های نسخه ۲.۱۲
+
+- **دسته ۱۷ «لباس و اکسسوری» (Clothes & Accessories) fully re-drawn**: all 100 drawings are now
+  hand-crafted, each one a **different thing** (15 tops — t-shirt, formal shirt, hoodie,
+  sweater, tank top, blouse, suit jacket, denim jacket, puffer jacket, raincoat, bathrobe,
+  sweatshirt, flannel shirt, winter coat, vest; 13 bottoms — jeans, shorts, skirt, pleated
+  skirt, overalls, trousers, leggings, cargo pants, joggers, ballet tutu, jumpsuit, capri;
+  10 dresses & costumes — sundress, ball gown, wedding dress, princess dress, pinafore,
+  fairy costume, wizard robe, superhero cape, kimono, dinosaur costume; 12 shoes — boot,
+  rain boot, sandal, flip flop, slippers, high heel, loafer, hiking boot, ballet flats,
+  cowboy boot, snow boot, dress shoe; 12 headwear — sun hat, beanie, straw hat, cowboy
+  hat, beret, top hat, pom-pom hat, headband, scarf, headscarf, earmuffs, bucket hat;
+  14 accessories — glasses, sunglasses, gloves, mittens, belt, necktie, bow tie, purse,
+  tote bag, watch, necklace, earrings, ring, hair bow; 23 extras — socks, knee socks,
+  iron, washing machine, clothesline, hanger, wardrobe, dresser, mirror, ironing board,
+  sewing machine, needle & thread, button, zipper, tailor mannequin, fabric roll,
+  measuring tape, pajamas, onesie, apron, handkerchief, suspenders, ghost costume,
+  superhero mask, laundry basket) — every drawing is a **single shape** with **no
+  duplicates** of any kind (ids, names and SVG structure are all unique).
+  Source: `src/lib/templates-clothes.ts` (validated by `scripts/clothes-check.ts`).
+- The GEN2 generator can no longer add generated clothes items to this category.
+- versionCode 23 / versionName 2.12.
+
 ## What's new in v2.11 / تازه‌های نسخه ۲.۱۱
+
 
 - **دسته ۱۶ «آلات موسیقی» (Music & Instruments) fully re-drawn**: all 100 drawings are now
   hand-crafted, each one a **different thing** (16 strings — guitar, electric guitar,
