@@ -4,6 +4,22 @@ A fully-offline coloring game for kids (2000 drawings across 20 categories), bui
 Next.js 16 + TypeScript + Tailwind + shadcn/ui, shipped as **two localized Android APKs**
 via Capacitor.
 
+## What's new in v2.9 / تازه‌های نسخه ۲.۹
+
+- **دسته ۱۴ «فضا و ستاره‌ها» (Space & Stars) fully re-drawn**: all 100 drawings are now
+  hand-crafted, each one a **different thing** (all 8 planets + Pluto, 20+ real moons &
+  dwarf planets, star cluster, north star, red giant, binary star, white dwarf, pulsar,
+  Milky Way, spiral galaxy, nebula, black hole, supernova, comet, rocket, shuttle,
+  astronaut, space walk, satellite, telescope, station, docking, rover, capsule, probe,
+  robot, sputnik, antenna, launch pad, UFO, alien, space dog, moon landing, moon base,
+  moon surface, earth from moon, star gazing, helmet, desk globe, space elevator, lunar
+  eclipse, solar system, constellation, orbit, asteroid belt, space food & more) — every
+  drawing is a **single shape** with **no duplicates** of any kind (ids, names and SVG
+  structure are all unique).
+  Source: `src/lib/templates-space.ts` (validated by `scripts/space-check.ts`).
+- The GEN2 generator can no longer add generated space items to this category.
+- versionCode 20 / versionName 2.9.
+
 ## What's new in v2.8 / تازه‌های نسخه ۲.۸
 
 - **دسته ۱۳ «آب‌وهوا و فصل‌ها» (Weather & Seasons) fully re-drawn**: all 100 drawings are now

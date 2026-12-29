@@ -12,6 +12,7 @@ import { SEA_TEMPLATES } from './templates-sea'
 import { INSECTS_TEMPLATES } from './templates-insects'
 import { DINO_TEMPLATES } from './templates-dino'
 import { WEATHER_TEMPLATES } from './templates-weather'
+import { SPACE_TEMPLATES } from './templates-space'
 
 export type CategoryId =
   | 'animals'
@@ -26,6 +27,7 @@ export type CategoryId =
   | 'insects'
   | 'dino'
   | 'weather'
+  | 'space'
   | 'space'
   | 'sports'
   | 'music'
@@ -86,9 +88,10 @@ const buildAll = (): ColoringTemplate[] => {
   const INSECTS_IDS = new Set(INSECTS_TEMPLATES.map((t) => t.id))
   const DINO_IDS = new Set(DINO_TEMPLATES.map((t) => t.id))
   const WEATHER_IDS = new Set(WEATHER_TEMPLATES.map((t) => t.id))
+  const SPACE_IDS = new Set(SPACE_TEMPLATES.map((t) => t.id))
   const curated: ColoringTemplate[] = []
   const curatedSeen = new Map<string, Set<string>>()
-  for (const t of [...MAGIC_TEMPLATES, ...NATURE_TEMPLATES, ...FOOD_TEMPLATES, ...SHAPES_TEMPLATES, ...BIRDS_TEMPLATES, ...SEA_TEMPLATES, ...INSECTS_TEMPLATES, ...DINO_TEMPLATES, ...WEATHER_TEMPLATES, ...CORE_TEMPLATES, ...EXTRA_TEMPLATES]) {
+  for (const t of [...MAGIC_TEMPLATES, ...NATURE_TEMPLATES, ...FOOD_TEMPLATES, ...SHAPES_TEMPLATES, ...BIRDS_TEMPLATES, ...SEA_TEMPLATES, ...INSECTS_TEMPLATES, ...DINO_TEMPLATES, ...WEATHER_TEMPLATES, ...SPACE_TEMPLATES, ...CORE_TEMPLATES, ...EXTRA_TEMPLATES]) {
     if (t.category === 'magic' && !MAGIC_IDS.has(t.id)) continue
     if (t.category === 'nature' && !NATURE_IDS.has(t.id)) continue
     if (t.category === 'food' && !FOOD_IDS.has(t.id)) continue
@@ -98,6 +101,7 @@ const buildAll = (): ColoringTemplate[] => {
     if (t.category === 'insects' && !INSECTS_IDS.has(t.id)) continue
     if (t.category === 'dino' && !DINO_IDS.has(t.id)) continue
     if (t.category === 'weather' && !WEATHER_IDS.has(t.id)) continue
+    if (t.category === 'space' && !SPACE_IDS.has(t.id)) continue
     const skel = skeletonOf(t.svg)
     const set = curatedSeen.get(t.category) ?? new Set<string>()
     if (set.has(skel)) continue
@@ -129,7 +133,7 @@ const buildAll = (): ColoringTemplate[] => {
   // GEN2 categories (birds/sea/...) are appended as-is — except 'birds',
   // which is fully hand-curated (BIRDS_TEMPLATES) so no generated bird can
   // sneak back into the category.
-  return [...curated, ...gen, ...GEN2_TEMPLATES.filter((t) => t.category !== 'birds' && t.category !== 'sea' && t.category !== 'insects' && t.category !== 'dino' && t.category !== 'weather')]
+  return [...curated, ...gen, ...GEN2_TEMPLATES.filter((t) => t.category !== 'birds' && t.category !== 'sea' && t.category !== 'insects' && t.category !== 'dino' && t.category !== 'weather' && t.category !== 'space')]
 }
 
 export const ALL_TEMPLATES: ColoringTemplate[] = buildAll()
@@ -155,6 +159,7 @@ export const categoryPreview = (cat: string): ColoringTemplate => {
     insects: 'insects-ladybug',
     dino: 'dino-t-rex',
     weather: 'weather-rainbow',
+    space: 'space-saturn',
     dino: 'dino-g1',
     weather: 'weather-g1',
     space: 'space-g1',
