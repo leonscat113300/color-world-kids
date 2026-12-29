@@ -4,6 +4,25 @@ A fully-offline coloring game for kids (2000 drawings across 20 categories), bui
 Next.js 16 + TypeScript + Tailwind + shadcn/ui, shipped as **two localized Android APKs**
 via Capacitor.
 
+## What's new in v2.10 / تازه‌های نسخه ۲.۱۰
+
+- **دسته ۱۵ «ورزش و بازی» (Sports & Play) fully re-drawn**: all 100 drawings are now
+  hand-crafted, each one a **different thing** (14 balls from soccer to cricket, gear —
+  rackets, bats, clubs, trophy, medal, whistle, stopwatch, scoreboard, jersey, sneakers,
+  cap, boxing glove, water bottle, 22 athletes — soccer/basketball/tennis players, runner,
+  marathon runner, swimmer, diver, boxer, karate, gymnast, weightlifter, cyclist,
+  skateboarder, roller skater, archer, fencer, golfer, volleyball player, baseball batter,
+  hockey player, referee, cheerleader, 16 venues — fields, courts, pool, track, podium,
+  stadium, gym, boxing ring, finish line, goal net, hoop, diving board, lights, starting
+  blocks, bleachers, 14 games — Olympic rings, torch, chess, checkers, domino, dice,
+  cards, puzzle, jump rope, hula hoop, yo-yo, dartboard, billiards, and extras — dumbbell,
+  exercise ball, yoga, trampoline, seesaw, swing, slide, megaphone, clipboard, cone,
+  pennant, towel, bag, ribbon, karate belt, hopscotch) — every drawing is a **single
+  shape** with **no duplicates** of any kind (ids, names and SVG structure are all unique).
+  Source: `src/lib/templates-sports.ts` (validated by `scripts/sports-check.ts`).
+- The GEN2 generator can no longer add generated sports items to this category.
+- versionCode 21 / versionName 2.10.
+
 ## What's new in v2.9 / تازه‌های نسخه ۲.۹
 
 - **دسته ۱۴ «فضا و ستاره‌ها» (Space & Stars) fully re-drawn**: all 100 drawings are now
