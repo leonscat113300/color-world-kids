@@ -4,7 +4,33 @@ A fully-offline coloring game for kids (2000 drawings across 20 categories), bui
 Next.js 16 + TypeScript + Tailwind + shadcn/ui, shipped as **two localized Android APKs**
 via Capacitor.
 
+## What's new in v2.16 / تازه‌های نسخه ۲.۱۶
+
+- **دسته ۲۱ «قلعه و سلطنتی» (Castle & Royal) fully re-drawn**: all 100 drawings are now
+  hand-crafted, each one a **different thing** (13 castles & towers — grand fortress,
+  round tower, keep, gate house, wall, moat, drawbridge, flag tower, guard tower, ruins,
+  chapel, royal balcony, knights hall; 18 royalty — king, queen, prince, princess,
+  knight, royal guard, court jester, castle page, royal cook, blacksmith, knight on
+  horse, king on throne, village girl, village boy, royal messenger, royal painter,
+  torch bearer, royal map maker; 21 royal items — crown, tiara, throne, scepter, sword,
+  shield, banner, jewel, dagger, sword rack, treasure chest, gold coins, portrait,
+  birdcage, sundial, velvet cushion, goblet, fireplace, candelabra, bird bath,
+  astrolabe; 15 castle life — dragon, cannons, armor suit, crossed swords, dungeon door,
+  wall torch, feast platter, carriage, rose garden, royal falcon, royal swans, knight
+  helmet, arrow bundle, catapult, royal pigeon; 31 extras — knight training, coat of
+  arms, mace, garden fountain, king statue, sword in stone, carpet, wise owl, quill,
+  royal orb, dragon statue, lion statue, garden bench, horse statue, portcullis, arrow
+  slits, tapestry, stained glass, tower raven, golden egg, round table, village houses,
+  stone bridge, knights tent, hedge maze, siege tower, dragon cave, royal stable,
+  royal peacock, watch fire, royal scribe, garden pavilion, princess doll) — every
+  drawing is a **single shape** with **no duplicates** of any kind (ids, names and SVG
+  structure are all unique).
+  Source: `src/lib/templates-castle.ts` (validated by `scripts/castle-check.ts`).
+- The GEN2 generator can no longer add generated castle items to this category.
+- versionCode 27 / versionName 2.16.
+
 ## What's new in v2.15 / تازه‌های نسخه ۲.۱۵
+
 
 - **دسته ۲۰ «مزرعه و روستا» (Farm & Village) fully re-drawn**: all 100 drawings are now
   hand-crafted, each one a **different thing** (20 animals — cow, pig, sheep, chicken,
