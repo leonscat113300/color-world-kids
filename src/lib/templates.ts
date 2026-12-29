@@ -18,6 +18,7 @@ import { MUSIC_TEMPLATES } from './templates-music'
 import { CLOTHES_TEMPLATES } from './templates-clothes'
 import { SCHOOL_TEMPLATES } from './templates-school'
 import { PARTY_TEMPLATES } from './templates-party'
+import { FARM_TEMPLATES } from './templates-farm'
 
 export type CategoryId =
   | 'animals'
@@ -99,9 +100,10 @@ const buildAll = (): ColoringTemplate[] => {
   const CLOTHES_IDS = new Set(CLOTHES_TEMPLATES.map((t) => t.id))
   const SCHOOL_IDS = new Set(SCHOOL_TEMPLATES.map((t) => t.id))
   const PARTY_IDS = new Set(PARTY_TEMPLATES.map((t) => t.id))
+  const FARM_IDS = new Set(FARM_TEMPLATES.map((t) => t.id))
   const curated: ColoringTemplate[] = []
   const curatedSeen = new Map<string, Set<string>>()
-  for (const t of [...MAGIC_TEMPLATES, ...NATURE_TEMPLATES, ...FOOD_TEMPLATES, ...SHAPES_TEMPLATES, ...BIRDS_TEMPLATES, ...SEA_TEMPLATES, ...INSECTS_TEMPLATES, ...DINO_TEMPLATES, ...WEATHER_TEMPLATES, ...SPACE_TEMPLATES, ...SPORTS_TEMPLATES, ...MUSIC_TEMPLATES, ...CLOTHES_TEMPLATES, ...SCHOOL_TEMPLATES, ...PARTY_TEMPLATES, ...CORE_TEMPLATES, ...EXTRA_TEMPLATES]) {
+  for (const t of [...MAGIC_TEMPLATES, ...NATURE_TEMPLATES, ...FOOD_TEMPLATES, ...SHAPES_TEMPLATES, ...BIRDS_TEMPLATES, ...SEA_TEMPLATES, ...INSECTS_TEMPLATES, ...DINO_TEMPLATES, ...WEATHER_TEMPLATES, ...SPACE_TEMPLATES, ...SPORTS_TEMPLATES, ...MUSIC_TEMPLATES, ...CLOTHES_TEMPLATES, ...SCHOOL_TEMPLATES, ...PARTY_TEMPLATES, ...FARM_TEMPLATES, ...CORE_TEMPLATES, ...EXTRA_TEMPLATES]) {
     if (t.category === 'magic' && !MAGIC_IDS.has(t.id)) continue
     if (t.category === 'nature' && !NATURE_IDS.has(t.id)) continue
     if (t.category === 'food' && !FOOD_IDS.has(t.id)) continue
@@ -117,6 +119,7 @@ const buildAll = (): ColoringTemplate[] => {
     if (t.category === 'clothes' && !CLOTHES_IDS.has(t.id)) continue
     if (t.category === 'school' && !SCHOOL_IDS.has(t.id)) continue
     if (t.category === 'party' && !PARTY_IDS.has(t.id)) continue
+    if (t.category === 'farm' && !FARM_IDS.has(t.id)) continue
     const skel = skeletonOf(t.svg)
     const set = curatedSeen.get(t.category) ?? new Set<string>()
     if (set.has(skel)) continue
@@ -148,7 +151,7 @@ const buildAll = (): ColoringTemplate[] => {
   // GEN2 categories (birds/sea/...) are appended as-is — except 'birds',
   // which is fully hand-curated (BIRDS_TEMPLATES) so no generated bird can
   // sneak back into the category.
-  return [...curated, ...gen, ...GEN2_TEMPLATES.filter((t) => t.category !== 'birds' && t.category !== 'sea' && t.category !== 'insects' && t.category !== 'dino' && t.category !== 'weather' && t.category !== 'space' && t.category !== 'sports' && t.category !== 'music' && t.category !== 'clothes' && t.category !== 'school' && t.category !== 'party')]
+  return [...curated, ...gen, ...GEN2_TEMPLATES.filter((t) => t.category !== 'birds' && t.category !== 'sea' && t.category !== 'insects' && t.category !== 'dino' && t.category !== 'weather' && t.category !== 'space' && t.category !== 'sports' && t.category !== 'music' && t.category !== 'clothes' && t.category !== 'school' && t.category !== 'party' && t.category !== 'farm')]
 }
 
 export const ALL_TEMPLATES: ColoringTemplate[] = buildAll()
@@ -180,6 +183,7 @@ export const categoryPreview = (cat: string): ColoringTemplate => {
     clothes: 'clothes-hoodie',
     school: 'school-backpack',
     party: 'party-birthday-cake',
+    farm: 'farm-cow',
     dino: 'dino-g1',
     weather: 'weather-g1',
     space: 'space-g1',

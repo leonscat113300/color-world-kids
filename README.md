@@ -4,7 +4,30 @@ A fully-offline coloring game for kids (2000 drawings across 20 categories), bui
 Next.js 16 + TypeScript + Tailwind + shadcn/ui, shipped as **two localized Android APKs**
 via Capacitor.
 
+## What's new in v2.15 / تازه‌های نسخه ۲.۱۵
+
+- **دسته ۲۰ «مزرعه و روستا» (Farm & Village) fully re-drawn**: all 100 drawings are now
+  hand-crafted, each one a **different thing** (20 animals — cow, pig, sheep, chicken,
+  rooster, duck, goose, turkey, horse, goat, donkey, rabbit, cat, dog, mouse, pony,
+  duckling, chick, alpaca, quail; 14 buildings — barn, silo, farmhouse, windmill, water
+  tower, fence, gate, chicken coop, doghouse, well, shed, greenhouse, scarecrow, trough;
+  16 produce — wheat, corn, pumpkin, hay bale, hay stack, egg basket, milk bottle, milk
+  can, vegetable basket, honey jar, cheese, sunflower, beehive, butter churn, wool ball,
+  onion string; 18 machines & tools — tractor, harvester, trailer, wheelbarrow, shovel,
+  rake, watering can, axe, pitchfork, sickle, bucket, lantern, egg tray, sprinkler,
+  ladder, crop fields, barrel, wagon; 16 scenes — barn yard, sheep field, chickens
+  feeding, horse riding, apple tree, duck pond, farmer, farmer woman, vegetable garden,
+  egg hunt, cows in field, market stand, duck family, apple picking, chick hatching, cow
+  feeding; 16 extras — rooster wind vane, wooden sign, milk crate, grain sack, chicken
+  feeder, garden gnome, birdhouse, horse shoe, corn stalk, cider jug, barn door, shepherd
+  crook, farm landscape, honey dipper, plow, milking stool) — every drawing is a **single
+  shape** with **no duplicates** of any kind (ids, names and SVG structure are all unique).
+  Source: `src/lib/templates-farm.ts` (validated by `scripts/farm-check.ts`).
+- The GEN2 generator can no longer add generated farm items to this category.
+- versionCode 26 / versionName 2.15.
+
 ## What's new in v2.14 / تازه‌های نسخه ۲.۱۴
+
 
 - **دسته ۱۹ «جشن و تولد» (Party & Birthday) fully re-drawn**: all 100 drawings are now
   hand-crafted, each one a **different thing** (14 cakes & treats — birthday cake, layer
