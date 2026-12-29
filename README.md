@@ -4,7 +4,32 @@ A fully-offline coloring game for kids (2000 drawings across 20 categories), bui
 Next.js 16 + TypeScript + Tailwind + shadcn/ui, shipped as **two localized Android APKs**
 via Capacitor.
 
+## What's new in v2.13 / تازه‌های نسخه ۲.۱۳
+
+- **دسته ۱۸ «لوازم مدرسه» (School Supplies) fully re-drawn**: all 100 drawings are now
+  hand-crafted, each one a **different thing** (14 writing tools — pencil, pen, marker,
+  crayon, highlighter, fountain pen, chalk, chalk box, pencil case, sharpener, eraser,
+  ruler, glue stick, glue bottle; 14 paper & books — notebook, textbook, open book, book
+  stack, bookshelf, clipboard, notepad, sticky notes, paper stack, envelope, certificate,
+  bookmark, paper plane, magazine; 16 desk tools — scissors, stapler, hole puncher, tape
+  dispenser, paper clip, binder clips, push pins, magnifier, calculator, compass,
+  protractor, set square, abacus, correction fluid, stamp, dictionary; 10 bags — backpack,
+  lunch box, thermos, pencil pouch, trolley bag, name tag, locker, library card, art
+  supply jar, pen holder; 16 classroom — blackboard, whiteboard, desk, chair, teacher,
+  student, clock, calendar, world map, microscope, lab flask, magnet, easel, palette,
+  brush, watercolor set; 16 school life — bus, stop sign, apple for teacher, award star,
+  star chart, graduation cap, diploma, homework, alphabet blocks, ABC cards, counting
+  cubes, reading kid, writing kid, raised hand, juice box, school friends; 14 extras —
+  timetable, art smock, playdough, sticker sheet, timer, board eraser, computer, printer,
+  numbers, math symbols, book worm, banner, homework diary, classroom door) — every
+  drawing is a **single shape** with **no duplicates** of any kind (ids, names and SVG
+  structure are all unique).
+  Source: `src/lib/templates-school.ts` (validated by `scripts/school-check.ts`).
+- The GEN2 generator can no longer add generated school items to this category.
+- versionCode 24 / versionName 2.13.
+
 ## What's new in v2.12 / تازه‌های نسخه ۲.۱۲
+
 
 - **دسته ۱۷ «لباس و اکسسوری» (Clothes & Accessories) fully re-drawn**: all 100 drawings are now
   hand-crafted, each one a **different thing** (15 tops — t-shirt, formal shirt, hoodie,
