@@ -4,7 +4,33 @@ A fully-offline coloring game for kids (2000 drawings across 20 categories), bui
 Next.js 16 + TypeScript + Tailwind + shadcn/ui, shipped as **two localized Android APKs**
 via Capacitor.
 
+## What's new in v2.14 / تازه‌های نسخه ۲.۱۴
+
+- **دسته ۱۹ «جشن و تولد» (Party & Birthday) fully re-drawn**: all 100 drawings are now
+  hand-crafted, each one a **different thing** (14 cakes & treats — birthday cake, layer
+  cake, cupcake, cheesecake, pancake stack, cake pop, macarons, sundae, cotton candy,
+  lollipop, wrapped candy, popcorn, pie, jelly; 16 balloons & decor — balloon, bunch,
+  heart balloon, star balloon, arch, confetti rain, cannon, streamer, bunting, tassel
+  garland, paper fan, honeycomb ball, pom-pom, balloon dog, balloon flower, fringe
+  banner; 14 gifts & cards — gift box, bow box, gift bags, gift stack, love envelope,
+  invitation card, birthday card, gift tag, surprise box, hamper, party soda, photo
+  frame, sign board, age banner; 16 hats & dress-up — cone hat, pom hat, paper crown,
+  flower crown, butterfly mask, blower, horn, star glasses, feather boa, wig, sash,
+  badge, glow stick, hand clapper, disco ball, pinata; 16 celebrations — blowing
+  candles, birthday kid, clown, opening presents, confetti dance, bubbles, sparkler,
+  fireworks, balloon release, party table, hug, wish candle, musical chairs, pass the
+  parcel, dance party, cake cutting; 24 extras — wrapping paper, ribbon roll, candle
+  pack, cake server, plates, cups, napkins, straws, favor cone, treats bowl, photo
+  garland, cake topper, number candle, heart candle, wrap bow, door decor, welcome sign,
+  checklist, string lights, candy pile, thank-you card, singing kids, balloon bunny,
+  confetti balloon) — every drawing is a **single shape** with **no duplicates** of any
+  kind (ids, names and SVG structure are all unique).
+  Source: `src/lib/templates-party.ts` (validated by `scripts/party-check.ts`).
+- The GEN2 generator can no longer add generated party items to this category.
+- versionCode 25 / versionName 2.14.
+
 ## What's new in v2.13 / تازه‌های نسخه ۲.۱۳
+
 
 - **دسته ۱۸ «لوازم مدرسه» (School Supplies) fully re-drawn**: all 100 drawings are now
   hand-crafted, each one a **different thing** (14 writing tools — pencil, pen, marker,
