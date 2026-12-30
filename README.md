@@ -4,7 +4,24 @@ A fully-offline coloring game for kids (2000 drawings across 20 categories), bui
 Next.js 16 + TypeScript + Tailwind + shadcn/ui, shipped as **two localized Android APKs**
 via Capacitor.
 
+## What's new in v2.21 / تازه‌های نسخه ۲.۲۱
+
+- **دسته ۱ «حیوانات بامزه» completely re-composed**: all 100 drawings got **new scenes and
+  poses** — tiger prowling, leopard lying on a branch, cheetah running, jaguar swimming,
+  panther crouching, snow leopard on a cliff, wolf howling at the moon, panda eating
+  bamboo, red panda on a branch, giraffe bending to drink, hippo open-mouth in water,
+  elephant trunk-up spraying, meerkat sentinel, monkey hanging by tail, gorilla
+  knuckle-walking, orangutan hanging from a branch, gibbon swinging, sloth upside-down,
+  hedgehog curled, beaver gnawing wood, raccoon washing paws, mole digging, kangaroo
+  hopping, koala hugging eucalyptus, sugar glider gliding, peacock full tail fan, macaw
+  flying, swan swimming, crocodile in water and more — every animal drawn to look like
+  the real thing, each a **single shape** with **no duplicates** (ids, names, SVG
+  structure all unique).
+  Source: `src/lib/templates-animals.ts` (validated by `scripts/animals-check.ts`).
+- versionCode 32 / versionName 2.21.
+
 ## What's new in v2.20 / تازه‌های نسخه ۲.۲۰
+
 
 - **دسته ۱ «حیوانات بامزه» re-drawn as realistic coloring-book animals**: all 100 drawings
   are now realistic side-view animals — proper four-legged bodies, real heads, snouts,
