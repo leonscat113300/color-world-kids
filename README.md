@@ -4,7 +4,22 @@ A fully-offline coloring game for kids (2000 drawings across 20 categories), bui
 Next.js 16 + TypeScript + Tailwind + shadcn/ui, shipped as **two localized Android APKs**
 via Capacitor.
 
+## What's new in v2.19 / تازه‌های نسخه ۲.۱۹
+
+- **دسته ۱ «حیوانات بامزه» fully re-drawn in the Stickman mascot style (matching the app
+  logo reference)**: all 100 drawings now use the mascot design language — round head with
+  halo ring, big cartoon eyes, stick arms with round gloves, stick legs with ellipse feet,
+  and sparkle stars — while every animal keeps its real identifying features (lion mane,
+  tiger stripes, leopard spots, zebra stripes, giraffe long neck, rhino horns, elephant
+  family, kangaroo pouch, koala ears, sloth long arms, flamingo S-neck, toucan beak,
+  crocodile jaw, walrus tusks, panda eye patches and 80 more) — every drawing is a
+  **single shape** with **no duplicates** of any kind (ids, names and SVG structure are
+  all unique).
+  Source: `src/lib/templates-animals.ts` (validated by `scripts/animals-check.ts`).
+- versionCode 30 / versionName 2.19.
+
 ## What's new in v2.18 / تازه‌های نسخه ۲.۱۸
+
 
 - **دسته ۱ «حیوانات بامزه» (Cute Animals) fully re-drawn**: all 100 drawings are now
   hand-crafted, each one a **different animal drawn to look like the real thing** (big
