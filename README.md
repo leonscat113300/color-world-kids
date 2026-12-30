@@ -4,7 +4,30 @@ A fully-offline coloring game for kids (2000 drawings across 20 categories), bui
 Next.js 16 + TypeScript + Tailwind + shadcn/ui, shipped as **two localized Android APKs**
 via Capacitor.
 
+## What's new in v2.18 / تازه‌های نسخه ۲.۱۸
+
+- **دسته ۱ «حیوانات بامزه» (Cute Animals) fully re-drawn**: all 100 drawings are now
+  hand-crafted, each one a **different animal drawn to look like the real thing** (big
+  cats — lion, tiger, leopard, cheetah, jaguar, black panther, snow leopard, cougar,
+  lynx, caracal; wild dogs — wolf, coyote, jackal, dingo, aardwolf; bears — giant panda,
+  red panda, polar bear, sun bear; African giants — giraffe, zebra, hippo, rhino,
+  warthog, okapi, wildebeest, antelope, gazelle, meerkat, aardvark; primates — monkey,
+  gorilla, chimpanzee, orangutan, gibbon, lemur, tarsier, loris, proboscis monkey,
+  mandrill; rodents — hamster, chinchilla, capybara, guinea pig, chipmunk, prairie dog,
+  marmot, muskrat, pika, jerboa; small mammals — raccoon, sloth, hedgehog, beaver,
+  otter, badger, ferret, wolverine, pine marten, honey badger; unusual — anteater,
+  armadillo, pangolin, platypus, mole, tapir, coati, binturong, dormouse, springhare;
+  Australia — kangaroo, koala, wombat, quokka, sugar glider; birds — flamingo, ostrich,
+  emu, kiwi, puffin, pelican, stork, heron, vulture, toucan; reptiles — crocodile,
+  lizard, chameleon, iguana, gecko; arctic & misc — walrus, manatee, caribou, moose,
+  bison, yak, camel, hyena, fennec fox, penguin) — every drawing is a **single shape**
+  with **no duplicates** of any kind (ids, names and SVG structure are all unique).
+  Source: `src/lib/templates-animals.ts` (validated by `scripts/animals-check.ts`).
+- The GEN2 generator can no longer add generated animal items to this category.
+- versionCode 29 / versionName 2.18.
+
 ## What's new in v2.17 / تازه‌های نسخه ۲.۱۷
+
 
 - **دسته ۲ «ماشین‌های رنگی» (Colorful Vehicles) fully re-drawn**: all 100 drawings are now
   hand-crafted, each one a **different thing drawn to look like the real vehicle** (15 cars
