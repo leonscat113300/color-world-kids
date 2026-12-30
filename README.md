@@ -4,7 +4,33 @@ A fully-offline coloring game for kids (2000 drawings across 20 categories), bui
 Next.js 16 + TypeScript + Tailwind + shadcn/ui, shipped as **two localized Android APKs**
 via Capacitor.
 
+## What's new in v2.17 / تازه‌های نسخه ۲.۱۷
+
+- **دسته ۲ «ماشین‌های رنگی» (Colorful Vehicles) fully re-drawn**: all 100 drawings are now
+  hand-crafted, each one a **different thing drawn to look like the real vehicle** (15 cars
+  — sedan, SUV, sports car, hatchback, pickup, limousine, cabriolet, taxi, police car,
+  ambulance, race car, vintage car, electric car, off-road jeep, driving school car; 16
+  trucks & heavy — fire truck, dump truck, cement mixer, crane truck, garbage truck, semi
+  truck, tanker, delivery truck, ice cream truck, camper van, tow truck, bulldozer,
+  excavator, forklift, street sweeper, flatbed; 12 buses & vans — city bus, double
+  decker, minibus, shuttle van, food truck, vintage van, tour bus, snow plow, mobile
+  clinic, cattle truck, minivan, vintage bus; 14 two-wheelers — motorcycle, scooter,
+  bicycle, moped, tricycle, quad bike, dirt bike, delivery motorcycle, sidecar, chopper,
+  snowmobile, electric scooter, tandem bicycle, kick scooter; 13 trains — steam
+  locomotive, freight, passenger, high speed, metro, tram, mine cart, diesel, maglev,
+  toy train, monorail, cable car (+ gondola in extras); 17 water & air — sailboat, ferry,
+  cargo ship, fishing boat, speedboat, tugboat, submarine, jet ski, rowboat, paddle
+  steamboat, helicopter, airplane, jet plane, biplane, seaplane, hang glider, airship;
+  13 special — tank, armored car, golf cart, fire boat, police boat, hovercraft, drone,
+  water bomber, water taxi, rail repair car, horse carriage, rescue helicopter, tuk tuk)
+  — every drawing is a **single shape** with **no duplicates** of any kind (ids, names and
+  SVG structure are all unique).
+  Source: `src/lib/templates-vehicles.ts` (validated by `scripts/vehicles-check.ts`).
+- The GEN2 generator can no longer add generated vehicle items to this category.
+- versionCode 28 / versionName 2.17.
+
 ## What's new in v2.16 / تازه‌های نسخه ۲.۱۶
+
 
 - **دسته ۲۱ «قلعه و سلطنتی» (Castle & Royal) fully re-drawn**: all 100 drawings are now
   hand-crafted, each one a **different thing** (13 castles & towers — grand fortress,
