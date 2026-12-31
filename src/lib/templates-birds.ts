@@ -1,1575 +1,4484 @@
 // ============================================================ HAPPY BIRDS
-// دسته ۹ «پرنده‌های شاد» — 100 hand-crafted drawings.
-// Rules for this category (user requirement):
-//   • every drawing is a DIFFERENT thing (each one a different bird species/object)
-//   • every drawing is a single shape: the bird alone, no scene props
-//   • no duplicates of any kind inside the category
-// Style contract: viewBox "0 0 512 512", colorable regions fill="#FFFFFF",
-// fixed details fill="#303030", strokes stroke="#303030" width 5/6 (4 fine).
+// دسته ۸ «پرندگان شاد» — 100 hand-crafted drawings redrawn in the
+// reference-peacock style: bold 7/5/4 strokes, blobby bodies, big shiny eyes,
+// blush circles, eye-spot feathers, antenna crests, layered-oval wings,
+// thin stick legs with toes. One distinct bird/object per drawing.
+// Style contract: viewBox "0 0 512 512", colorable fill="#FFFFFF",
+// details fill="#303030", strokes stroke="#303030" width 7/6/5/4.
 
-import { ColoringTemplate, INK, svgWrap, eye, smile, happyMouth, blush } from './template-types'
-
-const W = '#FFFFFF'
-
-// ------------------------------------------------------- local helpers
-const P = (d: string, sw = 5, fill = W): string =>
-  `<path d="${d}" fill="${fill}" stroke="${INK}" stroke-width="${sw}" stroke-linejoin="round"/>`
-
-const PN = (d: string, sw = 5): string =>
-  `<path d="${d}" fill="none" stroke="${INK}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round"/>`
-
-const C = (cx: number, cy: number, r: number, sw = 5, fill = W): string =>
-  `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${fill}" stroke="${INK}" stroke-width="${sw}"/>`
-
-const E = (cx: number, cy: number, rx: number, ry: number, sw = 5, fill = W): string =>
-  `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="${fill}" stroke="${INK}" stroke-width="${sw}"/>`
-
-const R = (x: number, y: number, w: number, h: number, rx = 0, sw = 5, fill = W): string =>
-  `<rect x="${x}" y="${y}" width="${w}" height="${h}"${rx ? ` rx="${rx}"` : ''} fill="${fill}" stroke="${INK}" stroke-width="${sw}"/>`
-
-const L = (x1: number, y1: number, x2: number, y2: number, sw = 5): string =>
-  `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${INK}" stroke-width="${sw}" stroke-linecap="round"/>`
-
-const DOT = (cx: number, cy: number, r = 5): string =>
-  `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${INK}" stroke="none"/>`
-
-const PG = (pts: Array<[number, number]>, sw = 5, fill = W): string =>
-  `<polygon points="${pts.map(([x, y]) => `${x},${y}`).join(' ')}" fill="${fill}" stroke="${INK}" stroke-width="${sw}" stroke-linejoin="round"/>`
+import { ColoringTemplate, svgWrap } from './template-types'
 
 const mk = (
-  id: string,
-  fa: string,
-  en: string,
-  difficulty: 1 | 2 | 3,
-  body: string,
+  id: string, fa: string, en: string, difficulty: 1 | 2 | 3, body: string,
 ): ColoringTemplate => ({ id, fa, en, category: 'birds', difficulty, svg: svgWrap(body) })
 
-// =================================================================
-// SONGBIRDS 1-16
-// =================================================================
-
-const BIRDS_SONG: ColoringTemplate[] = [
-  // 1 — sparrow (round body, fluffy chest)
+const HAPPY_BIRDS: ColoringTemplate[] = [
   mk('birds-sparrow', 'گنجشک', 'Sparrow', 1,
-    C(226, 240, 96, 6) +
-    C(348, 190, 58, 6) +
-    P('M 318 236 L 236 300 C 230 322 252 334 274 322 L 340 268 Z', 5) +
-    P('M 396 176 C 410 158 434 156 448 172 C 440 190 420 200 402 196 Z', 5) +
-    P('M 200 330 C 196 360 200 392 212 418 L 246 414 C 238 388 236 360 240 336 Z', 5) +
-    P('M 280 336 C 282 364 288 392 300 414 L 334 406 C 326 384 320 360 320 338 Z', 5) +
-    PN('M 240 350 L 240 410 M 300 352 L 300 408', 4) +
-    PN('M 400 138 L 396 116 M 416 146 L 426 128', 4) +
-    eye(353, 174, 9) + eye(379, 174, 9) + smile(366, 192, 22, 9) +
-    PN('M 356 196 L 344 210', 4) +
-    PN('M 140 452 L 372 452', 5),
+    '<path d="M 291.323 365.987 C 316.779 335.918 322.607 339.017 331.24 319.031 C 330.01' +
+    '4 307.279 321.855 302.941 317.97 300.876 C 314.085 298.81 305.927 294.472 295.499 30' +
+    '0.027 C 283.757 318.36 289.584 321.459 278.891 359.377 Z" fill="#FFFFFF" stroke="#30' +
+    '3030" stroke-width="6" stroke-linejoin="round"/><path d="M 263.04 358 C 271.4 319.5 ' +
+    '278 319.5 276.24 297.8 C 269.64 288 260.4 288 256 288 C 251.6 288 242.36 288 235.76 ' +
+    '297.8 C 234 319.5 240.6 319.5 248.96 358 Z" fill="#FFFFFF" stroke="#303030" stroke-w' +
+    'idth="6" stroke-linejoin="round"/><path d="M 233.109 359.377 C 222.416 321.459 228.2' +
+    '43 318.36 216.501 300.027 C 206.073 294.472 197.915 298.81 194.03 300.876 C 190.145 ' +
+    '302.941 181.986 307.279 180.76 319.031 C 189.393 339.017 195.221 335.918 220.677 365' +
+    '.987 Z" fill="#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><p' +
+    'ath d="M 217.5 414 A 4.5 4.5 0 0 1 226.5 414 L 226.5 462 A 4.5 4.5 0 0 1 217.5 462 Z' +
+    '" fill="#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><path d=' +
+    '"M 226 462 L 210 472 M 226 462 L 226 474 M 226 462 L 242 472" fill="none" stroke="#3' +
+    '03030" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M 2' +
+    '85.5 414 A 4.5 4.5 0 0 1 294.5 414 L 294.5 462 A 4.5 4.5 0 0 1 285.5 462 Z" fill="#F' +
+    'FFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><path d="M 286 462' +
+    ' L 270 472 M 286 462 L 286 474 M 286 462 L 302 472" fill="none" stroke="#303030" str' +
+    'oke-width="4" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="256" cy="' +
+    '330" rx="98" ry="90" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><ellipse cx="' +
+    '195.24" cy="326" rx="30" ry="48" fill="#FFFFFF" stroke="#303030" stroke-width="6"/><' +
+    'ellipse cx="190.24" cy="334" rx="19" ry="32" fill="#FFFFFF" stroke="#303030" stroke-' +
+    'width="5"/><path d="M 183.24 340 Q 195.24 352 207.24 338" fill="none" stroke="#30303' +
+    '0" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="316' +
+    '.76" cy="326" rx="30" ry="48" fill="#FFFFFF" stroke="#303030" stroke-width="6"/><ell' +
+    'ipse cx="321.76" cy="334" rx="19" ry="32" fill="#FFFFFF" stroke="#303030" stroke-wid' +
+    'th="5"/><path d="M 304.76 340 Q 316.76 352 328.76 338" fill="none" stroke="#303030" ' +
+    'stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><polygon points="23' +
+    '0,320 282,320 274,364 238,364" fill="#FFFFFF" stroke="#303030" stroke-width="5" stro' +
+    'ke-linejoin="round"/><circle cx="256" cy="176" r="82" fill="#FFFFFF" stroke="#303030' +
+    '" stroke-width="7"/><circle cx="222" cy="164" r="16" fill="#FFFFFF" stroke="#303030"' +
+    ' stroke-width="6"/><circle cx="224" cy="167" r="9.92" fill="#303030" stroke="none"/>' +
+    '<circle cx="228.72" cy="158.56" r="4.16" fill="#FFFFFF" stroke="none"/><circle cx="2' +
+    '90" cy="164" r="16" fill="#FFFFFF" stroke="#303030" stroke-width="6"/><circle cx="29' +
+    '2" cy="167" r="9.92" fill="#303030" stroke="none"/><circle cx="296.72" cy="158.56" r' +
+    '="4.16" fill="#FFFFFF" stroke="none"/><polygon points="237,186 275,186 256,212" fill' +
+    '="#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><path d="M 247' +
+    ' 196 Q 256 205 265 196" fill="none" stroke="#303030" stroke-width="4" stroke-linecap' +
+    '="round" stroke-linejoin="round"/><circle cx="198" cy="194" r="11" fill="#FFFFFF" st' +
+    'roke="#303030" stroke-width="5"/><circle cx="314" cy="194" r="11" fill="#FFFFFF" str' +
+    'oke="#303030" stroke-width="5"/><circle cx="236" cy="380" r="5" fill="#303030" strok' +
+    'e="none"/><circle cx="276" cy="380" r="5" fill="#303030" stroke="none"/>',
   ),
-
-  // 2 — robin (rust chest, slim)
   mk('birds-robin', 'سینه‌سرخ', 'Robin', 1,
-    C(232, 250, 92, 6) +
-    C(344, 186, 54, 6) +
-    eye(338, 180, 9) + eye(360, 180, 9) + smile(349, 196, 20, 8) +
-    P('M 306 240 L 228 288 C 218 312 238 328 262 318 L 336 268 Z', 5) +
-    P('M 388 172 C 400 154 424 152 438 168 C 430 186 412 196 394 192 Z', 5) +
-    P('M 206 336 C 200 366 204 398 216 424 L 250 420 C 242 394 240 366 244 342 Z', 5) +
-    PN('M 246 354 L 246 412 M 304 356 L 304 410', 4) +
-    PN('M 394 132 L 390 110 M 410 140 L 420 122', 4) +
-    PN('M 132 452 L 364 452', 5),
+    '<path d="M 291.323 365.987 C 316.779 335.918 322.607 339.017 331.24 319.031 C 330.01' +
+    '4 307.279 321.855 302.941 317.97 300.876 C 314.085 298.81 305.927 294.472 295.499 30' +
+    '0.027 C 283.757 318.36 289.584 321.459 278.891 359.377 Z" fill="#FFFFFF" stroke="#30' +
+    '3030" stroke-width="6" stroke-linejoin="round"/><path d="M 263.04 358 C 271.4 319.5 ' +
+    '278 319.5 276.24 297.8 C 269.64 288 260.4 288 256 288 C 251.6 288 242.36 288 235.76 ' +
+    '297.8 C 234 319.5 240.6 319.5 248.96 358 Z" fill="#FFFFFF" stroke="#303030" stroke-w' +
+    'idth="6" stroke-linejoin="round"/><path d="M 233.109 359.377 C 222.416 321.459 228.2' +
+    '43 318.36 216.501 300.027 C 206.073 294.472 197.915 298.81 194.03 300.876 C 190.145 ' +
+    '302.941 181.986 307.279 180.76 319.031 C 189.393 339.017 195.221 335.918 220.677 365' +
+    '.987 Z" fill="#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><p' +
+    'ath d="M 217.5 414 A 4.5 4.5 0 0 1 226.5 414 L 226.5 462 A 4.5 4.5 0 0 1 217.5 462 Z' +
+    '" fill="#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><path d=' +
+    '"M 226 462 L 210 472 M 226 462 L 226 474 M 226 462 L 242 472" fill="none" stroke="#3' +
+    '03030" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M 2' +
+    '85.5 414 A 4.5 4.5 0 0 1 294.5 414 L 294.5 462 A 4.5 4.5 0 0 1 285.5 462 Z" fill="#F' +
+    'FFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><path d="M 286 462' +
+    ' L 270 472 M 286 462 L 286 474 M 286 462 L 302 472" fill="none" stroke="#303030" str' +
+    'oke-width="4" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="256" cy="' +
+    '330" rx="98" ry="90" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><ellipse cx="' +
+    '195.24" cy="326" rx="30" ry="48" fill="#FFFFFF" stroke="#303030" stroke-width="6"/><' +
+    'ellipse cx="190.24" cy="334" rx="19" ry="32" fill="#FFFFFF" stroke="#303030" stroke-' +
+    'width="5"/><path d="M 183.24 340 Q 195.24 352 207.24 338" fill="none" stroke="#30303' +
+    '0" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="316' +
+    '.76" cy="326" rx="30" ry="48" fill="#FFFFFF" stroke="#303030" stroke-width="6"/><ell' +
+    'ipse cx="321.76" cy="334" rx="19" ry="32" fill="#FFFFFF" stroke="#303030" stroke-wid' +
+    'th="5"/><path d="M 304.76 340 Q 316.76 352 328.76 338" fill="none" stroke="#303030" ' +
+    'stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M 202.1 30' +
+    '0 C 177.6 340 207 388 256 392 C 305 388 334.4 340 309.9 300 Z" fill="#FFFFFF" stroke' +
+    '="#303030" stroke-width="5" stroke-linejoin="round"/><circle cx="256" cy="176" r="82' +
+    '" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><path d="M 211 164 Q 222 154 233' +
+    ' 164" fill="none" stroke="#303030" stroke-width="5" stroke-linecap="round" stroke-li' +
+    'nejoin="round"/><path d="M 279 164 Q 290 154 301 164" fill="none" stroke="#303030" s' +
+    'troke-width="5" stroke-linecap="round" stroke-linejoin="round"/><polygon points="237' +
+    ',186 275,186 256,212" fill="#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejo' +
+    'in="round"/><path d="M 247 196 Q 256 205 265 196" fill="none" stroke="#303030" strok' +
+    'e-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="198" cy="194' +
+    '" r="11" fill="#FFFFFF" stroke="#303030" stroke-width="5"/><circle cx="314" cy="194"' +
+    ' r="11" fill="#FFFFFF" stroke="#303030" stroke-width="5"/>',
   ),
-
-  // 3 — blue jay (crest + long tail)
   mk('birds-bluejay', 'جی آبی', 'Blue Jay', 2,
-    C(238, 232, 88, 6) +
-    eye(322, 186, 9) + eye(344, 186, 9) + smile(333, 202, 20, 8) +
-    P('M 320 178 C 330 148 352 132 380 134 L 402 154 C 396 186 372 208 344 212 Z', 6) +
-    P('M 310 226 L 214 258 C 206 280 226 296 250 286 L 336 250 Z', 5) +
-    P('M 330 260 C 360 270 396 274 432 268 L 470 290 C 436 316 396 320 366 306 L 322 282 Z', 5) +
-    P('M 462 282 L 496 274 L 490 302 Z', 5) +
-    P('M 214 296 C 208 330 212 364 226 392 L 260 386 C 252 362 250 334 254 310 Z', 5) +
-    PN('M 250 314 L 250 380 M 308 316 L 308 380', 4) +
-    PN('M 354 146 L 352 124 M 370 152 L 380 134', 4) +
-    PN('M 356 226 L 344 240', 4) +
-    PN('M 140 452 L 372 452', 5),
+    '<path d="M 309.585 379.425 C 380.211 335.82 384.643 341.494 420.104 311.352 C 432.21' +
+    '9 292.75 426.013 284.807 423.058 281.024 C 420.103 277.242 413.897 269.299 392.916 2' +
+    '76.554 C 355.092 303.669 359.524 309.343 300.128 367.322 Z" fill="#FFFFFF" stroke="#' +
+    '303030" stroke-width="6" stroke-linejoin="round"/><path d="M 293.651 367.199 C 342.7' +
+    '99 300.312 349.035 303.912 370.622 262.682 C 374.886 240.895 366.157 235.855 362 233' +
+    '.455 C 357.843 231.055 349.114 226.015 332.378 240.602 C 307.465 279.912 313.701 283' +
+    '.512 280.349 359.519 Z" fill="#FFFFFF" stroke="#303030" stroke-width="6" stroke-line' +
+    'join="round"/><path d="M 231.651 359.519 C 198.299 283.512 204.535 279.912 179.622 2' +
+    '40.602 C 162.886 226.015 154.157 231.055 150 233.455 C 145.843 235.855 137.114 240.8' +
+    '95 141.378 262.682 C 162.965 303.912 169.201 300.312 218.349 367.199 Z" fill="#FFFFF' +
+    'F" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><path d="M 211.872 367' +
+    '.322 C 152.476 309.343 156.908 303.669 119.084 276.554 C 98.1028 269.299 91.8969 277' +
+    '.242 88.9417 281.024 C 85.9865 284.807 79.7807 292.75 91.8961 311.352 C 127.357 341.' +
+    '494 131.789 335.82 202.415 379.425 Z" fill="#FFFFFF" stroke="#303030" stroke-width="' +
+    '6" stroke-linejoin="round"/><path d="M 217.5 414 A 4.5 4.5 0 0 1 226.5 414 L 226.5 4' +
+    '62 A 4.5 4.5 0 0 1 217.5 462 Z" fill="#FFFFFF" stroke="#303030" stroke-width="6" str' +
+    'oke-linejoin="round"/><path d="M 226 462 L 210 472 M 226 462 L 226 474 M 226 462 L 2' +
+    '42 472" fill="none" stroke="#303030" stroke-width="4" stroke-linecap="round" stroke-' +
+    'linejoin="round"/><path d="M 285.5 414 A 4.5 4.5 0 0 1 294.5 414 L 294.5 462 A 4.5 4' +
+    '.5 0 0 1 285.5 462 Z" fill="#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejo' +
+    'in="round"/><path d="M 286 462 L 270 472 M 286 462 L 286 474 M 286 462 L 302 472" fi' +
+    'll="none" stroke="#303030" stroke-width="4" stroke-linecap="round" stroke-linejoin="' +
+    'round"/><ellipse cx="256" cy="330" rx="98" ry="90" fill="#FFFFFF" stroke="#303030" s' +
+    'troke-width="7"/><ellipse cx="195.24" cy="326" rx="30" ry="48" fill="#FFFFFF" stroke' +
+    '="#303030" stroke-width="6"/><ellipse cx="190.24" cy="334" rx="19" ry="32" fill="#FF' +
+    'FFFF" stroke="#303030" stroke-width="5"/><path d="M 183.24 340 Q 195.24 352 207.24 3' +
+    '38" fill="none" stroke="#303030" stroke-width="4" stroke-linecap="round" stroke-line' +
+    'join="round"/><ellipse cx="316.76" cy="326" rx="30" ry="48" fill="#FFFFFF" stroke="#' +
+    '303030" stroke-width="6"/><ellipse cx="321.76" cy="334" rx="19" ry="32" fill="#FFFFF' +
+    'F" stroke="#303030" stroke-width="5"/><path d="M 304.76 340 Q 316.76 352 328.76 338"' +
+    ' fill="none" stroke="#303030" stroke-width="4" stroke-linecap="round" stroke-linejoi' +
+    'n="round"/><path d="M 226 286 C 232 316 230 346 236 374" fill="none" stroke="#303030' +
+    '" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M 286 28' +
+    '6 C 280 316 282 346 276 374" fill="none" stroke="#303030" stroke-width="4" stroke-li' +
+    'necap="round" stroke-linejoin="round"/><circle cx="256" cy="176" r="82" fill="#FFFFF' +
+    'F" stroke="#303030" stroke-width="7"/><circle cx="222" cy="164" r="16" fill="#FFFFFF' +
+    '" stroke="#303030" stroke-width="6"/><circle cx="224" cy="167" r="9.92" fill="#30303' +
+    '0" stroke="none"/><circle cx="228.72" cy="158.56" r="4.16" fill="#FFFFFF" stroke="no' +
+    'ne"/><circle cx="290" cy="164" r="16" fill="#FFFFFF" stroke="#303030" stroke-width="' +
+    '6"/><circle cx="292" cy="167" r="9.92" fill="#303030" stroke="none"/><circle cx="296' +
+    '.72" cy="158.56" r="4.16" fill="#FFFFFF" stroke="none"/><polygon points="237,186 275' +
+    ',186 256,212" fill="#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="roun' +
+    'd"/><path d="M 247 196 Q 256 205 265 196" fill="none" stroke="#303030" stroke-width=' +
+    '"4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="198" cy="194" r="11"' +
+    ' fill="#FFFFFF" stroke="#303030" stroke-width="5"/><circle cx="314" cy="194" r="11" ' +
+    'fill="#FFFFFF" stroke="#303030" stroke-width="5"/><polygon points="220,108 232,78 24' +
+    '4,108 256,78 268,108 280,78 292,108 304,78 316,108" fill="#FFFFFF" stroke="#303030" ' +
+    'stroke-width="5" stroke-linejoin="round"/>',
   ),
-
-  // 4 — cardinal (pointed crest, thick beak)
   mk('birds-cardinal', 'کاردینال', 'Red Cardinal', 1,
-    C(240, 244, 90, 6) +
-    eye(324, 198, 9) + eye(346, 198, 9) + smile(335, 214, 20, 8) +
-    P('M 296 156 C 296 120 318 100 344 100 C 348 130 336 158 314 172 Z', 6) +
-    P('M 312 238 L 222 276 C 214 298 234 314 258 304 L 342 262 Z', 5) +
-    P('M 318 272 C 350 284 390 288 428 280 L 464 302 C 430 326 392 328 362 314 L 320 292 Z', 5) +
-    P('M 216 308 C 210 340 214 372 228 398 L 262 392 C 254 368 252 340 256 318 Z', 5) +
-    PN('M 252 326 L 252 390 M 310 328 L 310 388', 4) +
-    PG([[366, 196], [396, 188], [392, 212]], 4) +
-    PN('M 380 148 L 378 126 M 396 156 L 406 138', 4) +
-    PN('M 132 452 L 364 452', 5),
+    '<path d="M 309.585 379.425 C 380.211 335.82 384.643 341.494 420.104 311.352 C 432.21' +
+    '9 292.75 426.013 284.807 423.058 281.024 C 420.103 277.242 413.897 269.299 392.916 2' +
+    '76.554 C 355.092 303.669 359.524 309.343 300.128 367.322 Z" fill="#FFFFFF" stroke="#' +
+    '303030" stroke-width="6" stroke-linejoin="round"/><path d="M 293.651 367.199 C 342.7' +
+    '99 300.312 349.035 303.912 370.622 262.682 C 374.886 240.895 366.157 235.855 362 233' +
+    '.455 C 357.843 231.055 349.114 226.015 332.378 240.602 C 307.465 279.912 313.701 283' +
+    '.512 280.349 359.519 Z" fill="#FFFFFF" stroke="#303030" stroke-width="6" stroke-line' +
+    'join="round"/><path d="M 231.651 359.519 C 198.299 283.512 204.535 279.912 179.622 2' +
+    '40.602 C 162.886 226.015 154.157 231.055 150 233.455 C 145.843 235.855 137.114 240.8' +
+    '95 141.378 262.682 C 162.965 303.912 169.201 300.312 218.349 367.199 Z" fill="#FFFFF' +
+    'F" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><path d="M 211.872 367' +
+    '.322 C 152.476 309.343 156.908 303.669 119.084 276.554 C 98.1028 269.299 91.8969 277' +
+    '.242 88.9417 281.024 C 85.9865 284.807 79.7807 292.75 91.8961 311.352 C 127.357 341.' +
+    '494 131.789 335.82 202.415 379.425 Z" fill="#FFFFFF" stroke="#303030" stroke-width="' +
+    '6" stroke-linejoin="round"/><path d="M 217.5 414 A 4.5 4.5 0 0 1 226.5 414 L 226.5 4' +
+    '62 A 4.5 4.5 0 0 1 217.5 462 Z" fill="#FFFFFF" stroke="#303030" stroke-width="6" str' +
+    'oke-linejoin="round"/><path d="M 226 462 L 210 472 M 226 462 L 226 474 M 226 462 L 2' +
+    '42 472" fill="none" stroke="#303030" stroke-width="4" stroke-linecap="round" stroke-' +
+    'linejoin="round"/><path d="M 285.5 414 A 4.5 4.5 0 0 1 294.5 414 L 294.5 462 A 4.5 4' +
+    '.5 0 0 1 285.5 462 Z" fill="#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejo' +
+    'in="round"/><path d="M 286 462 L 270 472 M 286 462 L 286 474 M 286 462 L 302 472" fi' +
+    'll="none" stroke="#303030" stroke-width="4" stroke-linecap="round" stroke-linejoin="' +
+    'round"/><ellipse cx="256" cy="330" rx="98" ry="90" fill="#FFFFFF" stroke="#303030" s' +
+    'troke-width="7"/><ellipse cx="195.24" cy="326" rx="30" ry="48" fill="#FFFFFF" stroke' +
+    '="#303030" stroke-width="6"/><ellipse cx="190.24" cy="334" rx="19" ry="32" fill="#FF' +
+    'FFFF" stroke="#303030" stroke-width="5"/><path d="M 183.24 340 Q 195.24 352 207.24 3' +
+    '38" fill="none" stroke="#303030" stroke-width="4" stroke-linecap="round" stroke-line' +
+    'join="round"/><ellipse cx="316.76" cy="326" rx="30" ry="48" fill="#FFFFFF" stroke="#' +
+    '303030" stroke-width="6"/><ellipse cx="321.76" cy="334" rx="19" ry="32" fill="#FFFFF' +
+    'F" stroke="#303030" stroke-width="5"/><path d="M 304.76 340 Q 316.76 352 328.76 338"' +
+    ' fill="none" stroke="#303030" stroke-width="4" stroke-linecap="round" stroke-linejoi' +
+    'n="round"/><circle cx="256" cy="176" r="82" fill="#FFFFFF" stroke="#303030" stroke-w' +
+    'idth="7"/><circle cx="222" cy="164" r="16" fill="#FFFFFF" stroke="#303030" stroke-wi' +
+    'dth="6"/><circle cx="224" cy="167" r="9.92" fill="#303030" stroke="none"/><circle cx' +
+    '="228.72" cy="158.56" r="4.16" fill="#FFFFFF" stroke="none"/><circle cx="290" cy="16' +
+    '4" r="16" fill="#FFFFFF" stroke="#303030" stroke-width="6"/><circle cx="292" cy="167' +
+    '" r="9.92" fill="#303030" stroke="none"/><circle cx="296.72" cy="158.56" r="4.16" fi' +
+    'll="#FFFFFF" stroke="none"/><polygon points="240,184 272,184 270,220 242,220" fill="' +
+    '#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><path d="M 242 2' +
+    '00 L 270 200" fill="none" stroke="#303030" stroke-width="4" stroke-linecap="round" s' +
+    'troke-linejoin="round"/><circle cx="198" cy="194" r="11" fill="#FFFFFF" stroke="#303' +
+    '030" stroke-width="5"/><circle cx="314" cy="194" r="11" fill="#FFFFFF" stroke="#3030' +
+    '30" stroke-width="5"/><polygon points="220,108 238,70 256,108 274,70 292,108 310,70 ' +
+    '328,108" fill="#FFFFFF" stroke="#303030" stroke-width="5" stroke-linejoin="round"/>',
   ),
-
-  // 5 — goldfinch (bright wings with bars)
   mk('birds-goldfinch', 'باقرقی', 'Goldfinch', 2,
-    C(234, 246, 86, 6) +
-    C(342, 190, 52, 6) +
-    eye(336, 184, 9) + eye(358, 184, 9) + smile(347, 200, 20, 8) +
-    P('M 306 238 L 228 282 C 220 304 240 320 264 310 L 338 264 Z', 5) +
-    P('M 306 268 C 338 278 374 282 410 276 L 444 296 C 412 320 376 322 348 308 L 308 286 Z', 5) +
-    PN('M 352 288 L 344 304 M 374 292 L 366 308 M 396 294 L 388 310', 4) +
-    P('M 210 310 C 204 340 208 372 222 398 L 256 392 C 248 368 246 340 250 318 Z', 5) +
-    PN('M 246 328 L 246 390 M 304 330 L 304 388', 4) +
-    L(390, 130, 374, 142, 5) +
-    PN('M 384 136 L 384 130', 4) +
-    PN('M 132 452 L 364 452', 5),
+    '<path d="M 248 400 C 222 440 212 464 210 488" fill="none" stroke="#303030" stroke-wi' +
+    'dth="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M 264 400 C 290 440' +
+    ' 300 464 302 488" fill="none" stroke="#303030" stroke-width="5" stroke-linecap="roun' +
+    'd" stroke-linejoin="round"/><path d="M 256 400 C 256 430 256 450 256 470" fill="none' +
+    '" stroke="#303030" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>' +
+    '<path d="M 217.5 414 A 4.5 4.5 0 0 1 226.5 414 L 226.5 462 A 4.5 4.5 0 0 1 217.5 462' +
+    ' Z" fill="#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><path ' +
+    'd="M 226 462 L 210 472 M 226 462 L 226 474 M 226 462 L 242 472" fill="none" stroke="' +
+    '#303030" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M' +
+    ' 285.5 414 A 4.5 4.5 0 0 1 294.5 414 L 294.5 462 A 4.5 4.5 0 0 1 285.5 462 Z" fill="' +
+    '#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><path d="M 286 4' +
+    '62 L 270 472 M 286 462 L 286 474 M 286 462 L 302 472" fill="none" stroke="#303030" s' +
+    'troke-width="4" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="256" cy' +
+    '="330" rx="98" ry="90" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><ellipse cx' +
+    '="195.24" cy="326" rx="30" ry="48" fill="#FFFFFF" stroke="#303030" stroke-width="6"/' +
+    '><ellipse cx="190.24" cy="334" rx="19" ry="32" fill="#FFFFFF" stroke="#303030" strok' +
+    'e-width="5"/><path d="M 183.24 340 Q 195.24 352 207.24 338" fill="none" stroke="#303' +
+    '030" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="3' +
+    '16.76" cy="326" rx="30" ry="48" fill="#FFFFFF" stroke="#303030" stroke-width="6"/><e' +
+    'llipse cx="321.76" cy="334" rx="19" ry="32" fill="#FFFFFF" stroke="#303030" stroke-w' +
+    'idth="5"/><path d="M 304.76 340 Q 316.76 352 328.76 338" fill="none" stroke="#303030' +
+    '" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M 256 28' +
+    '4 C 262 320 260 350 266 378" fill="none" stroke="#303030" stroke-width="4" stroke-li' +
+    'necap="round" stroke-linejoin="round"/><circle cx="256" cy="176" r="82" fill="#FFFFF' +
+    'F" stroke="#303030" stroke-width="7"/><circle cx="222" cy="164" r="16" fill="#FFFFFF' +
+    '" stroke="#303030" stroke-width="6"/><circle cx="224" cy="167" r="9.92" fill="#30303' +
+    '0" stroke="none"/><circle cx="228.72" cy="158.56" r="4.16" fill="#FFFFFF" stroke="no' +
+    'ne"/><circle cx="290" cy="164" r="16" fill="#FFFFFF" stroke="#303030" stroke-width="' +
+    '6"/><circle cx="292" cy="167" r="9.92" fill="#303030" stroke="none"/><circle cx="296' +
+    '.72" cy="158.56" r="4.16" fill="#FFFFFF" stroke="none"/><polygon points="246,186 266' +
+    ',186 256,206" fill="#FFFFFF" stroke="#303030" stroke-width="5" stroke-linejoin="roun' +
+    'd"/><circle cx="198" cy="194" r="11" fill="#FFFFFF" stroke="#303030" stroke-width="5' +
+    '"/><circle cx="314" cy="194" r="11" fill="#FFFFFF" stroke="#303030" stroke-width="5"' +
+    '/><ellipse cx="256" cy="214" rx="26" ry="14" fill="#FFFFFF" stroke="#303030" stroke-' +
+    'width="4"/>',
   ),
-
-  // 6 — canary (round yellow, small)
   mk('birds-canary', 'قناری', 'Canary', 1,
-    C(240, 256, 88, 6) +
-    C(346, 200, 52, 6) +
-    eye(340, 194, 9) + eye(362, 194, 9) + smile(351, 210, 20, 8) +
-    P('M 312 248 L 234 294 C 226 316 246 332 270 322 L 344 274 Z', 5) +
-    P('M 388 186 C 400 168 424 166 438 182 C 430 200 412 210 394 206 Z', 5) +
-    P('M 214 340 C 208 370 212 402 224 428 L 258 424 C 250 398 248 370 252 346 Z', 5) +
-    PN('M 250 358 L 250 418 M 308 360 L 308 416', 4) +
-    PN('M 392 146 L 388 124 M 408 154 L 418 136', 4) +
-    PN('M 136 452 L 368 452', 5) +
-    PN('M 206 250 L 268 246 M 206 268 L 268 264', 4),
+    '<path d="M 291.323 365.987 C 316.779 335.918 322.607 339.017 331.24 319.031 C 330.01' +
+    '4 307.279 321.855 302.941 317.97 300.876 C 314.085 298.81 305.927 294.472 295.499 30' +
+    '0.027 C 283.757 318.36 289.584 321.459 278.891 359.377 Z" fill="#FFFFFF" stroke="#30' +
+    '3030" stroke-width="6" stroke-linejoin="round"/><path d="M 263.04 358 C 271.4 319.5 ' +
+    '278 319.5 276.24 297.8 C 269.64 288 260.4 288 256 288 C 251.6 288 242.36 288 235.76 ' +
+    '297.8 C 234 319.5 240.6 319.5 248.96 358 Z" fill="#FFFFFF" stroke="#303030" stroke-w' +
+    'idth="6" stroke-linejoin="round"/><path d="M 233.109 359.377 C 222.416 321.459 228.2' +
+    '43 318.36 216.501 300.027 C 206.073 294.472 197.915 298.81 194.03 300.876 C 190.145 ' +
+    '302.941 181.986 307.279 180.76 319.031 C 189.393 339.017 195.221 335.918 220.677 365' +
+    '.987 Z" fill="#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><p' +
+    'ath d="M 217.5 414 A 4.5 4.5 0 0 1 226.5 414 L 226.5 462 A 4.5 4.5 0 0 1 217.5 462 Z' +
+    '" fill="#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><path d=' +
+    '"M 226 462 L 210 472 M 226 462 L 226 474 M 226 462 L 242 472" fill="none" stroke="#3' +
+    '03030" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M 2' +
+    '85.5 414 A 4.5 4.5 0 0 1 294.5 414 L 294.5 462 A 4.5 4.5 0 0 1 285.5 462 Z" fill="#F' +
+    'FFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><path d="M 286 462' +
+    ' L 270 472 M 286 462 L 286 474 M 286 462 L 302 472" fill="none" stroke="#303030" str' +
+    'oke-width="4" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="256" cy="' +
+    '330" rx="98" ry="90" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><ellipse cx="' +
+    '195.24" cy="326" rx="30" ry="48" fill="#FFFFFF" stroke="#303030" stroke-width="6"/><' +
+    'ellipse cx="190.24" cy="334" rx="19" ry="32" fill="#FFFFFF" stroke="#303030" stroke-' +
+    'width="5"/><path d="M 183.24 340 Q 195.24 352 207.24 338" fill="none" stroke="#30303' +
+    '0" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="316' +
+    '.76" cy="326" rx="30" ry="48" fill="#FFFFFF" stroke="#303030" stroke-width="6"/><ell' +
+    'ipse cx="321.76" cy="334" rx="19" ry="32" fill="#FFFFFF" stroke="#303030" stroke-wid' +
+    'th="5"/><path d="M 304.76 340 Q 316.76 352 328.76 338" fill="none" stroke="#303030" ' +
+    'stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="256" cy' +
+    '="176" r="82" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><path d="M 211 164 Q' +
+    ' 222 154 233 164" fill="none" stroke="#303030" stroke-width="5" stroke-linecap="roun' +
+    'd" stroke-linejoin="round"/><path d="M 279 164 Q 290 154 301 164" fill="none" stroke' +
+    '="#303030" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><polygon' +
+    ' points="237,186 275,186 256,212" fill="#FFFFFF" stroke="#303030" stroke-width="6" s' +
+    'troke-linejoin="round"/><path d="M 247 196 Q 256 205 265 196" fill="none" stroke="#3' +
+    '03030" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="' +
+    '198" cy="194" r="11" fill="#FFFFFF" stroke="#303030" stroke-width="5"/><circle cx="3' +
+    '14" cy="194" r="11" fill="#FFFFFF" stroke="#303030" stroke-width="5"/><circle cx="23' +
+    '8" cy="102" r="12" fill="#FFFFFF" stroke="#303030" stroke-width="5"/><circle cx="256' +
+    '" cy="102" r="12" fill="#FFFFFF" stroke="#303030" stroke-width="5"/><circle cx="274"' +
+    ' cy="102" r="12" fill="#FFFFFF" stroke="#303030" stroke-width="5"/>',
   ),
-
-  // 7 — swallow (forked tail, sleek)
   mk('birds-swallow', 'پرستو', 'Swallow', 2,
-    E(250, 250, 100, 64, 6) +
-    C(356, 196, 50, 6) +
-    P('M 336 226 L 246 268 C 238 290 258 306 282 296 L 368 252 Z', 5) +
-    P('M 330 270 C 356 288 390 296 426 292 L 452 306 C 420 324 386 324 360 312 L 320 292 Z', 5) +
-    P('M 152 282 C 120 320 96 366 84 416 L 116 424 C 130 380 152 342 182 314 Z', 5) +
-    P('M 196 296 C 170 336 152 382 146 430 L 178 436 C 188 392 204 352 228 322 Z', 5) +
-    eye(372, 186, 11) +
-    PN('M 400 160 L 396 138 M 416 168 L 426 150', 4) +
-    PN('M 352 218 L 340 232', 4),
+    '<path d="M 248 400 C 222 440 212 464 210 488" fill="none" stroke="#303030" stroke-wi' +
+    'dth="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M 264 400 C 290 440' +
+    ' 300 464 302 488" fill="none" stroke="#303030" stroke-width="5" stroke-linecap="roun' +
+    'd" stroke-linejoin="round"/><path d="M 256 400 C 256 430 256 450 256 470" fill="none' +
+    '" stroke="#303030" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>' +
+    '<path d="M 217.5 414 A 4.5 4.5 0 0 1 226.5 414 L 226.5 462 A 4.5 4.5 0 0 1 217.5 462' +
+    ' Z" fill="#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><path ' +
+    'd="M 226 462 L 210 472 M 226 462 L 226 474 M 226 462 L 242 472" fill="none" stroke="' +
+    '#303030" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M' +
+    ' 285.5 414 A 4.5 4.5 0 0 1 294.5 414 L 294.5 462 A 4.5 4.5 0 0 1 285.5 462 Z" fill="' +
+    '#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><path d="M 286 4' +
+    '62 L 270 472 M 286 462 L 286 474 M 286 462 L 302 472" fill="none" stroke="#303030" s' +
+    'troke-width="4" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="256" cy' +
+    '="330" rx="98" ry="90" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><ellipse cx' +
+    '="191.32" cy="322" rx="23.4" ry="37.44" fill="#FFFFFF" stroke="#303030" stroke-width' +
+    '="6"/><ellipse cx="187.42" cy="328.24" rx="14.82" ry="24.96" fill="#FFFFFF" stroke="' +
+    '#303030" stroke-width="5"/><path d="M 181.96 332.92 Q 191.32 342.28 200.68 331.36" f' +
+    'ill="none" stroke="#303030" stroke-width="4" stroke-linecap="round" stroke-linejoin=' +
+    '"round"/><ellipse cx="320.68" cy="322" rx="23.4" ry="37.44" fill="#FFFFFF" stroke="#' +
+    '303030" stroke-width="6"/><ellipse cx="324.58" cy="328.24" rx="14.82" ry="24.96" fil' +
+    'l="#FFFFFF" stroke="#303030" stroke-width="5"/><path d="M 311.32 332.92 Q 320.68 342' +
+    '.28 330.04 331.36" fill="none" stroke="#303030" stroke-width="4" stroke-linecap="rou' +
+    'nd" stroke-linejoin="round"/><circle cx="256" cy="176" r="82" fill="#FFFFFF" stroke=' +
+    '"#303030" stroke-width="7"/><path d="M 211 164 Q 222 154 233 164" fill="none" stroke' +
+    '="#303030" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d=' +
+    '"M 279 164 Q 290 154 301 164" fill="none" stroke="#303030" stroke-width="5" stroke-l' +
+    'inecap="round" stroke-linejoin="round"/><polygon points="237,186 275,186 256,212" fi' +
+    'll="#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><path d="M 2' +
+    '47 196 Q 256 205 265 196" fill="none" stroke="#303030" stroke-width="4" stroke-linec' +
+    'ap="round" stroke-linejoin="round"/><circle cx="198" cy="194" r="11" fill="#FFFFFF" ' +
+    'stroke="#303030" stroke-width="5"/><circle cx="314" cy="194" r="11" fill="#FFFFFF" s' +
+    'troke="#303030" stroke-width="5"/><path d="M 170 376 C 190 396 210 396 226 380" fill' +
+    '="none" stroke="#303030" stroke-width="4" stroke-linecap="round" stroke-linejoin="ro' +
+    'und"/><path d="M 342 376 C 322 396 302 396 286 380" fill="none" stroke="#303030" str' +
+    'oke-width="4" stroke-linecap="round" stroke-linejoin="round"/>',
   ),
-
-  // 8 — swift (sickle wings)
   mk('birds-swift', 'چلچله', 'Swift', 2,
-    E(246, 254, 92, 56, 6) +
-    C(348, 206, 48, 6) +
-    P('M 240 296 C 200 320 150 336 96 336 C 120 366 170 378 224 366 L 296 320 Z', 5) +
-    P('M 240 296 C 204 328 168 376 148 434 L 182 440 C 204 390 236 350 276 322 Z', 5) +
-    P('M 310 240 C 344 232 386 236 424 252 L 448 244 C 424 214 380 202 342 212 Z', 5) +
-    eye(366, 198, 11) +
-    PN('M 394 172 L 390 150 M 410 180 L 420 162', 4) +
-    PN('M 344 228 L 332 242', 4) +
-    PN('M 92 452 L 456 452', 5),
+    '<path d="M 248 400 C 222 440 212 464 210 488" fill="none" stroke="#303030" stroke-wi' +
+    'dth="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M 264 400 C 290 440' +
+    ' 300 464 302 488" fill="none" stroke="#303030" stroke-width="5" stroke-linecap="roun' +
+    'd" stroke-linejoin="round"/><path d="M 256 400 C 256 430 256 450 256 470" fill="none' +
+    '" stroke="#303030" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>' +
+    '<path d="M 217.5 414 A 4.5 4.5 0 0 1 226.5 414 L 226.5 462 A 4.5 4.5 0 0 1 217.5 462' +
+    ' Z" fill="#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><path ' +
+    'd="M 226 462 L 210 472 M 226 462 L 226 474 M 226 462 L 242 472" fill="none" stroke="' +
+    '#303030" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M' +
+    ' 285.5 414 A 4.5 4.5 0 0 1 294.5 414 L 294.5 462 A 4.5 4.5 0 0 1 285.5 462 Z" fill="' +
+    '#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><path d="M 286 4' +
+    '62 L 270 472 M 286 462 L 286 474 M 286 462 L 302 472" fill="none" stroke="#303030" s' +
+    'troke-width="4" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="256" cy' +
+    '="330" rx="98" ry="90" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><circle cx=' +
+    '"256" cy="176" r="82" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><path d="M 2' +
+    '11 160 Q 222 170 233 160" fill="none" stroke="#303030" stroke-width="5" stroke-linec' +
+    'ap="round" stroke-linejoin="round"/><path d="M 279 160 Q 290 170 301 160" fill="none' +
+    '" stroke="#303030" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>' +
+    '<polygon points="237,186 275,186 256,212" fill="#FFFFFF" stroke="#303030" stroke-wid' +
+    'th="6" stroke-linejoin="round"/><path d="M 247 196 Q 256 205 265 196" fill="none" st' +
+    'roke="#303030" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><cir' +
+    'cle cx="198" cy="194" r="11" fill="#FFFFFF" stroke="#303030" stroke-width="5"/><circ' +
+    'le cx="314" cy="194" r="11" fill="#FFFFFF" stroke="#303030" stroke-width="5"/><path ' +
+    'd="M 191.419 295.506 C 160.454 245.07 165.535 240.857 143.1 216.56 C 128.499 209.293' +
+    ' 121.387 215.191 118 218 C 114.613 220.809 107.501 226.707 111.94 242.4 C 131.665 26' +
+    '8.943 136.746 264.73 180.581 304.494 Z" fill="#FFFFFF" stroke="#303030" stroke-width' +
+    '="6" stroke-linejoin="round"/><path d="M 331.419 304.494 C 375.254 264.73 380.335 26' +
+    '8.943 400.06 242.4 C 404.499 226.707 397.387 220.809 394 218 C 390.613 215.191 383.5' +
+    '01 209.293 368.9 216.56 C 346.465 240.857 351.546 245.07 320.581 295.506 Z" fill="#F' +
+    'FFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/>',
   ),
-
-  // 9 — bulbul (crest-less, round head)
   mk('birds-bulbul', 'بلبل', 'Bulbul', 1,
-    C(238, 252, 90, 6) +
-    C(346, 196, 52, 6) +
-    eye(340, 190, 9) + eye(362, 190, 9) + smile(351, 206, 20, 8) +
-    P('M 310 244 L 232 288 C 224 310 244 326 268 316 L 342 270 Z', 5) +
-    P('M 388 182 C 400 164 424 162 438 178 C 430 196 412 206 394 202 Z', 5) +
-    P('M 212 338 C 206 368 210 400 222 426 L 256 422 C 248 396 246 368 250 344 Z', 5) +
-    PN('M 248 356 L 248 416 M 306 358 L 306 414', 4) +
-    PN('M 390 144 L 386 122 M 406 152 L 416 134', 4) +
-    PN('M 134 452 L 366 452', 5) +
-    DOT(246, 262, 8) + DOT(232, 286, 6),
+    '<path d="M 291.323 365.987 C 316.779 335.918 322.607 339.017 331.24 319.031 C 330.01' +
+    '4 307.279 321.855 302.941 317.97 300.876 C 314.085 298.81 305.927 294.472 295.499 30' +
+    '0.027 C 283.757 318.36 289.584 321.459 278.891 359.377 Z" fill="#FFFFFF" stroke="#30' +
+    '3030" stroke-width="6" stroke-linejoin="round"/><path d="M 263.04 358 C 271.4 319.5 ' +
+    '278 319.5 276.24 297.8 C 269.64 288 260.4 288 256 288 C 251.6 288 242.36 288 235.76 ' +
+    '297.8 C 234 319.5 240.6 319.5 248.96 358 Z" fill="#FFFFFF" stroke="#303030" stroke-w' +
+    'idth="6" stroke-linejoin="round"/><path d="M 233.109 359.377 C 222.416 321.459 228.2' +
+    '43 318.36 216.501 300.027 C 206.073 294.472 197.915 298.81 194.03 300.876 C 190.145 ' +
+    '302.941 181.986 307.279 180.76 319.031 C 189.393 339.017 195.221 335.918 220.677 365' +
+    '.987 Z" fill="#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><p' +
+    'ath d="M 217.5 414 A 4.5 4.5 0 0 1 226.5 414 L 226.5 462 A 4.5 4.5 0 0 1 217.5 462 Z' +
+    '" fill="#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><path d=' +
+    '"M 226 462 L 210 472 M 226 462 L 226 474 M 226 462 L 242 472" fill="none" stroke="#3' +
+    '03030" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M 2' +
+    '85.5 414 A 4.5 4.5 0 0 1 294.5 414 L 294.5 462 A 4.5 4.5 0 0 1 285.5 462 Z" fill="#F' +
+    'FFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><path d="M 286 462' +
+    ' L 270 472 M 286 462 L 286 474 M 286 462 L 302 472" fill="none" stroke="#303030" str' +
+    'oke-width="4" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="256" cy="' +
+    '330" rx="98" ry="90" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><ellipse cx="' +
+    '195.24" cy="326" rx="30" ry="48" fill="#FFFFFF" stroke="#303030" stroke-width="6"/><' +
+    'ellipse cx="190.24" cy="334" rx="19" ry="32" fill="#FFFFFF" stroke="#303030" stroke-' +
+    'width="5"/><path d="M 183.24 340 Q 195.24 352 207.24 338" fill="none" stroke="#30303' +
+    '0" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="316' +
+    '.76" cy="326" rx="30" ry="48" fill="#FFFFFF" stroke="#303030" stroke-width="6"/><ell' +
+    'ipse cx="321.76" cy="334" rx="19" ry="32" fill="#FFFFFF" stroke="#303030" stroke-wid' +
+    'th="5"/><path d="M 304.76 340 Q 316.76 352 328.76 338" fill="none" stroke="#303030" ' +
+    'stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="256" cy' +
+    '="176" r="82" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><circle cx="222" cy=' +
+    '"164" r="16" fill="#FFFFFF" stroke="#303030" stroke-width="6"/><circle cx="224" cy="' +
+    '167" r="9.92" fill="#303030" stroke="none"/><circle cx="228.72" cy="158.56" r="4.16"' +
+    ' fill="#FFFFFF" stroke="none"/><circle cx="290" cy="164" r="16" fill="#FFFFFF" strok' +
+    'e="#303030" stroke-width="6"/><circle cx="292" cy="167" r="9.92" fill="#303030" stro' +
+    'ke="none"/><circle cx="296.72" cy="158.56" r="4.16" fill="#FFFFFF" stroke="none"/><p' +
+    'olygon points="237,186 275,186 256,212" fill="#FFFFFF" stroke="#303030" stroke-width' +
+    '="6" stroke-linejoin="round"/><path d="M 247 196 Q 256 205 265 196" fill="none" stro' +
+    'ke="#303030" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circl' +
+    'e cx="198" cy="194" r="11" fill="#FFFFFF" stroke="#303030" stroke-width="5"/><circle' +
+    ' cx="314" cy="194" r="11" fill="#FFFFFF" stroke="#303030" stroke-width="5"/><path d=' +
+    '"M 256 110 C 256 76 264 62 274 52" fill="none" stroke="#303030" stroke-width="5" str' +
+    'oke-linecap="round" stroke-linejoin="round"/><path d="M 275.643 69.2143 C 287.669 47' +
+    '.5563 291.084 48.6947 294.513 35.3712 C 293.058 28.3527 288.277 26.7589 286 26 C 283' +
+    '.723 25.2411 278.942 23.6473 273.567 28.3888 C 268.316 41.1053 271.731 42.2437 268.3' +
+    '57 66.7857 Z" fill="#FFFFFF" stroke="#303030" stroke-width="5" stroke-linejoin="roun' +
+    'd"/>',
   ),
-
-  // 10 — starling (glossy, pointed wings)
   mk('birds-starling', 'ساره', 'Starling', 1,
-    C(240, 252, 88, 6) +
-    C(348, 198, 50, 6) +
-    eye(342, 192, 9) + eye(364, 192, 9) + smile(353, 208, 20, 8) +
-    P('M 314 244 L 236 288 C 228 310 248 326 272 316 L 346 270 Z', 5) +
-    P('M 312 270 C 344 280 380 284 416 278 L 448 296 C 416 318 380 320 352 306 L 314 284 Z', 5) +
-    P('M 214 336 C 208 366 212 398 224 424 L 258 420 C 250 394 248 366 252 342 Z', 5) +
-    PN('M 250 354 L 250 414 M 308 356 L 308 412', 4) +
-    PN('M 392 146 L 388 124 M 408 154 L 418 136', 4) +
-    PN('M 134 452 L 366 452', 5),
+    '<path d="M 291.323 365.987 C 316.779 335.918 322.607 339.017 331.24 319.031 C 330.01' +
+    '4 307.279 321.855 302.941 317.97 300.876 C 314.085 298.81 305.927 294.472 295.499 30' +
+    '0.027 C 283.757 318.36 289.584 321.459 278.891 359.377 Z" fill="#FFFFFF" stroke="#30' +
+    '3030" stroke-width="6" stroke-linejoin="round"/><path d="M 263.04 358 C 271.4 319.5 ' +
+    '278 319.5 276.24 297.8 C 269.64 288 260.4 288 256 288 C 251.6 288 242.36 288 235.76 ' +
+    '297.8 C 234 319.5 240.6 319.5 248.96 358 Z" fill="#FFFFFF" stroke="#303030" stroke-w' +
+    'idth="6" stroke-linejoin="round"/><path d="M 233.109 359.377 C 222.416 321.459 228.2' +
+    '43 318.36 216.501 300.027 C 206.073 294.472 197.915 298.81 194.03 300.876 C 190.145 ' +
+    '302.941 181.986 307.279 180.76 319.031 C 189.393 339.017 195.221 335.918 220.677 365' +
+    '.987 Z" fill="#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><p' +
+    'ath d="M 217.5 414 A 4.5 4.5 0 0 1 226.5 414 L 226.5 462 A 4.5 4.5 0 0 1 217.5 462 Z' +
+    '" fill="#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><path d=' +
+    '"M 226 462 L 210 472 M 226 462 L 226 474 M 226 462 L 242 472" fill="none" stroke="#3' +
+    '03030" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M 2' +
+    '85.5 414 A 4.5 4.5 0 0 1 294.5 414 L 294.5 462 A 4.5 4.5 0 0 1 285.5 462 Z" fill="#F' +
+    'FFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><path d="M 286 462' +
+    ' L 270 472 M 286 462 L 286 474 M 286 462 L 302 472" fill="none" stroke="#303030" str' +
+    'oke-width="4" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="256" cy="' +
+    '330" rx="98" ry="90" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><ellipse cx="' +
+    '195.24" cy="326" rx="30" ry="48" fill="#FFFFFF" stroke="#303030" stroke-width="6"/><' +
+    'ellipse cx="190.24" cy="334" rx="19" ry="32" fill="#FFFFFF" stroke="#303030" stroke-' +
+    'width="5"/><path d="M 183.24 340 Q 195.24 352 207.24 338" fill="none" stroke="#30303' +
+    '0" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="316' +
+    '.76" cy="326" rx="30" ry="48" fill="#FFFFFF" stroke="#303030" stroke-width="6"/><ell' +
+    'ipse cx="321.76" cy="334" rx="19" ry="32" fill="#FFFFFF" stroke="#303030" stroke-wid' +
+    'th="5"/><path d="M 304.76 340 Q 316.76 352 328.76 338" fill="none" stroke="#303030" ' +
+    'stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="216" cy' +
+    '="300" r="11" fill="#FFFFFF" stroke="#303030" stroke-width="4"/><circle cx="296" cy=' +
+    '"304" r="11" fill="#FFFFFF" stroke="#303030" stroke-width="4"/><circle cx="234" cy="' +
+    '360" r="11" fill="#FFFFFF" stroke="#303030" stroke-width="4"/><circle cx="278" cy="3' +
+    '64" r="11" fill="#FFFFFF" stroke="#303030" stroke-width="4"/><circle cx="256" cy="17' +
+    '6" r="82" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><circle cx="222" cy="164' +
+    '" r="16" fill="#FFFFFF" stroke="#303030" stroke-width="6"/><circle cx="224" cy="167"' +
+    ' r="9.92" fill="#303030" stroke="none"/><circle cx="228.72" cy="158.56" r="4.16" fil' +
+    'l="#FFFFFF" stroke="none"/><circle cx="290" cy="164" r="16" fill="#FFFFFF" stroke="#' +
+    '303030" stroke-width="6"/><circle cx="292" cy="167" r="9.92" fill="#303030" stroke="' +
+    'none"/><circle cx="296.72" cy="158.56" r="4.16" fill="#FFFFFF" stroke="none"/><polyg' +
+    'on points="247,184 265,184 259,254 253,254" fill="#FFFFFF" stroke="#303030" stroke-w' +
+    'idth="5" stroke-linejoin="round"/><circle cx="198" cy="194" r="11" fill="#FFFFFF" st' +
+    'roke="#303030" stroke-width="5"/><circle cx="314" cy="194" r="11" fill="#FFFFFF" str' +
+    'oke="#303030" stroke-width="5"/>',
   ),
-
-  // 11 — myna (yellow face patch)
   mk('birds-myna', 'مینا', 'Myna', 2,
-    C(240, 250, 90, 6) +
-    C(348, 194, 52, 6) +
-    eye(334, 188, 9) + eye(356, 188, 9) + smile(345, 204, 20, 8) +
-    E(344, 232, 26, 18, 4) +
-    P('M 312 242 L 234 286 C 226 308 246 324 270 314 L 344 268 Z', 5) +
-    P('M 390 180 C 402 162 426 160 440 176 C 432 194 414 204 396 200 Z', 5) +
-    P('M 214 336 C 208 366 212 398 224 424 L 258 420 C 250 394 248 366 252 342 Z', 5) +
-    PN('M 250 354 L 250 414 M 308 356 L 308 412', 4) +
-    PN('M 392 142 L 388 120 M 408 150 L 418 132', 4) +
-    PN('M 134 452 L 366 452', 5),
+    '<path d="M 291.323 365.987 C 316.779 335.918 322.607 339.017 331.24 319.031 C 330.01' +
+    '4 307.279 321.855 302.941 317.97 300.876 C 314.085 298.81 305.927 294.472 295.499 30' +
+    '0.027 C 283.757 318.36 289.584 321.459 278.891 359.377 Z" fill="#FFFFFF" stroke="#30' +
+    '3030" stroke-width="6" stroke-linejoin="round"/><path d="M 263.04 358 C 271.4 319.5 ' +
+    '278 319.5 276.24 297.8 C 269.64 288 260.4 288 256 288 C 251.6 288 242.36 288 235.76 ' +
+    '297.8 C 234 319.5 240.6 319.5 248.96 358 Z" fill="#FFFFFF" stroke="#303030" stroke-w' +
+    'idth="6" stroke-linejoin="round"/><path d="M 233.109 359.377 C 222.416 321.459 228.2' +
+    '43 318.36 216.501 300.027 C 206.073 294.472 197.915 298.81 194.03 300.876 C 190.145 ' +
+    '302.941 181.986 307.279 180.76 319.031 C 189.393 339.017 195.221 335.918 220.677 365' +
+    '.987 Z" fill="#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><p' +
+    'ath d="M 217.5 414 A 4.5 4.5 0 0 1 226.5 414 L 226.5 462 A 4.5 4.5 0 0 1 217.5 462 Z' +
+    '" fill="#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><path d=' +
+    '"M 226 462 L 210 472 M 226 462 L 226 474 M 226 462 L 242 472" fill="none" stroke="#3' +
+    '03030" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M 2' +
+    '85.5 414 A 4.5 4.5 0 0 1 294.5 414 L 294.5 462 A 4.5 4.5 0 0 1 285.5 462 Z" fill="#F' +
+    'FFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><path d="M 286 462' +
+    ' L 270 472 M 286 462 L 286 474 M 286 462 L 302 472" fill="none" stroke="#303030" str' +
+    'oke-width="4" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="256" cy="' +
+    '330" rx="98" ry="90" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><ellipse cx="' +
+    '195.24" cy="326" rx="30" ry="48" fill="#FFFFFF" stroke="#303030" stroke-width="6"/><' +
+    'ellipse cx="190.24" cy="334" rx="19" ry="32" fill="#FFFFFF" stroke="#303030" stroke-' +
+    'width="5"/><path d="M 183.24 340 Q 195.24 352 207.24 338" fill="none" stroke="#30303' +
+    '0" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="316' +
+    '.76" cy="326" rx="30" ry="48" fill="#FFFFFF" stroke="#303030" stroke-width="6"/><ell' +
+    'ipse cx="321.76" cy="334" rx="19" ry="32" fill="#FFFFFF" stroke="#303030" stroke-wid' +
+    'th="5"/><path d="M 304.76 340 Q 316.76 352 328.76 338" fill="none" stroke="#303030" ' +
+    'stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><polygon points="23' +
+    '0,320 282,320 274,364 238,364" fill="#FFFFFF" stroke="#303030" stroke-width="5" stro' +
+    'ke-linejoin="round"/><circle cx="256" cy="176" r="82" fill="#FFFFFF" stroke="#303030' +
+    '" stroke-width="7"/><circle cx="222" cy="164" r="16" fill="#FFFFFF" stroke="#303030"' +
+    ' stroke-width="6"/><circle cx="224" cy="167" r="9.92" fill="#303030" stroke="none"/>' +
+    '<circle cx="228.72" cy="158.56" r="4.16" fill="#FFFFFF" stroke="none"/><circle cx="2' +
+    '90" cy="164" r="16" fill="#FFFFFF" stroke="#303030" stroke-width="6"/><circle cx="29' +
+    '2" cy="167" r="9.92" fill="#303030" stroke="none"/><circle cx="296.72" cy="158.56" r' +
+    '="4.16" fill="#FFFFFF" stroke="none"/><polygon points="247,184 265,184 259,254 253,2' +
+    '54" fill="#FFFFFF" stroke="#303030" stroke-width="5" stroke-linejoin="round"/><circl' +
+    'e cx="198" cy="194" r="11" fill="#FFFFFF" stroke="#303030" stroke-width="5"/><circle' +
+    ' cx="314" cy="194" r="11" fill="#FFFFFF" stroke="#303030" stroke-width="5"/><path d=' +
+    '"M 256 110 C 256 76 264 62 274 52" fill="none" stroke="#303030" stroke-width="5" str' +
+    'oke-linecap="round" stroke-linejoin="round"/><path d="M 275.643 69.2143 C 287.669 47' +
+    '.5563 291.084 48.6947 294.513 35.3712 C 293.058 28.3527 288.277 26.7589 286 26 C 283' +
+    '.723 25.2411 278.942 23.6473 273.567 28.3888 C 268.316 41.1053 271.731 42.2437 268.3' +
+    '57 66.7857 Z" fill="#FFFFFF" stroke="#303030" stroke-width="5" stroke-linejoin="roun' +
+    'd"/>',
   ),
-
-  // 12 — magpie (long graduated tail)
   mk('birds-magpie', 'زاغ', 'Magpie', 2,
-    C(236, 236, 84, 6) +
-    C(340, 180, 50, 6) +
-    eye(334, 174, 9) + eye(356, 174, 9) + smile(345, 190, 20, 8) +
-    P('M 308 228 L 218 262 C 210 284 230 300 254 290 L 336 252 Z', 5) +
-    P('M 314 254 C 350 258 396 252 446 234 L 482 246 C 446 278 404 288 368 278 L 318 276 Z', 5) +
-    P('M 446 240 L 486 232 L 480 260 Z', 5) +
-    P('M 210 314 C 206 348 212 382 226 408 L 260 402 C 252 378 250 350 254 326 Z', 5) +
-    PN('M 246 332 L 246 398 M 304 334 L 304 396', 4) +
-    PN('M 386 132 L 382 110 M 402 140 L 412 122', 4) +
-    PN('M 130 452 L 362 452', 5),
+    '<path d="M 309.585 379.425 C 380.211 335.82 384.643 341.494 420.104 311.352 C 432.21' +
+    '9 292.75 426.013 284.807 423.058 281.024 C 420.103 277.242 413.897 269.299 392.916 2' +
+    '76.554 C 355.092 303.669 359.524 309.343 300.128 367.322 Z" fill="#FFFFFF" stroke="#' +
+    '303030" stroke-width="6" stroke-linejoin="round"/><path d="M 293.651 367.199 C 342.7' +
+    '99 300.312 349.035 303.912 370.622 262.682 C 374.886 240.895 366.157 235.855 362 233' +
+    '.455 C 357.843 231.055 349.114 226.015 332.378 240.602 C 307.465 279.912 313.701 283' +
+    '.512 280.349 359.519 Z" fill="#FFFFFF" stroke="#303030" stroke-width="6" stroke-line' +
+    'join="round"/><path d="M 231.651 359.519 C 198.299 283.512 204.535 279.912 179.622 2' +
+    '40.602 C 162.886 226.015 154.157 231.055 150 233.455 C 145.843 235.855 137.114 240.8' +
+    '95 141.378 262.682 C 162.965 303.912 169.201 300.312 218.349 367.199 Z" fill="#FFFFF' +
+    'F" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><path d="M 211.872 367' +
+    '.322 C 152.476 309.343 156.908 303.669 119.084 276.554 C 98.1028 269.299 91.8969 277' +
+    '.242 88.9417 281.024 C 85.9865 284.807 79.7807 292.75 91.8961 311.352 C 127.357 341.' +
+    '494 131.789 335.82 202.415 379.425 Z" fill="#FFFFFF" stroke="#303030" stroke-width="' +
+    '6" stroke-linejoin="round"/><path d="M 217.5 414 A 4.5 4.5 0 0 1 226.5 414 L 226.5 4' +
+    '62 A 4.5 4.5 0 0 1 217.5 462 Z" fill="#FFFFFF" stroke="#303030" stroke-width="6" str' +
+    'oke-linejoin="round"/><path d="M 226 462 L 210 472 M 226 462 L 226 474 M 226 462 L 2' +
+    '42 472" fill="none" stroke="#303030" stroke-width="4" stroke-linecap="round" stroke-' +
+    'linejoin="round"/><path d="M 285.5 414 A 4.5 4.5 0 0 1 294.5 414 L 294.5 462 A 4.5 4' +
+    '.5 0 0 1 285.5 462 Z" fill="#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejo' +
+    'in="round"/><path d="M 286 462 L 270 472 M 286 462 L 286 474 M 286 462 L 302 472" fi' +
+    'll="none" stroke="#303030" stroke-width="4" stroke-linecap="round" stroke-linejoin="' +
+    'round"/><ellipse cx="256" cy="330" rx="98" ry="90" fill="#FFFFFF" stroke="#303030" s' +
+    'troke-width="7"/><ellipse cx="195.24" cy="326" rx="30" ry="48" fill="#FFFFFF" stroke' +
+    '="#303030" stroke-width="6"/><ellipse cx="190.24" cy="334" rx="19" ry="32" fill="#FF' +
+    'FFFF" stroke="#303030" stroke-width="5"/><path d="M 183.24 340 Q 195.24 352 207.24 3' +
+    '38" fill="none" stroke="#303030" stroke-width="4" stroke-linecap="round" stroke-line' +
+    'join="round"/><ellipse cx="316.76" cy="326" rx="30" ry="48" fill="#FFFFFF" stroke="#' +
+    '303030" stroke-width="6"/><ellipse cx="321.76" cy="334" rx="19" ry="32" fill="#FFFFF' +
+    'F" stroke="#303030" stroke-width="5"/><path d="M 304.76 340 Q 316.76 352 328.76 338"' +
+    ' fill="none" stroke="#303030" stroke-width="4" stroke-linecap="round" stroke-linejoi' +
+    'n="round"/><path d="M 202.1 300 C 177.6 340 207 388 256 392 C 305 388 334.4 340 309.' +
+    '9 300 Z" fill="#FFFFFF" stroke="#303030" stroke-width="5" stroke-linejoin="round"/><' +
+    'circle cx="256" cy="176" r="82" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><c' +
+    'ircle cx="222" cy="164" r="16" fill="#FFFFFF" stroke="#303030" stroke-width="6"/><ci' +
+    'rcle cx="224" cy="167" r="9.92" fill="#303030" stroke="none"/><circle cx="228.72" cy' +
+    '="158.56" r="4.16" fill="#FFFFFF" stroke="none"/><circle cx="290" cy="164" r="16" fi' +
+    'll="#FFFFFF" stroke="#303030" stroke-width="6"/><circle cx="292" cy="167" r="9.92" f' +
+    'ill="#303030" stroke="none"/><circle cx="296.72" cy="158.56" r="4.16" fill="#FFFFFF"' +
+    ' stroke="none"/><polygon points="247,184 265,184 259,254 253,254" fill="#FFFFFF" str' +
+    'oke="#303030" stroke-width="5" stroke-linejoin="round"/><circle cx="198" cy="194" r=' +
+    '"11" fill="#FFFFFF" stroke="#303030" stroke-width="5"/><circle cx="314" cy="194" r="' +
+    '11" fill="#FFFFFF" stroke="#303030" stroke-width="5"/>',
   ),
-
-  // 13 — crow (all dark, thick beak)
   mk('birds-crow', 'کلاغ', 'Crow', 1,
-    C(244, 252, 92, 6) +
-    C(354, 192, 56, 6) +
-    eye(348, 186, 9) + eye(370, 186, 9) + smile(359, 202, 20, 8) +
-    P('M 318 244 L 238 288 C 230 310 250 326 274 316 L 350 270 Z', 5) +
-    P('M 320 272 C 354 282 392 284 430 276 L 464 296 C 430 320 392 320 362 306 L 322 286 Z', 5) +
-    P('M 218 340 C 212 370 216 402 230 428 L 264 424 C 256 398 254 370 258 346 Z', 5) +
-    PN('M 254 358 L 254 418 M 312 360 L 312 416', 4) +
-    PG([[382, 200], [416, 192], [410, 220]], 4) +
-    PN('M 394 140 L 390 118 M 410 148 L 420 130', 4) +
-    PN('M 136 452 L 368 452', 5),
+    '<path d="M 306.379 376.199 C 356.762 341.279 362.18 346.89 385.265 321.706 C 390.924' +
+    ' 305.397 383.339 297.542 379.726 293.801 C 376.114 290.061 368.529 282.205 352.032 2' +
+    '87.292 C 326.058 309.484 331.476 315.095 294.82 364.229 Z" fill="#FFFFFF" stroke="#3' +
+    '03030" stroke-width="6" stroke-linejoin="round"/><path d="M 288.818 364.842 C 322.45' +
+    '2 313.591 329.577 316.764 341.547 284.766 C 340.685 267.525 330.709 263.083 325.959 ' +
+    '260.968 C 321.208 258.853 311.232 254.412 297.843 265.308 C 282.073 295.614 289.199 ' +
+    '298.786 273.617 358.074 Z" fill="#FFFFFF" stroke="#303030" stroke-width="6" stroke-l' +
+    'inejoin="round"/><path d="M 264.32 358 C 274.2 297.5 282 297.5 279.92 263.4 C 272.12' +
+    ' 248 261.2 248 256 248 C 250.8 248 239.88 248 232.08 263.4 C 230 297.5 237.8 297.5 2' +
+    '47.68 358 Z" fill="#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round' +
+    '"/><path d="M 238.383 358.074 C 222.801 298.786 229.927 295.614 214.157 265.308 C 20' +
+    '0.768 254.412 190.792 258.853 186.041 260.968 C 181.291 263.083 171.315 267.525 170.' +
+    '453 284.766 C 182.423 316.764 189.548 313.591 223.182 364.842 Z" fill="#FFFFFF" stro' +
+    'ke="#303030" stroke-width="6" stroke-linejoin="round"/><path d="M 217.18 364.229 C 1' +
+    '80.524 315.095 185.942 309.484 159.968 287.292 C 143.471 282.205 135.886 290.061 132' +
+    '.274 293.801 C 128.661 297.542 121.076 305.397 126.735 321.706 C 149.82 346.89 155.2' +
+    '38 341.279 205.621 376.199 Z" fill="#FFFFFF" stroke="#303030" stroke-width="6" strok' +
+    'e-linejoin="round"/><path d="M 217.5 414 A 4.5 4.5 0 0 1 226.5 414 L 226.5 462 A 4.5' +
+    ' 4.5 0 0 1 217.5 462 Z" fill="#FFFFFF" stroke="#303030" stroke-width="6" stroke-line' +
+    'join="round"/><path d="M 226 462 L 210 472 M 226 462 L 226 474 M 226 462 L 242 472" ' +
+    'fill="none" stroke="#303030" stroke-width="4" stroke-linecap="round" stroke-linejoin' +
+    '="round"/><path d="M 285.5 414 A 4.5 4.5 0 0 1 294.5 414 L 294.5 462 A 4.5 4.5 0 0 1' +
+    ' 285.5 462 Z" fill="#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="roun' +
+    'd"/><path d="M 286 462 L 270 472 M 286 462 L 286 474 M 286 462 L 302 472" fill="none' +
+    '" stroke="#303030" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>' +
+    '<ellipse cx="256" cy="330" rx="98" ry="90" fill="#FFFFFF" stroke="#303030" stroke-wi' +
+    'dth="7"/><ellipse cx="195.24" cy="326" rx="30" ry="48" fill="#FFFFFF" stroke="#30303' +
+    '0" stroke-width="6"/><ellipse cx="190.24" cy="334" rx="19" ry="32" fill="#FFFFFF" st' +
+    'roke="#303030" stroke-width="5"/><path d="M 183.24 340 Q 195.24 352 207.24 338" fill' +
+    '="none" stroke="#303030" stroke-width="4" stroke-linecap="round" stroke-linejoin="ro' +
+    'und"/><ellipse cx="316.76" cy="326" rx="30" ry="48" fill="#FFFFFF" stroke="#303030" ' +
+    'stroke-width="6"/><ellipse cx="321.76" cy="334" rx="19" ry="32" fill="#FFFFFF" strok' +
+    'e="#303030" stroke-width="5"/><path d="M 304.76 340 Q 316.76 352 328.76 338" fill="n' +
+    'one" stroke="#303030" stroke-width="4" stroke-linecap="round" stroke-linejoin="round' +
+    '"/><circle cx="256" cy="176" r="82" fill="#FFFFFF" stroke="#303030" stroke-width="7"' +
+    '/><circle cx="222" cy="164" r="16" fill="#FFFFFF" stroke="#303030" stroke-width="6"/' +
+    '><circle cx="224" cy="167" r="9.92" fill="#303030" stroke="none"/><circle cx="228.72' +
+    '" cy="158.56" r="4.16" fill="#FFFFFF" stroke="none"/><circle cx="290" cy="164" r="16' +
+    '" fill="#FFFFFF" stroke="#303030" stroke-width="6"/><circle cx="292" cy="167" r="9.9' +
+    '2" fill="#303030" stroke="none"/><circle cx="296.72" cy="158.56" r="4.16" fill="#FFF' +
+    'FFF" stroke="none"/><polygon points="240,184 272,184 270,220 242,220" fill="#FFFFFF"' +
+    ' stroke="#303030" stroke-width="6" stroke-linejoin="round"/><path d="M 242 200 L 270' +
+    ' 200" fill="none" stroke="#303030" stroke-width="4" stroke-linecap="round" stroke-li' +
+    'nejoin="round"/><circle cx="198" cy="194" r="11" fill="#FFFFFF" stroke="#303030" str' +
+    'oke-width="5"/><circle cx="314" cy="194" r="11" fill="#FFFFFF" stroke="#303030" stro' +
+    'ke-width="5"/><path d="M 236 236 Q 256 244 276 236" fill="none" stroke="#303030" str' +
+    'oke-width="4" stroke-linecap="round" stroke-linejoin="round"/>',
   ),
-
-  // 14 — white dove (plump, small beak)
   mk('birds-dove', 'کبوتر', 'White Dove', 1,
-    C(242, 248, 88, 6) +
-    C(346, 194, 50, 6) +
-    eye(340, 188, 9) + eye(362, 188, 9) + smile(351, 204, 20, 8) +
-    P('M 312 240 L 234 284 C 226 306 246 322 270 312 L 344 266 Z', 5) +
-    P('M 312 268 C 344 278 380 282 416 276 L 448 294 C 416 316 380 318 352 304 L 314 282 Z', 5) +
-    P('M 216 332 C 210 362 214 394 226 420 L 260 416 C 252 390 250 362 254 338 Z', 5) +
-    PN('M 252 350 L 252 410 M 310 352 L 310 408', 4) +
-    C(386, 210, 8, 4) +
-    PN('M 390 142 L 386 120 M 406 150 L 416 132', 4) +
-    PN('M 136 452 L 368 452', 5),
+    '<path d="M 291.323 365.987 C 316.779 335.918 322.607 339.017 331.24 319.031 C 330.01' +
+    '4 307.279 321.855 302.941 317.97 300.876 C 314.085 298.81 305.927 294.472 295.499 30' +
+    '0.027 C 283.757 318.36 289.584 321.459 278.891 359.377 Z" fill="#FFFFFF" stroke="#30' +
+    '3030" stroke-width="6" stroke-linejoin="round"/><path d="M 263.04 358 C 271.4 319.5 ' +
+    '278 319.5 276.24 297.8 C 269.64 288 260.4 288 256 288 C 251.6 288 242.36 288 235.76 ' +
+    '297.8 C 234 319.5 240.6 319.5 248.96 358 Z" fill="#FFFFFF" stroke="#303030" stroke-w' +
+    'idth="6" stroke-linejoin="round"/><path d="M 233.109 359.377 C 222.416 321.459 228.2' +
+    '43 318.36 216.501 300.027 C 206.073 294.472 197.915 298.81 194.03 300.876 C 190.145 ' +
+    '302.941 181.986 307.279 180.76 319.031 C 189.393 339.017 195.221 335.918 220.677 365' +
+    '.987 Z" fill="#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><p' +
+    'ath d="M 217.5 414 A 4.5 4.5 0 0 1 226.5 414 L 226.5 462 A 4.5 4.5 0 0 1 217.5 462 Z' +
+    '" fill="#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><path d=' +
+    '"M 226 462 L 210 472 M 226 462 L 226 474 M 226 462 L 242 472" fill="none" stroke="#3' +
+    '03030" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M 2' +
+    '85.5 414 A 4.5 4.5 0 0 1 294.5 414 L 294.5 462 A 4.5 4.5 0 0 1 285.5 462 Z" fill="#F' +
+    'FFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><path d="M 286 462' +
+    ' L 270 472 M 286 462 L 286 474 M 286 462 L 302 472" fill="none" stroke="#303030" str' +
+    'oke-width="4" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="256" cy="' +
+    '330" rx="98" ry="90" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><ellipse cx="' +
+    '191.32" cy="322" rx="23.4" ry="37.44" fill="#FFFFFF" stroke="#303030" stroke-width="' +
+    '6"/><ellipse cx="187.42" cy="328.24" rx="14.82" ry="24.96" fill="#FFFFFF" stroke="#3' +
+    '03030" stroke-width="5"/><path d="M 181.96 332.92 Q 191.32 342.28 200.68 331.36" fil' +
+    'l="none" stroke="#303030" stroke-width="4" stroke-linecap="round" stroke-linejoin="r' +
+    'ound"/><ellipse cx="320.68" cy="322" rx="23.4" ry="37.44" fill="#FFFFFF" stroke="#30' +
+    '3030" stroke-width="6"/><ellipse cx="324.58" cy="328.24" rx="14.82" ry="24.96" fill=' +
+    '"#FFFFFF" stroke="#303030" stroke-width="5"/><path d="M 311.32 332.92 Q 320.68 342.2' +
+    '8 330.04 331.36" fill="none" stroke="#303030" stroke-width="4" stroke-linecap="round' +
+    '" stroke-linejoin="round"/><circle cx="256" cy="176" r="82" fill="#FFFFFF" stroke="#' +
+    '303030" stroke-width="7"/><path d="M 211 164 Q 222 154 233 164" fill="none" stroke="' +
+    '#303030" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M' +
+    ' 279 164 Q 290 154 301 164" fill="none" stroke="#303030" stroke-width="5" stroke-lin' +
+    'ecap="round" stroke-linejoin="round"/><polygon points="237,186 275,186 256,212" fill' +
+    '="#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><path d="M 247' +
+    ' 196 Q 256 205 265 196" fill="none" stroke="#303030" stroke-width="4" stroke-linecap' +
+    '="round" stroke-linejoin="round"/><circle cx="198" cy="194" r="11" fill="#FFFFFF" st' +
+    'roke="#303030" stroke-width="5"/><circle cx="314" cy="194" r="11" fill="#FFFFFF" str' +
+    'oke="#303030" stroke-width="5"/><ellipse cx="256" cy="352" rx="40" ry="46" fill="#FF' +
+    'FFFF" stroke="#303030" stroke-width="5"/>',
   ),
-
-  // 15 — turtle dove (neck collar)
   mk('birds-turtledove', 'قمری', 'Turtle Dove', 1,
-    C(242, 250, 86, 6) +
-    C(346, 196, 50, 6) +
-    eye(340, 190, 9) + eye(362, 190, 9) + smile(351, 206, 20, 8) +
-    P('M 312 242 L 234 286 C 226 308 246 324 270 314 L 344 268 Z', 5) +
-    P('M 312 270 C 344 280 380 284 416 278 L 448 296 C 416 318 380 320 352 306 L 314 284 Z', 5) +
-    P('M 216 334 C 210 364 214 396 226 422 L 260 418 C 252 392 250 364 254 340 Z', 5) +
-    PN('M 252 352 L 252 412 M 310 354 L 310 410', 4) +
-    PN('M 200 282 C 226 296 260 298 286 288', 4) +
-    PN('M 390 144 L 386 122 M 406 152 L 416 134', 4) +
-    PN('M 136 452 L 368 452', 5),
+    '<path d="M 291.323 365.987 C 316.779 335.918 322.607 339.017 331.24 319.031 C 330.01' +
+    '4 307.279 321.855 302.941 317.97 300.876 C 314.085 298.81 305.927 294.472 295.499 30' +
+    '0.027 C 283.757 318.36 289.584 321.459 278.891 359.377 Z" fill="#FFFFFF" stroke="#30' +
+    '3030" stroke-width="6" stroke-linejoin="round"/><path d="M 263.04 358 C 271.4 319.5 ' +
+    '278 319.5 276.24 297.8 C 269.64 288 260.4 288 256 288 C 251.6 288 242.36 288 235.76 ' +
+    '297.8 C 234 319.5 240.6 319.5 248.96 358 Z" fill="#FFFFFF" stroke="#303030" stroke-w' +
+    'idth="6" stroke-linejoin="round"/><path d="M 233.109 359.377 C 222.416 321.459 228.2' +
+    '43 318.36 216.501 300.027 C 206.073 294.472 197.915 298.81 194.03 300.876 C 190.145 ' +
+    '302.941 181.986 307.279 180.76 319.031 C 189.393 339.017 195.221 335.918 220.677 365' +
+    '.987 Z" fill="#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><p' +
+    'ath d="M 217.5 414 A 4.5 4.5 0 0 1 226.5 414 L 226.5 462 A 4.5 4.5 0 0 1 217.5 462 Z' +
+    '" fill="#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><path d=' +
+    '"M 226 462 L 210 472 M 226 462 L 226 474 M 226 462 L 242 472" fill="none" stroke="#3' +
+    '03030" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M 2' +
+    '85.5 414 A 4.5 4.5 0 0 1 294.5 414 L 294.5 462 A 4.5 4.5 0 0 1 285.5 462 Z" fill="#F' +
+    'FFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><path d="M 286 462' +
+    ' L 270 472 M 286 462 L 286 474 M 286 462 L 302 472" fill="none" stroke="#303030" str' +
+    'oke-width="4" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="256" cy="' +
+    '330" rx="98" ry="90" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><ellipse cx="' +
+    '195.24" cy="326" rx="30" ry="48" fill="#FFFFFF" stroke="#303030" stroke-width="6"/><' +
+    'ellipse cx="190.24" cy="334" rx="19" ry="32" fill="#FFFFFF" stroke="#303030" stroke-' +
+    'width="5"/><path d="M 183.24 340 Q 195.24 352 207.24 338" fill="none" stroke="#30303' +
+    '0" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="316' +
+    '.76" cy="326" rx="30" ry="48" fill="#FFFFFF" stroke="#303030" stroke-width="6"/><ell' +
+    'ipse cx="321.76" cy="334" rx="19" ry="32" fill="#FFFFFF" stroke="#303030" stroke-wid' +
+    'th="5"/><path d="M 304.76 340 Q 316.76 352 328.76 338" fill="none" stroke="#303030" ' +
+    'stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M 210 322 ' +
+    'Q 226 336 242 322 M 242 322 Q 256 336 270 322 M 270 322 Q 286 336 302 322" fill="non' +
+    'e" stroke="#303030" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/' +
+    '><circle cx="256" cy="176" r="82" fill="#FFFFFF" stroke="#303030" stroke-width="7"/>' +
+    '<path d="M 211 160 Q 222 170 233 160" fill="none" stroke="#303030" stroke-width="5" ' +
+    'stroke-linecap="round" stroke-linejoin="round"/><path d="M 279 160 Q 290 170 301 160' +
+    '" fill="none" stroke="#303030" stroke-width="5" stroke-linecap="round" stroke-linejo' +
+    'in="round"/><polygon points="237,186 275,186 256,212" fill="#FFFFFF" stroke="#303030' +
+    '" stroke-width="6" stroke-linejoin="round"/><path d="M 247 196 Q 256 205 265 196" fi' +
+    'll="none" stroke="#303030" stroke-width="4" stroke-linecap="round" stroke-linejoin="' +
+    'round"/><circle cx="198" cy="194" r="11" fill="#FFFFFF" stroke="#303030" stroke-widt' +
+    'h="5"/><circle cx="314" cy="194" r="11" fill="#FFFFFF" stroke="#303030" stroke-width' +
+    '="5"/><path d="M 210 250 L 302 250" fill="none" stroke="#303030" stroke-width="4" st' +
+    'roke-linecap="round" stroke-linejoin="round"/>',
   ),
-
-  // 16 — woodpecker (clinging to trunk)
   mk('birds-woodpecker', 'دارکوب', 'Woodpecker', 2,
-    R(150, 60, 74, 400, 8, 6) +
-    PN('M 168 130 C 186 122 204 122 220 130 M 168 200 C 186 192 204 192 220 200 M 168 270 C 186 262 204 262 220 270', 4) +
-    C(348, 150, 46, 6) +
-    P('M 300 170 L 348 150 C 360 168 358 190 342 202 L 306 208 Z', 5) +
-    P('M 300 190 C 268 194 240 210 224 234 L 236 252 C 258 232 282 222 306 220 Z', 5) +
-    P('M 306 210 C 330 214 352 226 366 244 L 356 262 C 340 244 318 234 298 232 Z', 5) +
-    P('M 330 246 C 334 270 332 296 322 320 L 292 314 C 300 292 302 270 300 248 Z', 5) +
-    PN('M 292 320 L 284 344 M 322 318 L 330 342', 4) +
-    PG([[356, 96], [376, 82], [378, 108]], 4) +
-    eye(351, 136, 9) + eye(377, 136, 9) + smile(364, 154, 22, 9) +
-    PN('M 336 182 L 322 190', 4),
+    '<path d="M 291.323 365.987 C 316.779 335.918 322.607 339.017 331.24 319.031 C 330.01' +
+    '4 307.279 321.855 302.941 317.97 300.876 C 314.085 298.81 305.927 294.472 295.499 30' +
+    '0.027 C 283.757 318.36 289.584 321.459 278.891 359.377 Z" fill="#FFFFFF" stroke="#30' +
+    '3030" stroke-width="6" stroke-linejoin="round"/><path d="M 263.04 358 C 271.4 319.5 ' +
+    '278 319.5 276.24 297.8 C 269.64 288 260.4 288 256 288 C 251.6 288 242.36 288 235.76 ' +
+    '297.8 C 234 319.5 240.6 319.5 248.96 358 Z" fill="#FFFFFF" stroke="#303030" stroke-w' +
+    'idth="6" stroke-linejoin="round"/><path d="M 233.109 359.377 C 222.416 321.459 228.2' +
+    '43 318.36 216.501 300.027 C 206.073 294.472 197.915 298.81 194.03 300.876 C 190.145 ' +
+    '302.941 181.986 307.279 180.76 319.031 C 189.393 339.017 195.221 335.918 220.677 365' +
+    '.987 Z" fill="#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><p' +
+    'ath d="M 217.5 414 A 4.5 4.5 0 0 1 226.5 414 L 226.5 462 A 4.5 4.5 0 0 1 217.5 462 Z' +
+    '" fill="#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><path d=' +
+    '"M 226 462 L 210 472 M 226 462 L 226 474 M 226 462 L 242 472" fill="none" stroke="#3' +
+    '03030" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M 2' +
+    '85.5 414 A 4.5 4.5 0 0 1 294.5 414 L 294.5 462 A 4.5 4.5 0 0 1 285.5 462 Z" fill="#F' +
+    'FFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><path d="M 286 462' +
+    ' L 270 472 M 286 462 L 286 474 M 286 462 L 302 472" fill="none" stroke="#303030" str' +
+    'oke-width="4" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="256" cy="' +
+    '330" rx="98" ry="90" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><ellipse cx="' +
+    '195.24" cy="326" rx="30" ry="48" fill="#FFFFFF" stroke="#303030" stroke-width="6"/><' +
+    'ellipse cx="190.24" cy="334" rx="19" ry="32" fill="#FFFFFF" stroke="#303030" stroke-' +
+    'width="5"/><path d="M 183.24 340 Q 195.24 352 207.24 338" fill="none" stroke="#30303' +
+    '0" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="316' +
+    '.76" cy="326" rx="30" ry="48" fill="#FFFFFF" stroke="#303030" stroke-width="6"/><ell' +
+    'ipse cx="321.76" cy="334" rx="19" ry="32" fill="#FFFFFF" stroke="#303030" stroke-wid' +
+    'th="5"/><path d="M 304.76 340 Q 316.76 352 328.76 338" fill="none" stroke="#303030" ' +
+    'stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="216" cy' +
+    '="300" r="11" fill="#FFFFFF" stroke="#303030" stroke-width="4"/><circle cx="296" cy=' +
+    '"304" r="11" fill="#FFFFFF" stroke="#303030" stroke-width="4"/><circle cx="234" cy="' +
+    '360" r="11" fill="#FFFFFF" stroke="#303030" stroke-width="4"/><circle cx="278" cy="3' +
+    '64" r="11" fill="#FFFFFF" stroke="#303030" stroke-width="4"/><circle cx="256" cy="17' +
+    '6" r="82" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><circle cx="222" cy="164' +
+    '" r="16" fill="#FFFFFF" stroke="#303030" stroke-width="6"/><circle cx="224" cy="167"' +
+    ' r="9.92" fill="#303030" stroke="none"/><circle cx="228.72" cy="158.56" r="4.16" fil' +
+    'l="#FFFFFF" stroke="none"/><circle cx="290" cy="164" r="16" fill="#FFFFFF" stroke="#' +
+    '303030" stroke-width="6"/><circle cx="292" cy="167" r="9.92" fill="#303030" stroke="' +
+    'none"/><circle cx="296.72" cy="158.56" r="4.16" fill="#FFFFFF" stroke="none"/><polyg' +
+    'on points="247,184 265,184 259,254 253,254" fill="#FFFFFF" stroke="#303030" stroke-w' +
+    'idth="5" stroke-linejoin="round"/><circle cx="198" cy="194" r="11" fill="#FFFFFF" st' +
+    'roke="#303030" stroke-width="5"/><circle cx="314" cy="194" r="11" fill="#FFFFFF" str' +
+    'oke="#303030" stroke-width="5"/><path d="M 242 112 C 240 88 276 80 290 100 C 282 112' +
+    ' 258 116 242 112 Z" fill="#FFFFFF" stroke="#303030" stroke-width="5" stroke-linejoin' +
+    '="round"/>',
   ),
-]
-
-// =================================================================
-// WOODLAND & SPECIAL BEAKS 17-28
-// =================================================================
-
-const BIRDS_SPECIAL: ColoringTemplate[] = [
-  // 17 — hoopoe (mohawk crest, long curved bill)
   mk('birds-hoopoe', 'هدهد', 'Hoopoe', 2,
-    C(240, 258, 88, 6) +
-    C(348, 198, 50, 6) +
-    eye(342, 192, 9) + eye(364, 192, 9) + smile(353, 208, 20, 8) +
-    P('M 312 246 L 234 290 C 226 312 246 328 270 318 L 344 272 Z', 5) +
-    P('M 388 180 C 400 162 424 160 438 176 C 430 194 412 204 394 200 Z', 5) +
-    PN('M 336 158 C 330 138 336 118 352 108 C 360 126 362 146 356 164', 5) +
-    PN('M 352 108 L 344 92 M 356 164 L 348 148 M 344 92 L 338 78', 4) +
-    P('M 214 342 C 208 372 212 404 224 430 L 258 426 C 250 400 248 372 252 348 Z', 5) +
-    PN('M 250 360 L 250 420 M 308 362 L 308 418', 4) +
-    PG([[410, 190], [436, 182], [432, 206]], 4) +
-    PN('M 134 452 L 366 452', 5),
+    '<path d="M 291.323 365.987 C 316.779 335.918 322.607 339.017 331.24 319.031 C 330.01' +
+    '4 307.279 321.855 302.941 317.97 300.876 C 314.085 298.81 305.927 294.472 295.499 30' +
+    '0.027 C 283.757 318.36 289.584 321.459 278.891 359.377 Z" fill="#FFFFFF" stroke="#30' +
+    '3030" stroke-width="6" stroke-linejoin="round"/><path d="M 263.04 358 C 271.4 319.5 ' +
+    '278 319.5 276.24 297.8 C 269.64 288 260.4 288 256 288 C 251.6 288 242.36 288 235.76 ' +
+    '297.8 C 234 319.5 240.6 319.5 248.96 358 Z" fill="#FFFFFF" stroke="#303030" stroke-w' +
+    'idth="6" stroke-linejoin="round"/><path d="M 233.109 359.377 C 222.416 321.459 228.2' +
+    '43 318.36 216.501 300.027 C 206.073 294.472 197.915 298.81 194.03 300.876 C 190.145 ' +
+    '302.941 181.986 307.279 180.76 319.031 C 189.393 339.017 195.221 335.918 220.677 365' +
+    '.987 Z" fill="#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><p' +
+    'ath d="M 217.5 414 A 4.5 4.5 0 0 1 226.5 414 L 226.5 462 A 4.5 4.5 0 0 1 217.5 462 Z' +
+    '" fill="#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><path d=' +
+    '"M 226 462 L 210 472 M 226 462 L 226 474 M 226 462 L 242 472" fill="none" stroke="#3' +
+    '03030" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M 2' +
+    '85.5 414 A 4.5 4.5 0 0 1 294.5 414 L 294.5 462 A 4.5 4.5 0 0 1 285.5 462 Z" fill="#F' +
+    'FFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><path d="M 286 462' +
+    ' L 270 472 M 286 462 L 286 474 M 286 462 L 302 472" fill="none" stroke="#303030" str' +
+    'oke-width="4" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="256" cy="' +
+    '330" rx="98" ry="90" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><ellipse cx="' +
+    '195.24" cy="326" rx="30" ry="48" fill="#FFFFFF" stroke="#303030" stroke-width="6"/><' +
+    'ellipse cx="190.24" cy="334" rx="19" ry="32" fill="#FFFFFF" stroke="#303030" stroke-' +
+    'width="5"/><path d="M 183.24 340 Q 195.24 352 207.24 338" fill="none" stroke="#30303' +
+    '0" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="316' +
+    '.76" cy="326" rx="30" ry="48" fill="#FFFFFF" stroke="#303030" stroke-width="6"/><ell' +
+    'ipse cx="321.76" cy="334" rx="19" ry="32" fill="#FFFFFF" stroke="#303030" stroke-wid' +
+    'th="5"/><path d="M 304.76 340 Q 316.76 352 328.76 338" fill="none" stroke="#303030" ' +
+    'stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M 226 286 ' +
+    'C 232 316 230 346 236 374" fill="none" stroke="#303030" stroke-width="4" stroke-line' +
+    'cap="round" stroke-linejoin="round"/><path d="M 286 286 C 280 316 282 346 276 374" f' +
+    'ill="none" stroke="#303030" stroke-width="4" stroke-linecap="round" stroke-linejoin=' +
+    '"round"/><circle cx="256" cy="176" r="82" fill="#FFFFFF" stroke="#303030" stroke-wid' +
+    'th="7"/><circle cx="222" cy="164" r="16" fill="#FFFFFF" stroke="#303030" stroke-widt' +
+    'h="6"/><circle cx="224" cy="167" r="9.92" fill="#303030" stroke="none"/><circle cx="' +
+    '228.72" cy="158.56" r="4.16" fill="#FFFFFF" stroke="none"/><circle cx="290" cy="164"' +
+    ' r="16" fill="#FFFFFF" stroke="#303030" stroke-width="6"/><circle cx="292" cy="167" ' +
+    'r="9.92" fill="#303030" stroke="none"/><circle cx="296.72" cy="158.56" r="4.16" fill' +
+    '="#FFFFFF" stroke="none"/><polygon points="244,184 268,184 261,250 251,250" fill="#F' +
+    'FFFFF" stroke="#303030" stroke-width="5" stroke-linejoin="round"/><path d="M 252 192' +
+    ' L 252 238" fill="none" stroke="#303030" stroke-width="4" stroke-linecap="round" str' +
+    'oke-linejoin="round"/><circle cx="198" cy="194" r="11" fill="#FFFFFF" stroke="#30303' +
+    '0" stroke-width="5"/><circle cx="314" cy="194" r="11" fill="#FFFFFF" stroke="#303030' +
+    '" stroke-width="5"/><polygon points="220,108 227.2,78 234.4,108 241.6,78 248.8,108 2' +
+    '56,78 263.2,108 270.4,78 277.6,108 284.8,78 292,108 299.2,78 306.4,108" fill="#FFFFF' +
+    'F" stroke="#303030" stroke-width="5" stroke-linejoin="round"/>',
   ),
-
-  // 18 — kingfisher (big bill, perched)
   mk('birds-kingfisher', 'ماهی‌خوار', 'Kingfisher', 2,
-    C(240, 250, 84, 6) +
-    C(342, 186, 48, 6) +
-    PG([[372, 168], [462, 184], [372, 200]], 5) +
-    P('M 306 242 L 232 284 C 224 306 244 322 268 312 L 340 266 Z', 5) +
-    P('M 306 270 C 336 280 372 284 408 278 L 440 296 C 408 318 372 320 344 306 L 308 284 Z', 5) +
-    P('M 216 330 C 210 360 214 392 226 418 L 260 414 C 252 388 250 360 254 336 Z', 5) +
-    PN('M 252 348 L 252 408 M 308 350 L 308 406', 4) +
-    eye(360, 178, 12) +
-    PN('M 386 138 L 382 116 M 402 146 L 412 128', 4) +
-    PN('M 132 452 L 364 452', 5),
+    '<path d="M 291.323 365.987 C 316.779 335.918 322.607 339.017 331.24 319.031 C 330.01' +
+    '4 307.279 321.855 302.941 317.97 300.876 C 314.085 298.81 305.927 294.472 295.499 30' +
+    '0.027 C 283.757 318.36 289.584 321.459 278.891 359.377 Z" fill="#FFFFFF" stroke="#30' +
+    '3030" stroke-width="6" stroke-linejoin="round"/><path d="M 263.04 358 C 271.4 319.5 ' +
+    '278 319.5 276.24 297.8 C 269.64 288 260.4 288 256 288 C 251.6 288 242.36 288 235.76 ' +
+    '297.8 C 234 319.5 240.6 319.5 248.96 358 Z" fill="#FFFFFF" stroke="#303030" stroke-w' +
+    'idth="6" stroke-linejoin="round"/><path d="M 233.109 359.377 C 222.416 321.459 228.2' +
+    '43 318.36 216.501 300.027 C 206.073 294.472 197.915 298.81 194.03 300.876 C 190.145 ' +
+    '302.941 181.986 307.279 180.76 319.031 C 189.393 339.017 195.221 335.918 220.677 365' +
+    '.987 Z" fill="#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><p' +
+    'ath d="M 217.5 414 A 4.5 4.5 0 0 1 226.5 414 L 226.5 462 A 4.5 4.5 0 0 1 217.5 462 Z' +
+    '" fill="#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><path d=' +
+    '"M 226 462 L 210 472 M 226 462 L 226 474 M 226 462 L 242 472" fill="none" stroke="#3' +
+    '03030" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M 2' +
+    '85.5 414 A 4.5 4.5 0 0 1 294.5 414 L 294.5 462 A 4.5 4.5 0 0 1 285.5 462 Z" fill="#F' +
+    'FFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><path d="M 286 462' +
+    ' L 270 472 M 286 462 L 286 474 M 286 462 L 302 472" fill="none" stroke="#303030" str' +
+    'oke-width="4" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="256" cy="' +
+    '330" rx="98" ry="90" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><ellipse cx="' +
+    '195.24" cy="326" rx="30" ry="48" fill="#FFFFFF" stroke="#303030" stroke-width="6"/><' +
+    'ellipse cx="190.24" cy="334" rx="19" ry="32" fill="#FFFFFF" stroke="#303030" stroke-' +
+    'width="5"/><path d="M 183.24 340 Q 195.24 352 207.24 338" fill="none" stroke="#30303' +
+    '0" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="316' +
+    '.76" cy="326" rx="30" ry="48" fill="#FFFFFF" stroke="#303030" stroke-width="6"/><ell' +
+    'ipse cx="321.76" cy="334" rx="19" ry="32" fill="#FFFFFF" stroke="#303030" stroke-wid' +
+    'th="5"/><path d="M 304.76 340 Q 316.76 352 328.76 338" fill="none" stroke="#303030" ' +
+    'stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="256" cy' +
+    '="176" r="82" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><circle cx="222" cy=' +
+    '"164" r="16" fill="#FFFFFF" stroke="#303030" stroke-width="6"/><circle cx="224" cy="' +
+    '167" r="9.92" fill="#303030" stroke="none"/><circle cx="228.72" cy="158.56" r="4.16"' +
+    ' fill="#FFFFFF" stroke="none"/><circle cx="290" cy="164" r="16" fill="#FFFFFF" strok' +
+    'e="#303030" stroke-width="6"/><circle cx="292" cy="167" r="9.92" fill="#303030" stro' +
+    'ke="none"/><circle cx="296.72" cy="158.56" r="4.16" fill="#FFFFFF" stroke="none"/><p' +
+    'olygon points="247,184 265,184 259,254 253,254" fill="#FFFFFF" stroke="#303030" stro' +
+    'ke-width="5" stroke-linejoin="round"/><circle cx="198" cy="194" r="11" fill="#FFFFFF' +
+    '" stroke="#303030" stroke-width="5"/><circle cx="314" cy="194" r="11" fill="#FFFFFF"' +
+    ' stroke="#303030" stroke-width="5"/><circle cx="238" cy="102" r="12" fill="#FFFFFF" ' +
+    'stroke="#303030" stroke-width="5"/><circle cx="256" cy="102" r="12" fill="#FFFFFF" s' +
+    'troke="#303030" stroke-width="5"/><circle cx="274" cy="102" r="12" fill="#FFFFFF" st' +
+    'roke="#303030" stroke-width="5"/><path d="M 208 200 L 304 200" fill="none" stroke="#' +
+    '303030" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>',
   ),
-
-  // 19 — bee-eater (slim, curved wings down)
   mk('birds-bee-eater', 'زنبورخوار', 'Bee-Eater', 2,
-    E(244, 252, 84, 66, 6) +
-    C(344, 190, 46, 6) +
-    P('M 310 240 L 234 282 C 226 304 246 320 270 310 L 340 264 Z', 5) +
-    P('M 300 274 C 268 296 240 330 224 372 L 246 386 C 266 348 292 320 322 300 Z', 5) +
-    P('M 330 278 C 356 302 376 336 386 378 L 410 368 C 398 328 374 296 344 278 Z', 5) +
-    eye(360, 182, 11) +
-    PN('M 388 144 L 384 122 M 404 152 L 414 134', 4) +
-    PN('M 340 210 L 328 224', 4) +
-    PN('M 120 452 L 440 452', 5),
+    '<path d="M 248 400 C 222 440 212 464 210 488" fill="none" stroke="#303030" stroke-wi' +
+    'dth="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M 264 400 C 290 440' +
+    ' 300 464 302 488" fill="none" stroke="#303030" stroke-width="5" stroke-linecap="roun' +
+    'd" stroke-linejoin="round"/><path d="M 256 400 C 256 430 256 450 256 470" fill="none' +
+    '" stroke="#303030" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>' +
+    '<path d="M 217.5 414 A 4.5 4.5 0 0 1 226.5 414 L 226.5 462 A 4.5 4.5 0 0 1 217.5 462' +
+    ' Z" fill="#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><path ' +
+    'd="M 226 462 L 210 472 M 226 462 L 226 474 M 226 462 L 242 472" fill="none" stroke="' +
+    '#303030" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M' +
+    ' 285.5 414 A 4.5 4.5 0 0 1 294.5 414 L 294.5 462 A 4.5 4.5 0 0 1 285.5 462 Z" fill="' +
+    '#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><path d="M 286 4' +
+    '62 L 270 472 M 286 462 L 286 474 M 286 462 L 302 472" fill="none" stroke="#303030" s' +
+    'troke-width="4" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="256" cy' +
+    '="330" rx="98" ry="90" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><ellipse cx' +
+    '="195.24" cy="326" rx="30" ry="48" fill="#FFFFFF" stroke="#303030" stroke-width="6"/' +
+    '><ellipse cx="190.24" cy="334" rx="19" ry="32" fill="#FFFFFF" stroke="#303030" strok' +
+    'e-width="5"/><path d="M 183.24 340 Q 195.24 352 207.24 338" fill="none" stroke="#303' +
+    '030" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="3' +
+    '16.76" cy="326" rx="30" ry="48" fill="#FFFFFF" stroke="#303030" stroke-width="6"/><e' +
+    'llipse cx="321.76" cy="334" rx="19" ry="32" fill="#FFFFFF" stroke="#303030" stroke-w' +
+    'idth="5"/><path d="M 304.76 340 Q 316.76 352 328.76 338" fill="none" stroke="#303030' +
+    '" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M 256 28' +
+    '4 C 262 320 260 350 266 378" fill="none" stroke="#303030" stroke-width="4" stroke-li' +
+    'necap="round" stroke-linejoin="round"/><circle cx="256" cy="176" r="82" fill="#FFFFF' +
+    'F" stroke="#303030" stroke-width="7"/><circle cx="222" cy="164" r="16" fill="#FFFFFF' +
+    '" stroke="#303030" stroke-width="6"/><circle cx="224" cy="167" r="9.92" fill="#30303' +
+    '0" stroke="none"/><circle cx="228.72" cy="158.56" r="4.16" fill="#FFFFFF" stroke="no' +
+    'ne"/><circle cx="290" cy="164" r="16" fill="#FFFFFF" stroke="#303030" stroke-width="' +
+    '6"/><circle cx="292" cy="167" r="9.92" fill="#303030" stroke="none"/><circle cx="296' +
+    '.72" cy="158.56" r="4.16" fill="#FFFFFF" stroke="none"/><polygon points="244,184 268' +
+    ',184 261,250 251,250" fill="#FFFFFF" stroke="#303030" stroke-width="5" stroke-linejo' +
+    'in="round"/><path d="M 252 192 L 252 238" fill="none" stroke="#303030" stroke-width=' +
+    '"4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="198" cy="194" r="11"' +
+    ' fill="#FFFFFF" stroke="#303030" stroke-width="5"/><circle cx="314" cy="194" r="11" ' +
+    'fill="#FFFFFF" stroke="#303030" stroke-width="5"/>',
   ),
-
-  // 20 — roller (broad rounded wings)
   mk('birds-roller', 'سبزقبا', 'Roller', 2,
-    C(242, 250, 88, 6) +
-    C(348, 194, 50, 6) +
-    P('M 314 242 L 236 286 C 228 308 248 324 272 314 L 346 268 Z', 5) +
-    P('M 298 268 C 262 282 222 312 194 352 L 214 374 C 244 338 280 312 320 296 Z', 5) +
-    P('M 326 276 C 362 292 400 322 426 362 L 404 380 C 380 344 348 318 314 302 Z', 5) +
-    eye(364, 186, 11) +
-    PN('M 390 146 L 386 124 M 406 154 L 416 136', 4) +
-    PN('M 342 212 L 330 226', 4) +
-    PN('M 120 452 L 440 452', 5),
+    '<path d="M 248 400 C 222 440 212 464 210 488" fill="none" stroke="#303030" stroke-wi' +
+    'dth="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M 264 400 C 290 440' +
+    ' 300 464 302 488" fill="none" stroke="#303030" stroke-width="5" stroke-linecap="roun' +
+    'd" stroke-linejoin="round"/><path d="M 256 400 C 256 430 256 450 256 470" fill="none' +
+    '" stroke="#303030" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>' +
+    '<path d="M 217.5 414 A 4.5 4.5 0 0 1 226.5 414 L 226.5 462 A 4.5 4.5 0 0 1 217.5 462' +
+    ' Z" fill="#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><path ' +
+    'd="M 226 462 L 210 472 M 226 462 L 226 474 M 226 462 L 242 472" fill="none" stroke="' +
+    '#303030" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M' +
+    ' 285.5 414 A 4.5 4.5 0 0 1 294.5 414 L 294.5 462 A 4.5 4.5 0 0 1 285.5 462 Z" fill="' +
+    '#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><path d="M 286 4' +
+    '62 L 270 472 M 286 462 L 286 474 M 286 462 L 302 472" fill="none" stroke="#303030" s' +
+    'troke-width="4" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="256" cy' +
+    '="330" rx="98" ry="90" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><ellipse cx' +
+    '="195.24" cy="326" rx="30" ry="48" fill="#FFFFFF" stroke="#303030" stroke-width="6"/' +
+    '><ellipse cx="190.24" cy="334" rx="19" ry="32" fill="#FFFFFF" stroke="#303030" strok' +
+    'e-width="5"/><path d="M 183.24 340 Q 195.24 352 207.24 338" fill="none" stroke="#303' +
+    '030" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="3' +
+    '16.76" cy="326" rx="30" ry="48" fill="#FFFFFF" stroke="#303030" stroke-width="6"/><e' +
+    'llipse cx="321.76" cy="334" rx="19" ry="32" fill="#FFFFFF" stroke="#303030" stroke-w' +
+    'idth="5"/><path d="M 304.76 340 Q 316.76 352 328.76 338" fill="none" stroke="#303030' +
+    '" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="216" ' +
+    'cy="300" r="11" fill="#FFFFFF" stroke="#303030" stroke-width="4"/><circle cx="296" c' +
+    'y="304" r="11" fill="#FFFFFF" stroke="#303030" stroke-width="4"/><circle cx="234" cy' +
+    '="360" r="11" fill="#FFFFFF" stroke="#303030" stroke-width="4"/><circle cx="278" cy=' +
+    '"364" r="11" fill="#FFFFFF" stroke="#303030" stroke-width="4"/><circle cx="256" cy="' +
+    '176" r="82" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><circle cx="222" cy="1' +
+    '64" r="16" fill="#FFFFFF" stroke="#303030" stroke-width="6"/><circle cx="224" cy="16' +
+    '7" r="9.92" fill="#303030" stroke="none"/><circle cx="228.72" cy="158.56" r="4.16" f' +
+    'ill="#FFFFFF" stroke="none"/><circle cx="290" cy="164" r="16" fill="#FFFFFF" stroke=' +
+    '"#303030" stroke-width="6"/><circle cx="292" cy="167" r="9.92" fill="#303030" stroke' +
+    '="none"/><circle cx="296.72" cy="158.56" r="4.16" fill="#FFFFFF" stroke="none"/><pol' +
+    'ygon points="246,186 266,186 256,206" fill="#FFFFFF" stroke="#303030" stroke-width="' +
+    '5" stroke-linejoin="round"/><circle cx="198" cy="194" r="11" fill="#FFFFFF" stroke="' +
+    '#303030" stroke-width="5"/><circle cx="314" cy="194" r="11" fill="#FFFFFF" stroke="#' +
+    '303030" stroke-width="5"/>',
   ),
-
-  // 21 — cuckoo (long tail, hawk-like)
   mk('birds-cuckoo', 'کوکو', 'Cuckoo', 2,
-    C(244, 244, 84, 6) +
-    C(348, 188, 48, 6) +
-    eye(342, 182, 9) + eye(364, 182, 9) + smile(353, 198, 20, 8) +
-    P('M 314 236 L 238 278 C 230 300 250 316 274 306 L 348 260 Z', 5) +
-    P('M 318 262 C 352 268 390 262 428 244 L 466 258 C 432 288 394 296 360 288 L 320 284 Z', 5) +
-    P('M 430 250 L 472 240 L 466 272 Z', 5) +
-    P('M 218 324 C 214 356 220 390 234 416 L 268 410 C 260 386 258 358 262 334 Z', 5) +
-    PN('M 254 342 L 254 404 M 312 344 L 312 402', 4) +
-    PN('M 392 140 L 388 118 M 408 148 L 418 130', 4) +
-    PN('M 136 452 L 368 452', 5) +
-    eye(255, 254, 9) + eye(281, 254, 9) + smile(268, 272, 22, 9) + eye(279, 242, 9) + eye(305, 242, 9) + smile(292, 260, 22, 9),
+    '<path d="M 309.585 379.425 C 380.211 335.82 384.643 341.494 420.104 311.352 C 432.21' +
+    '9 292.75 426.013 284.807 423.058 281.024 C 420.103 277.242 413.897 269.299 392.916 2' +
+    '76.554 C 355.092 303.669 359.524 309.343 300.128 367.322 Z" fill="#FFFFFF" stroke="#' +
+    '303030" stroke-width="6" stroke-linejoin="round"/><path d="M 293.651 367.199 C 342.7' +
+    '99 300.312 349.035 303.912 370.622 262.682 C 374.886 240.895 366.157 235.855 362 233' +
+    '.455 C 357.843 231.055 349.114 226.015 332.378 240.602 C 307.465 279.912 313.701 283' +
+    '.512 280.349 359.519 Z" fill="#FFFFFF" stroke="#303030" stroke-width="6" stroke-line' +
+    'join="round"/><path d="M 231.651 359.519 C 198.299 283.512 204.535 279.912 179.622 2' +
+    '40.602 C 162.886 226.015 154.157 231.055 150 233.455 C 145.843 235.855 137.114 240.8' +
+    '95 141.378 262.682 C 162.965 303.912 169.201 300.312 218.349 367.199 Z" fill="#FFFFF' +
+    'F" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><path d="M 211.872 367' +
+    '.322 C 152.476 309.343 156.908 303.669 119.084 276.554 C 98.1028 269.299 91.8969 277' +
+    '.242 88.9417 281.024 C 85.9865 284.807 79.7807 292.75 91.8961 311.352 C 127.357 341.' +
+    '494 131.789 335.82 202.415 379.425 Z" fill="#FFFFFF" stroke="#303030" stroke-width="' +
+    '6" stroke-linejoin="round"/><path d="M 217.5 414 A 4.5 4.5 0 0 1 226.5 414 L 226.5 4' +
+    '62 A 4.5 4.5 0 0 1 217.5 462 Z" fill="#FFFFFF" stroke="#303030" stroke-width="6" str' +
+    'oke-linejoin="round"/><path d="M 226 462 L 210 472 M 226 462 L 226 474 M 226 462 L 2' +
+    '42 472" fill="none" stroke="#303030" stroke-width="4" stroke-linecap="round" stroke-' +
+    'linejoin="round"/><path d="M 285.5 414 A 4.5 4.5 0 0 1 294.5 414 L 294.5 462 A 4.5 4' +
+    '.5 0 0 1 285.5 462 Z" fill="#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejo' +
+    'in="round"/><path d="M 286 462 L 270 472 M 286 462 L 286 474 M 286 462 L 302 472" fi' +
+    'll="none" stroke="#303030" stroke-width="4" stroke-linecap="round" stroke-linejoin="' +
+    'round"/><ellipse cx="256" cy="330" rx="98" ry="90" fill="#FFFFFF" stroke="#303030" s' +
+    'troke-width="7"/><ellipse cx="195.24" cy="326" rx="30" ry="48" fill="#FFFFFF" stroke' +
+    '="#303030" stroke-width="6"/><ellipse cx="190.24" cy="334" rx="19" ry="32" fill="#FF' +
+    'FFFF" stroke="#303030" stroke-width="5"/><path d="M 183.24 340 Q 195.24 352 207.24 3' +
+    '38" fill="none" stroke="#303030" stroke-width="4" stroke-linecap="round" stroke-line' +
+    'join="round"/><ellipse cx="316.76" cy="326" rx="30" ry="48" fill="#FFFFFF" stroke="#' +
+    '303030" stroke-width="6"/><ellipse cx="321.76" cy="334" rx="19" ry="32" fill="#FFFFF' +
+    'F" stroke="#303030" stroke-width="5"/><path d="M 304.76 340 Q 316.76 352 328.76 338"' +
+    ' fill="none" stroke="#303030" stroke-width="4" stroke-linecap="round" stroke-linejoi' +
+    'n="round"/><path d="M 210 322 Q 226 336 242 322 M 242 322 Q 256 336 270 322 M 270 32' +
+    '2 Q 286 336 302 322" fill="none" stroke="#303030" stroke-width="4" stroke-linecap="r' +
+    'ound" stroke-linejoin="round"/><circle cx="256" cy="176" r="82" fill="#FFFFFF" strok' +
+    'e="#303030" stroke-width="7"/><path d="M 211 160 Q 222 170 233 160" fill="none" stro' +
+    'ke="#303030" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path ' +
+    'd="M 279 160 Q 290 170 301 160" fill="none" stroke="#303030" stroke-width="5" stroke' +
+    '-linecap="round" stroke-linejoin="round"/><polygon points="237,186 275,186 256,212" ' +
+    'fill="#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><path d="M' +
+    ' 247 196 Q 256 205 265 196" fill="none" stroke="#303030" stroke-width="4" stroke-lin' +
+    'ecap="round" stroke-linejoin="round"/><circle cx="198" cy="194" r="11" fill="#FFFFFF' +
+    '" stroke="#303030" stroke-width="5"/><circle cx="314" cy="194" r="11" fill="#FFFFFF"' +
+    ' stroke="#303030" stroke-width="5"/>',
   ),
-
-  // 22 — nightjar (flat wide head, tiny bill)
   mk('birds-nightjar', 'شب‌گرد', 'Nightjar', 2,
-    E(246, 258, 104, 58, 6) +
-    C(354, 212, 48, 6) +
-    eye(348, 206, 9) + eye(370, 206, 9) + smile(359, 222, 20, 8) +
-    P('M 316 244 L 240 284 C 232 306 252 322 276 312 L 350 268 Z', 5) +
-    P('M 322 270 C 354 280 390 278 426 264 L 456 278 C 424 300 388 306 358 298 L 322 292 Z', 5) +
-    P('M 222 312 C 216 344 220 378 234 404 L 268 398 C 260 374 258 346 262 322 Z', 5) +
-    PN('M 256 330 L 256 392 M 314 332 L 314 390', 4) +
-    DOT(370, 204, 6) +
-    PN('M 350 216 L 338 230', 4) +
-    PN('M 130 452 L 368 452', 5),
+    '<path d="M 306.379 376.199 C 356.762 341.279 362.18 346.89 385.265 321.706 C 390.924' +
+    ' 305.397 383.339 297.542 379.726 293.801 C 376.114 290.061 368.529 282.205 352.032 2' +
+    '87.292 C 326.058 309.484 331.476 315.095 294.82 364.229 Z" fill="#FFFFFF" stroke="#3' +
+    '03030" stroke-width="6" stroke-linejoin="round"/><path d="M 288.818 364.842 C 322.45' +
+    '2 313.591 329.577 316.764 341.547 284.766 C 340.685 267.525 330.709 263.083 325.959 ' +
+    '260.968 C 321.208 258.853 311.232 254.412 297.843 265.308 C 282.073 295.614 289.199 ' +
+    '298.786 273.617 358.074 Z" fill="#FFFFFF" stroke="#303030" stroke-width="6" stroke-l' +
+    'inejoin="round"/><path d="M 264.32 358 C 274.2 297.5 282 297.5 279.92 263.4 C 272.12' +
+    ' 248 261.2 248 256 248 C 250.8 248 239.88 248 232.08 263.4 C 230 297.5 237.8 297.5 2' +
+    '47.68 358 Z" fill="#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round' +
+    '"/><path d="M 238.383 358.074 C 222.801 298.786 229.927 295.614 214.157 265.308 C 20' +
+    '0.768 254.412 190.792 258.853 186.041 260.968 C 181.291 263.083 171.315 267.525 170.' +
+    '453 284.766 C 182.423 316.764 189.548 313.591 223.182 364.842 Z" fill="#FFFFFF" stro' +
+    'ke="#303030" stroke-width="6" stroke-linejoin="round"/><path d="M 217.18 364.229 C 1' +
+    '80.524 315.095 185.942 309.484 159.968 287.292 C 143.471 282.205 135.886 290.061 132' +
+    '.274 293.801 C 128.661 297.542 121.076 305.397 126.735 321.706 C 149.82 346.89 155.2' +
+    '38 341.279 205.621 376.199 Z" fill="#FFFFFF" stroke="#303030" stroke-width="6" strok' +
+    'e-linejoin="round"/><path d="M 217.5 414 A 4.5 4.5 0 0 1 226.5 414 L 226.5 462 A 4.5' +
+    ' 4.5 0 0 1 217.5 462 Z" fill="#FFFFFF" stroke="#303030" stroke-width="6" stroke-line' +
+    'join="round"/><path d="M 226 462 L 210 472 M 226 462 L 226 474 M 226 462 L 242 472" ' +
+    'fill="none" stroke="#303030" stroke-width="4" stroke-linecap="round" stroke-linejoin' +
+    '="round"/><path d="M 285.5 414 A 4.5 4.5 0 0 1 294.5 414 L 294.5 462 A 4.5 4.5 0 0 1' +
+    ' 285.5 462 Z" fill="#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="roun' +
+    'd"/><path d="M 286 462 L 270 472 M 286 462 L 286 474 M 286 462 L 302 472" fill="none' +
+    '" stroke="#303030" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>' +
+    '<ellipse cx="256" cy="330" rx="98" ry="90" fill="#FFFFFF" stroke="#303030" stroke-wi' +
+    'dth="7"/><ellipse cx="195.24" cy="326" rx="30" ry="48" fill="#FFFFFF" stroke="#30303' +
+    '0" stroke-width="6"/><ellipse cx="190.24" cy="334" rx="19" ry="32" fill="#FFFFFF" st' +
+    'roke="#303030" stroke-width="5"/><path d="M 183.24 340 Q 195.24 352 207.24 338" fill' +
+    '="none" stroke="#303030" stroke-width="4" stroke-linecap="round" stroke-linejoin="ro' +
+    'und"/><ellipse cx="316.76" cy="326" rx="30" ry="48" fill="#FFFFFF" stroke="#303030" ' +
+    'stroke-width="6"/><ellipse cx="321.76" cy="334" rx="19" ry="32" fill="#FFFFFF" strok' +
+    'e="#303030" stroke-width="5"/><path d="M 304.76 340 Q 316.76 352 328.76 338" fill="n' +
+    'one" stroke="#303030" stroke-width="4" stroke-linecap="round" stroke-linejoin="round' +
+    '"/><circle cx="216" cy="300" r="11" fill="#FFFFFF" stroke="#303030" stroke-width="4"' +
+    '/><circle cx="296" cy="304" r="11" fill="#FFFFFF" stroke="#303030" stroke-width="4"/' +
+    '><circle cx="234" cy="360" r="11" fill="#FFFFFF" stroke="#303030" stroke-width="4"/>' +
+    '<circle cx="278" cy="364" r="11" fill="#FFFFFF" stroke="#303030" stroke-width="4"/><' +
+    'circle cx="256" cy="176" r="82" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><p' +
+    'ath d="M 211 160 Q 222 170 233 160" fill="none" stroke="#303030" stroke-width="5" st' +
+    'roke-linecap="round" stroke-linejoin="round"/><path d="M 279 160 Q 290 170 301 160" ' +
+    'fill="none" stroke="#303030" stroke-width="5" stroke-linecap="round" stroke-linejoin' +
+    '="round"/><polygon points="246,186 266,186 256,206" fill="#FFFFFF" stroke="#303030" ' +
+    'stroke-width="5" stroke-linejoin="round"/><circle cx="198" cy="194" r="11" fill="#FF' +
+    'FFFF" stroke="#303030" stroke-width="5"/><circle cx="314" cy="194" r="11" fill="#FFF' +
+    'FFF" stroke="#303030" stroke-width="5"/>',
   ),
-
-  // 23 — skylark (small crest, long hind claw hint)
   mk('birds-skylark', 'چکاوک', 'Skylark', 1,
-    C(242, 254, 86, 6) +
-    C(346, 198, 50, 6) +
-    eye(340, 192, 9) + eye(362, 192, 9) + smile(351, 208, 20, 8) +
-    P('M 312 246 L 234 290 C 226 312 246 328 270 318 L 344 272 Z', 5) +
-    P('M 390 184 C 402 166 426 164 440 180 C 432 198 414 208 396 204 Z', 5) +
-    PN('M 316 154 C 322 142 334 136 348 138 C 346 152 338 164 326 170', 4) +
-    P('M 216 336 C 210 366 214 398 226 424 L 260 420 C 252 394 250 366 254 342 Z', 5) +
-    PN('M 252 354 L 252 414 M 308 356 L 308 412', 4) +
-    PN('M 390 146 L 386 124 M 406 154 L 416 136', 4) +
-    PN('M 134 452 L 366 452', 5),
+    '<path d="M 291.323 365.987 C 316.779 335.918 322.607 339.017 331.24 319.031 C 330.01' +
+    '4 307.279 321.855 302.941 317.97 300.876 C 314.085 298.81 305.927 294.472 295.499 30' +
+    '0.027 C 283.757 318.36 289.584 321.459 278.891 359.377 Z" fill="#FFFFFF" stroke="#30' +
+    '3030" stroke-width="6" stroke-linejoin="round"/><path d="M 263.04 358 C 271.4 319.5 ' +
+    '278 319.5 276.24 297.8 C 269.64 288 260.4 288 256 288 C 251.6 288 242.36 288 235.76 ' +
+    '297.8 C 234 319.5 240.6 319.5 248.96 358 Z" fill="#FFFFFF" stroke="#303030" stroke-w' +
+    'idth="6" stroke-linejoin="round"/><path d="M 233.109 359.377 C 222.416 321.459 228.2' +
+    '43 318.36 216.501 300.027 C 206.073 294.472 197.915 298.81 194.03 300.876 C 190.145 ' +
+    '302.941 181.986 307.279 180.76 319.031 C 189.393 339.017 195.221 335.918 220.677 365' +
+    '.987 Z" fill="#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><p' +
+    'ath d="M 217.5 414 A 4.5 4.5 0 0 1 226.5 414 L 226.5 462 A 4.5 4.5 0 0 1 217.5 462 Z' +
+    '" fill="#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><path d=' +
+    '"M 226 462 L 210 472 M 226 462 L 226 474 M 226 462 L 242 472" fill="none" stroke="#3' +
+    '03030" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M 2' +
+    '85.5 414 A 4.5 4.5 0 0 1 294.5 414 L 294.5 462 A 4.5 4.5 0 0 1 285.5 462 Z" fill="#F' +
+    'FFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><path d="M 286 462' +
+    ' L 270 472 M 286 462 L 286 474 M 286 462 L 302 472" fill="none" stroke="#303030" str' +
+    'oke-width="4" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="256" cy="' +
+    '330" rx="98" ry="90" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><ellipse cx="' +
+    '195.24" cy="326" rx="30" ry="48" fill="#FFFFFF" stroke="#303030" stroke-width="6"/><' +
+    'ellipse cx="190.24" cy="334" rx="19" ry="32" fill="#FFFFFF" stroke="#303030" stroke-' +
+    'width="5"/><path d="M 183.24 340 Q 195.24 352 207.24 338" fill="none" stroke="#30303' +
+    '0" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="316' +
+    '.76" cy="326" rx="30" ry="48" fill="#FFFFFF" stroke="#303030" stroke-width="6"/><ell' +
+    'ipse cx="321.76" cy="334" rx="19" ry="32" fill="#FFFFFF" stroke="#303030" stroke-wid' +
+    'th="5"/><path d="M 304.76 340 Q 316.76 352 328.76 338" fill="none" stroke="#303030" ' +
+    'stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="256" cy' +
+    '="176" r="82" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><path d="M 211 164 Q' +
+    ' 222 154 233 164" fill="none" stroke="#303030" stroke-width="5" stroke-linecap="roun' +
+    'd" stroke-linejoin="round"/><path d="M 279 164 Q 290 154 301 164" fill="none" stroke' +
+    '="#303030" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><polygon' +
+    ' points="237,186 275,186 256,212" fill="#FFFFFF" stroke="#303030" stroke-width="6" s' +
+    'troke-linejoin="round"/><path d="M 247 196 Q 256 205 265 196" fill="none" stroke="#3' +
+    '03030" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="' +
+    '198" cy="194" r="11" fill="#FFFFFF" stroke="#303030" stroke-width="5"/><circle cx="3' +
+    '14" cy="194" r="11" fill="#FFFFFF" stroke="#303030" stroke-width="5"/><path d="M 256' +
+    ' 110 C 256 76 264 62 274 52" fill="none" stroke="#303030" stroke-width="5" stroke-li' +
+    'necap="round" stroke-linejoin="round"/><path d="M 275.643 69.2143 C 287.669 47.5563 ' +
+    '291.084 48.6947 294.513 35.3712 C 293.058 28.3527 288.277 26.7589 286 26 C 283.723 2' +
+    '5.2411 278.942 23.6473 273.567 28.3888 C 268.316 41.1053 271.731 42.2437 268.357 66.' +
+    '7857 Z" fill="#FFFFFF" stroke="#303030" stroke-width="5" stroke-linejoin="round"/>',
   ),
-
-  // 24 — quail (round, topknot plume)
   mk('birds-quail', 'بلدرچین', 'Quail', 2,
-    C(254, 284, 92, 6) +
-    C(354, 216, 48, 6) +
-    P('M 320 274 L 244 314 C 236 336 256 352 280 342 L 352 298 Z', 5) +
-    P('M 318 306 C 350 314 384 310 416 294 L 444 308 C 412 332 376 338 348 326 L 320 314 Z', 5) +
-    PN('M 328 180 C 330 162 342 150 360 148 C 360 164 354 178 344 186', 5) +
-    P('M 228 368 C 224 394 228 420 240 440 L 272 434 C 264 414 262 392 264 372 Z', 5) +
-    PN('M 264 388 L 264 436 M 316 372 L 316 428', 4) +
-    eye(370, 208, 11) +
-    PN('M 398 174 L 394 152 M 414 182 L 424 164', 4) +
-    PN('M 136 452 L 372 452', 5),
+    '<path d="M 296.454 368.826 C 331.708 332.486 338.831 336.937 351.716 312.09 C 351.27' +
+    ' 296.953 341.297 290.721 336.548 287.754 C 331.799 284.786 321.826 278.554 308.025 2' +
+    '84.788 C 291.341 307.262 298.464 311.713 281.256 359.33 Z" fill="#FFFFFF" stroke="#3' +
+    '03030" stroke-width="6" stroke-linejoin="round"/><path d="M 264.96 358 C 275.6 308.5' +
+    ' 284 308.5 281.76 280.6 C 273.36 268 261.6 268 256 268 C 250.4 268 238.64 268 230.24' +
+    ' 280.6 C 228 308.5 236.4 308.5 247.04 358 Z" fill="#FFFFFF" stroke="#303030" stroke-' +
+    'width="6" stroke-linejoin="round"/><path d="M 230.744 359.33 C 213.536 311.713 220.6' +
+    '59 307.262 203.975 284.788 C 190.174 278.554 180.201 284.786 175.452 287.754 C 170.7' +
+    '03 290.721 160.73 296.953 160.284 312.09 C 173.169 336.937 180.292 332.486 215.546 3' +
+    '68.826 Z" fill="#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/>' +
+    '<path d="M 221.5 414 A 4.5 4.5 0 0 1 230.5 414 L 230.5 462 A 4.5 4.5 0 0 1 221.5 462' +
+    ' Z" fill="#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><path ' +
+    'd="M 230 462 L 214 472 M 230 462 L 230 474 M 230 462 L 246 472" fill="none" stroke="' +
+    '#303030" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M' +
+    ' 281.5 414 A 4.5 4.5 0 0 1 290.5 414 L 290.5 462 A 4.5 4.5 0 0 1 281.5 462 Z" fill="' +
+    '#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><path d="M 282 4' +
+    '62 L 266 472 M 282 462 L 282 474 M 282 462 L 298 472" fill="none" stroke="#303030" s' +
+    'troke-width="4" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="256" cy' +
+    '="332" rx="92" ry="86" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><ellipse cx' +
+    '="176" cy="326" rx="27" ry="43.2" fill="#FFFFFF" stroke="#303030" stroke-width="6"/>' +
+    '<ellipse cx="171.5" cy="333.2" rx="17.1" ry="28.8" fill="#FFFFFF" stroke="#303030" s' +
+    'troke-width="5"/><path d="M 165.2 338.6 Q 176 349.4 186.8 336.8" fill="none" stroke=' +
+    '"#303030" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><ellipse ' +
+    'cx="336" cy="326" rx="27" ry="43.2" fill="#FFFFFF" stroke="#303030" stroke-width="6"' +
+    '/><ellipse cx="340.5" cy="333.2" rx="17.1" ry="28.8" fill="#FFFFFF" stroke="#303030"' +
+    ' stroke-width="5"/><path d="M 325.2 338.6 Q 336 349.4 346.8 336.8" fill="none" strok' +
+    'e="#303030" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle' +
+    ' cx="256" cy="190" r="76" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><circle ' +
+    'cx="224.488" cy="164.878" r="14.8293" fill="#FFFFFF" stroke="#303030" stroke-width="' +
+    '6"/><circle cx="226.488" cy="167.878" r="9.19415" fill="#303030" stroke="none"/><cir' +
+    'cle cx="230.716" cy="159.836" r="3.85561" fill="#FFFFFF" stroke="none"/><circle cx="' +
+    '287.512" cy="164.878" r="14.8293" fill="#FFFFFF" stroke="#303030" stroke-width="6"/>' +
+    '<circle cx="289.512" cy="167.878" r="9.19415" fill="#303030" stroke="none"/><circle ' +
+    'cx="293.74" cy="159.836" r="3.85561" fill="#FFFFFF" stroke="none"/><polygon points="' +
+    '238.39,185.268 273.61,185.268 256,209.366" fill="#FFFFFF" stroke="#303030" stroke-wi' +
+    'dth="6" stroke-linejoin="round"/><path d="M 247.659 194.537 Q 256 202.878 264.341 19' +
+    '4.537" fill="none" stroke="#303030" stroke-width="4" stroke-linecap="round" stroke-l' +
+    'inejoin="round"/><circle cx="202.244" cy="192.683" r="10.1951" fill="#FFFFFF" stroke' +
+    '="#303030" stroke-width="5"/><circle cx="309.756" cy="192.683" r="10.1951" fill="#FF' +
+    'FFFF" stroke="#303030" stroke-width="5"/><path d="M 256 116 C 256 82 264 68 274 58" ' +
+    'fill="none" stroke="#303030" stroke-width="5" stroke-linecap="round" stroke-linejoin' +
+    '="round"/><path d="M 275.643 75.2143 C 287.669 53.5563 291.084 54.6947 294.513 41.37' +
+    '12 C 293.058 34.3527 288.277 32.7589 286 32 C 283.723 31.2411 278.942 29.6473 273.56' +
+    '7 34.3888 C 268.316 47.1053 271.731 48.2437 268.357 72.7857 Z" fill="#FFFFFF" stroke' +
+    '="#303030" stroke-width="5" stroke-linejoin="round"/><polygon points="236,268 276,26' +
+    '8 266,296 246,296" fill="#FFFFFF" stroke="#303030" stroke-width="5" stroke-linejoin=' +
+    '"round"/>',
   ),
-
-  // 25 — pheasant (very long tail)
   mk('birds-pheasant', 'قرقاول', 'Pheasant', 3,
-    C(238, 246, 84, 6) +
-    C(344, 188, 48, 6) +
-    eye(338, 182, 9) + eye(360, 182, 9) + smile(349, 198, 20, 8) +
-    P('M 312 238 L 236 280 C 228 302 248 318 272 308 L 344 262 Z', 5) +
-    P('M 314 264 C 346 268 386 260 430 238 L 466 250 C 430 282 392 292 358 284 L 316 278 Z', 5) +
-    P('M 424 244 C 460 246 494 258 516 280 L 508 296 C 482 278 452 268 424 266 Z', 5) +
-    P('M 212 328 C 208 358 214 390 228 414 L 262 408 C 254 384 252 356 256 332 Z', 5) +
-    PN('M 254 346 L 254 406 M 310 348 L 310 404', 4) +
-    PG([[374, 150], [398, 138], [396, 164]], 4) +
-    PN('M 390 140 L 386 118 M 406 148 L 416 130', 4) +
-    PN('M 134 452 L 366 452', 5),
+    '<path d="M 311.695 381.999 C 385.19 343.427 389.217 349.396 426.693 321.802 C 440.07' +
+    '7 304.089 434.44 295.733 431.756 291.753 C 429.072 287.774 423.435 279.417 401.999 2' +
+    '85.191 C 362.375 309.602 366.401 315.571 303.106 369.265 Z" fill="#FFFFFF" stroke="#' +
+    '303030" stroke-width="6" stroke-linejoin="round"/><path d="M 293.651 367.199 C 342.7' +
+    '99 300.312 349.035 303.912 370.622 262.682 C 374.886 240.895 366.157 235.855 362 233' +
+    '.455 C 357.843 231.055 349.114 226.015 332.378 240.602 C 307.465 279.912 313.701 283' +
+    '.512 280.349 359.519 Z" fill="#FFFFFF" stroke="#303030" stroke-width="6" stroke-line' +
+    'join="round"/><path d="M 231.651 359.519 C 198.299 283.512 204.535 279.912 179.622 2' +
+    '40.602 C 162.886 226.015 154.157 231.055 150 233.455 C 145.843 235.855 137.114 240.8' +
+    '95 141.378 262.682 C 162.965 303.912 169.201 300.312 218.349 367.199 Z" fill="#FFFFF' +
+    'F" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><path d="M 208.894 369' +
+    '.265 C 145.599 315.571 149.625 309.602 110.001 285.191 C 88.5648 279.417 82.9282 287' +
+    '.774 80.244 291.753 C 77.5599 295.733 71.9232 304.089 85.3068 321.802 C 122.783 349.' +
+    '396 126.81 343.427 200.305 381.999 Z" fill="#FFFFFF" stroke="#303030" stroke-width="' +
+    '6" stroke-linejoin="round"/><path d="M 221.5 414 A 4.5 4.5 0 0 1 230.5 414 L 230.5 4' +
+    '62 A 4.5 4.5 0 0 1 221.5 462 Z" fill="#FFFFFF" stroke="#303030" stroke-width="6" str' +
+    'oke-linejoin="round"/><path d="M 230 462 L 214 472 M 230 462 L 230 474 M 230 462 L 2' +
+    '46 472" fill="none" stroke="#303030" stroke-width="4" stroke-linecap="round" stroke-' +
+    'linejoin="round"/><path d="M 281.5 414 A 4.5 4.5 0 0 1 290.5 414 L 290.5 462 A 4.5 4' +
+    '.5 0 0 1 281.5 462 Z" fill="#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejo' +
+    'in="round"/><path d="M 282 462 L 266 472 M 282 462 L 282 474 M 282 462 L 298 472" fi' +
+    'll="none" stroke="#303030" stroke-width="4" stroke-linecap="round" stroke-linejoin="' +
+    'round"/><ellipse cx="256" cy="332" rx="92" ry="86" fill="#FFFFFF" stroke="#303030" s' +
+    'troke-width="7"/><ellipse cx="176" cy="326" rx="27" ry="43.2" fill="#FFFFFF" stroke=' +
+    '"#303030" stroke-width="6"/><ellipse cx="171.5" cy="333.2" rx="17.1" ry="28.8" fill=' +
+    '"#FFFFFF" stroke="#303030" stroke-width="5"/><path d="M 165.2 338.6 Q 176 349.4 186.' +
+    '8 336.8" fill="none" stroke="#303030" stroke-width="4" stroke-linecap="round" stroke' +
+    '-linejoin="round"/><ellipse cx="336" cy="326" rx="27" ry="43.2" fill="#FFFFFF" strok' +
+    'e="#303030" stroke-width="6"/><ellipse cx="340.5" cy="333.2" rx="17.1" ry="28.8" fil' +
+    'l="#FFFFFF" stroke="#303030" stroke-width="5"/><path d="M 325.2 338.6 Q 336 349.4 34' +
+    '6.8 336.8" fill="none" stroke="#303030" stroke-width="4" stroke-linecap="round" stro' +
+    'ke-linejoin="round"/><circle cx="256" cy="190" r="76" fill="#FFFFFF" stroke="#303030' +
+    '" stroke-width="7"/><circle cx="224.488" cy="164.878" r="14.8293" fill="#FFFFFF" str' +
+    'oke="#303030" stroke-width="6"/><circle cx="226.488" cy="167.878" r="9.19415" fill="' +
+    '#303030" stroke="none"/><circle cx="230.716" cy="159.836" r="3.85561" fill="#FFFFFF"' +
+    ' stroke="none"/><circle cx="287.512" cy="164.878" r="14.8293" fill="#FFFFFF" stroke=' +
+    '"#303030" stroke-width="6"/><circle cx="289.512" cy="167.878" r="9.19415" fill="#303' +
+    '030" stroke="none"/><circle cx="293.74" cy="159.836" r="3.85561" fill="#FFFFFF" stro' +
+    'ke="none"/><polygon points="238.39,185.268 273.61,185.268 256,209.366" fill="#FFFFFF' +
+    '" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><path d="M 247.659 194.' +
+    '537 Q 256 202.878 264.341 194.537" fill="none" stroke="#303030" stroke-width="4" str' +
+    'oke-linecap="round" stroke-linejoin="round"/><circle cx="202.244" cy="192.683" r="10' +
+    '.1951" fill="#FFFFFF" stroke="#303030" stroke-width="5"/><circle cx="309.756" cy="19' +
+    '2.683" r="10.1951" fill="#FFFFFF" stroke="#303030" stroke-width="5"/><polygon points' +
+    '="226,246 246,246 238,274" fill="#FFFFFF" stroke="#303030" stroke-width="4" stroke-l' +
+    'inejoin="round"/><polygon points="266,246 286,246 274,274" fill="#FFFFFF" stroke="#3' +
+    '03030" stroke-width="4" stroke-linejoin="round"/>',
   ),
-
-  // 26 — partridge (round, side stripes)
   mk('birds-partridge', 'تیهو', 'Partridge', 1,
-    C(252, 278, 90, 6) +
-    C(350, 210, 48, 6) +
-    P('M 318 268 L 244 308 C 236 330 256 346 280 336 L 350 292 Z', 5) +
-    P('M 316 298 C 348 306 382 302 414 286 L 442 300 C 410 324 376 330 348 318 L 318 306 Z', 5) +
-    P('M 228 362 C 224 390 228 418 240 440 L 274 434 C 266 412 264 388 266 366 Z', 5) +
-    PN('M 266 380 L 266 434 M 318 368 L 318 426', 4) +
-    PN('M 210 262 C 224 254 240 250 254 252 M 294 322 C 308 314 324 310 338 312', 4) +
-    eye(366, 202, 11) +
-    PN('M 394 168 L 390 146 M 410 176 L 420 158', 4) +
-    PN('M 138 452 L 374 452', 5),
+    '<path d="M 296.454 368.826 C 331.708 332.486 338.831 336.937 351.716 312.09 C 351.27' +
+    ' 296.953 341.297 290.721 336.548 287.754 C 331.799 284.786 321.826 278.554 308.025 2' +
+    '84.788 C 291.341 307.262 298.464 311.713 281.256 359.33 Z" fill="#FFFFFF" stroke="#3' +
+    '03030" stroke-width="6" stroke-linejoin="round"/><path d="M 264.96 358 C 275.6 308.5' +
+    ' 284 308.5 281.76 280.6 C 273.36 268 261.6 268 256 268 C 250.4 268 238.64 268 230.24' +
+    ' 280.6 C 228 308.5 236.4 308.5 247.04 358 Z" fill="#FFFFFF" stroke="#303030" stroke-' +
+    'width="6" stroke-linejoin="round"/><path d="M 230.744 359.33 C 213.536 311.713 220.6' +
+    '59 307.262 203.975 284.788 C 190.174 278.554 180.201 284.786 175.452 287.754 C 170.7' +
+    '03 290.721 160.73 296.953 160.284 312.09 C 173.169 336.937 180.292 332.486 215.546 3' +
+    '68.826 Z" fill="#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/>' +
+    '<path d="M 221.5 414 A 4.5 4.5 0 0 1 230.5 414 L 230.5 462 A 4.5 4.5 0 0 1 221.5 462' +
+    ' Z" fill="#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><path ' +
+    'd="M 230 462 L 214 472 M 230 462 L 230 474 M 230 462 L 246 472" fill="none" stroke="' +
+    '#303030" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M' +
+    ' 281.5 414 A 4.5 4.5 0 0 1 290.5 414 L 290.5 462 A 4.5 4.5 0 0 1 281.5 462 Z" fill="' +
+    '#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><path d="M 282 4' +
+    '62 L 266 472 M 282 462 L 282 474 M 282 462 L 298 472" fill="none" stroke="#303030" s' +
+    'troke-width="4" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="256" cy' +
+    '="332" rx="92" ry="86" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><ellipse cx' +
+    '="176" cy="326" rx="27" ry="43.2" fill="#FFFFFF" stroke="#303030" stroke-width="6"/>' +
+    '<ellipse cx="171.5" cy="333.2" rx="17.1" ry="28.8" fill="#FFFFFF" stroke="#303030" s' +
+    'troke-width="5"/><path d="M 165.2 338.6 Q 176 349.4 186.8 336.8" fill="none" stroke=' +
+    '"#303030" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><ellipse ' +
+    'cx="336" cy="326" rx="27" ry="43.2" fill="#FFFFFF" stroke="#303030" stroke-width="6"' +
+    '/><ellipse cx="340.5" cy="333.2" rx="17.1" ry="28.8" fill="#FFFFFF" stroke="#303030"' +
+    ' stroke-width="5"/><path d="M 325.2 338.6 Q 336 349.4 346.8 336.8" fill="none" strok' +
+    'e="#303030" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle' +
+    ' cx="256" cy="190" r="76" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><circle ' +
+    'cx="224.488" cy="164.878" r="14.8293" fill="#FFFFFF" stroke="#303030" stroke-width="' +
+    '6"/><circle cx="226.488" cy="167.878" r="9.19415" fill="#303030" stroke="none"/><cir' +
+    'cle cx="230.716" cy="159.836" r="3.85561" fill="#FFFFFF" stroke="none"/><circle cx="' +
+    '287.512" cy="164.878" r="14.8293" fill="#FFFFFF" stroke="#303030" stroke-width="6"/>' +
+    '<circle cx="289.512" cy="167.878" r="9.19415" fill="#303030" stroke="none"/><circle ' +
+    'cx="293.74" cy="159.836" r="3.85561" fill="#FFFFFF" stroke="none"/><polygon points="' +
+    '238.39,185.268 273.61,185.268 256,209.366" fill="#FFFFFF" stroke="#303030" stroke-wi' +
+    'dth="6" stroke-linejoin="round"/><path d="M 247.659 194.537 Q 256 202.878 264.341 19' +
+    '4.537" fill="none" stroke="#303030" stroke-width="4" stroke-linecap="round" stroke-l' +
+    'inejoin="round"/><circle cx="202.244" cy="192.683" r="10.1951" fill="#FFFFFF" stroke' +
+    '="#303030" stroke-width="5"/><circle cx="309.756" cy="192.683" r="10.1951" fill="#FF' +
+    'FFFF" stroke="#303030" stroke-width="5"/><path d="M 196 300 C 220 288 292 288 316 30' +
+    '0" fill="none" stroke="#303030" stroke-width="4" stroke-linecap="round" stroke-linej' +
+    'oin="round"/>',
   ),
-
-  // 27 — chukar (band across eyes)
   mk('birds-chukar', 'کبک', 'Chukar', 1,
-    C(252, 280, 90, 6) +
-    C(350, 212, 48, 6) +
-    P('M 318 270 L 244 310 C 236 332 256 348 280 338 L 350 294 Z', 5) +
-    P('M 316 300 C 348 308 382 304 414 288 L 442 302 C 410 326 376 332 348 320 L 318 308 Z', 5) +
-    P('M 228 364 C 224 392 228 420 240 442 L 274 436 C 266 414 264 390 268 368 Z', 5) +
-    PN('M 266 382 L 266 436 M 318 370 L 318 428', 4) +
-    PN('M 312 208 C 320 200 330 196 342 198 L 342 220 C 330 222 320 218 312 210 Z', 4) +
-    eye(366, 204, 11) +
-    PN('M 394 170 L 390 148 M 410 178 L 420 160', 4) +
-    PN('M 138 452 L 374 452', 5),
+    '<path d="M 296.454 368.826 C 331.708 332.486 338.831 336.937 351.716 312.09 C 351.27' +
+    ' 296.953 341.297 290.721 336.548 287.754 C 331.799 284.786 321.826 278.554 308.025 2' +
+    '84.788 C 291.341 307.262 298.464 311.713 281.256 359.33 Z" fill="#FFFFFF" stroke="#3' +
+    '03030" stroke-width="6" stroke-linejoin="round"/><path d="M 264.96 358 C 275.6 308.5' +
+    ' 284 308.5 281.76 280.6 C 273.36 268 261.6 268 256 268 C 250.4 268 238.64 268 230.24' +
+    ' 280.6 C 228 308.5 236.4 308.5 247.04 358 Z" fill="#FFFFFF" stroke="#303030" stroke-' +
+    'width="6" stroke-linejoin="round"/><path d="M 230.744 359.33 C 213.536 311.713 220.6' +
+    '59 307.262 203.975 284.788 C 190.174 278.554 180.201 284.786 175.452 287.754 C 170.7' +
+    '03 290.721 160.73 296.953 160.284 312.09 C 173.169 336.937 180.292 332.486 215.546 3' +
+    '68.826 Z" fill="#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/>' +
+    '<path d="M 221.5 414 A 4.5 4.5 0 0 1 230.5 414 L 230.5 462 A 4.5 4.5 0 0 1 221.5 462' +
+    ' Z" fill="#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><path ' +
+    'd="M 230 462 L 214 472 M 230 462 L 230 474 M 230 462 L 246 472" fill="none" stroke="' +
+    '#303030" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M' +
+    ' 281.5 414 A 4.5 4.5 0 0 1 290.5 414 L 290.5 462 A 4.5 4.5 0 0 1 281.5 462 Z" fill="' +
+    '#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><path d="M 282 4' +
+    '62 L 266 472 M 282 462 L 282 474 M 282 462 L 298 472" fill="none" stroke="#303030" s' +
+    'troke-width="4" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="256" cy' +
+    '="332" rx="92" ry="86" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><ellipse cx' +
+    '="176" cy="326" rx="27" ry="43.2" fill="#FFFFFF" stroke="#303030" stroke-width="6"/>' +
+    '<ellipse cx="171.5" cy="333.2" rx="17.1" ry="28.8" fill="#FFFFFF" stroke="#303030" s' +
+    'troke-width="5"/><path d="M 165.2 338.6 Q 176 349.4 186.8 336.8" fill="none" stroke=' +
+    '"#303030" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><ellipse ' +
+    'cx="336" cy="326" rx="27" ry="43.2" fill="#FFFFFF" stroke="#303030" stroke-width="6"' +
+    '/><ellipse cx="340.5" cy="333.2" rx="17.1" ry="28.8" fill="#FFFFFF" stroke="#303030"' +
+    ' stroke-width="5"/><path d="M 325.2 338.6 Q 336 349.4 346.8 336.8" fill="none" strok' +
+    'e="#303030" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle' +
+    ' cx="256" cy="190" r="76" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><circle ' +
+    'cx="224.488" cy="164.878" r="14.8293" fill="#FFFFFF" stroke="#303030" stroke-width="' +
+    '6"/><circle cx="226.488" cy="167.878" r="9.19415" fill="#303030" stroke="none"/><cir' +
+    'cle cx="230.716" cy="159.836" r="3.85561" fill="#FFFFFF" stroke="none"/><circle cx="' +
+    '287.512" cy="164.878" r="14.8293" fill="#FFFFFF" stroke="#303030" stroke-width="6"/>' +
+    '<circle cx="289.512" cy="167.878" r="9.19415" fill="#303030" stroke="none"/><circle ' +
+    'cx="293.74" cy="159.836" r="3.85561" fill="#FFFFFF" stroke="none"/><polygon points="' +
+    '238.39,185.268 273.61,185.268 256,209.366" fill="#FFFFFF" stroke="#303030" stroke-wi' +
+    'dth="6" stroke-linejoin="round"/><path d="M 247.659 194.537 Q 256 202.878 264.341 19' +
+    '4.537" fill="none" stroke="#303030" stroke-width="4" stroke-linecap="round" stroke-l' +
+    'inejoin="round"/><circle cx="202.244" cy="192.683" r="10.1951" fill="#FFFFFF" stroke' +
+    '="#303030" stroke-width="5"/><circle cx="309.756" cy="192.683" r="10.1951" fill="#FF' +
+    'FFFF" stroke="#303030" stroke-width="5"/><path d="M 200 258 L 312 258" fill="none" s' +
+    'troke="#303030" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><pa' +
+    'th d="M 212 282 L 300 282" fill="none" stroke="#303030" stroke-width="4" stroke-line' +
+    'cap="round" stroke-linejoin="round"/>',
   ),
-
-  // 28 — lapwing (crest + round wings)
   mk('birds-lapwing', 'خروس‌کلی', 'Lapwing', 2,
-    C(248, 266, 88, 6) +
-    C(352, 204, 50, 6) +
-    P('M 320 260 L 242 302 C 234 324 254 340 278 330 L 352 284 Z', 5) +
-    P('M 314 288 C 280 308 246 344 224 388 L 246 404 C 270 366 302 336 338 316 Z', 5) +
-    P('M 342 288 C 374 306 404 340 424 386 L 400 400 C 382 360 354 332 322 314 Z', 5) +
-    PN('M 356 160 C 352 142 358 124 374 114 C 380 132 380 152 372 168', 5) +
-    eye(368, 196, 11) +
-    PN('M 396 158 L 392 136 M 412 166 L 422 148', 4) +
-    PN('M 346 226 L 334 240', 4) +
-    PN('M 120 452 L 448 452', 5),
+    '<path d="M 248 400 C 222 440 212 464 210 488" fill="none" stroke="#303030" stroke-wi' +
+    'dth="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M 264 400 C 290 440' +
+    ' 300 464 302 488" fill="none" stroke="#303030" stroke-width="5" stroke-linecap="roun' +
+    'd" stroke-linejoin="round"/><path d="M 256 400 C 256 430 256 450 256 470" fill="none' +
+    '" stroke="#303030" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>' +
+    '<path d="M 217.5 414 A 4.5 4.5 0 0 1 226.5 414 L 226.5 462 A 4.5 4.5 0 0 1 217.5 462' +
+    ' Z" fill="#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><path ' +
+    'd="M 226 462 L 210 472 M 226 462 L 226 474 M 226 462 L 242 472" fill="none" stroke="' +
+    '#303030" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M' +
+    ' 285.5 414 A 4.5 4.5 0 0 1 294.5 414 L 294.5 462 A 4.5 4.5 0 0 1 285.5 462 Z" fill="' +
+    '#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><path d="M 286 4' +
+    '62 L 270 472 M 286 462 L 286 474 M 286 462 L 302 472" fill="none" stroke="#303030" s' +
+    'troke-width="4" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="256" cy' +
+    '="330" rx="98" ry="90" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><ellipse cx' +
+    '="195.24" cy="326" rx="30" ry="48" fill="#FFFFFF" stroke="#303030" stroke-width="6"/' +
+    '><ellipse cx="190.24" cy="334" rx="19" ry="32" fill="#FFFFFF" stroke="#303030" strok' +
+    'e-width="5"/><path d="M 183.24 340 Q 195.24 352 207.24 338" fill="none" stroke="#303' +
+    '030" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="3' +
+    '16.76" cy="326" rx="30" ry="48" fill="#FFFFFF" stroke="#303030" stroke-width="6"/><e' +
+    'llipse cx="321.76" cy="334" rx="19" ry="32" fill="#FFFFFF" stroke="#303030" stroke-w' +
+    'idth="5"/><path d="M 304.76 340 Q 316.76 352 328.76 338" fill="none" stroke="#303030' +
+    '" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="256" ' +
+    'cy="176" r="82" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><circle cx="222" c' +
+    'y="164" r="16" fill="#FFFFFF" stroke="#303030" stroke-width="6"/><circle cx="224" cy' +
+    '="167" r="9.92" fill="#303030" stroke="none"/><circle cx="228.72" cy="158.56" r="4.1' +
+    '6" fill="#FFFFFF" stroke="none"/><circle cx="290" cy="164" r="16" fill="#FFFFFF" str' +
+    'oke="#303030" stroke-width="6"/><circle cx="292" cy="167" r="9.92" fill="#303030" st' +
+    'roke="none"/><circle cx="296.72" cy="158.56" r="4.16" fill="#FFFFFF" stroke="none"/>' +
+    '<polygon points="244,184 268,184 261,250 251,250" fill="#FFFFFF" stroke="#303030" st' +
+    'roke-width="5" stroke-linejoin="round"/><path d="M 252 192 L 252 238" fill="none" st' +
+    'roke="#303030" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><cir' +
+    'cle cx="198" cy="194" r="11" fill="#FFFFFF" stroke="#303030" stroke-width="5"/><circ' +
+    'le cx="314" cy="194" r="11" fill="#FFFFFF" stroke="#303030" stroke-width="5"/><path ' +
+    'd="M 256 110 C 256 76 264 62 274 52" fill="none" stroke="#303030" stroke-width="5" s' +
+    'troke-linecap="round" stroke-linejoin="round"/><path d="M 275.643 69.2143 C 287.669 ' +
+    '47.5563 291.084 48.6947 294.513 35.3712 C 293.058 28.3527 288.277 26.7589 286 26 C 2' +
+    '83.723 25.2411 278.942 23.6473 273.567 28.3888 C 268.316 41.1053 271.731 42.2437 268' +
+    '.357 66.7857 Z" fill="#FFFFFF" stroke="#303030" stroke-width="5" stroke-linejoin="ro' +
+    'und"/>',
   ),
-]
-
-// =================================================================
-// PARROT FAMILY & RAPTORS 29-46
-// =================================================================
-
-const BIRDS_PARROT_RAPTOR: ColoringTemplate[] = [
-  // 29 — peacock (huge fan tail)
   mk('birds-peacock', 'طاووس', 'Peacock', 3,
-    (() => {
-      let s = ''
-      for (let i = 0; i < 9; i++) {
-        const a = (Math.PI / 8) * i - Math.PI / 2 + Math.PI / 8
-        const cx = 256 + 128 * Math.cos(a)
-        const cy = 210 + 128 * Math.sin(a)
-        s += `<ellipse cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" rx="34" ry="56" transform="rotate(${(a * 180 / Math.PI + 90).toFixed(1)} ${cx.toFixed(1)} ${cy.toFixed(1)})" fill="#FFFFFF" stroke="${INK}" stroke-width="5"/>`
-        s += `<circle cx="${(cx + 20 * Math.cos(a)).toFixed(1)}" cy="${(cy + 20 * Math.sin(a)).toFixed(1)}" r="9" fill="#FFFFFF" stroke="${INK}" stroke-width="4"/>`
-        s += `<circle cx="${(cx + 20 * Math.cos(a)).toFixed(1)}" cy="${(cy + 20 * Math.sin(a)).toFixed(1)}" r="3.5" fill="${INK}" stroke="none"/>`
-      }
-      return s
-    })() +
-    E(256, 330, 64, 88, 6) +
-    C(256, 240, 42, 6) +
-    PN('M 244 206 C 242 186 246 168 258 156 M 268 206 C 270 186 268 168 260 152 M 236 214 C 230 196 230 180 238 166', 4) +
-    DOT(268, 148, 6) + DOT(258, 132, 6) + DOT(238, 142, 6) +
-    eye(244, 234, 10) + eye(270, 234, 10) +
-    PN('M 250 256 C 256 260 264 260 270 256', 4) +
-    P('M 234 410 L 278 410 L 272 452 L 240 452 Z', 5) +
-    PN('M 240 452 L 234 470 M 272 452 L 278 470', 4),
+    '<path d="M 296.498 393.023 C 384.522 406.488 385.012 419.679 434.145 414.332 C 455.9' +
+    '04 400.316 455.219 381.848 454.892 373.055 C 454.566 364.261 453.88 345.793 431.142 ' +
+    '333.428 C 381.748 331.739 382.237 344.93 295.453 364.883 Z" fill="#FFFFFF" stroke="#' +
+    '303030" stroke-width="7" stroke-linejoin="round"/><path d="M 298.62 382.889 C 405.03' +
+    '3 360.068 409.751 372.396 465.103 347.444 C 485.951 325.332 479.346 308.072 476.2 29' +
+    '9.854 C 473.055 291.635 466.45 274.376 436.166 271.832 C 378.298 290.209 383.016 302' +
+    '.537 288.555 356.589 Z" fill="#FFFFFF" stroke="#303030" stroke-width="7" stroke-line' +
+    'join="round"/><path d="M 296.421 372.44 C 404.855 305.549 413.2 315.777 466.134 268.' +
+    '046 C 482.7 237.494 471.017 223.175 465.454 216.357 C 459.891 209.538 448.208 195.21' +
+    '9 414.953 205.316 C 357.568 247.592 365.913 257.82 278.619 350.621 Z" fill="#FFFFFF"' +
+    ' stroke="#303030" stroke-width="7" stroke-linejoin="round"/><path d="M 286.28 359.02' +
+    '1 C 363.706 233.466 375.655 239.077 407.578 162.808 C 411.486 123.43 394.759 115.575' +
+    ' 386.793 111.835 C 378.827 108.094 362.1 100.24 334.295 128.397 C 295.999 201.674 30' +
+    '7.947 207.284 260.79 347.052 Z" fill="#FFFFFF" stroke="#303030" stroke-width="7" str' +
+    'oke-linejoin="round"/><path d="M 251.21 347.052 C 204.053 207.284 216.001 201.674 17' +
+    '7.705 128.397 C 149.9 100.24 133.173 108.094 125.207 111.835 C 117.241 115.575 100.5' +
+    '14 123.43 104.422 162.808 C 136.345 239.077 148.294 233.466 225.72 359.021 Z" fill="' +
+    '#FFFFFF" stroke="#303030" stroke-width="7" stroke-linejoin="round"/><path d="M 233.3' +
+    '81 350.621 C 146.087 257.82 154.432 247.592 97.0469 205.316 C 63.7915 195.219 52.109' +
+    ' 209.538 46.5459 216.357 C 40.9828 223.175 29.3003 237.494 45.8663 268.046 C 98.8005' +
+    ' 315.777 107.145 305.549 215.579 372.44 Z" fill="#FFFFFF" stroke="#303030" stroke-wi' +
+    'dth="7" stroke-linejoin="round"/><path d="M 223.445 356.589 C 128.984 302.537 133.70' +
+    '2 290.209 75.8338 271.832 C 45.5501 274.376 38.9449 291.635 35.7997 299.854 C 32.654' +
+    '4 308.072 26.0492 325.332 46.8971 347.444 C 102.249 372.396 106.967 360.068 213.38 3' +
+    '82.889 Z" fill="#FFFFFF" stroke="#303030" stroke-width="7" stroke-linejoin="round"/>' +
+    '<path d="M 216.547 364.883 C 129.763 344.93 130.252 331.739 80.8576 333.428 C 58.119' +
+    '6 345.793 57.4342 364.261 57.1078 373.055 C 56.7814 381.848 56.0959 400.316 77.8547 ' +
+    '414.332 C 126.988 419.679 127.478 406.488 215.502 393.023 Z" fill="#FFFFFF" stroke="' +
+    '#303030" stroke-width="7" stroke-linejoin="round"/><ellipse cx="412.918" cy="374.52"' +
+    ' rx="18.72" ry="24.48" fill="#FFFFFF" stroke="#303030" stroke-width="5"/><ellipse cx' +
+    '="412.918" cy="375.96" rx="11.52" ry="15.84" fill="#FFFFFF" stroke="#303030" stroke-' +
+    'width="4"/><circle cx="412.918" cy="378.12" r="7.2" fill="#FFFFFF" stroke="#303030" ' +
+    'stroke-width="4"/><circle cx="412.918" cy="379.56" r="3.96" fill="#303030" stroke="n' +
+    'one"/><circle cx="415.798" cy="372.36" r="1.872" fill="#FFFFFF" stroke="none"/><elli' +
+    'pse cx="436.733" cy="314.218" rx="18.72" ry="24.48" fill="#FFFFFF" stroke="#303030" ' +
+    'stroke-width="5"/><ellipse cx="436.733" cy="315.658" rx="11.52" ry="15.84" fill="#FF' +
+    'FFFF" stroke="#303030" stroke-width="4"/><circle cx="436.733" cy="317.818" r="7.2" f' +
+    'ill="#FFFFFF" stroke="#303030" stroke-width="4"/><circle cx="436.733" cy="319.258" r' +
+    '="3.96" fill="#303030" stroke="none"/><circle cx="439.613" cy="312.058" r="1.872" fi' +
+    'll="#FFFFFF" stroke="none"/><ellipse cx="432.358" cy="242.214" rx="18.72" ry="24.48"' +
+    ' fill="#FFFFFF" stroke="#303030" stroke-width="5"/><ellipse cx="432.358" cy="243.654' +
+    '" rx="11.52" ry="15.84" fill="#FFFFFF" stroke="#303030" stroke-width="4"/><circle cx' +
+    '="432.358" cy="245.814" r="7.2" fill="#FFFFFF" stroke="#303030" stroke-width="4"/><c' +
+    'ircle cx="432.358" cy="247.254" r="3.96" fill="#303030" stroke="none"/><circle cx="4' +
+    '35.238" cy="240.054" r="1.872" fill="#FFFFFF" stroke="none"/><ellipse cx="368.381" c' +
+    'y="149.584" rx="18.72" ry="24.48" fill="#FFFFFF" stroke="#303030" stroke-width="5"/>' +
+    '<ellipse cx="368.381" cy="151.024" rx="11.52" ry="15.84" fill="#FFFFFF" stroke="#303' +
+    '030" stroke-width="4"/><circle cx="368.381" cy="153.184" r="7.2" fill="#FFFFFF" stro' +
+    'ke="#303030" stroke-width="4"/><circle cx="368.381" cy="154.624" r="3.96" fill="#303' +
+    '030" stroke="none"/><circle cx="371.261" cy="147.424" r="1.872" fill="#FFFFFF" strok' +
+    'e="none"/><ellipse cx="143.619" cy="149.584" rx="18.72" ry="24.48" fill="#FFFFFF" st' +
+    'roke="#303030" stroke-width="5"/><ellipse cx="143.619" cy="151.024" rx="11.52" ry="1' +
+    '5.84" fill="#FFFFFF" stroke="#303030" stroke-width="4"/><circle cx="143.619" cy="153' +
+    '.184" r="7.2" fill="#FFFFFF" stroke="#303030" stroke-width="4"/><circle cx="143.619"' +
+    ' cy="154.624" r="3.96" fill="#303030" stroke="none"/><circle cx="146.499" cy="147.42' +
+    '4" r="1.872" fill="#FFFFFF" stroke="none"/><ellipse cx="79.6424" cy="242.214" rx="18' +
+    '.72" ry="24.48" fill="#FFFFFF" stroke="#303030" stroke-width="5"/><ellipse cx="79.64' +
+    '24" cy="243.654" rx="11.52" ry="15.84" fill="#FFFFFF" stroke="#303030" stroke-width=' +
+    '"4"/><circle cx="79.6424" cy="245.814" r="7.2" fill="#FFFFFF" stroke="#303030" strok' +
+    'e-width="4"/><circle cx="79.6424" cy="247.254" r="3.96" fill="#303030" stroke="none"' +
+    '/><circle cx="82.5224" cy="240.054" r="1.872" fill="#FFFFFF" stroke="none"/><ellipse' +
+    ' cx="75.2667" cy="314.218" rx="18.72" ry="24.48" fill="#FFFFFF" stroke="#303030" str' +
+    'oke-width="5"/><ellipse cx="75.2667" cy="315.658" rx="11.52" ry="15.84" fill="#FFFFF' +
+    'F" stroke="#303030" stroke-width="4"/><circle cx="75.2667" cy="317.818" r="7.2" fill' +
+    '="#FFFFFF" stroke="#303030" stroke-width="4"/><circle cx="75.2667" cy="319.258" r="3' +
+    '.96" fill="#303030" stroke="none"/><circle cx="78.1467" cy="312.058" r="1.872" fill=' +
+    '"#FFFFFF" stroke="none"/><ellipse cx="99.0822" cy="374.52" rx="18.72" ry="24.48" fil' +
+    'l="#FFFFFF" stroke="#303030" stroke-width="5"/><ellipse cx="99.0822" cy="375.96" rx=' +
+    '"11.52" ry="15.84" fill="#FFFFFF" stroke="#303030" stroke-width="4"/><circle cx="99.' +
+    '0822" cy="378.12" r="7.2" fill="#FFFFFF" stroke="#303030" stroke-width="4"/><circle ' +
+    'cx="99.0822" cy="379.56" r="3.96" fill="#303030" stroke="none"/><circle cx="101.962"' +
+    ' cy="372.36" r="1.872" fill="#FFFFFF" stroke="none"/><path d="M 233.5 408 A 4.5 4.5 ' +
+    '0 0 1 242.5 408 L 242.5 462 A 4.5 4.5 0 0 1 233.5 462 Z" fill="#FFFFFF" stroke="#303' +
+    '030" stroke-width="6" stroke-linejoin="round"/><path d="M 242 462 L 226 472 M 242 46' +
+    '2 L 242 474 M 242 462 L 258 472" fill="none" stroke="#303030" stroke-width="4" strok' +
+    'e-linecap="round" stroke-linejoin="round"/><path d="M 269.5 408 A 4.5 4.5 0 0 1 278.' +
+    '5 408 L 278.5 462 A 4.5 4.5 0 0 1 269.5 462 Z" fill="#FFFFFF" stroke="#303030" strok' +
+    'e-width="6" stroke-linejoin="round"/><path d="M 270 462 L 254 472 M 270 462 L 270 47' +
+    '4 M 270 462 L 286 472" fill="none" stroke="#303030" stroke-width="4" stroke-linecap=' +
+    '"round" stroke-linejoin="round"/><ellipse cx="256" cy="330" rx="70" ry="90" fill="#F' +
+    'FFFFF" stroke="#303030" stroke-width="7"/><ellipse cx="206" cy="318" rx="18" ry="32"' +
+    ' fill="#FFFFFF" stroke="#303030" stroke-width="6"/><ellipse cx="306" cy="318" rx="18' +
+    '" ry="32" fill="#FFFFFF" stroke="#303030" stroke-width="6"/><circle cx="256" cy="168' +
+    '" r="44" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><circle cx="237.756" cy="' +
+    '161.561" r="8.58537" fill="#FFFFFF" stroke="#303030" stroke-width="6"/><circle cx="2' +
+    '39.756" cy="164.561" r="5.32293" fill="#303030" stroke="none"/><circle cx="241.362" ' +
+    'cy="158.642" r="2.2322" fill="#FFFFFF" stroke="none"/><circle cx="274.244" cy="161.5' +
+    '61" r="8.58537" fill="#FFFFFF" stroke="#303030" stroke-width="6"/><circle cx="276.24' +
+    '4" cy="164.561" r="5.32293" fill="#303030" stroke="none"/><circle cx="277.85" cy="15' +
+    '8.642" r="2.2322" fill="#FFFFFF" stroke="none"/><polygon points="245.805,173.366 266' +
+    '.195,173.366 256,187.317" fill="#FFFFFF" stroke="#303030" stroke-width="6" stroke-li' +
+    'nejoin="round"/><path d="M 251.171 178.732 Q 256 183.561 260.829 178.732" fill="none' +
+    '" stroke="#303030" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>' +
+    '<circle cx="224.878" cy="177.659" r="5.90244" fill="#FFFFFF" stroke="#303030" stroke' +
+    '-width="5"/><circle cx="287.122" cy="177.659" r="5.90244" fill="#FFFFFF" stroke="#30' +
+    '3030" stroke-width="5"/><path d="M 242.4 142 Q 224.4 112 222 84" fill="none" stroke=' +
+    '"#303030" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle c' +
+    'x="222" cy="78" r="13" fill="#FFFFFF" stroke="#303030" stroke-width="5"/><path d="M ' +
+    '256 142 Q 256 112 256 72" fill="none" stroke="#303030" stroke-width="5" stroke-linec' +
+    'ap="round" stroke-linejoin="round"/><circle cx="256" cy="66" r="13" fill="#FFFFFF" s' +
+    'troke="#303030" stroke-width="5"/><path d="M 269.6 142 Q 287.6 112 290 84" fill="non' +
+    'e" stroke="#303030" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/' +
+    '><circle cx="290" cy="78" r="13" fill="#FFFFFF" stroke="#303030" stroke-width="5"/>',
   ),
-
-  // 30 — parrot (hooked beak, long tail)
   mk('birds-parrot', 'طوطی', 'Parrot', 2,
-    C(246, 250, 86, 6) +
-    C(350, 196, 50, 6) +
-    P('M 384 178 C 400 168 420 170 434 186 C 424 202 404 210 386 204 L 376 192 Z', 6) +
-    PN('M 376 192 C 366 186 356 186 348 192', 5) +
-    P('M 314 240 L 238 282 C 230 304 250 320 274 310 L 346 264 Z', 5) +
-    P('M 316 268 C 348 276 384 272 418 254 L 452 268 C 420 296 384 306 354 298 L 316 286 Z', 5) +
-    P('M 440 262 L 478 250 L 474 284 Z', 5) +
-    P('M 220 332 C 214 362 218 394 232 420 L 266 414 C 258 390 256 362 260 338 Z', 5) +
-    PN('M 254 350 L 254 410 M 312 352 L 312 408', 4) +
-    eye(366, 190, 11) +
-    PN('M 344 212 L 332 226', 4) +
-    PN('M 136 452 L 368 452', 5),
+    '<path d="M 309.585 379.425 C 380.211 335.82 384.643 341.494 420.104 311.352 C 432.21' +
+    '9 292.75 426.013 284.807 423.058 281.024 C 420.103 277.242 413.897 269.299 392.916 2' +
+    '76.554 C 355.092 303.669 359.524 309.343 300.128 367.322 Z" fill="#FFFFFF" stroke="#' +
+    '303030" stroke-width="6" stroke-linejoin="round"/><path d="M 293.651 367.199 C 342.7' +
+    '99 300.312 349.035 303.912 370.622 262.682 C 374.886 240.895 366.157 235.855 362 233' +
+    '.455 C 357.843 231.055 349.114 226.015 332.378 240.602 C 307.465 279.912 313.701 283' +
+    '.512 280.349 359.519 Z" fill="#FFFFFF" stroke="#303030" stroke-width="6" stroke-line' +
+    'join="round"/><path d="M 231.651 359.519 C 198.299 283.512 204.535 279.912 179.622 2' +
+    '40.602 C 162.886 226.015 154.157 231.055 150 233.455 C 145.843 235.855 137.114 240.8' +
+    '95 141.378 262.682 C 162.965 303.912 169.201 300.312 218.349 367.199 Z" fill="#FFFFF' +
+    'F" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><path d="M 211.872 367' +
+    '.322 C 152.476 309.343 156.908 303.669 119.084 276.554 C 98.1028 269.299 91.8969 277' +
+    '.242 88.9417 281.024 C 85.9865 284.807 79.7807 292.75 91.8961 311.352 C 127.357 341.' +
+    '494 131.789 335.82 202.415 379.425 Z" fill="#FFFFFF" stroke="#303030" stroke-width="' +
+    '6" stroke-linejoin="round"/><path d="M 217.5 414 A 4.5 4.5 0 0 1 226.5 414 L 226.5 4' +
+    '62 A 4.5 4.5 0 0 1 217.5 462 Z" fill="#FFFFFF" stroke="#303030" stroke-width="6" str' +
+    'oke-linejoin="round"/><path d="M 226 462 L 210 472 M 226 462 L 226 474 M 226 462 L 2' +
+    '42 472" fill="none" stroke="#303030" stroke-width="4" stroke-linecap="round" stroke-' +
+    'linejoin="round"/><path d="M 285.5 414 A 4.5 4.5 0 0 1 294.5 414 L 294.5 462 A 4.5 4' +
+    '.5 0 0 1 285.5 462 Z" fill="#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejo' +
+    'in="round"/><path d="M 286 462 L 270 472 M 286 462 L 286 474 M 286 462 L 302 472" fi' +
+    'll="none" stroke="#303030" stroke-width="4" stroke-linecap="round" stroke-linejoin="' +
+    'round"/><ellipse cx="256" cy="330" rx="98" ry="90" fill="#FFFFFF" stroke="#303030" s' +
+    'troke-width="7"/><ellipse cx="195.24" cy="326" rx="30" ry="48" fill="#FFFFFF" stroke' +
+    '="#303030" stroke-width="6"/><ellipse cx="190.24" cy="334" rx="19" ry="32" fill="#FF' +
+    'FFFF" stroke="#303030" stroke-width="5"/><path d="M 183.24 340 Q 195.24 352 207.24 3' +
+    '38" fill="none" stroke="#303030" stroke-width="4" stroke-linecap="round" stroke-line' +
+    'join="round"/><ellipse cx="316.76" cy="326" rx="30" ry="48" fill="#FFFFFF" stroke="#' +
+    '303030" stroke-width="6"/><ellipse cx="321.76" cy="334" rx="19" ry="32" fill="#FFFFF' +
+    'F" stroke="#303030" stroke-width="5"/><path d="M 304.76 340 Q 316.76 352 328.76 338"' +
+    ' fill="none" stroke="#303030" stroke-width="4" stroke-linecap="round" stroke-linejoi' +
+    'n="round"/><path d="M 202.1 300 C 177.6 340 207 388 256 392 C 305 388 334.4 340 309.' +
+    '9 300 Z" fill="#FFFFFF" stroke="#303030" stroke-width="5" stroke-linejoin="round"/><' +
+    'circle cx="256" cy="176" r="82" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><c' +
+    'ircle cx="222" cy="164" r="16" fill="#FFFFFF" stroke="#303030" stroke-width="6"/><ci' +
+    'rcle cx="224" cy="167" r="9.92" fill="#303030" stroke="none"/><circle cx="228.72" cy' +
+    '="158.56" r="4.16" fill="#FFFFFF" stroke="none"/><circle cx="290" cy="164" r="16" fi' +
+    'll="#FFFFFF" stroke="#303030" stroke-width="6"/><circle cx="292" cy="167" r="9.92" f' +
+    'ill="#303030" stroke="none"/><circle cx="296.72" cy="158.56" r="4.16" fill="#FFFFFF"' +
+    ' stroke="none"/><path d="M 240 184 C 270 184 282 192 280 206 C 278 218 264 222 254 2' +
+    '16 C 264 210 268 200 262 194 C 254 190 244 192 240 184 Z" fill="#FFFFFF" stroke="#30' +
+    '3030" stroke-width="6" stroke-linejoin="round"/><circle cx="198" cy="194" r="11" fil' +
+    'l="#FFFFFF" stroke="#303030" stroke-width="5"/><circle cx="314" cy="194" r="11" fill' +
+    '="#FFFFFF" stroke="#303030" stroke-width="5"/><path d="M 256 110 C 256 76 264 62 274' +
+    ' 52" fill="none" stroke="#303030" stroke-width="5" stroke-linecap="round" stroke-lin' +
+    'ejoin="round"/><path d="M 275.643 69.2143 C 287.669 47.5563 291.084 48.6947 294.513 ' +
+    '35.3712 C 293.058 28.3527 288.277 26.7589 286 26 C 283.723 25.2411 278.942 23.6473 2' +
+    '73.567 28.3888 C 268.316 41.1053 271.731 42.2437 268.357 66.7857 Z" fill="#FFFFFF" s' +
+    'troke="#303030" stroke-width="5" stroke-linejoin="round"/>',
   ),
-
-  // 31 — grey parrot (red tail hint, pale beak)
   mk('birds-grey-parrot', 'طوطی خاکستری', 'Grey Parrot', 2,
-    C(246, 252, 86, 6) +
-    C(350, 198, 50, 6) +
-    P('M 386 180 C 400 170 420 172 434 188 C 424 204 404 212 386 206 L 376 194 Z', 6) +
-    PN('M 376 194 C 366 188 356 188 348 194', 5) +
-    P('M 314 242 L 238 284 C 230 306 250 322 274 312 L 346 266 Z', 5) +
-    P('M 316 270 C 348 278 384 274 418 256 L 452 270 C 420 298 384 308 354 300 L 316 288 Z', 5) +
-    P('M 440 264 L 478 252 L 474 286 Z', 5) +
-    P('M 220 334 C 214 364 218 396 232 422 L 266 416 C 258 392 256 364 260 340 Z', 5) +
-    PN('M 254 352 L 254 412 M 312 354 L 312 410', 4) +
-    eye(366, 192, 11) +
-    PN('M 344 214 L 332 228', 4) +
-    PN('M 136 452 L 368 452', 5) +
-    PN('M 380 262 L 474 274', 4) + C(352, 190, 34, 4),
+    '<path d="M 291.323 365.987 C 316.779 335.918 322.607 339.017 331.24 319.031 C 330.01' +
+    '4 307.279 321.855 302.941 317.97 300.876 C 314.085 298.81 305.927 294.472 295.499 30' +
+    '0.027 C 283.757 318.36 289.584 321.459 278.891 359.377 Z" fill="#FFFFFF" stroke="#30' +
+    '3030" stroke-width="6" stroke-linejoin="round"/><path d="M 263.04 358 C 271.4 319.5 ' +
+    '278 319.5 276.24 297.8 C 269.64 288 260.4 288 256 288 C 251.6 288 242.36 288 235.76 ' +
+    '297.8 C 234 319.5 240.6 319.5 248.96 358 Z" fill="#FFFFFF" stroke="#303030" stroke-w' +
+    'idth="6" stroke-linejoin="round"/><path d="M 233.109 359.377 C 222.416 321.459 228.2' +
+    '43 318.36 216.501 300.027 C 206.073 294.472 197.915 298.81 194.03 300.876 C 190.145 ' +
+    '302.941 181.986 307.279 180.76 319.031 C 189.393 339.017 195.221 335.918 220.677 365' +
+    '.987 Z" fill="#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><p' +
+    'ath d="M 217.5 414 A 4.5 4.5 0 0 1 226.5 414 L 226.5 462 A 4.5 4.5 0 0 1 217.5 462 Z' +
+    '" fill="#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><path d=' +
+    '"M 226 462 L 210 472 M 226 462 L 226 474 M 226 462 L 242 472" fill="none" stroke="#3' +
+    '03030" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M 2' +
+    '85.5 414 A 4.5 4.5 0 0 1 294.5 414 L 294.5 462 A 4.5 4.5 0 0 1 285.5 462 Z" fill="#F' +
+    'FFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><path d="M 286 462' +
+    ' L 270 472 M 286 462 L 286 474 M 286 462 L 302 472" fill="none" stroke="#303030" str' +
+    'oke-width="4" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="256" cy="' +
+    '330" rx="98" ry="90" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><ellipse cx="' +
+    '195.24" cy="326" rx="30" ry="48" fill="#FFFFFF" stroke="#303030" stroke-width="6"/><' +
+    'ellipse cx="190.24" cy="334" rx="19" ry="32" fill="#FFFFFF" stroke="#303030" stroke-' +
+    'width="5"/><path d="M 183.24 340 Q 195.24 352 207.24 338" fill="none" stroke="#30303' +
+    '0" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="316' +
+    '.76" cy="326" rx="30" ry="48" fill="#FFFFFF" stroke="#303030" stroke-width="6"/><ell' +
+    'ipse cx="321.76" cy="334" rx="19" ry="32" fill="#FFFFFF" stroke="#303030" stroke-wid' +
+    'th="5"/><path d="M 304.76 340 Q 316.76 352 328.76 338" fill="none" stroke="#303030" ' +
+    'stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="256" cy' +
+    '="176" r="82" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><circle cx="222" cy=' +
+    '"164" r="16" fill="#FFFFFF" stroke="#303030" stroke-width="6"/><circle cx="224" cy="' +
+    '167" r="9.92" fill="#303030" stroke="none"/><circle cx="228.72" cy="158.56" r="4.16"' +
+    ' fill="#FFFFFF" stroke="none"/><circle cx="290" cy="164" r="16" fill="#FFFFFF" strok' +
+    'e="#303030" stroke-width="6"/><circle cx="292" cy="167" r="9.92" fill="#303030" stro' +
+    'ke="none"/><circle cx="296.72" cy="158.56" r="4.16" fill="#FFFFFF" stroke="none"/><p' +
+    'ath d="M 240 184 C 270 184 282 192 280 206 C 278 218 264 222 254 216 C 264 210 268 2' +
+    '00 262 194 C 254 190 244 192 240 184 Z" fill="#FFFFFF" stroke="#303030" stroke-width' +
+    '="6" stroke-linejoin="round"/><circle cx="198" cy="194" r="11" fill="#FFFFFF" stroke' +
+    '="#303030" stroke-width="5"/><circle cx="314" cy="194" r="11" fill="#FFFFFF" stroke=' +
+    '"#303030" stroke-width="5"/><circle cx="256" cy="214" r="30" fill="#FFFFFF" stroke="' +
+    '#303030" stroke-width="5"/>',
   ),
-
-  // 32 — cockatoo (big crest)
   mk('birds-cockatoo', 'کاکادو', 'Cockatoo', 2,
-    C(246, 254, 86, 6) +
-    C(348, 198, 50, 6) +
-    eye(342, 192, 9) + eye(364, 192, 9) + smile(353, 208, 20, 8) +
-    P('M 320 178 C 320 148 336 126 362 118 C 364 140 360 162 348 178 L 336 186 Z', 6) +
-    PN('M 362 118 L 370 100 M 356 136 L 376 124 M 348 154 L 372 146', 4) +
-    P('M 314 244 L 238 286 C 230 308 250 324 274 314 L 346 268 Z', 5) +
-    P('M 314 270 C 346 278 382 274 416 256 L 450 270 C 418 298 382 308 352 300 L 314 288 Z', 5) +
-    P('M 220 334 C 214 364 218 396 232 422 L 266 416 C 258 392 256 364 260 340 Z', 5) +
-    PN('M 254 352 L 254 412 M 312 354 L 312 410', 4) +
-    PG([[398, 184], [424, 176], [420, 200]], 4) +
-    PN('M 136 452 L 368 452', 5),
+    '<path d="M 291.323 365.987 C 316.779 335.918 322.607 339.017 331.24 319.031 C 330.01' +
+    '4 307.279 321.855 302.941 317.97 300.876 C 314.085 298.81 305.927 294.472 295.499 30' +
+    '0.027 C 283.757 318.36 289.584 321.459 278.891 359.377 Z" fill="#FFFFFF" stroke="#30' +
+    '3030" stroke-width="6" stroke-linejoin="round"/><path d="M 263.04 358 C 271.4 319.5 ' +
+    '278 319.5 276.24 297.8 C 269.64 288 260.4 288 256 288 C 251.6 288 242.36 288 235.76 ' +
+    '297.8 C 234 319.5 240.6 319.5 248.96 358 Z" fill="#FFFFFF" stroke="#303030" stroke-w' +
+    'idth="6" stroke-linejoin="round"/><path d="M 233.109 359.377 C 222.416 321.459 228.2' +
+    '43 318.36 216.501 300.027 C 206.073 294.472 197.915 298.81 194.03 300.876 C 190.145 ' +
+    '302.941 181.986 307.279 180.76 319.031 C 189.393 339.017 195.221 335.918 220.677 365' +
+    '.987 Z" fill="#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><p' +
+    'ath d="M 217.5 414 A 4.5 4.5 0 0 1 226.5 414 L 226.5 462 A 4.5 4.5 0 0 1 217.5 462 Z' +
+    '" fill="#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><path d=' +
+    '"M 226 462 L 210 472 M 226 462 L 226 474 M 226 462 L 242 472" fill="none" stroke="#3' +
+    '03030" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M 2' +
+    '85.5 414 A 4.5 4.5 0 0 1 294.5 414 L 294.5 462 A 4.5 4.5 0 0 1 285.5 462 Z" fill="#F' +
+    'FFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><path d="M 286 462' +
+    ' L 270 472 M 286 462 L 286 474 M 286 462 L 302 472" fill="none" stroke="#303030" str' +
+    'oke-width="4" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="256" cy="' +
+    '330" rx="98" ry="90" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><ellipse cx="' +
+    '195.24" cy="326" rx="30" ry="48" fill="#FFFFFF" stroke="#303030" stroke-width="6"/><' +
+    'ellipse cx="190.24" cy="334" rx="19" ry="32" fill="#FFFFFF" stroke="#303030" stroke-' +
+    'width="5"/><path d="M 183.24 340 Q 195.24 352 207.24 338" fill="none" stroke="#30303' +
+    '0" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="316' +
+    '.76" cy="326" rx="30" ry="48" fill="#FFFFFF" stroke="#303030" stroke-width="6"/><ell' +
+    'ipse cx="321.76" cy="334" rx="19" ry="32" fill="#FFFFFF" stroke="#303030" stroke-wid' +
+    'th="5"/><path d="M 304.76 340 Q 316.76 352 328.76 338" fill="none" stroke="#303030" ' +
+    'stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="256" cy' +
+    '="176" r="82" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><circle cx="222" cy=' +
+    '"164" r="16" fill="#FFFFFF" stroke="#303030" stroke-width="6"/><circle cx="224" cy="' +
+    '167" r="9.92" fill="#303030" stroke="none"/><circle cx="228.72" cy="158.56" r="4.16"' +
+    ' fill="#FFFFFF" stroke="none"/><circle cx="290" cy="164" r="16" fill="#FFFFFF" strok' +
+    'e="#303030" stroke-width="6"/><circle cx="292" cy="167" r="9.92" fill="#303030" stro' +
+    'ke="none"/><circle cx="296.72" cy="158.56" r="4.16" fill="#FFFFFF" stroke="none"/><p' +
+    'ath d="M 240 184 C 270 184 282 192 280 206 C 278 218 264 222 254 216 C 264 210 268 2' +
+    '00 262 194 C 254 190 244 192 240 184 Z" fill="#FFFFFF" stroke="#303030" stroke-width' +
+    '="6" stroke-linejoin="round"/><circle cx="198" cy="194" r="11" fill="#FFFFFF" stroke' +
+    '="#303030" stroke-width="5"/><circle cx="314" cy="194" r="11" fill="#FFFFFF" stroke=' +
+    '"#303030" stroke-width="5"/><polygon points="220,108 238,66 256,108 274,66 292,108 3' +
+    '10,66 328,108" fill="#FFFFFF" stroke="#303030" stroke-width="5" stroke-linejoin="rou' +
+    'nd"/>',
   ),
-
-  // 33 — lovebird (small, round head)
   mk('birds-lovebird', 'مرغ عشق', 'Lovebird', 1,
-    C(248, 262, 78, 6) +
-    C(344, 214, 44, 6) +
-    P('M 376 200 C 390 192 408 194 420 208 C 412 222 396 230 380 226 L 372 216 Z', 5) +
-    PN('M 372 216 C 364 210 356 210 348 216', 4) +
-    P('M 314 254 L 244 292 C 236 312 254 328 276 318 L 344 276 Z', 5) +
-    P('M 314 280 C 342 286 372 282 400 266 L 428 278 C 400 302 368 310 342 302 L 314 290 Z', 5) +
-    P('M 224 336 C 220 362 224 388 236 410 L 268 404 C 260 382 258 358 262 336 Z', 5) +
-    PN('M 258 352 L 258 404 M 310 354 L 310 402', 4) +
-    eye(358, 206, 10) +
-    PN('M 336 228 L 324 242', 4) +
-    PN('M 142 452 L 372 452', 5),
+    '<path d="M 291.323 365.987 C 316.779 335.918 322.607 339.017 331.24 319.031 C 330.01' +
+    '4 307.279 321.855 302.941 317.97 300.876 C 314.085 298.81 305.927 294.472 295.499 30' +
+    '0.027 C 283.757 318.36 289.584 321.459 278.891 359.377 Z" fill="#FFFFFF" stroke="#30' +
+    '3030" stroke-width="6" stroke-linejoin="round"/><path d="M 263.04 358 C 271.4 319.5 ' +
+    '278 319.5 276.24 297.8 C 269.64 288 260.4 288 256 288 C 251.6 288 242.36 288 235.76 ' +
+    '297.8 C 234 319.5 240.6 319.5 248.96 358 Z" fill="#FFFFFF" stroke="#303030" stroke-w' +
+    'idth="6" stroke-linejoin="round"/><path d="M 233.109 359.377 C 222.416 321.459 228.2' +
+    '43 318.36 216.501 300.027 C 206.073 294.472 197.915 298.81 194.03 300.876 C 190.145 ' +
+    '302.941 181.986 307.279 180.76 319.031 C 189.393 339.017 195.221 335.918 220.677 365' +
+    '.987 Z" fill="#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><p' +
+    'ath d="M 217.5 414 A 4.5 4.5 0 0 1 226.5 414 L 226.5 462 A 4.5 4.5 0 0 1 217.5 462 Z' +
+    '" fill="#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><path d=' +
+    '"M 226 462 L 210 472 M 226 462 L 226 474 M 226 462 L 242 472" fill="none" stroke="#3' +
+    '03030" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M 2' +
+    '85.5 414 A 4.5 4.5 0 0 1 294.5 414 L 294.5 462 A 4.5 4.5 0 0 1 285.5 462 Z" fill="#F' +
+    'FFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><path d="M 286 462' +
+    ' L 270 472 M 286 462 L 286 474 M 286 462 L 302 472" fill="none" stroke="#303030" str' +
+    'oke-width="4" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="256" cy="' +
+    '330" rx="98" ry="90" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><ellipse cx="' +
+    '195.24" cy="326" rx="30" ry="48" fill="#FFFFFF" stroke="#303030" stroke-width="6"/><' +
+    'ellipse cx="190.24" cy="334" rx="19" ry="32" fill="#FFFFFF" stroke="#303030" stroke-' +
+    'width="5"/><path d="M 183.24 340 Q 195.24 352 207.24 338" fill="none" stroke="#30303' +
+    '0" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="316' +
+    '.76" cy="326" rx="30" ry="48" fill="#FFFFFF" stroke="#303030" stroke-width="6"/><ell' +
+    'ipse cx="321.76" cy="334" rx="19" ry="32" fill="#FFFFFF" stroke="#303030" stroke-wid' +
+    'th="5"/><path d="M 304.76 340 Q 316.76 352 328.76 338" fill="none" stroke="#303030" ' +
+    'stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M 256 364 ' +
+    'C 226 336 240 304 256 324 C 272 304 286 336 256 364 Z" fill="#FFFFFF" stroke="#30303' +
+    '0" stroke-width="4" stroke-linejoin="round"/><circle cx="256" cy="176" r="82" fill="' +
+    '#FFFFFF" stroke="#303030" stroke-width="7"/><path d="M 211 164 Q 222 154 233 164" fi' +
+    'll="none" stroke="#303030" stroke-width="5" stroke-linecap="round" stroke-linejoin="' +
+    'round"/><path d="M 279 164 Q 290 154 301 164" fill="none" stroke="#303030" stroke-wi' +
+    'dth="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M 240 184 C 270 184' +
+    ' 282 192 280 206 C 278 218 264 222 254 216 C 264 210 268 200 262 194 C 254 190 244 1' +
+    '92 240 184 Z" fill="#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="roun' +
+    'd"/><circle cx="198" cy="194" r="11" fill="#FFFFFF" stroke="#303030" stroke-width="5' +
+    '"/><circle cx="314" cy="194" r="11" fill="#FFFFFF" stroke="#303030" stroke-width="5"' +
+    '/>',
   ),
-
-  // 34 — macaw (very long tail)
   mk('birds-macaw', 'ماکاو', 'Macaw', 3,
-    C(246, 240, 82, 6) +
-    C(348, 186, 50, 6) +
-    P('M 384 168 C 398 158 418 160 432 176 C 422 192 402 200 384 194 L 374 182 Z', 6) +
-    PN('M 374 182 C 364 176 354 176 346 182', 5) +
-    P('M 314 232 L 240 272 C 232 294 252 310 276 300 L 346 256 Z', 5) +
-    P('M 316 260 C 350 264 390 254 432 230 L 468 244 C 434 278 394 292 360 284 L 316 278 Z', 5) +
-    P('M 424 236 C 458 240 490 256 512 284 L 504 300 C 478 276 450 264 424 262 Z', 5) +
-    P('M 218 320 C 214 356 220 396 236 428 L 270 420 C 262 392 260 358 264 330 Z', 5) +
-    PN('M 256 338 L 256 418 M 314 340 L 314 416', 4) +
-    eye(364, 178, 11) +
-    PN('M 344 204 L 332 218', 4) +
-    PN('M 136 452 L 368 452', 5),
+    '<path d="M 309.585 379.425 C 380.211 335.82 384.643 341.494 420.104 311.352 C 432.21' +
+    '9 292.75 426.013 284.807 423.058 281.024 C 420.103 277.242 413.897 269.299 392.916 2' +
+    '76.554 C 355.092 303.669 359.524 309.343 300.128 367.322 Z" fill="#FFFFFF" stroke="#' +
+    '303030" stroke-width="6" stroke-linejoin="round"/><path d="M 293.651 367.199 C 342.7' +
+    '99 300.312 349.035 303.912 370.622 262.682 C 374.886 240.895 366.157 235.855 362 233' +
+    '.455 C 357.843 231.055 349.114 226.015 332.378 240.602 C 307.465 279.912 313.701 283' +
+    '.512 280.349 359.519 Z" fill="#FFFFFF" stroke="#303030" stroke-width="6" stroke-line' +
+    'join="round"/><path d="M 231.651 359.519 C 198.299 283.512 204.535 279.912 179.622 2' +
+    '40.602 C 162.886 226.015 154.157 231.055 150 233.455 C 145.843 235.855 137.114 240.8' +
+    '95 141.378 262.682 C 162.965 303.912 169.201 300.312 218.349 367.199 Z" fill="#FFFFF' +
+    'F" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><path d="M 211.872 367' +
+    '.322 C 152.476 309.343 156.908 303.669 119.084 276.554 C 98.1028 269.299 91.8969 277' +
+    '.242 88.9417 281.024 C 85.9865 284.807 79.7807 292.75 91.8961 311.352 C 127.357 341.' +
+    '494 131.789 335.82 202.415 379.425 Z" fill="#FFFFFF" stroke="#303030" stroke-width="' +
+    '6" stroke-linejoin="round"/><path d="M 217.5 414 A 4.5 4.5 0 0 1 226.5 414 L 226.5 4' +
+    '62 A 4.5 4.5 0 0 1 217.5 462 Z" fill="#FFFFFF" stroke="#303030" stroke-width="6" str' +
+    'oke-linejoin="round"/><path d="M 226 462 L 210 472 M 226 462 L 226 474 M 226 462 L 2' +
+    '42 472" fill="none" stroke="#303030" stroke-width="4" stroke-linecap="round" stroke-' +
+    'linejoin="round"/><path d="M 285.5 414 A 4.5 4.5 0 0 1 294.5 414 L 294.5 462 A 4.5 4' +
+    '.5 0 0 1 285.5 462 Z" fill="#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejo' +
+    'in="round"/><path d="M 286 462 L 270 472 M 286 462 L 286 474 M 286 462 L 302 472" fi' +
+    'll="none" stroke="#303030" stroke-width="4" stroke-linecap="round" stroke-linejoin="' +
+    'round"/><ellipse cx="256" cy="330" rx="98" ry="90" fill="#FFFFFF" stroke="#303030" s' +
+    'troke-width="7"/><ellipse cx="195.24" cy="326" rx="30" ry="48" fill="#FFFFFF" stroke' +
+    '="#303030" stroke-width="6"/><ellipse cx="190.24" cy="334" rx="19" ry="32" fill="#FF' +
+    'FFFF" stroke="#303030" stroke-width="5"/><path d="M 183.24 340 Q 195.24 352 207.24 3' +
+    '38" fill="none" stroke="#303030" stroke-width="4" stroke-linecap="round" stroke-line' +
+    'join="round"/><ellipse cx="316.76" cy="326" rx="30" ry="48" fill="#FFFFFF" stroke="#' +
+    '303030" stroke-width="6"/><ellipse cx="321.76" cy="334" rx="19" ry="32" fill="#FFFFF' +
+    'F" stroke="#303030" stroke-width="5"/><path d="M 304.76 340 Q 316.76 352 328.76 338"' +
+    ' fill="none" stroke="#303030" stroke-width="4" stroke-linecap="round" stroke-linejoi' +
+    'n="round"/><path d="M 226 286 C 232 316 230 346 236 374" fill="none" stroke="#303030' +
+    '" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M 286 28' +
+    '6 C 280 316 282 346 276 374" fill="none" stroke="#303030" stroke-width="4" stroke-li' +
+    'necap="round" stroke-linejoin="round"/><circle cx="256" cy="176" r="82" fill="#FFFFF' +
+    'F" stroke="#303030" stroke-width="7"/><circle cx="222" cy="164" r="16" fill="#FFFFFF' +
+    '" stroke="#303030" stroke-width="6"/><circle cx="224" cy="167" r="9.92" fill="#30303' +
+    '0" stroke="none"/><circle cx="228.72" cy="158.56" r="4.16" fill="#FFFFFF" stroke="no' +
+    'ne"/><circle cx="290" cy="164" r="16" fill="#FFFFFF" stroke="#303030" stroke-width="' +
+    '6"/><circle cx="292" cy="167" r="9.92" fill="#303030" stroke="none"/><circle cx="296' +
+    '.72" cy="158.56" r="4.16" fill="#FFFFFF" stroke="none"/><path d="M 240 184 C 270 184' +
+    ' 282 192 280 206 C 278 218 264 222 254 216 C 264 210 268 200 262 194 C 254 190 244 1' +
+    '92 240 184 Z" fill="#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="roun' +
+    'd"/><circle cx="198" cy="194" r="11" fill="#FFFFFF" stroke="#303030" stroke-width="5' +
+    '"/><circle cx="314" cy="194" r="11" fill="#FFFFFF" stroke="#303030" stroke-width="5"' +
+    '/><circle cx="238" cy="102" r="12" fill="#FFFFFF" stroke="#303030" stroke-width="5"/' +
+    '><circle cx="256" cy="102" r="12" fill="#FFFFFF" stroke="#303030" stroke-width="5"/>' +
+    '<circle cx="274" cy="102" r="12" fill="#FFFFFF" stroke="#303030" stroke-width="5"/>',
   ),
-
-  // 35 — owl (horned, big eyes)
   mk('birds-owl', 'جغد', 'Owl', 1,
-    P('M 246 120 C 186 120 150 170 148 240 C 146 320 178 396 246 400 C 314 396 346 320 344 240 C 342 170 306 120 246 120 Z', 6) +
-    PG([[180, 148], [206, 96], [226, 148]], 6) +
-    PG([[312, 148], [286, 96], [266, 148]], 6) +
-    C(214, 220, 34, 5) + C(278, 220, 34, 5) +
-    C(214, 220, 14, 4) + C(278, 220, 14, 4) +
-    DOT(214, 220, 6) + DOT(278, 220, 6) +
-    PN('M 238 268 C 244 274 250 274 254 268', 4) +
-    PN('M 190 320 C 220 336 274 336 302 320', 4) +
-    PN('M 180 176 C 190 170 202 168 212 170 M 302 176 C 292 170 280 168 270 170', 4) +
-    PN('M 206 452 L 290 452', 5),
+    '<path d="M 221.5 420 A 4.5 4.5 0 0 1 230.5 420 L 230.5 462 A 4.5 4.5 0 0 1 221.5 462' +
+    ' Z" fill="#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><path ' +
+    'd="M 230 462 L 214 472 M 230 462 L 230 474 M 230 462 L 246 472" fill="none" stroke="' +
+    '#303030" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M' +
+    ' 281.5 420 A 4.5 4.5 0 0 1 290.5 420 L 290.5 462 A 4.5 4.5 0 0 1 281.5 462 Z" fill="' +
+    '#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><path d="M 282 4' +
+    '62 L 266 472 M 282 462 L 282 474 M 282 462 L 298 472" fill="none" stroke="#303030" s' +
+    'troke-width="4" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="256" cy' +
+    '="330" rx="100" ry="96" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><ellipse c' +
+    'x="170" cy="330" rx="25.5" ry="40.8" fill="#FFFFFF" stroke="#303030" stroke-width="6' +
+    '"/><ellipse cx="165.75" cy="336.8" rx="16.15" ry="27.2" fill="#FFFFFF" stroke="#3030' +
+    '30" stroke-width="5"/><path d="M 159.8 341.9 Q 170 352.1 180.2 340.2" fill="none" st' +
+    'roke="#303030" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><ell' +
+    'ipse cx="342" cy="330" rx="25.5" ry="40.8" fill="#FFFFFF" stroke="#303030" stroke-wi' +
+    'dth="6"/><ellipse cx="346.25" cy="336.8" rx="16.15" ry="27.2" fill="#FFFFFF" stroke=' +
+    '"#303030" stroke-width="5"/><path d="M 331.8 341.9 Q 342 352.1 352.2 340.2" fill="no' +
+    'ne" stroke="#303030" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"' +
+    '/><circle cx="256" cy="186" r="88" fill="#FFFFFF" stroke="#303030" stroke-width="7"/' +
+    '><path d="M 207.883 104.507 C 201.493 74.1333 205.133 72.7333 197.963 56.9866 C 191.' +
+    '523 51.1066 186.427 53.0667 184 54 C 181.573 54.9333 176.477 56.8934 175.637 65.5734' +
+    ' C 180.867 82.0667 184.507 80.6667 200.117 107.493 Z" fill="#FFFFFF" stroke="#303030' +
+    '" stroke-width="5" stroke-linejoin="round"/><path d="M 311.883 107.493 C 327.493 80.' +
+    '6667 331.133 82.0667 336.363 65.5734 C 335.523 56.8934 330.427 54.9333 328 54 C 325.' +
+    '573 53.0667 320.477 51.1066 314.037 56.9866 C 306.867 72.7333 310.507 74.1333 304.11' +
+    '7 104.507 Z" fill="#FFFFFF" stroke="#303030" stroke-width="5" stroke-linejoin="round' +
+    '"/><circle cx="219.512" cy="163.122" r="23.1805" fill="#FFFFFF" stroke="#303030" str' +
+    'oke-width="6"/><circle cx="221.512" cy="166.122" r="14.3719" fill="#303030" stroke="' +
+    'none"/><circle cx="229.248" cy="155.241" r="6.02693" fill="#FFFFFF" stroke="none"/><' +
+    'circle cx="292.488" cy="163.122" r="23.1805" fill="#FFFFFF" stroke="#303030" stroke-' +
+    'width="6"/><circle cx="294.488" cy="166.122" r="14.3719" fill="#303030" stroke="none' +
+    '"/><circle cx="302.224" cy="155.241" r="6.02693" fill="#FFFFFF" stroke="none"/><poly' +
+    'gon points="245.268,186.732 266.732,186.732 256,208.195" fill="#FFFFFF" stroke="#303' +
+    '030" stroke-width="5" stroke-linejoin="round"/><circle cx="193.756" cy="195.317" r="' +
+    '11.8049" fill="#FFFFFF" stroke="#303030" stroke-width="5"/><circle cx="318.244" cy="' +
+    '195.317" r="11.8049" fill="#FFFFFF" stroke="#303030" stroke-width="5"/><path d="M 21' +
+    '6 306 L 256 340 L 296 306" fill="none" stroke="#303030" stroke-width="5" stroke-line' +
+    'cap="round" stroke-linejoin="round"/><path d="M 228 350 L 256 378 L 284 350" fill="n' +
+    'one" stroke="#303030" stroke-width="4" stroke-linecap="round" stroke-linejoin="round' +
+    '"/>',
   ),
-
-  // 36 — snowy owl (white, round, no horns)
   mk('birds-snowy-owl', 'جغد برفی', 'Snowy Owl', 2,
-    P('M 246 116 C 182 116 142 168 140 244 C 138 328 174 404 246 408 C 318 404 354 328 352 244 C 350 168 310 116 246 116 Z', 6) +
-    DOT(214, 218, 8) + DOT(278, 218, 8) +
-    C(214, 218, 30, 5) + C(278, 218, 30, 5) +
-    C(214, 218, 12, 4) + C(278, 218, 12, 4) +
-    PN('M 240 266 C 246 272 252 272 256 266', 4) +
-    PN('M 186 316 C 216 334 276 334 306 316', 4) +
-    PN('M 176 172 C 188 164 202 162 214 164 M 316 172 C 304 164 290 162 278 164', 4) +
-    PN('M 156 260 C 148 300 148 340 158 374 M 336 260 C 344 300 344 340 334 374', 4) +
-    PN('M 206 452 L 290 452', 5),
+    '<path d="M 221.5 420 A 4.5 4.5 0 0 1 230.5 420 L 230.5 462 A 4.5 4.5 0 0 1 221.5 462' +
+    ' Z" fill="#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><path ' +
+    'd="M 230 462 L 214 472 M 230 462 L 230 474 M 230 462 L 246 472" fill="none" stroke="' +
+    '#303030" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M' +
+    ' 281.5 420 A 4.5 4.5 0 0 1 290.5 420 L 290.5 462 A 4.5 4.5 0 0 1 281.5 462 Z" fill="' +
+    '#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><path d="M 282 4' +
+    '62 L 266 472 M 282 462 L 282 474 M 282 462 L 298 472" fill="none" stroke="#303030" s' +
+    'troke-width="4" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="256" cy' +
+    '="330" rx="100" ry="96" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><ellipse c' +
+    'x="170" cy="330" rx="25.5" ry="40.8" fill="#FFFFFF" stroke="#303030" stroke-width="6' +
+    '"/><ellipse cx="165.75" cy="336.8" rx="16.15" ry="27.2" fill="#FFFFFF" stroke="#3030' +
+    '30" stroke-width="5"/><path d="M 159.8 341.9 Q 170 352.1 180.2 340.2" fill="none" st' +
+    'roke="#303030" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><ell' +
+    'ipse cx="342" cy="330" rx="25.5" ry="40.8" fill="#FFFFFF" stroke="#303030" stroke-wi' +
+    'dth="6"/><ellipse cx="346.25" cy="336.8" rx="16.15" ry="27.2" fill="#FFFFFF" stroke=' +
+    '"#303030" stroke-width="5"/><path d="M 331.8 341.9 Q 342 352.1 352.2 340.2" fill="no' +
+    'ne" stroke="#303030" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"' +
+    '/><circle cx="256" cy="186" r="88" fill="#FFFFFF" stroke="#303030" stroke-width="7"/' +
+    '><circle cx="219.512" cy="163.122" r="23.1805" fill="#FFFFFF" stroke="#303030" strok' +
+    'e-width="6"/><circle cx="221.512" cy="166.122" r="14.3719" fill="#303030" stroke="no' +
+    'ne"/><circle cx="229.248" cy="155.241" r="6.02693" fill="#FFFFFF" stroke="none"/><ci' +
+    'rcle cx="292.488" cy="163.122" r="23.1805" fill="#FFFFFF" stroke="#303030" stroke-wi' +
+    'dth="6"/><circle cx="294.488" cy="166.122" r="14.3719" fill="#303030" stroke="none"/' +
+    '><circle cx="302.224" cy="155.241" r="6.02693" fill="#FFFFFF" stroke="none"/><polygo' +
+    'n points="245.268,186.732 266.732,186.732 256,208.195" fill="#FFFFFF" stroke="#30303' +
+    '0" stroke-width="5" stroke-linejoin="round"/><circle cx="193.756" cy="195.317" r="11' +
+    '.8049" fill="#FFFFFF" stroke="#303030" stroke-width="5"/><circle cx="318.244" cy="19' +
+    '5.317" r="11.8049" fill="#FFFFFF" stroke="#303030" stroke-width="5"/><path d="M 216 ' +
+    '306 L 256 340 L 296 306" fill="none" stroke="#303030" stroke-width="5" stroke-lineca' +
+    'p="round" stroke-linejoin="round"/><path d="M 228 350 L 256 378 L 284 350" fill="non' +
+    'e" stroke="#303030" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/' +
+    '><circle cx="200" cy="250" r="12" fill="#FFFFFF" stroke="#303030" stroke-width="4"/>' +
+    '<circle cx="312" cy="250" r="12" fill="#FFFFFF" stroke="#303030" stroke-width="4"/><' +
+    'circle cx="256" cy="300" r="12" fill="#FFFFFF" stroke="#303030" stroke-width="4"/>',
   ),
-
-  // 37 — eagle (fierce brow, hooked beak)
   mk('birds-eagle', 'عقاب', 'Eagle', 2,
-    C(246, 246, 88, 6) +
-    P('M 356 148 C 360 108 386 84 420 82 L 436 100 C 428 136 400 164 366 172 Z', 6) +
-    eye(374, 152, 9) + eye(396, 152, 9) + smile(385, 168, 20, 8) +
-    P('M 420 84 L 458 88 L 448 116 L 420 100 Z', 5) +
-    P('M 314 238 L 238 280 C 230 302 250 318 274 308 L 348 262 Z', 5) +
-    P('M 318 266 C 352 274 390 268 426 248 L 462 262 C 428 292 390 302 358 294 L 318 282 Z', 5) +
-    P('M 220 330 C 214 362 220 396 234 422 L 268 416 C 260 392 258 362 262 338 Z', 5) +
-    PN('M 256 348 L 256 410 M 314 350 L 314 408', 4) +
-    PN('M 396 172 L 380 190', 4) +
-    PN('M 136 452 L 368 452', 5),
+    '<path d="M 303.207 373.529 C 347.293 338.724 354.187 344.509 372.275 319.219 C 374.3' +
+    '8 302.71 364.728 294.611 360.132 290.754 C 355.535 286.897 345.883 278.798 329.99 28' +
+    '3.737 C 308.225 305.942 315.119 311.727 288.499 361.187 Z" fill="#FFFFFF" stroke="#3' +
+    '03030" stroke-width="6" stroke-linejoin="round"/><path d="M 280.314 361.511 C 304.68' +
+    '1 310.902 313.414 313.08 318.585 282.42 C 313.239 266.658 301.013 263.61 295.191 262' +
+    '.159 C 289.37 260.707 277.144 257.659 265.024 269.066 C 255.196 298.564 263.929 300.' +
+    '742 261.684 356.866 Z" fill="#FFFFFF" stroke="#303030" stroke-width="6" stroke-linej' +
+    'oin="round"/><path d="M 250.316 356.866 C 248.071 300.742 256.804 298.564 246.976 26' +
+    '9.066 C 234.856 257.659 222.63 260.707 216.809 262.159 C 210.987 263.61 198.761 266.' +
+    '658 193.415 282.42 C 198.586 313.08 207.319 310.902 231.686 361.511 Z" fill="#FFFFFF' +
+    '" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><path d="M 223.501 361.' +
+    '187 C 196.881 311.727 203.775 305.942 182.01 283.737 C 166.117 278.798 156.465 286.8' +
+    '97 151.868 290.754 C 147.272 294.611 137.62 302.71 139.725 319.219 C 157.813 344.509' +
+    ' 164.707 338.724 208.793 373.529 Z" fill="#FFFFFF" stroke="#303030" stroke-width="6"' +
+    ' stroke-linejoin="round"/><path d="M 221.5 414 A 4.5 4.5 0 0 1 230.5 414 L 230.5 462' +
+    ' A 4.5 4.5 0 0 1 221.5 462 Z" fill="#FFFFFF" stroke="#303030" stroke-width="6" strok' +
+    'e-linejoin="round"/><path d="M 230 462 L 214 472 M 230 462 L 230 474 M 230 462 L 246' +
+    ' 472" fill="none" stroke="#303030" stroke-width="4" stroke-linecap="round" stroke-li' +
+    'nejoin="round"/><path d="M 281.5 414 A 4.5 4.5 0 0 1 290.5 414 L 290.5 462 A 4.5 4.5' +
+    ' 0 0 1 281.5 462 Z" fill="#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejoin' +
+    '="round"/><path d="M 282 462 L 266 472 M 282 462 L 282 474 M 282 462 L 298 472" fill' +
+    '="none" stroke="#303030" stroke-width="4" stroke-linecap="round" stroke-linejoin="ro' +
+    'und"/><ellipse cx="256" cy="330" rx="94" ry="88" fill="#FFFFFF" stroke="#303030" str' +
+    'oke-width="7"/><ellipse cx="174" cy="324" rx="28.5" ry="45.6" fill="#FFFFFF" stroke=' +
+    '"#303030" stroke-width="6"/><ellipse cx="169.25" cy="331.6" rx="18.05" ry="30.4" fil' +
+    'l="#FFFFFF" stroke="#303030" stroke-width="5"/><path d="M 162.6 337.3 Q 174 348.7 18' +
+    '5.4 335.4" fill="none" stroke="#303030" stroke-width="4" stroke-linecap="round" stro' +
+    'ke-linejoin="round"/><ellipse cx="338" cy="324" rx="28.5" ry="45.6" fill="#FFFFFF" s' +
+    'troke="#303030" stroke-width="6"/><ellipse cx="342.75" cy="331.6" rx="18.05" ry="30.' +
+    '4" fill="#FFFFFF" stroke="#303030" stroke-width="5"/><path d="M 326.6 337.3 Q 338 34' +
+    '8.7 349.4 335.4" fill="none" stroke="#303030" stroke-width="4" stroke-linecap="round' +
+    '" stroke-linejoin="round"/><circle cx="256" cy="178" r="80" fill="#FFFFFF" stroke="#' +
+    '303030" stroke-width="7"/><circle cx="222.829" cy="164.293" r="15.6098" fill="#FFFFF' +
+    'F" stroke="#303030" stroke-width="6"/><circle cx="224.829" cy="167.293" r="9.67805" ' +
+    'fill="#303030" stroke="none"/><circle cx="229.385" cy="158.985" r="4.05854" fill="#F' +
+    'FFFFF" stroke="none"/><circle cx="289.171" cy="164.293" r="15.6098" fill="#FFFFFF" s' +
+    'troke="#303030" stroke-width="6"/><circle cx="291.171" cy="167.293" r="9.67805" fill' +
+    '="#303030" stroke="none"/><circle cx="295.727" cy="158.985" r="4.05854" fill="#FFFFF' +
+    'F" stroke="none"/><path d="M 240.39 183.805 C 269.659 183.805 281.366 191.61 279.415' +
+    ' 205.268 C 277.463 216.976 263.805 220.878 254.049 215.024 C 263.805 209.171 267.707' +
+    ' 199.415 261.854 193.561 C 254.049 189.659 244.293 191.61 240.39 183.805 Z" fill="#F' +
+    'FFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><circle cx="199.41' +
+    '5" cy="193.561" r="10.7317" fill="#FFFFFF" stroke="#303030" stroke-width="5"/><circl' +
+    'e cx="312.585" cy="193.561" r="10.7317" fill="#FFFFFF" stroke="#303030" stroke-width' +
+    '="5"/><path d="M 204 146 L 242 156" fill="none" stroke="#303030" stroke-width="7" st' +
+    'roke-linecap="round" stroke-linejoin="round"/><path d="M 308 146 L 270 156" fill="no' +
+    'ne" stroke="#303030" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"' +
+    '/>',
   ),
-
-  // 38 — bald eagle (white head)
   mk('birds-bald-eagle', 'عقاب سرسفید', 'Bald Eagle', 2,
-    C(246, 246, 88, 6) +
-    C(356, 188, 52, 6) +
-    eye(350, 182, 9) + eye(372, 182, 9) + smile(361, 198, 20, 8) +
-    P('M 356 178 C 366 148 392 130 424 130 L 438 146 C 432 180 406 202 376 206 Z', 6) +
-    P('M 424 130 L 464 136 L 452 166 L 424 146 Z', 5) +
-    P('M 314 240 L 238 282 C 230 304 250 320 274 310 L 348 264 Z', 5) +
-    P('M 318 268 C 352 276 390 270 426 250 L 462 264 C 428 294 390 304 358 296 L 318 284 Z', 5) +
-    P('M 220 332 C 214 364 220 398 234 424 L 268 418 C 260 394 258 364 262 340 Z', 5) +
-    PN('M 256 350 L 256 412 M 314 352 L 314 410', 4) +
-    PN('M 396 174 L 380 192', 4) +
-    PN('M 136 452 L 368 452', 5),
+    '<path d="M 303.207 373.529 C 347.293 338.724 354.187 344.509 372.275 319.219 C 374.3' +
+    '8 302.71 364.728 294.611 360.132 290.754 C 355.535 286.897 345.883 278.798 329.99 28' +
+    '3.737 C 308.225 305.942 315.119 311.727 288.499 361.187 Z" fill="#FFFFFF" stroke="#3' +
+    '03030" stroke-width="6" stroke-linejoin="round"/><path d="M 280.314 361.511 C 304.68' +
+    '1 310.902 313.414 313.08 318.585 282.42 C 313.239 266.658 301.013 263.61 295.191 262' +
+    '.159 C 289.37 260.707 277.144 257.659 265.024 269.066 C 255.196 298.564 263.929 300.' +
+    '742 261.684 356.866 Z" fill="#FFFFFF" stroke="#303030" stroke-width="6" stroke-linej' +
+    'oin="round"/><path d="M 250.316 356.866 C 248.071 300.742 256.804 298.564 246.976 26' +
+    '9.066 C 234.856 257.659 222.63 260.707 216.809 262.159 C 210.987 263.61 198.761 266.' +
+    '658 193.415 282.42 C 198.586 313.08 207.319 310.902 231.686 361.511 Z" fill="#FFFFFF' +
+    '" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><path d="M 223.501 361.' +
+    '187 C 196.881 311.727 203.775 305.942 182.01 283.737 C 166.117 278.798 156.465 286.8' +
+    '97 151.868 290.754 C 147.272 294.611 137.62 302.71 139.725 319.219 C 157.813 344.509' +
+    ' 164.707 338.724 208.793 373.529 Z" fill="#FFFFFF" stroke="#303030" stroke-width="6"' +
+    ' stroke-linejoin="round"/><path d="M 221.5 414 A 4.5 4.5 0 0 1 230.5 414 L 230.5 462' +
+    ' A 4.5 4.5 0 0 1 221.5 462 Z" fill="#FFFFFF" stroke="#303030" stroke-width="6" strok' +
+    'e-linejoin="round"/><path d="M 230 462 L 214 472 M 230 462 L 230 474 M 230 462 L 246' +
+    ' 472" fill="none" stroke="#303030" stroke-width="4" stroke-linecap="round" stroke-li' +
+    'nejoin="round"/><path d="M 281.5 414 A 4.5 4.5 0 0 1 290.5 414 L 290.5 462 A 4.5 4.5' +
+    ' 0 0 1 281.5 462 Z" fill="#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejoin' +
+    '="round"/><path d="M 282 462 L 266 472 M 282 462 L 282 474 M 282 462 L 298 472" fill' +
+    '="none" stroke="#303030" stroke-width="4" stroke-linecap="round" stroke-linejoin="ro' +
+    'und"/><ellipse cx="256" cy="330" rx="94" ry="88" fill="#FFFFFF" stroke="#303030" str' +
+    'oke-width="7"/><ellipse cx="174" cy="324" rx="28.5" ry="45.6" fill="#FFFFFF" stroke=' +
+    '"#303030" stroke-width="6"/><ellipse cx="169.25" cy="331.6" rx="18.05" ry="30.4" fil' +
+    'l="#FFFFFF" stroke="#303030" stroke-width="5"/><path d="M 162.6 337.3 Q 174 348.7 18' +
+    '5.4 335.4" fill="none" stroke="#303030" stroke-width="4" stroke-linecap="round" stro' +
+    'ke-linejoin="round"/><ellipse cx="338" cy="324" rx="28.5" ry="45.6" fill="#FFFFFF" s' +
+    'troke="#303030" stroke-width="6"/><ellipse cx="342.75" cy="331.6" rx="18.05" ry="30.' +
+    '4" fill="#FFFFFF" stroke="#303030" stroke-width="5"/><path d="M 326.6 337.3 Q 338 34' +
+    '8.7 349.4 335.4" fill="none" stroke="#303030" stroke-width="4" stroke-linecap="round' +
+    '" stroke-linejoin="round"/><circle cx="256" cy="178" r="80" fill="#FFFFFF" stroke="#' +
+    '303030" stroke-width="7"/><circle cx="222.829" cy="164.293" r="15.6098" fill="#FFFFF' +
+    'F" stroke="#303030" stroke-width="6"/><circle cx="224.829" cy="167.293" r="9.67805" ' +
+    'fill="#303030" stroke="none"/><circle cx="229.385" cy="158.985" r="4.05854" fill="#F' +
+    'FFFFF" stroke="none"/><circle cx="289.171" cy="164.293" r="15.6098" fill="#FFFFFF" s' +
+    'troke="#303030" stroke-width="6"/><circle cx="291.171" cy="167.293" r="9.67805" fill' +
+    '="#303030" stroke="none"/><circle cx="295.727" cy="158.985" r="4.05854" fill="#FFFFF' +
+    'F" stroke="none"/><path d="M 240.39 183.805 C 269.659 183.805 281.366 191.61 279.415' +
+    ' 205.268 C 277.463 216.976 263.805 220.878 254.049 215.024 C 263.805 209.171 267.707' +
+    ' 199.415 261.854 193.561 C 254.049 189.659 244.293 191.61 240.39 183.805 Z" fill="#F' +
+    'FFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><circle cx="199.41' +
+    '5" cy="193.561" r="10.7317" fill="#FFFFFF" stroke="#303030" stroke-width="5"/><circl' +
+    'e cx="312.585" cy="193.561" r="10.7317" fill="#FFFFFF" stroke="#303030" stroke-width' +
+    '="5"/><path d="M 204 146 L 242 156" fill="none" stroke="#303030" stroke-width="7" st' +
+    'roke-linecap="round" stroke-linejoin="round"/><path d="M 308 146 L 270 156" fill="no' +
+    'ne" stroke="#303030" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"' +
+    '/><circle cx="256" cy="178" r="62" fill="#FFFFFF" stroke="#303030" stroke-width="5"/' +
+    '>',
   ),
-
-  // 39 — osprey (white head, dark eye stripe)
   mk('birds-osprey', 'عقاب ماهی‌گیر', 'Osprey', 2,
-    C(246, 248, 86, 6) +
-    C(352, 190, 50, 6) +
-    eye(346, 184, 9) + eye(368, 184, 9) + smile(357, 200, 20, 8) +
-    P('M 354 180 C 364 150 388 132 418 132 L 434 148 C 428 182 402 204 372 208 Z', 6) +
-    PN('M 322 172 C 332 178 344 180 356 178', 5) +
-    P('M 314 240 L 238 282 C 230 304 250 320 274 310 L 348 264 Z', 5) +
-    P('M 318 268 C 352 276 390 270 426 250 L 462 264 C 428 294 390 304 358 296 L 318 284 Z', 5) +
-    P('M 220 332 C 214 364 220 398 234 424 L 268 418 C 260 394 258 364 262 340 Z', 5) +
-    PN('M 256 350 L 256 412 M 314 352 L 314 410', 4) +
-    PN('M 396 176 L 380 194', 4) +
-    PN('M 136 452 L 368 452', 5),
+    '<path d="M 295.314 368.159 C 330.487 330.038 338.281 334.538 350.462 308.639 C 349.1' +
+    '08 292.985 338.196 286.685 333 283.685 C 327.804 280.685 316.892 274.385 302.658 281' +
+    '.039 C 286.319 304.538 294.113 309.038 278.686 358.559 Z" fill="#FFFFFF" stroke="#30' +
+    '3030" stroke-width="6" stroke-linejoin="round"/><path d="M 265.6 358 C 277 307.4 286' +
+    ' 307.4 283.6 278.88 C 274.6 266 262 266 256 266 C 250 266 237.4 266 228.4 278.88 C 2' +
+    '26 307.4 235 307.4 246.4 358 Z" fill="#FFFFFF" stroke="#303030" stroke-width="6" str' +
+    'oke-linejoin="round"/><path d="M 233.314 358.559 C 217.887 309.038 225.681 304.538 2' +
+    '09.342 281.039 C 195.108 274.385 184.196 280.685 179 283.685 C 173.804 286.685 162.8' +
+    '92 292.985 161.538 308.639 C 173.719 334.538 181.513 330.038 216.686 368.159 Z" fill' +
+    '="#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><path d="M 221' +
+    '.5 414 A 4.5 4.5 0 0 1 230.5 414 L 230.5 462 A 4.5 4.5 0 0 1 221.5 462 Z" fill="#FFF' +
+    'FFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><path d="M 230 462 L' +
+    ' 214 472 M 230 462 L 230 474 M 230 462 L 246 472" fill="none" stroke="#303030" strok' +
+    'e-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M 281.5 414 A 4' +
+    '.5 4.5 0 0 1 290.5 414 L 290.5 462 A 4.5 4.5 0 0 1 281.5 462 Z" fill="#FFFFFF" strok' +
+    'e="#303030" stroke-width="6" stroke-linejoin="round"/><path d="M 282 462 L 266 472 M' +
+    ' 282 462 L 282 474 M 282 462 L 298 472" fill="none" stroke="#303030" stroke-width="4' +
+    '" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="256" cy="330" rx="94"' +
+    ' ry="88" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><ellipse cx="174" cy="324' +
+    '" rx="28.5" ry="45.6" fill="#FFFFFF" stroke="#303030" stroke-width="6"/><ellipse cx=' +
+    '"169.25" cy="331.6" rx="18.05" ry="30.4" fill="#FFFFFF" stroke="#303030" stroke-widt' +
+    'h="5"/><path d="M 162.6 337.3 Q 174 348.7 185.4 335.4" fill="none" stroke="#303030" ' +
+    'stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="338" c' +
+    'y="324" rx="28.5" ry="45.6" fill="#FFFFFF" stroke="#303030" stroke-width="6"/><ellip' +
+    'se cx="342.75" cy="331.6" rx="18.05" ry="30.4" fill="#FFFFFF" stroke="#303030" strok' +
+    'e-width="5"/><path d="M 326.6 337.3 Q 338 348.7 349.4 335.4" fill="none" stroke="#30' +
+    '3030" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="2' +
+    '56" cy="178" r="80" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><circle cx="22' +
+    '2.829" cy="164.293" r="15.6098" fill="#FFFFFF" stroke="#303030" stroke-width="6"/><c' +
+    'ircle cx="224.829" cy="167.293" r="9.67805" fill="#303030" stroke="none"/><circle cx' +
+    '="229.385" cy="158.985" r="4.05854" fill="#FFFFFF" stroke="none"/><circle cx="289.17' +
+    '1" cy="164.293" r="15.6098" fill="#FFFFFF" stroke="#303030" stroke-width="6"/><circl' +
+    'e cx="291.171" cy="167.293" r="9.67805" fill="#303030" stroke="none"/><circle cx="29' +
+    '5.727" cy="158.985" r="4.05854" fill="#FFFFFF" stroke="none"/><path d="M 240.39 183.' +
+    '805 C 269.659 183.805 281.366 191.61 279.415 205.268 C 277.463 216.976 263.805 220.8' +
+    '78 254.049 215.024 C 263.805 209.171 267.707 199.415 261.854 193.561 C 254.049 189.6' +
+    '59 244.293 191.61 240.39 183.805 Z" fill="#FFFFFF" stroke="#303030" stroke-width="6"' +
+    ' stroke-linejoin="round"/><circle cx="199.415" cy="193.561" r="10.7317" fill="#FFFFF' +
+    'F" stroke="#303030" stroke-width="5"/><circle cx="312.585" cy="193.561" r="10.7317" ' +
+    'fill="#FFFFFF" stroke="#303030" stroke-width="5"/><path d="M 204 146 L 242 156" fill' +
+    '="none" stroke="#303030" stroke-width="7" stroke-linecap="round" stroke-linejoin="ro' +
+    'und"/><path d="M 308 146 L 270 156" fill="none" stroke="#303030" stroke-width="7" st' +
+    'roke-linecap="round" stroke-linejoin="round"/><path d="M 216 156 C 232 142 280 142 2' +
+    '96 156" fill="none" stroke="#303030" stroke-width="6" stroke-linecap="round" stroke-' +
+    'linejoin="round"/>',
   ),
-
-  // 40 — falcon (narrow pointed wings, malar stripe)
   mk('birds-falcon', 'شاهین', 'Falcon', 2,
-    C(246, 246, 84, 6) +
-    C(352, 190, 48, 6) +
-    eye(346, 184, 9) + eye(368, 184, 9) + smile(357, 200, 20, 8) +
-    P('M 384 172 C 398 162 418 164 432 180 C 422 196 402 204 384 198 L 374 186 Z', 6) +
-    P('M 314 238 L 240 278 C 232 300 252 316 276 306 L 348 260 Z', 5) +
-    P('M 316 264 C 348 272 384 268 418 250 L 450 264 C 418 292 382 302 352 294 L 316 282 Z', 5) +
-    P('M 220 330 C 214 360 220 394 234 420 L 268 414 C 260 390 258 360 262 336 Z', 5) +
-    PN('M 256 348 L 256 408 M 314 350 L 314 406', 4) +
-    PN('M 348 178 L 338 190', 5) +
-    PN('M 136 452 L 368 452', 5),
+    '<path d="M 295.314 368.159 C 330.487 330.038 338.281 334.538 350.462 308.639 C 349.1' +
+    '08 292.985 338.196 286.685 333 283.685 C 327.804 280.685 316.892 274.385 302.658 281' +
+    '.039 C 286.319 304.538 294.113 309.038 278.686 358.559 Z" fill="#FFFFFF" stroke="#30' +
+    '3030" stroke-width="6" stroke-linejoin="round"/><path d="M 265.6 358 C 277 307.4 286' +
+    ' 307.4 283.6 278.88 C 274.6 266 262 266 256 266 C 250 266 237.4 266 228.4 278.88 C 2' +
+    '26 307.4 235 307.4 246.4 358 Z" fill="#FFFFFF" stroke="#303030" stroke-width="6" str' +
+    'oke-linejoin="round"/><path d="M 233.314 358.559 C 217.887 309.038 225.681 304.538 2' +
+    '09.342 281.039 C 195.108 274.385 184.196 280.685 179 283.685 C 173.804 286.685 162.8' +
+    '92 292.985 161.538 308.639 C 173.719 334.538 181.513 330.038 216.686 368.159 Z" fill' +
+    '="#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><path d="M 221' +
+    '.5 414 A 4.5 4.5 0 0 1 230.5 414 L 230.5 462 A 4.5 4.5 0 0 1 221.5 462 Z" fill="#FFF' +
+    'FFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><path d="M 230 462 L' +
+    ' 214 472 M 230 462 L 230 474 M 230 462 L 246 472" fill="none" stroke="#303030" strok' +
+    'e-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M 281.5 414 A 4' +
+    '.5 4.5 0 0 1 290.5 414 L 290.5 462 A 4.5 4.5 0 0 1 281.5 462 Z" fill="#FFFFFF" strok' +
+    'e="#303030" stroke-width="6" stroke-linejoin="round"/><path d="M 282 462 L 266 472 M' +
+    ' 282 462 L 282 474 M 282 462 L 298 472" fill="none" stroke="#303030" stroke-width="4' +
+    '" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="256" cy="330" rx="94"' +
+    ' ry="88" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><ellipse cx="174" cy="324' +
+    '" rx="28.5" ry="45.6" fill="#FFFFFF" stroke="#303030" stroke-width="6"/><ellipse cx=' +
+    '"169.25" cy="331.6" rx="18.05" ry="30.4" fill="#FFFFFF" stroke="#303030" stroke-widt' +
+    'h="5"/><path d="M 162.6 337.3 Q 174 348.7 185.4 335.4" fill="none" stroke="#303030" ' +
+    'stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="338" c' +
+    'y="324" rx="28.5" ry="45.6" fill="#FFFFFF" stroke="#303030" stroke-width="6"/><ellip' +
+    'se cx="342.75" cy="331.6" rx="18.05" ry="30.4" fill="#FFFFFF" stroke="#303030" strok' +
+    'e-width="5"/><path d="M 326.6 337.3 Q 338 348.7 349.4 335.4" fill="none" stroke="#30' +
+    '3030" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="2' +
+    '56" cy="178" r="80" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><circle cx="22' +
+    '2.829" cy="164.293" r="15.6098" fill="#FFFFFF" stroke="#303030" stroke-width="6"/><c' +
+    'ircle cx="224.829" cy="167.293" r="9.67805" fill="#303030" stroke="none"/><circle cx' +
+    '="229.385" cy="158.985" r="4.05854" fill="#FFFFFF" stroke="none"/><circle cx="289.17' +
+    '1" cy="164.293" r="15.6098" fill="#FFFFFF" stroke="#303030" stroke-width="6"/><circl' +
+    'e cx="291.171" cy="167.293" r="9.67805" fill="#303030" stroke="none"/><circle cx="29' +
+    '5.727" cy="158.985" r="4.05854" fill="#FFFFFF" stroke="none"/><path d="M 240.39 183.' +
+    '805 C 269.659 183.805 281.366 191.61 279.415 205.268 C 277.463 216.976 263.805 220.8' +
+    '78 254.049 215.024 C 263.805 209.171 267.707 199.415 261.854 193.561 C 254.049 189.6' +
+    '59 244.293 191.61 240.39 183.805 Z" fill="#FFFFFF" stroke="#303030" stroke-width="6"' +
+    ' stroke-linejoin="round"/><circle cx="199.415" cy="193.561" r="10.7317" fill="#FFFFF' +
+    'F" stroke="#303030" stroke-width="5"/><circle cx="312.585" cy="193.561" r="10.7317" ' +
+    'fill="#FFFFFF" stroke="#303030" stroke-width="5"/><path d="M 204 146 L 242 156" fill' +
+    '="none" stroke="#303030" stroke-width="7" stroke-linecap="round" stroke-linejoin="ro' +
+    'und"/><path d="M 308 146 L 270 156" fill="none" stroke="#303030" stroke-width="7" st' +
+    'roke-linecap="round" stroke-linejoin="round"/><path d="M 226 246 L 240 274 L 226 296' +
+    '" fill="none" stroke="#303030" stroke-width="4" stroke-linecap="round" stroke-linejo' +
+    'in="round"/><path d="M 286 246 L 272 274 L 286 296" fill="none" stroke="#303030" str' +
+    'oke-width="4" stroke-linecap="round" stroke-linejoin="round"/>',
   ),
-
-  // 41 — sparrowhawk (small, fine legs)
   mk('birds-sparrowhawk', 'قرقی', 'Sparrowhawk', 2,
-    C(248, 250, 80, 6) +
-    C(350, 194, 46, 6) +
-    eye(344, 188, 9) + eye(366, 188, 9) + smile(355, 204, 20, 8) +
-    P('M 380 176 C 392 166 410 168 424 184 C 414 198 396 206 380 200 L 372 188 Z', 5) +
-    P('M 316 240 L 244 280 C 236 302 256 318 280 308 L 348 264 Z', 5) +
-    P('M 318 266 C 348 274 382 270 414 252 L 444 266 C 412 294 378 304 350 296 L 318 284 Z', 5) +
-    P('M 224 326 C 220 354 226 386 238 410 L 270 404 C 262 382 260 356 264 332 Z', 5) +
-    PN('M 258 344 L 258 404 M 314 346 L 314 402', 4) +
-    PN('M 346 176 L 336 188', 4) +
-    PN('M 140 452 L 368 452', 5) +
-    PN('M 236 276 C 252 268 268 264 284 266 M 240 292 C 256 284 272 280 288 282', 4),
+    '<path d="M 303.207 373.529 C 347.293 338.724 354.187 344.509 372.275 319.219 C 374.3' +
+    '8 302.71 364.728 294.611 360.132 290.754 C 355.535 286.897 345.883 278.798 329.99 28' +
+    '3.737 C 308.225 305.942 315.119 311.727 288.499 361.187 Z" fill="#FFFFFF" stroke="#3' +
+    '03030" stroke-width="6" stroke-linejoin="round"/><path d="M 280.314 361.511 C 304.68' +
+    '1 310.902 313.414 313.08 318.585 282.42 C 313.239 266.658 301.013 263.61 295.191 262' +
+    '.159 C 289.37 260.707 277.144 257.659 265.024 269.066 C 255.196 298.564 263.929 300.' +
+    '742 261.684 356.866 Z" fill="#FFFFFF" stroke="#303030" stroke-width="6" stroke-linej' +
+    'oin="round"/><path d="M 250.316 356.866 C 248.071 300.742 256.804 298.564 246.976 26' +
+    '9.066 C 234.856 257.659 222.63 260.707 216.809 262.159 C 210.987 263.61 198.761 266.' +
+    '658 193.415 282.42 C 198.586 313.08 207.319 310.902 231.686 361.511 Z" fill="#FFFFFF' +
+    '" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><path d="M 223.501 361.' +
+    '187 C 196.881 311.727 203.775 305.942 182.01 283.737 C 166.117 278.798 156.465 286.8' +
+    '97 151.868 290.754 C 147.272 294.611 137.62 302.71 139.725 319.219 C 157.813 344.509' +
+    ' 164.707 338.724 208.793 373.529 Z" fill="#FFFFFF" stroke="#303030" stroke-width="6"' +
+    ' stroke-linejoin="round"/><path d="M 221.5 414 A 4.5 4.5 0 0 1 230.5 414 L 230.5 462' +
+    ' A 4.5 4.5 0 0 1 221.5 462 Z" fill="#FFFFFF" stroke="#303030" stroke-width="6" strok' +
+    'e-linejoin="round"/><path d="M 230 462 L 214 472 M 230 462 L 230 474 M 230 462 L 246' +
+    ' 472" fill="none" stroke="#303030" stroke-width="4" stroke-linecap="round" stroke-li' +
+    'nejoin="round"/><path d="M 281.5 414 A 4.5 4.5 0 0 1 290.5 414 L 290.5 462 A 4.5 4.5' +
+    ' 0 0 1 281.5 462 Z" fill="#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejoin' +
+    '="round"/><path d="M 282 462 L 266 472 M 282 462 L 282 474 M 282 462 L 298 472" fill' +
+    '="none" stroke="#303030" stroke-width="4" stroke-linecap="round" stroke-linejoin="ro' +
+    'und"/><ellipse cx="256" cy="330" rx="94" ry="88" fill="#FFFFFF" stroke="#303030" str' +
+    'oke-width="7"/><ellipse cx="174" cy="324" rx="24" ry="38.4" fill="#FFFFFF" stroke="#' +
+    '303030" stroke-width="6"/><ellipse cx="170" cy="330.4" rx="15.2" ry="25.6" fill="#FF' +
+    'FFFF" stroke="#303030" stroke-width="5"/><path d="M 164.4 335.2 Q 174 344.8 183.6 33' +
+    '3.6" fill="none" stroke="#303030" stroke-width="4" stroke-linecap="round" stroke-lin' +
+    'ejoin="round"/><ellipse cx="338" cy="324" rx="24" ry="38.4" fill="#FFFFFF" stroke="#' +
+    '303030" stroke-width="6"/><ellipse cx="342" cy="330.4" rx="15.2" ry="25.6" fill="#FF' +
+    'FFFF" stroke="#303030" stroke-width="5"/><path d="M 328.4 335.2 Q 338 344.8 347.6 33' +
+    '3.6" fill="none" stroke="#303030" stroke-width="4" stroke-linecap="round" stroke-lin' +
+    'ejoin="round"/><circle cx="256" cy="178" r="80" fill="#FFFFFF" stroke="#303030" stro' +
+    'ke-width="7"/><circle cx="222.829" cy="164.293" r="15.6098" fill="#FFFFFF" stroke="#' +
+    '303030" stroke-width="6"/><circle cx="224.829" cy="167.293" r="9.67805" fill="#30303' +
+    '0" stroke="none"/><circle cx="229.385" cy="158.985" r="4.05854" fill="#FFFFFF" strok' +
+    'e="none"/><circle cx="289.171" cy="164.293" r="15.6098" fill="#FFFFFF" stroke="#3030' +
+    '30" stroke-width="6"/><circle cx="291.171" cy="167.293" r="9.67805" fill="#303030" s' +
+    'troke="none"/><circle cx="295.727" cy="158.985" r="4.05854" fill="#FFFFFF" stroke="n' +
+    'one"/><path d="M 240.39 183.805 C 269.659 183.805 281.366 191.61 279.415 205.268 C 2' +
+    '77.463 216.976 263.805 220.878 254.049 215.024 C 263.805 209.171 267.707 199.415 261' +
+    '.854 193.561 C 254.049 189.659 244.293 191.61 240.39 183.805 Z" fill="#FFFFFF" strok' +
+    'e="#303030" stroke-width="6" stroke-linejoin="round"/><circle cx="199.415" cy="193.5' +
+    '61" r="10.7317" fill="#FFFFFF" stroke="#303030" stroke-width="5"/><circle cx="312.58' +
+    '5" cy="193.561" r="10.7317" fill="#FFFFFF" stroke="#303030" stroke-width="5"/><path ' +
+    'd="M 204 146 L 242 156" fill="none" stroke="#303030" stroke-width="7" stroke-linecap' +
+    '="round" stroke-linejoin="round"/><path d="M 308 146 L 270 156" fill="none" stroke="' +
+    '#303030" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><circle cx' +
+    '="226" cy="350" r="12" fill="#FFFFFF" stroke="#303030" stroke-width="4"/><circle cx=' +
+    '"286" cy="350" r="12" fill="#FFFFFF" stroke="#303030" stroke-width="4"/>',
   ),
-
-  // 42 — goshawk (bigger, broad chest)
   mk('birds-goshawk', 'باز', 'Goshawk', 2,
-    C(244, 248, 88, 6) +
-    C(352, 190, 50, 6) +
-    eye(346, 184, 9) + eye(368, 184, 9) + smile(357, 200, 20, 8) +
-    P('M 384 174 C 398 164 418 166 432 182 C 422 198 402 206 384 200 L 374 188 Z', 6) +
-    P('M 314 240 L 236 282 C 228 304 248 320 272 310 L 346 264 Z', 5) +
-    P('M 316 268 C 350 276 386 272 422 254 L 456 268 C 422 296 386 306 356 298 L 316 286 Z', 5) +
-    P('M 218 330 C 212 362 218 396 232 422 L 266 416 C 258 392 256 364 260 340 Z', 5) +
-    PN('M 254 348 L 254 410 M 312 350 L 312 408', 4) +
-    PN('M 348 176 L 336 190', 5) +
-    PN('M 134 452 L 366 452', 5) +
-    PN('M 366 158 L 390 148 M 358 172 L 388 164', 4),
+    '<path d="M 303.207 373.529 C 347.293 338.724 354.187 344.509 372.275 319.219 C 374.3' +
+    '8 302.71 364.728 294.611 360.132 290.754 C 355.535 286.897 345.883 278.798 329.99 28' +
+    '3.737 C 308.225 305.942 315.119 311.727 288.499 361.187 Z" fill="#FFFFFF" stroke="#3' +
+    '03030" stroke-width="6" stroke-linejoin="round"/><path d="M 280.314 361.511 C 304.68' +
+    '1 310.902 313.414 313.08 318.585 282.42 C 313.239 266.658 301.013 263.61 295.191 262' +
+    '.159 C 289.37 260.707 277.144 257.659 265.024 269.066 C 255.196 298.564 263.929 300.' +
+    '742 261.684 356.866 Z" fill="#FFFFFF" stroke="#303030" stroke-width="6" stroke-linej' +
+    'oin="round"/><path d="M 250.316 356.866 C 248.071 300.742 256.804 298.564 246.976 26' +
+    '9.066 C 234.856 257.659 222.63 260.707 216.809 262.159 C 210.987 263.61 198.761 266.' +
+    '658 193.415 282.42 C 198.586 313.08 207.319 310.902 231.686 361.511 Z" fill="#FFFFFF' +
+    '" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><path d="M 223.501 361.' +
+    '187 C 196.881 311.727 203.775 305.942 182.01 283.737 C 166.117 278.798 156.465 286.8' +
+    '97 151.868 290.754 C 147.272 294.611 137.62 302.71 139.725 319.219 C 157.813 344.509' +
+    ' 164.707 338.724 208.793 373.529 Z" fill="#FFFFFF" stroke="#303030" stroke-width="6"' +
+    ' stroke-linejoin="round"/><path d="M 221.5 414 A 4.5 4.5 0 0 1 230.5 414 L 230.5 462' +
+    ' A 4.5 4.5 0 0 1 221.5 462 Z" fill="#FFFFFF" stroke="#303030" stroke-width="6" strok' +
+    'e-linejoin="round"/><path d="M 230 462 L 214 472 M 230 462 L 230 474 M 230 462 L 246' +
+    ' 472" fill="none" stroke="#303030" stroke-width="4" stroke-linecap="round" stroke-li' +
+    'nejoin="round"/><path d="M 281.5 414 A 4.5 4.5 0 0 1 290.5 414 L 290.5 462 A 4.5 4.5' +
+    ' 0 0 1 281.5 462 Z" fill="#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejoin' +
+    '="round"/><path d="M 282 462 L 266 472 M 282 462 L 282 474 M 282 462 L 298 472" fill' +
+    '="none" stroke="#303030" stroke-width="4" stroke-linecap="round" stroke-linejoin="ro' +
+    'und"/><ellipse cx="256" cy="330" rx="94" ry="88" fill="#FFFFFF" stroke="#303030" str' +
+    'oke-width="7"/><ellipse cx="174" cy="324" rx="28.5" ry="45.6" fill="#FFFFFF" stroke=' +
+    '"#303030" stroke-width="6"/><ellipse cx="169.25" cy="331.6" rx="18.05" ry="30.4" fil' +
+    'l="#FFFFFF" stroke="#303030" stroke-width="5"/><path d="M 162.6 337.3 Q 174 348.7 18' +
+    '5.4 335.4" fill="none" stroke="#303030" stroke-width="4" stroke-linecap="round" stro' +
+    'ke-linejoin="round"/><ellipse cx="338" cy="324" rx="28.5" ry="45.6" fill="#FFFFFF" s' +
+    'troke="#303030" stroke-width="6"/><ellipse cx="342.75" cy="331.6" rx="18.05" ry="30.' +
+    '4" fill="#FFFFFF" stroke="#303030" stroke-width="5"/><path d="M 326.6 337.3 Q 338 34' +
+    '8.7 349.4 335.4" fill="none" stroke="#303030" stroke-width="4" stroke-linecap="round' +
+    '" stroke-linejoin="round"/><circle cx="256" cy="178" r="80" fill="#FFFFFF" stroke="#' +
+    '303030" stroke-width="7"/><circle cx="222.829" cy="164.293" r="15.6098" fill="#FFFFF' +
+    'F" stroke="#303030" stroke-width="6"/><circle cx="224.829" cy="167.293" r="9.67805" ' +
+    'fill="#303030" stroke="none"/><circle cx="229.385" cy="158.985" r="4.05854" fill="#F' +
+    'FFFFF" stroke="none"/><circle cx="289.171" cy="164.293" r="15.6098" fill="#FFFFFF" s' +
+    'troke="#303030" stroke-width="6"/><circle cx="291.171" cy="167.293" r="9.67805" fill' +
+    '="#303030" stroke="none"/><circle cx="295.727" cy="158.985" r="4.05854" fill="#FFFFF' +
+    'F" stroke="none"/><path d="M 240.39 183.805 C 269.659 183.805 281.366 191.61 279.415' +
+    ' 205.268 C 277.463 216.976 263.805 220.878 254.049 215.024 C 263.805 209.171 267.707' +
+    ' 199.415 261.854 193.561 C 254.049 189.659 244.293 191.61 240.39 183.805 Z" fill="#F' +
+    'FFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><circle cx="199.41' +
+    '5" cy="193.561" r="10.7317" fill="#FFFFFF" stroke="#303030" stroke-width="5"/><circl' +
+    'e cx="312.585" cy="193.561" r="10.7317" fill="#FFFFFF" stroke="#303030" stroke-width' +
+    '="5"/><path d="M 204 146 L 242 156" fill="none" stroke="#303030" stroke-width="7" st' +
+    'roke-linecap="round" stroke-linejoin="round"/><path d="M 308 146 L 270 156" fill="no' +
+    'ne" stroke="#303030" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"' +
+    '/><path d="M 190 296 C 220 282 292 282 322 296" fill="none" stroke="#303030" stroke-' +
+    'width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M 190 342 C 220 3' +
+    '30 292 330 322 342" fill="none" stroke="#303030" stroke-width="4" stroke-linecap="ro' +
+    'und" stroke-linejoin="round"/>',
   ),
-
-  // 43 — kite (forked tail)
   mk('birds-kite', 'کورکور', 'Kite', 2,
-    C(246, 244, 84, 6) +
-    C(350, 188, 48, 6) +
-    eye(344, 182, 9) + eye(366, 182, 9) + smile(355, 198, 20, 8) +
-    P('M 382 170 C 396 160 416 162 430 178 C 420 194 400 202 382 196 L 372 184 Z', 6) +
-    P('M 314 236 L 240 276 C 232 298 252 314 276 304 L 348 258 Z', 5) +
-    P('M 316 262 C 348 268 384 260 420 240 L 454 252 C 420 282 384 292 354 284 L 316 280 Z', 5) +
-    P('M 416 246 L 454 236 L 448 268 Z', 5) +
-    P('M 218 326 C 214 358 220 392 234 418 L 268 412 C 260 388 258 360 262 336 Z', 5) +
-    PN('M 256 344 L 256 406 M 314 346 L 314 404', 4) +
-    PN('M 348 174 L 336 188', 4) +
-    PN('M 136 452 L 368 452', 5),
+    '<path d="M 221.5 414 A 4.5 4.5 0 0 1 230.5 414 L 230.5 462 A 4.5 4.5 0 0 1 221.5 462' +
+    ' Z" fill="#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><path ' +
+    'd="M 230 462 L 214 472 M 230 462 L 230 474 M 230 462 L 246 472" fill="none" stroke="' +
+    '#303030" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M' +
+    ' 281.5 414 A 4.5 4.5 0 0 1 290.5 414 L 290.5 462 A 4.5 4.5 0 0 1 281.5 462 Z" fill="' +
+    '#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><path d="M 282 4' +
+    '62 L 266 472 M 282 462 L 282 474 M 282 462 L 298 472" fill="none" stroke="#303030" s' +
+    'troke-width="4" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="256" cy' +
+    '="330" rx="94" ry="88" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><ellipse cx' +
+    '="174" cy="324" rx="28.5" ry="45.6" fill="#FFFFFF" stroke="#303030" stroke-width="6"' +
+    '/><ellipse cx="169.25" cy="331.6" rx="18.05" ry="30.4" fill="#FFFFFF" stroke="#30303' +
+    '0" stroke-width="5"/><path d="M 162.6 337.3 Q 174 348.7 185.4 335.4" fill="none" str' +
+    'oke="#303030" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><elli' +
+    'pse cx="338" cy="324" rx="28.5" ry="45.6" fill="#FFFFFF" stroke="#303030" stroke-wid' +
+    'th="6"/><ellipse cx="342.75" cy="331.6" rx="18.05" ry="30.4" fill="#FFFFFF" stroke="' +
+    '#303030" stroke-width="5"/><path d="M 326.6 337.3 Q 338 348.7 349.4 335.4" fill="non' +
+    'e" stroke="#303030" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/' +
+    '><circle cx="256" cy="178" r="80" fill="#FFFFFF" stroke="#303030" stroke-width="7"/>' +
+    '<circle cx="222.829" cy="164.293" r="15.6098" fill="#FFFFFF" stroke="#303030" stroke' +
+    '-width="6"/><circle cx="224.829" cy="167.293" r="9.67805" fill="#303030" stroke="non' +
+    'e"/><circle cx="229.385" cy="158.985" r="4.05854" fill="#FFFFFF" stroke="none"/><cir' +
+    'cle cx="289.171" cy="164.293" r="15.6098" fill="#FFFFFF" stroke="#303030" stroke-wid' +
+    'th="6"/><circle cx="291.171" cy="167.293" r="9.67805" fill="#303030" stroke="none"/>' +
+    '<circle cx="295.727" cy="158.985" r="4.05854" fill="#FFFFFF" stroke="none"/><path d=' +
+    '"M 240.39 183.805 C 269.659 183.805 281.366 191.61 279.415 205.268 C 277.463 216.976' +
+    ' 263.805 220.878 254.049 215.024 C 263.805 209.171 267.707 199.415 261.854 193.561 C' +
+    ' 254.049 189.659 244.293 191.61 240.39 183.805 Z" fill="#FFFFFF" stroke="#303030" st' +
+    'roke-width="6" stroke-linejoin="round"/><circle cx="199.415" cy="193.561" r="10.7317' +
+    '" fill="#FFFFFF" stroke="#303030" stroke-width="5"/><circle cx="312.585" cy="193.561' +
+    '" r="10.7317" fill="#FFFFFF" stroke="#303030" stroke-width="5"/><path d="M 204 146 L' +
+    ' 242 156" fill="none" stroke="#303030" stroke-width="7" stroke-linecap="round" strok' +
+    'e-linejoin="round"/><path d="M 308 146 L 270 156" fill="none" stroke="#303030" strok' +
+    'e-width="7" stroke-linecap="round" stroke-linejoin="round"/>',
   ),
-
-  // 44 — vulture (bald head, ruff)
   mk('birds-vulture', 'کرکس', 'Vulture', 2,
-    C(246, 244, 84, 6) +
-    P('M 300 190 C 298 164 314 146 338 146 C 362 146 378 164 376 190 C 374 214 356 230 338 230 C 320 230 302 214 300 190 Z', 6) +
-    eye(332, 176, 9) + eye(354, 176, 9) + smile(343, 192, 20, 8) +
-    PN('M 292 232 C 268 246 252 270 246 300 L 276 296 C 282 276 294 260 310 250', 5) +
-    P('M 376 176 C 396 170 414 176 424 192 C 412 208 392 212 376 204 L 368 192 Z', 5) +
-    P('M 314 238 L 240 278 C 232 300 252 316 276 306 L 348 260 Z', 5) +
-    P('M 318 264 C 350 270 386 264 420 246 L 452 260 C 420 288 384 298 354 290 L 316 280 Z', 5) +
-    P('M 220 328 C 214 360 220 394 234 420 L 268 414 C 260 390 258 362 262 338 Z', 5) +
-    PN('M 256 346 L 256 408 M 314 348 L 314 406', 4) +
-    PN('M 136 452 L 368 452', 5),
+    '<path d="M 295.314 368.159 C 330.487 330.038 338.281 334.538 350.462 308.639 C 349.1' +
+    '08 292.985 338.196 286.685 333 283.685 C 327.804 280.685 316.892 274.385 302.658 281' +
+    '.039 C 286.319 304.538 294.113 309.038 278.686 358.559 Z" fill="#FFFFFF" stroke="#30' +
+    '3030" stroke-width="6" stroke-linejoin="round"/><path d="M 265.6 358 C 277 307.4 286' +
+    ' 307.4 283.6 278.88 C 274.6 266 262 266 256 266 C 250 266 237.4 266 228.4 278.88 C 2' +
+    '26 307.4 235 307.4 246.4 358 Z" fill="#FFFFFF" stroke="#303030" stroke-width="6" str' +
+    'oke-linejoin="round"/><path d="M 233.314 358.559 C 217.887 309.038 225.681 304.538 2' +
+    '09.342 281.039 C 195.108 274.385 184.196 280.685 179 283.685 C 173.804 286.685 162.8' +
+    '92 292.985 161.538 308.639 C 173.719 334.538 181.513 330.038 216.686 368.159 Z" fill' +
+    '="#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><path d="M 221' +
+    '.5 414 A 4.5 4.5 0 0 1 230.5 414 L 230.5 462 A 4.5 4.5 0 0 1 221.5 462 Z" fill="#FFF' +
+    'FFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><path d="M 230 462 L' +
+    ' 214 472 M 230 462 L 230 474 M 230 462 L 246 472" fill="none" stroke="#303030" strok' +
+    'e-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M 281.5 414 A 4' +
+    '.5 4.5 0 0 1 290.5 414 L 290.5 462 A 4.5 4.5 0 0 1 281.5 462 Z" fill="#FFFFFF" strok' +
+    'e="#303030" stroke-width="6" stroke-linejoin="round"/><path d="M 282 462 L 266 472 M' +
+    ' 282 462 L 282 474 M 282 462 L 298 472" fill="none" stroke="#303030" stroke-width="4' +
+    '" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="256" cy="330" rx="94"' +
+    ' ry="88" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><ellipse cx="174" cy="324' +
+    '" rx="28.5" ry="45.6" fill="#FFFFFF" stroke="#303030" stroke-width="6"/><ellipse cx=' +
+    '"169.25" cy="331.6" rx="18.05" ry="30.4" fill="#FFFFFF" stroke="#303030" stroke-widt' +
+    'h="5"/><path d="M 162.6 337.3 Q 174 348.7 185.4 335.4" fill="none" stroke="#303030" ' +
+    'stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="338" c' +
+    'y="324" rx="28.5" ry="45.6" fill="#FFFFFF" stroke="#303030" stroke-width="6"/><ellip' +
+    'se cx="342.75" cy="331.6" rx="18.05" ry="30.4" fill="#FFFFFF" stroke="#303030" strok' +
+    'e-width="5"/><path d="M 326.6 337.3 Q 338 348.7 349.4 335.4" fill="none" stroke="#30' +
+    '3030" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="2' +
+    '56" cy="178" r="80" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><circle cx="22' +
+    '2.829" cy="164.293" r="15.6098" fill="#FFFFFF" stroke="#303030" stroke-width="6"/><c' +
+    'ircle cx="224.829" cy="167.293" r="9.67805" fill="#303030" stroke="none"/><circle cx' +
+    '="229.385" cy="158.985" r="4.05854" fill="#FFFFFF" stroke="none"/><circle cx="289.17' +
+    '1" cy="164.293" r="15.6098" fill="#FFFFFF" stroke="#303030" stroke-width="6"/><circl' +
+    'e cx="291.171" cy="167.293" r="9.67805" fill="#303030" stroke="none"/><circle cx="29' +
+    '5.727" cy="158.985" r="4.05854" fill="#FFFFFF" stroke="none"/><path d="M 240.39 183.' +
+    '805 C 269.659 183.805 281.366 191.61 279.415 205.268 C 277.463 216.976 263.805 220.8' +
+    '78 254.049 215.024 C 263.805 209.171 267.707 199.415 261.854 193.561 C 254.049 189.6' +
+    '59 244.293 191.61 240.39 183.805 Z" fill="#FFFFFF" stroke="#303030" stroke-width="6"' +
+    ' stroke-linejoin="round"/><circle cx="199.415" cy="193.561" r="10.7317" fill="#FFFFF' +
+    'F" stroke="#303030" stroke-width="5"/><circle cx="312.585" cy="193.561" r="10.7317" ' +
+    'fill="#FFFFFF" stroke="#303030" stroke-width="5"/><path d="M 204 146 L 242 156" fill' +
+    '="none" stroke="#303030" stroke-width="7" stroke-linecap="round" stroke-linejoin="ro' +
+    'und"/><path d="M 308 146 L 270 156" fill="none" stroke="#303030" stroke-width="7" st' +
+    'roke-linecap="round" stroke-linejoin="round"/><circle cx="238" cy="104" r="12" fill=' +
+    '"#FFFFFF" stroke="#303030" stroke-width="5"/><circle cx="256" cy="104" r="12" fill="' +
+    '#FFFFFF" stroke="#303030" stroke-width="5"/><circle cx="274" cy="104" r="12" fill="#' +
+    'FFFFFF" stroke="#303030" stroke-width="5"/><path d="M 232 240 C 236 262 276 262 280 ' +
+    '240" fill="none" stroke="#303030" stroke-width="5" stroke-linecap="round" stroke-lin' +
+    'ejoin="round"/><circle cx="238" cy="254" r="4" fill="#303030" stroke="none"/><circle' +
+    ' cx="274" cy="254" r="4" fill="#303030" stroke="none"/>',
   ),
-
-  // 45 — egyptian vulture (white, feathered face)
   mk('birds-egyptian-vulture', 'کرکس مصری', 'Egyptian Vulture', 2,
-    C(246, 244, 84, 6) +
-    C(344, 190, 48, 6) +
-    P('M 376 174 C 390 162 410 162 424 176 C 416 194 396 202 378 198 L 368 186 Z', 5) +
-    PG([[376, 174], [408, 158], [424, 176]], 4) +
-    P('M 314 238 L 240 278 C 232 300 252 316 276 306 L 348 260 Z', 5) +
-    P('M 318 264 C 350 270 386 264 420 246 L 452 260 C 420 288 384 298 354 290 L 316 280 Z', 5) +
-    P('M 220 328 C 214 360 220 394 234 420 L 268 414 C 260 390 258 362 262 338 Z', 5) +
-    PN('M 256 346 L 256 408 M 314 348 L 314 406', 4) +
-    eye(347, 178, 9) + eye(373, 178, 9) + smile(360, 196, 22, 9) +
-    PN('M 136 452 L 368 452', 5),
+    '<path d="M 295.314 368.159 C 330.487 330.038 338.281 334.538 350.462 308.639 C 349.1' +
+    '08 292.985 338.196 286.685 333 283.685 C 327.804 280.685 316.892 274.385 302.658 281' +
+    '.039 C 286.319 304.538 294.113 309.038 278.686 358.559 Z" fill="#FFFFFF" stroke="#30' +
+    '3030" stroke-width="6" stroke-linejoin="round"/><path d="M 265.6 358 C 277 307.4 286' +
+    ' 307.4 283.6 278.88 C 274.6 266 262 266 256 266 C 250 266 237.4 266 228.4 278.88 C 2' +
+    '26 307.4 235 307.4 246.4 358 Z" fill="#FFFFFF" stroke="#303030" stroke-width="6" str' +
+    'oke-linejoin="round"/><path d="M 233.314 358.559 C 217.887 309.038 225.681 304.538 2' +
+    '09.342 281.039 C 195.108 274.385 184.196 280.685 179 283.685 C 173.804 286.685 162.8' +
+    '92 292.985 161.538 308.639 C 173.719 334.538 181.513 330.038 216.686 368.159 Z" fill' +
+    '="#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><path d="M 221' +
+    '.5 414 A 4.5 4.5 0 0 1 230.5 414 L 230.5 462 A 4.5 4.5 0 0 1 221.5 462 Z" fill="#FFF' +
+    'FFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><path d="M 230 462 L' +
+    ' 214 472 M 230 462 L 230 474 M 230 462 L 246 472" fill="none" stroke="#303030" strok' +
+    'e-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M 281.5 414 A 4' +
+    '.5 4.5 0 0 1 290.5 414 L 290.5 462 A 4.5 4.5 0 0 1 281.5 462 Z" fill="#FFFFFF" strok' +
+    'e="#303030" stroke-width="6" stroke-linejoin="round"/><path d="M 282 462 L 266 472 M' +
+    ' 282 462 L 282 474 M 282 462 L 298 472" fill="none" stroke="#303030" stroke-width="4' +
+    '" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="256" cy="330" rx="94"' +
+    ' ry="88" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><ellipse cx="174" cy="324' +
+    '" rx="28.5" ry="45.6" fill="#FFFFFF" stroke="#303030" stroke-width="6"/><ellipse cx=' +
+    '"169.25" cy="331.6" rx="18.05" ry="30.4" fill="#FFFFFF" stroke="#303030" stroke-widt' +
+    'h="5"/><path d="M 162.6 337.3 Q 174 348.7 185.4 335.4" fill="none" stroke="#303030" ' +
+    'stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="338" c' +
+    'y="324" rx="28.5" ry="45.6" fill="#FFFFFF" stroke="#303030" stroke-width="6"/><ellip' +
+    'se cx="342.75" cy="331.6" rx="18.05" ry="30.4" fill="#FFFFFF" stroke="#303030" strok' +
+    'e-width="5"/><path d="M 326.6 337.3 Q 338 348.7 349.4 335.4" fill="none" stroke="#30' +
+    '3030" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="2' +
+    '56" cy="178" r="80" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><circle cx="22' +
+    '2.829" cy="164.293" r="15.6098" fill="#FFFFFF" stroke="#303030" stroke-width="6"/><c' +
+    'ircle cx="224.829" cy="167.293" r="9.67805" fill="#303030" stroke="none"/><circle cx' +
+    '="229.385" cy="158.985" r="4.05854" fill="#FFFFFF" stroke="none"/><circle cx="289.17' +
+    '1" cy="164.293" r="15.6098" fill="#FFFFFF" stroke="#303030" stroke-width="6"/><circl' +
+    'e cx="291.171" cy="167.293" r="9.67805" fill="#303030" stroke="none"/><circle cx="29' +
+    '5.727" cy="158.985" r="4.05854" fill="#FFFFFF" stroke="none"/><path d="M 240.39 183.' +
+    '805 C 269.659 183.805 281.366 191.61 279.415 205.268 C 277.463 216.976 263.805 220.8' +
+    '78 254.049 215.024 C 263.805 209.171 267.707 199.415 261.854 193.561 C 254.049 189.6' +
+    '59 244.293 191.61 240.39 183.805 Z" fill="#FFFFFF" stroke="#303030" stroke-width="6"' +
+    ' stroke-linejoin="round"/><circle cx="199.415" cy="193.561" r="10.7317" fill="#FFFFF' +
+    'F" stroke="#303030" stroke-width="5"/><circle cx="312.585" cy="193.561" r="10.7317" ' +
+    'fill="#FFFFFF" stroke="#303030" stroke-width="5"/><path d="M 204 146 L 242 156" fill' +
+    '="none" stroke="#303030" stroke-width="7" stroke-linecap="round" stroke-linejoin="ro' +
+    'und"/><path d="M 308 146 L 270 156" fill="none" stroke="#303030" stroke-width="7" st' +
+    'roke-linecap="round" stroke-linejoin="round"/><circle cx="238" cy="104" r="12" fill=' +
+    '"#FFFFFF" stroke="#303030" stroke-width="5"/><circle cx="256" cy="104" r="12" fill="' +
+    '#FFFFFF" stroke="#303030" stroke-width="5"/><circle cx="274" cy="104" r="12" fill="#' +
+    'FFFFFF" stroke="#303030" stroke-width="5"/><path d="M 226 232 C 250 220 262 220 286 ' +
+    '232" fill="none" stroke="#303030" stroke-width="4" stroke-linecap="round" stroke-lin' +
+    'ejoin="round"/><polygon points="214,272 232,260 228,286" fill="#FFFFFF" stroke="#303' +
+    '030" stroke-width="4" stroke-linejoin="round"/><polygon points="298,272 280,260 284,' +
+    '286" fill="#FFFFFF" stroke="#303030" stroke-width="4" stroke-linejoin="round"/>',
   ),
-]
-
-// =================================================================
-// BIG BIRDS & FLIGHTLESS 46-58
-// =================================================================
-
-const BIRDS_BIG: ColoringTemplate[] = [
-  // 46 — ostrich (tall, long neck)
   mk('birds-ostrich', 'شترمرغ', 'Ostrich', 2,
-    E(238, 240, 96, 80, 6) +
-    PN('M 320 220 C 344 190 358 150 356 106', 6) +
-    C(356, 84, 34, 6) +
-    P('M 372 68 C 384 62 396 64 402 74 C 396 84 384 88 374 84 Z', 5) +
-    DOT(366, 78, 6) +
-    P('M 238 316 C 220 350 214 396 222 440 L 256 434 C 250 400 254 362 266 330 Z', 6) +
-    P('M 286 318 C 296 354 298 398 290 438 L 322 432 C 328 396 324 354 310 322 Z', 6) +
-    PN('M 254 376 L 250 436 M 298 378 L 302 434', 4) +
-    PN('M 214 340 C 200 336 190 328 184 318 M 306 336 C 318 330 326 322 330 312', 4) +
-    PN('M 176 452 L 362 452', 5),
+    '<path d="M 240.003 394.233 C 205.381 415.985 199.758 410.579 185.758 428.141 C 184.3' +
+    '8 440.827 192.252 448.396 196 452 C 199.748 455.604 207.62 463.173 220.242 461.299 C' +
+    ' 237.242 446.621 231.619 441.215 251.997 405.767 Z" fill="#FFFFFF" stroke="#303030" ' +
+    'stroke-width="6" stroke-linejoin="round"/><path d="M 260.003 405.767 C 280.381 441.2' +
+    '15 274.758 446.621 291.758 461.299 C 304.38 463.173 312.252 455.604 316 452 C 319.74' +
+    '8 448.396 327.62 440.827 326.242 428.141 C 312.242 410.579 306.619 415.985 271.997 3' +
+    '94.233 Z" fill="#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/>' +
+    '<path d="M 225.5 418 A 4.5 4.5 0 0 1 234.5 418 L 234.5 468 A 4.5 4.5 0 0 1 225.5 468' +
+    ' Z" fill="#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><path ' +
+    'd="M 234 468 L 218 478 M 234 468 L 234 480 M 234 468 L 250 478" fill="none" stroke="' +
+    '#303030" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M' +
+    ' 277.5 418 A 4.5 4.5 0 0 1 286.5 418 L 286.5 468 A 4.5 4.5 0 0 1 277.5 468 Z" fill="' +
+    '#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><path d="M 278 4' +
+    '68 L 262 478 M 278 468 L 278 480 M 278 468 L 294 478" fill="none" stroke="#303030" s' +
+    'troke-width="4" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="256" cy' +
+    '="330" rx="96" ry="104" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><path d="M' +
+    ' 186 310 Q 206 286 236 284" fill="none" stroke="#303030" stroke-width="4" stroke-lin' +
+    'ecap="round" stroke-linejoin="round"/><path d="M 326 314 Q 306 288 274 284" fill="no' +
+    'ne" stroke="#303030" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"' +
+    '/><path d="M 196 380 Q 256 402 316 380" fill="none" stroke="#303030" stroke-width="4' +
+    '" stroke-linecap="round" stroke-linejoin="round"/><path d="M 263.5 258 A 7.5 7.5 0 0' +
+    ' 1 248.5 258 L 248.5 182 A 7.5 7.5 0 0 1 263.5 182 Z" fill="#FFFFFF" stroke="#303030' +
+    '" stroke-width="6" stroke-linejoin="round"/><circle cx="256" cy="132" r="38" fill="#' +
+    'FFFFFF" stroke="#303030" stroke-width="7"/><circle cx="240.244" cy="126.439" r="7.41' +
+    '463" fill="#FFFFFF" stroke="#303030" stroke-width="6"/><circle cx="242.244" cy="129.' +
+    '439" r="4.59707" fill="#303030" stroke="none"/><circle cx="243.358" cy="123.918" r="' +
+    '1.9278" fill="#FFFFFF" stroke="none"/><circle cx="271.756" cy="126.439" r="7.41463" ' +
+    'fill="#FFFFFF" stroke="#303030" stroke-width="6"/><circle cx="273.756" cy="129.439" ' +
+    'r="4.59707" fill="#303030" stroke="none"/><circle cx="274.87" cy="123.918" r="1.9278' +
+    '" fill="#FFFFFF" stroke="none"/><polygon points="247.195,136.634 264.805,136.634 256' +
+    ',148.683" fill="#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/>' +
+    '<path d="M 251.829 141.268 Q 256 145.439 260.171 141.268" fill="none" stroke="#30303' +
+    '0" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="229.' +
+    '122" cy="140.341" r="5.09756" fill="#FFFFFF" stroke="#303030" stroke-width="5"/><cir' +
+    'cle cx="282.878" cy="140.341" r="5.09756" fill="#FFFFFF" stroke="#303030" stroke-wid' +
+    'th="5"/>',
   ),
-
-  // 47 — cassowary (helmet, long legs)
   mk('birds-cassowary', 'کاسواری', 'Cassowary', 2,
-    E(240, 244, 92, 76, 6) +
-    PN('M 318 224 C 342 192 354 152 352 108', 6) +
-    C(352, 86, 33, 6) +
-    eye(346, 80, 9) + eye(368, 80, 9) + smile(357, 96, 20, 8) +
-    E(342, 62, 26, 12, 5) +
-    DOT(364, 80, 6) +
-    P('M 376 66 C 388 60 400 62 406 72 C 400 82 388 86 378 82 Z', 5) +
-    P('M 240 316 C 224 352 220 398 228 440 L 260 434 C 254 400 258 362 268 330 Z', 6) +
-    P('M 286 318 C 296 354 298 398 290 438 L 322 432 C 328 396 324 354 310 322 Z', 6) +
-    PN('M 256 376 L 252 436 M 298 378 L 302 434', 4) +
-    PN('M 200 336 C 188 330 180 322 174 312', 4) +
-    PN('M 176 452 L 362 452', 5),
+    '<path d="M 240.003 394.233 C 205.381 415.985 199.758 410.579 185.758 428.141 C 184.3' +
+    '8 440.827 192.252 448.396 196 452 C 199.748 455.604 207.62 463.173 220.242 461.299 C' +
+    ' 237.242 446.621 231.619 441.215 251.997 405.767 Z" fill="#FFFFFF" stroke="#303030" ' +
+    'stroke-width="6" stroke-linejoin="round"/><path d="M 260.003 405.767 C 280.381 441.2' +
+    '15 274.758 446.621 291.758 461.299 C 304.38 463.173 312.252 455.604 316 452 C 319.74' +
+    '8 448.396 327.62 440.827 326.242 428.141 C 312.242 410.579 306.619 415.985 271.997 3' +
+    '94.233 Z" fill="#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/>' +
+    '<path d="M 225.5 418 A 4.5 4.5 0 0 1 234.5 418 L 234.5 468 A 4.5 4.5 0 0 1 225.5 468' +
+    ' Z" fill="#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><path ' +
+    'd="M 234 468 L 218 478 M 234 468 L 234 480 M 234 468 L 250 478" fill="none" stroke="' +
+    '#303030" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M' +
+    ' 277.5 418 A 4.5 4.5 0 0 1 286.5 418 L 286.5 468 A 4.5 4.5 0 0 1 277.5 468 Z" fill="' +
+    '#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><path d="M 278 4' +
+    '68 L 262 478 M 278 468 L 278 480 M 278 468 L 294 478" fill="none" stroke="#303030" s' +
+    'troke-width="4" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="256" cy' +
+    '="330" rx="96" ry="104" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><path d="M' +
+    ' 186 310 Q 206 286 236 284" fill="none" stroke="#303030" stroke-width="4" stroke-lin' +
+    'ecap="round" stroke-linejoin="round"/><path d="M 326 314 Q 306 288 274 284" fill="no' +
+    'ne" stroke="#303030" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"' +
+    '/><path d="M 196 380 Q 256 402 316 380" fill="none" stroke="#303030" stroke-width="4' +
+    '" stroke-linecap="round" stroke-linejoin="round"/><path d="M 263.5 258 A 7.5 7.5 0 0' +
+    ' 1 248.5 258 L 248.5 182 A 7.5 7.5 0 0 1 263.5 182 Z" fill="#FFFFFF" stroke="#303030' +
+    '" stroke-width="6" stroke-linejoin="round"/><circle cx="256" cy="132" r="38" fill="#' +
+    'FFFFFF" stroke="#303030" stroke-width="7"/><circle cx="240.244" cy="126.439" r="7.41' +
+    '463" fill="#FFFFFF" stroke="#303030" stroke-width="6"/><circle cx="242.244" cy="129.' +
+    '439" r="4.59707" fill="#303030" stroke="none"/><circle cx="243.358" cy="123.918" r="' +
+    '1.9278" fill="#FFFFFF" stroke="none"/><circle cx="271.756" cy="126.439" r="7.41463" ' +
+    'fill="#FFFFFF" stroke="#303030" stroke-width="6"/><circle cx="273.756" cy="129.439" ' +
+    'r="4.59707" fill="#303030" stroke="none"/><circle cx="274.87" cy="123.918" r="1.9278' +
+    '" fill="#FFFFFF" stroke="none"/><polygon points="248.585,135.707 263.415,135.707 262' +
+    '.488,152.39 249.512,152.39" fill="#FFFFFF" stroke="#303030" stroke-width="6" stroke-' +
+    'linejoin="round"/><path d="M 249.512 143.122 L 262.488 143.122" fill="none" stroke="' +
+    '#303030" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx' +
+    '="229.122" cy="140.341" r="5.09756" fill="#FFFFFF" stroke="#303030" stroke-width="5"' +
+    '/><circle cx="282.878" cy="140.341" r="5.09756" fill="#FFFFFF" stroke="#303030" stro' +
+    'ke-width="5"/><path d="M 242 112 C 240 88 276 80 290 100 C 282 112 258 116 242 112 Z' +
+    '" fill="#FFFFFF" stroke="#303030" stroke-width="5" stroke-linejoin="round"/><path d=' +
+    '"M 238 147.756 C 234 169.756 250 175.756 254 159.756 Z" fill="#FFFFFF" stroke="#3030' +
+    '30" stroke-width="5" stroke-linejoin="round"/><path d="M 276 147.756 C 280 171.756 2' +
+    '64 175.756 260 159.756 Z" fill="#FFFFFF" stroke="#303030" stroke-width="5" stroke-li' +
+    'nejoin="round"/>',
   ),
-
-  // 48 — kiwi (tiny wings, long thin bill)
   mk('birds-kiwi', 'پرنده‌ی کیوی', 'Kiwi Bird', 2,
-    E(240, 268, 100, 88, 6) +
-    PN('M 326 230 C 350 200 376 174 404 156', 6) +
-    PG([[404, 156], [458, 148], [416, 170]], 5) +
-    DOT(384, 174, 6) +
-    PN('M 288 348 C 286 380 288 412 296 438 L 326 432 C 320 410 318 382 320 356', 5) +
-    PN('M 208 344 C 204 376 206 410 214 436 L 244 430 C 238 406 236 378 240 352', 5) +
-    PN('M 160 260 C 148 272 142 288 142 302', 4) +
-    PN('M 148 452 L 348 452', 5),
+    '<path d="M 240.003 394.233 C 205.381 415.985 199.758 410.579 185.758 428.141 C 184.3' +
+    '8 440.827 192.252 448.396 196 452 C 199.748 455.604 207.62 463.173 220.242 461.299 C' +
+    ' 237.242 446.621 231.619 441.215 251.997 405.767 Z" fill="#FFFFFF" stroke="#303030" ' +
+    'stroke-width="6" stroke-linejoin="round"/><path d="M 260.003 405.767 C 280.381 441.2' +
+    '15 274.758 446.621 291.758 461.299 C 304.38 463.173 312.252 455.604 316 452 C 319.74' +
+    '8 448.396 327.62 440.827 326.242 428.141 C 312.242 410.579 306.619 415.985 271.997 3' +
+    '94.233 Z" fill="#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/>' +
+    '<path d="M 225.5 418 A 4.5 4.5 0 0 1 234.5 418 L 234.5 468 A 4.5 4.5 0 0 1 225.5 468' +
+    ' Z" fill="#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><path ' +
+    'd="M 234 468 L 218 478 M 234 468 L 234 480 M 234 468 L 250 478" fill="none" stroke="' +
+    '#303030" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M' +
+    ' 277.5 418 A 4.5 4.5 0 0 1 286.5 418 L 286.5 468 A 4.5 4.5 0 0 1 277.5 468 Z" fill="' +
+    '#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><path d="M 278 4' +
+    '68 L 262 478 M 278 468 L 278 480 M 278 468 L 294 478" fill="none" stroke="#303030" s' +
+    'troke-width="4" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="256" cy' +
+    '="340" rx="88" ry="96" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><path d="M ' +
+    '186 320 Q 206 296 236 294" fill="none" stroke="#303030" stroke-width="4" stroke-line' +
+    'cap="round" stroke-linejoin="round"/><path d="M 326 324 Q 306 298 274 294" fill="non' +
+    'e" stroke="#303030" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/' +
+    '><path d="M 196 390 Q 256 412 316 390" fill="none" stroke="#303030" stroke-width="4"' +
+    ' stroke-linecap="round" stroke-linejoin="round"/><path d="M 263.5 258 A 7.5 7.5 0 0 ' +
+    '1 248.5 258 L 248.5 182 A 7.5 7.5 0 0 1 263.5 182 Z" fill="#FFFFFF" stroke="#303030"' +
+    ' stroke-width="6" stroke-linejoin="round"/><circle cx="256" cy="132" r="34" fill="#F' +
+    'FFFFF" stroke="#303030" stroke-width="7"/><circle cx="241.902" cy="127.024" r="6.634' +
+    '15" fill="#FFFFFF" stroke="#303030" stroke-width="6"/><circle cx="243.902" cy="130.0' +
+    '24" r="4.11317" fill="#303030" stroke="none"/><circle cx="244.689" cy="124.769" r="1' +
+    '.72488" fill="#FFFFFF" stroke="none"/><circle cx="270.098" cy="127.024" r="6.63415" ' +
+    'fill="#FFFFFF" stroke="#303030" stroke-width="6"/><circle cx="272.098" cy="130.024" ' +
+    'r="4.11317" fill="#303030" stroke="none"/><circle cx="272.884" cy="124.769" r="1.724' +
+    '88" fill="#FFFFFF" stroke="none"/><polygon points="252.268,135.317 259.732,135.317 2' +
+    '57.244,164.341 254.756,164.341" fill="#FFFFFF" stroke="#303030" stroke-width="5" str' +
+    'oke-linejoin="round"/><circle cx="231.951" cy="139.463" r="4.56098" fill="#FFFFFF" s' +
+    'troke="#303030" stroke-width="5"/><circle cx="280.049" cy="139.463" r="4.56098" fill' +
+    '="#FFFFFF" stroke="#303030" stroke-width="5"/>',
   ),
-
-  // 49 — dodo (round, big hooked beak)
   mk('birds-dodo', 'دودو', 'Dodo', 2,
-    E(240, 274, 98, 86, 6) +
-    C(346, 194, 50, 6) +
-    P('M 374 176 C 396 168 422 172 440 190 C 430 210 406 220 384 214 L 370 198 Z', 6) +
-    P('M 436 196 C 450 202 458 214 456 228 C 444 226 434 218 430 206 Z', 5) +
-    P('M 314 248 L 240 288 C 232 310 252 326 276 316 L 348 272 Z', 5) +
-    P('M 230 352 C 226 382 230 412 242 436 L 274 430 C 266 408 264 382 268 358 Z', 6) +
-    P('M 296 356 C 298 384 302 412 312 436 L 342 430 C 334 408 332 384 334 362 Z', 5) +
-    PN('M 260 374 L 256 432 M 310 376 L 314 430', 4) +
-    eye(362, 184, 11) +
-    PN('M 346 232 L 334 246', 4) +
-    PN('M 144 452 L 372 452', 5),
+    '<path d="M 240.003 394.233 C 205.381 415.985 199.758 410.579 185.758 428.141 C 184.3' +
+    '8 440.827 192.252 448.396 196 452 C 199.748 455.604 207.62 463.173 220.242 461.299 C' +
+    ' 237.242 446.621 231.619 441.215 251.997 405.767 Z" fill="#FFFFFF" stroke="#303030" ' +
+    'stroke-width="6" stroke-linejoin="round"/><path d="M 260.003 405.767 C 280.381 441.2' +
+    '15 274.758 446.621 291.758 461.299 C 304.38 463.173 312.252 455.604 316 452 C 319.74' +
+    '8 448.396 327.62 440.827 326.242 428.141 C 312.242 410.579 306.619 415.985 271.997 3' +
+    '94.233 Z" fill="#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/>' +
+    '<path d="M 225.5 418 A 4.5 4.5 0 0 1 234.5 418 L 234.5 468 A 4.5 4.5 0 0 1 225.5 468' +
+    ' Z" fill="#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><path ' +
+    'd="M 234 468 L 218 478 M 234 468 L 234 480 M 234 468 L 250 478" fill="none" stroke="' +
+    '#303030" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M' +
+    ' 277.5 418 A 4.5 4.5 0 0 1 286.5 418 L 286.5 468 A 4.5 4.5 0 0 1 277.5 468 Z" fill="' +
+    '#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><path d="M 278 4' +
+    '68 L 262 478 M 278 468 L 278 480 M 278 468 L 294 478" fill="none" stroke="#303030" s' +
+    'troke-width="4" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="256" cy' +
+    '="334" rx="100" ry="100" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><path d="' +
+    'M 186 314 Q 206 290 236 288" fill="none" stroke="#303030" stroke-width="4" stroke-li' +
+    'necap="round" stroke-linejoin="round"/><path d="M 326 318 Q 306 292 274 288" fill="n' +
+    'one" stroke="#303030" stroke-width="4" stroke-linecap="round" stroke-linejoin="round' +
+    '"/><path d="M 196 384 Q 256 406 316 384" fill="none" stroke="#303030" stroke-width="' +
+    '4" stroke-linecap="round" stroke-linejoin="round"/><path d="M 263.5 258 A 7.5 7.5 0 ' +
+    '0 1 248.5 258 L 248.5 182 A 7.5 7.5 0 0 1 263.5 182 Z" fill="#FFFFFF" stroke="#30303' +
+    '0" stroke-width="6" stroke-linejoin="round"/><circle cx="256" cy="132" r="44" fill="' +
+    '#FFFFFF" stroke="#303030" stroke-width="7"/><circle cx="237.756" cy="125.561" r="8.5' +
+    '8537" fill="#FFFFFF" stroke="#303030" stroke-width="6"/><circle cx="239.756" cy="128' +
+    '.561" r="5.32293" fill="#303030" stroke="none"/><circle cx="241.362" cy="122.642" r=' +
+    '"2.2322" fill="#FFFFFF" stroke="none"/><circle cx="274.244" cy="125.561" r="8.58537"' +
+    ' fill="#FFFFFF" stroke="#303030" stroke-width="6"/><circle cx="276.244" cy="128.561"' +
+    ' r="5.32293" fill="#303030" stroke="none"/><circle cx="277.85" cy="122.642" r="2.232' +
+    '2" fill="#FFFFFF" stroke="none"/><polygon points="247.415,136.293 264.585,136.293 26' +
+    '3.512,155.61 248.488,155.61" fill="#FFFFFF" stroke="#303030" stroke-width="6" stroke' +
+    '-linejoin="round"/><path d="M 248.488 144.878 L 263.512 144.878" fill="none" stroke=' +
+    '"#303030" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle c' +
+    'x="224.878" cy="141.659" r="5.90244" fill="#FFFFFF" stroke="#303030" stroke-width="5' +
+    '"/><circle cx="287.122" cy="141.659" r="5.90244" fill="#FFFFFF" stroke="#303030" str' +
+    'oke-width="5"/><path d="M 256 104 C 256 70 264 56 274 46" fill="none" stroke="#30303' +
+    '0" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M 275.6' +
+    '43 63.2143 C 287.669 41.5563 291.084 42.6947 294.513 29.3712 C 293.058 22.3527 288.2' +
+    '77 20.7589 286 20 C 283.723 19.2411 278.942 17.6473 273.567 22.3888 C 268.316 35.105' +
+    '3 271.731 36.2437 268.357 60.7857 Z" fill="#FFFFFF" stroke="#303030" stroke-width="5' +
+    '" stroke-linejoin="round"/><polygon points="216,246 296,246 286,226 226,226" fill="#' +
+    'FFFFFF" stroke="#303030" stroke-width="5" stroke-linejoin="round"/>',
   ),
-
-  // 50 — flamingo (pink, S-neck, one leg)
   mk('birds-flamingo', 'فلامینگو', 'Flamingo', 1,
-    E(250, 250, 84, 62, 6) +
-    PN('M 322 232 C 350 214 366 180 360 140 C 356 116 342 98 322 92', 6) +
-    C(310, 90, 30, 6) +
-    P('M 298 78 C 288 62 268 56 252 64 C 260 80 276 90 292 88 Z', 5) +
-    P('M 268 84 L 216 96 C 206 106 208 118 220 122 L 274 108 Z', 5) +
-    DOT(298, 84, 6) +
-    P('M 226 306 C 222 348 224 396 234 438 L 266 432 C 258 396 258 352 262 314 Z', 5) +
-    P('M 296 320 C 306 330 310 344 308 360 L 336 360 C 338 340 332 324 320 314 Z', 5) +
-    PN('M 250 324 L 250 430 M 322 366 L 322 394', 4) +
-    PN('M 336 368 C 348 366 358 368 366 374', 4) +
-    PN('M 150 452 L 388 452', 5),
+    '<path d="M 240.643 382.498 C 215.582 406.939 210.561 403.655 201.36 420.651 C 201.62' +
+    '2 431.214 208.652 435.811 212 438 C 215.348 440.189 222.378 444.786 232.16 440.789 C' +
+    ' 244.039 425.545 239.018 422.261 251.357 389.502 Z" fill="#FFFFFF" stroke="#303030" ' +
+    'stroke-width="6" stroke-linejoin="round"/><path d="M 260.643 389.502 C 272.982 422.2' +
+    '61 267.961 425.545 279.84 440.789 C 289.622 444.786 296.652 440.189 300 438 C 303.34' +
+    '8 435.811 310.378 431.214 310.64 420.651 C 301.439 403.655 296.418 406.939 271.357 3' +
+    '82.498 Z" fill="#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/>' +
+    '<path d="M 248.96 390 C 240.6 424.1 234 424.1 235.76 443.32 C 242.36 452 251.6 452 2' +
+    '56 452 C 260.4 452 269.64 452 276.24 443.32 C 278 424.1 271.4 424.1 263.04 390 Z" fi' +
+    'll="#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><path d="M 2' +
+    '39.5 392 A 4.5 4.5 0 0 1 248.5 392 L 248.5 462 A 4.5 4.5 0 0 1 239.5 462 Z" fill="#F' +
+    'FFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><path d="M 240 462' +
+    ' L 226 472 M 240 462 L 240 474 M 240 462 L 254 472" fill="none" stroke="#303030" str' +
+    'oke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M 263.731 393' +
+    '.423 A 4.5 4.5 0 0 1 272.269 390.577 L 284.269 426.577 A 4.5 4.5 0 0 1 275.731 429.4' +
+    '23 Z" fill="#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><pat' +
+    'h d="M 275.928 426.084 A 4.5 4.5 0 0 1 284.072 429.916 L 268.072 463.916 A 4.5 4.5 0' +
+    ' 0 1 259.928 460.084 Z" fill="#FFFFFF" stroke="#303030" stroke-width="6" stroke-line' +
+    'join="round"/><path d="M 260 462 L 246 472 M 260 462 L 260 474 M 260 462 L 274 472" ' +
+    'fill="none" stroke="#303030" stroke-width="4" stroke-linecap="round" stroke-linejoin' +
+    '="round"/><ellipse cx="256" cy="330" rx="84" ry="72" fill="#FFFFFF" stroke="#303030"' +
+    ' stroke-width="7"/><ellipse cx="207.28" cy="324" rx="27" ry="43.2" fill="#FFFFFF" st' +
+    'roke="#303030" stroke-width="6"/><ellipse cx="202.78" cy="331.2" rx="17.1" ry="28.8"' +
+    ' fill="#FFFFFF" stroke="#303030" stroke-width="5"/><path d="M 196.48 336.6 Q 207.28 ' +
+    '347.4 218.08 334.8" fill="none" stroke="#303030" stroke-width="4" stroke-linecap="ro' +
+    'und" stroke-linejoin="round"/><ellipse cx="304.72" cy="324" rx="27" ry="43.2" fill="' +
+    '#FFFFFF" stroke="#303030" stroke-width="6"/><ellipse cx="309.22" cy="331.2" rx="17.1' +
+    '" ry="28.8" fill="#FFFFFF" stroke="#303030" stroke-width="5"/><path d="M 293.92 336.' +
+    '6 Q 304.72 347.4 315.52 334.8" fill="none" stroke="#303030" stroke-width="4" stroke-' +
+    'linecap="round" stroke-linejoin="round"/><path d="M 299.276 289.819 A 7.5 7.5 0 0 1 ' +
+    '284.724 286.181 L 296.724 238.181 A 7.5 7.5 0 0 1 311.276 241.819 Z" fill="#FFFFFF" ' +
+    'stroke="#303030" stroke-width="6" stroke-linejoin="round"/><path d="M 310.431 236.14' +
+    '1 A 7.5 7.5 0 0 1 297.569 243.859 L 273.569 203.859 A 7.5 7.5 0 0 1 286.431 196.141 ' +
+    'Z" fill="#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><circle' +
+    ' cx="256" cy="176" r="62" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><circle ' +
+    'cx="230.293" cy="166.927" r="12.0976" fill="#FFFFFF" stroke="#303030" stroke-width="' +
+    '6"/><circle cx="232.293" cy="169.927" r="7.50049" fill="#303030" stroke="none"/><cir' +
+    'cle cx="235.374" cy="162.814" r="3.14537" fill="#FFFFFF" stroke="none"/><circle cx="' +
+    '281.707" cy="166.927" r="12.0976" fill="#FFFFFF" stroke="#303030" stroke-width="6"/>' +
+    '<circle cx="283.707" cy="169.927" r="7.50049" fill="#303030" stroke="none"/><circle ' +
+    'cx="286.788" cy="162.814" r="3.14537" fill="#FFFFFF" stroke="none"/><path d="M 246.1' +
+    '71 182.049 C 265.829 182.049 265.829 215.317 254.488 228.927 C 251.463 230.439 248.4' +
+    '39 227.415 249.951 221.366 C 243.902 206.244 243.146 189.61 246.171 182.049 Z" fill=' +
+    '"#FFFFFF" stroke="#303030" stroke-width="5" stroke-linejoin="round"/><circle cx="212' +
+    '.146" cy="189.61" r="8.31707" fill="#FFFFFF" stroke="#303030" stroke-width="5"/><cir' +
+    'cle cx="299.854" cy="189.61" r="8.31707" fill="#FFFFFF" stroke="#303030" stroke-widt' +
+    'h="5"/>',
   ),
-
-  // 51 — crowned crane (golden crown)
   mk('birds-crowned-crane', 'درنای تاج‌دار', 'Crowned Crane', 2,
-    E(246, 252, 82, 60, 6) +
-    PN('M 316 228 C 342 204 356 172 354 136', 6) +
-    C(354, 112, 30, 6) +
-    PN('M 326 88 L 322 66 M 340 84 L 340 60 M 354 86 L 358 62 M 366 94 L 376 74', 5) +
-    DOT(322, 62, 6) + DOT(340, 56, 6) + DOT(358, 58, 6) + DOT(376, 70, 6) +
-    P('M 374 100 C 386 96 398 102 402 114 C 394 124 380 126 370 118 Z', 5) +
-    DOT(386, 106, 6) +
-    P('M 224 306 C 222 348 226 396 236 438 L 268 432 C 260 396 260 352 264 314 Z', 6) +
-    P('M 298 318 C 304 326 306 338 304 350 L 330 350 C 332 336 328 324 320 316 Z', 5) +
-    PN('M 248 324 L 248 430 M 316 366 L 316 394', 4) +
-    PN('M 152 452 L 384 452', 5),
+    '<path d="M 240.643 382.498 C 215.582 406.939 210.561 403.655 201.36 420.651 C 201.62' +
+    '2 431.214 208.652 435.811 212 438 C 215.348 440.189 222.378 444.786 232.16 440.789 C' +
+    ' 244.039 425.545 239.018 422.261 251.357 389.502 Z" fill="#FFFFFF" stroke="#303030" ' +
+    'stroke-width="6" stroke-linejoin="round"/><path d="M 260.643 389.502 C 272.982 422.2' +
+    '61 267.961 425.545 279.84 440.789 C 289.622 444.786 296.652 440.189 300 438 C 303.34' +
+    '8 435.811 310.378 431.214 310.64 420.651 C 301.439 403.655 296.418 406.939 271.357 3' +
+    '82.498 Z" fill="#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/>' +
+    '<path d="M 248.96 390 C 240.6 424.1 234 424.1 235.76 443.32 C 242.36 452 251.6 452 2' +
+    '56 452 C 260.4 452 269.64 452 276.24 443.32 C 278 424.1 271.4 424.1 263.04 390 Z" fi' +
+    'll="#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><path d="M 2' +
+    '23.5 388 A 4.5 4.5 0 0 1 232.5 388 L 232.5 462 A 4.5 4.5 0 0 1 223.5 462 Z" fill="#F' +
+    'FFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><path d="M 232 462' +
+    ' L 216 472 M 232 462 L 232 474 M 232 462 L 248 472" fill="none" stroke="#303030" str' +
+    'oke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M 279.5 388 A' +
+    ' 4.5 4.5 0 0 1 288.5 388 L 288.5 462 A 4.5 4.5 0 0 1 279.5 462 Z" fill="#FFFFFF" str' +
+    'oke="#303030" stroke-width="6" stroke-linejoin="round"/><path d="M 280 462 L 264 472' +
+    ' M 280 462 L 280 474 M 280 462 L 296 472" fill="none" stroke="#303030" stroke-width=' +
+    '"4" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="256" cy="330" rx="8' +
+    '4" ry="72" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><ellipse cx="207.28" cy' +
+    '="324" rx="27" ry="43.2" fill="#FFFFFF" stroke="#303030" stroke-width="6"/><ellipse ' +
+    'cx="202.78" cy="331.2" rx="17.1" ry="28.8" fill="#FFFFFF" stroke="#303030" stroke-wi' +
+    'dth="5"/><path d="M 196.48 336.6 Q 207.28 347.4 218.08 334.8" fill="none" stroke="#3' +
+    '03030" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx=' +
+    '"304.72" cy="324" rx="27" ry="43.2" fill="#FFFFFF" stroke="#303030" stroke-width="6"' +
+    '/><ellipse cx="309.22" cy="331.2" rx="17.1" ry="28.8" fill="#FFFFFF" stroke="#303030' +
+    '" stroke-width="5"/><path d="M 293.92 336.6 Q 304.72 347.4 315.52 334.8" fill="none"' +
+    ' stroke="#303030" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><' +
+    'path d="M 299.276 289.819 A 7.5 7.5 0 0 1 284.724 286.181 L 296.724 238.181 A 7.5 7.' +
+    '5 0 0 1 311.276 241.819 Z" fill="#FFFFFF" stroke="#303030" stroke-width="6" stroke-l' +
+    'inejoin="round"/><path d="M 310.431 236.141 A 7.5 7.5 0 0 1 297.569 243.859 L 273.56' +
+    '9 203.859 A 7.5 7.5 0 0 1 286.431 196.141 Z" fill="#FFFFFF" stroke="#303030" stroke-' +
+    'width="6" stroke-linejoin="round"/><circle cx="256" cy="176" r="62" fill="#FFFFFF" s' +
+    'troke="#303030" stroke-width="7"/><circle cx="230.293" cy="166.927" r="12.0976" fill' +
+    '="#FFFFFF" stroke="#303030" stroke-width="6"/><circle cx="232.293" cy="169.927" r="7' +
+    '.50049" fill="#303030" stroke="none"/><circle cx="235.374" cy="162.814" r="3.14537" ' +
+    'fill="#FFFFFF" stroke="none"/><circle cx="281.707" cy="166.927" r="12.0976" fill="#F' +
+    'FFFFF" stroke="#303030" stroke-width="6"/><circle cx="283.707" cy="169.927" r="7.500' +
+    '49" fill="#303030" stroke="none"/><circle cx="286.788" cy="162.814" r="3.14537" fill' +
+    '="#FFFFFF" stroke="none"/><polygon points="246.927,182.049 265.073,182.049 259.78,23' +
+    '1.951 252.22,231.951" fill="#FFFFFF" stroke="#303030" stroke-width="5" stroke-linejo' +
+    'in="round"/><path d="M 252.976 188.098 L 252.976 222.878" fill="none" stroke="#30303' +
+    '0" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="212.' +
+    '146" cy="189.61" r="8.31707" fill="#FFFFFF" stroke="#303030" stroke-width="5"/><circ' +
+    'le cx="299.854" cy="189.61" r="8.31707" fill="#FFFFFF" stroke="#303030" stroke-width' +
+    '="5"/><path d="M 248.2 128 C 243 104 230 88" fill="none" stroke="#303030" stroke-wid' +
+    'th="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="230" cy="84" r="4' +
+    '" fill="#303030" stroke="none"/><path d="M 256 128 C 256 104 256 88" fill="none" str' +
+    'oke="#303030" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circ' +
+    'le cx="256" cy="84" r="4" fill="#303030" stroke="none"/><path d="M 263.8 128 C 269 1' +
+    '04 282 88" fill="none" stroke="#303030" stroke-width="4" stroke-linecap="round" stro' +
+    'ke-linejoin="round"/><circle cx="282" cy="84" r="4" fill="#303030" stroke="none"/>',
   ),
-
-  // 52 — heron (grey, S-neck, dagger bill)
   mk('birds-heron', 'حواصیل', 'Heron', 2,
-    E(250, 254, 80, 60, 6) +
-    PN('M 318 228 C 344 202 358 168 356 130', 6) +
-    C(356, 106, 28, 6) +
-    PG([[376, 96], [466, 104], [376, 116]], 5) +
-    DOT(368, 100, 6) +
-    P('M 228 308 C 226 350 230 398 240 440 L 272 434 C 264 398 264 354 268 316 Z', 6) +
-    P('M 300 320 C 306 330 308 342 306 356 L 332 356 C 334 340 330 326 322 318 Z', 5) +
-    PN('M 254 326 L 254 432 M 318 362 L 318 392', 4) +
-    PN('M 336 362 C 348 360 358 362 366 368', 4) +
-    PN('M 152 452 L 384 452', 5),
+    '<path d="M 240.643 382.498 C 215.582 406.939 210.561 403.655 201.36 420.651 C 201.62' +
+    '2 431.214 208.652 435.811 212 438 C 215.348 440.189 222.378 444.786 232.16 440.789 C' +
+    ' 244.039 425.545 239.018 422.261 251.357 389.502 Z" fill="#FFFFFF" stroke="#303030" ' +
+    'stroke-width="6" stroke-linejoin="round"/><path d="M 260.643 389.502 C 272.982 422.2' +
+    '61 267.961 425.545 279.84 440.789 C 289.622 444.786 296.652 440.189 300 438 C 303.34' +
+    '8 435.811 310.378 431.214 310.64 420.651 C 301.439 403.655 296.418 406.939 271.357 3' +
+    '82.498 Z" fill="#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/>' +
+    '<path d="M 248.96 390 C 240.6 424.1 234 424.1 235.76 443.32 C 242.36 452 251.6 452 2' +
+    '56 452 C 260.4 452 269.64 452 276.24 443.32 C 278 424.1 271.4 424.1 263.04 390 Z" fi' +
+    'll="#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><path d="M 2' +
+    '23.5 388 A 4.5 4.5 0 0 1 232.5 388 L 232.5 462 A 4.5 4.5 0 0 1 223.5 462 Z" fill="#F' +
+    'FFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><path d="M 232 462' +
+    ' L 216 472 M 232 462 L 232 474 M 232 462 L 248 472" fill="none" stroke="#303030" str' +
+    'oke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M 279.5 388 A' +
+    ' 4.5 4.5 0 0 1 288.5 388 L 288.5 462 A 4.5 4.5 0 0 1 279.5 462 Z" fill="#FFFFFF" str' +
+    'oke="#303030" stroke-width="6" stroke-linejoin="round"/><path d="M 280 462 L 264 472' +
+    ' M 280 462 L 280 474 M 280 462 L 296 472" fill="none" stroke="#303030" stroke-width=' +
+    '"4" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="256" cy="330" rx="8' +
+    '4" ry="72" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><ellipse cx="207.28" cy' +
+    '="324" rx="27" ry="43.2" fill="#FFFFFF" stroke="#303030" stroke-width="6"/><ellipse ' +
+    'cx="202.78" cy="331.2" rx="17.1" ry="28.8" fill="#FFFFFF" stroke="#303030" stroke-wi' +
+    'dth="5"/><path d="M 196.48 336.6 Q 207.28 347.4 218.08 334.8" fill="none" stroke="#3' +
+    '03030" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx=' +
+    '"304.72" cy="324" rx="27" ry="43.2" fill="#FFFFFF" stroke="#303030" stroke-width="6"' +
+    '/><ellipse cx="309.22" cy="331.2" rx="17.1" ry="28.8" fill="#FFFFFF" stroke="#303030' +
+    '" stroke-width="5"/><path d="M 293.92 336.6 Q 304.72 347.4 315.52 334.8" fill="none"' +
+    ' stroke="#303030" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><' +
+    'path d="M 299.276 289.819 A 7.5 7.5 0 0 1 284.724 286.181 L 296.724 238.181 A 7.5 7.' +
+    '5 0 0 1 311.276 241.819 Z" fill="#FFFFFF" stroke="#303030" stroke-width="6" stroke-l' +
+    'inejoin="round"/><path d="M 310.431 236.141 A 7.5 7.5 0 0 1 297.569 243.859 L 273.56' +
+    '9 203.859 A 7.5 7.5 0 0 1 286.431 196.141 Z" fill="#FFFFFF" stroke="#303030" stroke-' +
+    'width="6" stroke-linejoin="round"/><circle cx="256" cy="176" r="62" fill="#FFFFFF" s' +
+    'troke="#303030" stroke-width="7"/><circle cx="230.293" cy="166.927" r="12.0976" fill' +
+    '="#FFFFFF" stroke="#303030" stroke-width="6"/><circle cx="232.293" cy="169.927" r="7' +
+    '.50049" fill="#303030" stroke="none"/><circle cx="235.374" cy="162.814" r="3.14537" ' +
+    'fill="#FFFFFF" stroke="none"/><circle cx="281.707" cy="166.927" r="12.0976" fill="#F' +
+    'FFFFF" stroke="#303030" stroke-width="6"/><circle cx="283.707" cy="169.927" r="7.500' +
+    '49" fill="#303030" stroke="none"/><circle cx="286.788" cy="162.814" r="3.14537" fill' +
+    '="#FFFFFF" stroke="none"/><polygon points="249.195,182.049 262.805,182.049 258.268,2' +
+    '34.976 253.732,234.976" fill="#FFFFFF" stroke="#303030" stroke-width="5" stroke-line' +
+    'join="round"/><circle cx="212.146" cy="189.61" r="8.31707" fill="#FFFFFF" stroke="#3' +
+    '03030" stroke-width="5"/><circle cx="299.854" cy="189.61" r="8.31707" fill="#FFFFFF"' +
+    ' stroke="#303030" stroke-width="5"/>',
   ),
-
-  // 53 — egret (white, thin black bill)
   mk('birds-egret', 'اگرت', 'Egret', 2,
-    E(250, 254, 76, 58, 6) +
-    PN('M 314 228 C 340 204 354 172 352 136', 6) +
-    C(352, 112, 26, 6) +
-    PG([[370, 104], [456, 108], [370, 118]], 5) +
-    DOT(364, 106, 6) +
-    P('M 228 306 C 226 348 230 396 240 438 L 270 432 C 262 396 262 352 266 314 Z', 6) +
-    P('M 298 318 C 304 328 306 340 304 354 L 328 354 C 330 340 326 328 318 318 Z', 5) +
-    PN('M 252 324 L 252 430 M 314 360 L 314 390', 4) +
-    PN('M 332 360 C 344 358 354 360 362 366', 4) +
-    PN('M 150 452 L 382 452', 5) +
-    PN('M 176 236 C 158 258 148 284 146 310 M 190 240 C 172 264 162 292 160 318', 4),
+    '<path d="M 240.643 382.498 C 215.582 406.939 210.561 403.655 201.36 420.651 C 201.62' +
+    '2 431.214 208.652 435.811 212 438 C 215.348 440.189 222.378 444.786 232.16 440.789 C' +
+    ' 244.039 425.545 239.018 422.261 251.357 389.502 Z" fill="#FFFFFF" stroke="#303030" ' +
+    'stroke-width="6" stroke-linejoin="round"/><path d="M 260.643 389.502 C 272.982 422.2' +
+    '61 267.961 425.545 279.84 440.789 C 289.622 444.786 296.652 440.189 300 438 C 303.34' +
+    '8 435.811 310.378 431.214 310.64 420.651 C 301.439 403.655 296.418 406.939 271.357 3' +
+    '82.498 Z" fill="#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/>' +
+    '<path d="M 248.96 390 C 240.6 424.1 234 424.1 235.76 443.32 C 242.36 452 251.6 452 2' +
+    '56 452 C 260.4 452 269.64 452 276.24 443.32 C 278 424.1 271.4 424.1 263.04 390 Z" fi' +
+    'll="#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><path d="M 2' +
+    '23.5 388 A 4.5 4.5 0 0 1 232.5 388 L 232.5 462 A 4.5 4.5 0 0 1 223.5 462 Z" fill="#F' +
+    'FFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><path d="M 232 462' +
+    ' L 216 472 M 232 462 L 232 474 M 232 462 L 248 472" fill="none" stroke="#303030" str' +
+    'oke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M 279.5 388 A' +
+    ' 4.5 4.5 0 0 1 288.5 388 L 288.5 462 A 4.5 4.5 0 0 1 279.5 462 Z" fill="#FFFFFF" str' +
+    'oke="#303030" stroke-width="6" stroke-linejoin="round"/><path d="M 280 462 L 264 472' +
+    ' M 280 462 L 280 474 M 280 462 L 296 472" fill="none" stroke="#303030" stroke-width=' +
+    '"4" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="256" cy="330" rx="8' +
+    '4" ry="72" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><ellipse cx="207.28" cy' +
+    '="324" rx="27" ry="43.2" fill="#FFFFFF" stroke="#303030" stroke-width="6"/><ellipse ' +
+    'cx="202.78" cy="331.2" rx="17.1" ry="28.8" fill="#FFFFFF" stroke="#303030" stroke-wi' +
+    'dth="5"/><path d="M 196.48 336.6 Q 207.28 347.4 218.08 334.8" fill="none" stroke="#3' +
+    '03030" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx=' +
+    '"304.72" cy="324" rx="27" ry="43.2" fill="#FFFFFF" stroke="#303030" stroke-width="6"' +
+    '/><ellipse cx="309.22" cy="331.2" rx="17.1" ry="28.8" fill="#FFFFFF" stroke="#303030' +
+    '" stroke-width="5"/><path d="M 293.92 336.6 Q 304.72 347.4 315.52 334.8" fill="none"' +
+    ' stroke="#303030" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><' +
+    'path d="M 299.276 289.819 A 7.5 7.5 0 0 1 284.724 286.181 L 296.724 238.181 A 7.5 7.' +
+    '5 0 0 1 311.276 241.819 Z" fill="#FFFFFF" stroke="#303030" stroke-width="6" stroke-l' +
+    'inejoin="round"/><path d="M 310.431 236.141 A 7.5 7.5 0 0 1 297.569 243.859 L 273.56' +
+    '9 203.859 A 7.5 7.5 0 0 1 286.431 196.141 Z" fill="#FFFFFF" stroke="#303030" stroke-' +
+    'width="6" stroke-linejoin="round"/><circle cx="256" cy="176" r="62" fill="#FFFFFF" s' +
+    'troke="#303030" stroke-width="7"/><path d="M 221.976 166.927 Q 230.293 159.366 238.6' +
+    '1 166.927" fill="none" stroke="#303030" stroke-width="5" stroke-linecap="round" stro' +
+    'ke-linejoin="round"/><path d="M 273.39 166.927 Q 281.707 159.366 290.024 166.927" fi' +
+    'll="none" stroke="#303030" stroke-width="5" stroke-linecap="round" stroke-linejoin="' +
+    'round"/><polygon points="249.195,182.049 262.805,182.049 258.268,234.976 253.732,234' +
+    '.976" fill="#FFFFFF" stroke="#303030" stroke-width="5" stroke-linejoin="round"/><cir' +
+    'cle cx="212.146" cy="189.61" r="8.31707" fill="#FFFFFF" stroke="#303030" stroke-widt' +
+    'h="5"/><circle cx="299.854" cy="189.61" r="8.31707" fill="#FFFFFF" stroke="#303030" ' +
+    'stroke-width="5"/><path d="M 184.425 316.313 C 162.18 278.934 166.328 275.477 149.72' +
+    '2 257.799 C 138.573 252.856 132.766 257.695 130 260 C 127.234 262.305 121.427 267.14' +
+    '4 124.278 279.001 C 138.672 298.523 142.82 295.066 175.575 323.687 Z" fill="#FFFFFF"' +
+    ' stroke="#303030" stroke-width="5" stroke-linejoin="round"/><path d="M 336.425 323.6' +
+    '87 C 369.18 295.066 373.328 298.523 387.722 279.001 C 390.573 267.144 384.766 262.30' +
+    '5 382 260 C 379.234 257.695 373.427 252.856 362.278 257.799 C 345.672 275.477 349.82' +
+    ' 278.934 327.575 316.313 Z" fill="#FFFFFF" stroke="#303030" stroke-width="5" stroke-' +
+    'linejoin="round"/>',
   ),
-
-  // 54 — stork (red bill, black wings)
   mk('birds-stork', 'لک‌لک', 'Stork', 2,
-    E(250, 252, 80, 60, 6) +
-    PN('M 316 228 C 342 204 356 172 354 136', 6) +
-    C(354, 112, 28, 6) +
-    PG([[374, 100], [468, 108], [374, 118]], 5) +
-    DOT(366, 102, 6) +
-    P('M 228 308 C 226 350 230 398 240 440 L 272 434 C 264 398 264 354 268 316 Z', 6) +
-    P('M 300 320 C 306 330 308 342 306 356 L 332 356 C 334 340 330 326 322 318 Z', 5) +
-    PN('M 254 326 L 254 432 M 318 362 L 318 392', 4) +
-    PN('M 336 362 C 348 360 358 362 366 368', 4) +
-    PN('M 152 452 L 384 452', 5) +
-    P('M 268 232 C 300 238 330 250 352 268 L 344 282 C 318 264 292 254 264 250 Z', 5),
+    '<path d="M 240.643 382.498 C 215.582 406.939 210.561 403.655 201.36 420.651 C 201.62' +
+    '2 431.214 208.652 435.811 212 438 C 215.348 440.189 222.378 444.786 232.16 440.789 C' +
+    ' 244.039 425.545 239.018 422.261 251.357 389.502 Z" fill="#FFFFFF" stroke="#303030" ' +
+    'stroke-width="6" stroke-linejoin="round"/><path d="M 260.643 389.502 C 272.982 422.2' +
+    '61 267.961 425.545 279.84 440.789 C 289.622 444.786 296.652 440.189 300 438 C 303.34' +
+    '8 435.811 310.378 431.214 310.64 420.651 C 301.439 403.655 296.418 406.939 271.357 3' +
+    '82.498 Z" fill="#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/>' +
+    '<path d="M 248.96 390 C 240.6 424.1 234 424.1 235.76 443.32 C 242.36 452 251.6 452 2' +
+    '56 452 C 260.4 452 269.64 452 276.24 443.32 C 278 424.1 271.4 424.1 263.04 390 Z" fi' +
+    'll="#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><path d="M 2' +
+    '39.5 392 A 4.5 4.5 0 0 1 248.5 392 L 248.5 462 A 4.5 4.5 0 0 1 239.5 462 Z" fill="#F' +
+    'FFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><path d="M 240 462' +
+    ' L 226 472 M 240 462 L 240 474 M 240 462 L 254 472" fill="none" stroke="#303030" str' +
+    'oke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M 263.731 393' +
+    '.423 A 4.5 4.5 0 0 1 272.269 390.577 L 284.269 426.577 A 4.5 4.5 0 0 1 275.731 429.4' +
+    '23 Z" fill="#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><pat' +
+    'h d="M 275.928 426.084 A 4.5 4.5 0 0 1 284.072 429.916 L 268.072 463.916 A 4.5 4.5 0' +
+    ' 0 1 259.928 460.084 Z" fill="#FFFFFF" stroke="#303030" stroke-width="6" stroke-line' +
+    'join="round"/><path d="M 260 462 L 246 472 M 260 462 L 260 474 M 260 462 L 274 472" ' +
+    'fill="none" stroke="#303030" stroke-width="4" stroke-linecap="round" stroke-linejoin' +
+    '="round"/><ellipse cx="256" cy="330" rx="84" ry="72" fill="#FFFFFF" stroke="#303030"' +
+    ' stroke-width="7"/><ellipse cx="207.28" cy="324" rx="27" ry="43.2" fill="#FFFFFF" st' +
+    'roke="#303030" stroke-width="6"/><ellipse cx="202.78" cy="331.2" rx="17.1" ry="28.8"' +
+    ' fill="#FFFFFF" stroke="#303030" stroke-width="5"/><path d="M 196.48 336.6 Q 207.28 ' +
+    '347.4 218.08 334.8" fill="none" stroke="#303030" stroke-width="4" stroke-linecap="ro' +
+    'und" stroke-linejoin="round"/><ellipse cx="304.72" cy="324" rx="27" ry="43.2" fill="' +
+    '#FFFFFF" stroke="#303030" stroke-width="6"/><ellipse cx="309.22" cy="331.2" rx="17.1' +
+    '" ry="28.8" fill="#FFFFFF" stroke="#303030" stroke-width="5"/><path d="M 293.92 336.' +
+    '6 Q 304.72 347.4 315.52 334.8" fill="none" stroke="#303030" stroke-width="4" stroke-' +
+    'linecap="round" stroke-linejoin="round"/><path d="M 299.276 289.819 A 7.5 7.5 0 0 1 ' +
+    '284.724 286.181 L 296.724 238.181 A 7.5 7.5 0 0 1 311.276 241.819 Z" fill="#FFFFFF" ' +
+    'stroke="#303030" stroke-width="6" stroke-linejoin="round"/><path d="M 310.431 236.14' +
+    '1 A 7.5 7.5 0 0 1 297.569 243.859 L 273.569 203.859 A 7.5 7.5 0 0 1 286.431 196.141 ' +
+    'Z" fill="#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><circle' +
+    ' cx="256" cy="176" r="62" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><circle ' +
+    'cx="230.293" cy="166.927" r="12.0976" fill="#FFFFFF" stroke="#303030" stroke-width="' +
+    '6"/><circle cx="232.293" cy="169.927" r="7.50049" fill="#303030" stroke="none"/><cir' +
+    'cle cx="235.374" cy="162.814" r="3.14537" fill="#FFFFFF" stroke="none"/><circle cx="' +
+    '281.707" cy="166.927" r="12.0976" fill="#FFFFFF" stroke="#303030" stroke-width="6"/>' +
+    '<circle cx="283.707" cy="169.927" r="7.50049" fill="#303030" stroke="none"/><circle ' +
+    'cx="286.788" cy="162.814" r="3.14537" fill="#FFFFFF" stroke="none"/><polygon points=' +
+    '"246.927,182.049 265.073,182.049 259.78,231.951 252.22,231.951" fill="#FFFFFF" strok' +
+    'e="#303030" stroke-width="5" stroke-linejoin="round"/><path d="M 252.976 188.098 L 2' +
+    '52.976 222.878" fill="none" stroke="#303030" stroke-width="4" stroke-linecap="round"' +
+    ' stroke-linejoin="round"/><circle cx="212.146" cy="189.61" r="8.31707" fill="#FFFFFF' +
+    '" stroke="#303030" stroke-width="5"/><circle cx="299.854" cy="189.61" r="8.31707" fi' +
+    'll="#FFFFFF" stroke="#303030" stroke-width="5"/><ellipse cx="256" cy="330" rx="46" r' +
+    'y="36" fill="#FFFFFF" stroke="#303030" stroke-width="5"/>',
   ),
-
-  // 55 — pelican (big pouch)
   mk('birds-pelican', 'پلیکان', 'Pelican', 2,
-    E(246, 258, 84, 60, 6) +
-    PN('M 316 232 C 340 210 354 180 352 144', 6) +
-    C(352, 118, 28, 6) +
-    P('M 370 104 C 400 98 432 106 456 126 C 460 134 456 142 448 144 C 424 128 398 122 374 126 Z', 6) +
-    P('M 370 126 C 398 124 428 130 452 146 C 456 162 448 176 432 180 C 408 168 386 158 368 156 Z', 5) +
-    DOT(364, 108, 6) +
-    P('M 226 312 C 224 352 228 400 238 440 L 270 434 C 262 398 262 354 266 318 Z', 6) +
-    P('M 298 324 C 304 334 306 346 304 360 L 330 360 C 332 344 328 330 320 322 Z', 5) +
-    PN('M 250 330 L 250 432 M 314 366 L 314 396', 4) +
-    PN('M 150 452 L 384 452', 5),
+    '<path d="M 240.643 382.498 C 215.582 406.939 210.561 403.655 201.36 420.651 C 201.62' +
+    '2 431.214 208.652 435.811 212 438 C 215.348 440.189 222.378 444.786 232.16 440.789 C' +
+    ' 244.039 425.545 239.018 422.261 251.357 389.502 Z" fill="#FFFFFF" stroke="#303030" ' +
+    'stroke-width="6" stroke-linejoin="round"/><path d="M 260.643 389.502 C 272.982 422.2' +
+    '61 267.961 425.545 279.84 440.789 C 289.622 444.786 296.652 440.189 300 438 C 303.34' +
+    '8 435.811 310.378 431.214 310.64 420.651 C 301.439 403.655 296.418 406.939 271.357 3' +
+    '82.498 Z" fill="#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/>' +
+    '<path d="M 248.96 390 C 240.6 424.1 234 424.1 235.76 443.32 C 242.36 452 251.6 452 2' +
+    '56 452 C 260.4 452 269.64 452 276.24 443.32 C 278 424.1 271.4 424.1 263.04 390 Z" fi' +
+    'll="#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><path d="M 2' +
+    '23.5 388 A 4.5 4.5 0 0 1 232.5 388 L 232.5 462 A 4.5 4.5 0 0 1 223.5 462 Z" fill="#F' +
+    'FFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><path d="M 232 462' +
+    ' L 216 472 M 232 462 L 232 474 M 232 462 L 248 472" fill="none" stroke="#303030" str' +
+    'oke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M 279.5 388 A' +
+    ' 4.5 4.5 0 0 1 288.5 388 L 288.5 462 A 4.5 4.5 0 0 1 279.5 462 Z" fill="#FFFFFF" str' +
+    'oke="#303030" stroke-width="6" stroke-linejoin="round"/><path d="M 280 462 L 264 472' +
+    ' M 280 462 L 280 474 M 280 462 L 296 472" fill="none" stroke="#303030" stroke-width=' +
+    '"4" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="256" cy="330" rx="8' +
+    '4" ry="72" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><ellipse cx="207.28" cy' +
+    '="324" rx="27" ry="43.2" fill="#FFFFFF" stroke="#303030" stroke-width="6"/><ellipse ' +
+    'cx="202.78" cy="331.2" rx="17.1" ry="28.8" fill="#FFFFFF" stroke="#303030" stroke-wi' +
+    'dth="5"/><path d="M 196.48 336.6 Q 207.28 347.4 218.08 334.8" fill="none" stroke="#3' +
+    '03030" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx=' +
+    '"304.72" cy="324" rx="27" ry="43.2" fill="#FFFFFF" stroke="#303030" stroke-width="6"' +
+    '/><ellipse cx="309.22" cy="331.2" rx="17.1" ry="28.8" fill="#FFFFFF" stroke="#303030' +
+    '" stroke-width="5"/><path d="M 293.92 336.6 Q 304.72 347.4 315.52 334.8" fill="none"' +
+    ' stroke="#303030" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><' +
+    'path d="M 299.276 289.819 A 7.5 7.5 0 0 1 284.724 286.181 L 296.724 238.181 A 7.5 7.' +
+    '5 0 0 1 311.276 241.819 Z" fill="#FFFFFF" stroke="#303030" stroke-width="6" stroke-l' +
+    'inejoin="round"/><path d="M 310.431 236.141 A 7.5 7.5 0 0 1 297.569 243.859 L 273.56' +
+    '9 203.859 A 7.5 7.5 0 0 1 286.431 196.141 Z" fill="#FFFFFF" stroke="#303030" stroke-' +
+    'width="6" stroke-linejoin="round"/><circle cx="256" cy="176" r="62" fill="#FFFFFF" s' +
+    'troke="#303030" stroke-width="7"/><circle cx="230.293" cy="166.927" r="12.0976" fill' +
+    '="#FFFFFF" stroke="#303030" stroke-width="6"/><circle cx="232.293" cy="169.927" r="7' +
+    '.50049" fill="#303030" stroke="none"/><circle cx="235.374" cy="162.814" r="3.14537" ' +
+    'fill="#FFFFFF" stroke="none"/><circle cx="281.707" cy="166.927" r="12.0976" fill="#F' +
+    'FFFFF" stroke="#303030" stroke-width="6"/><circle cx="283.707" cy="169.927" r="7.500' +
+    '49" fill="#303030" stroke="none"/><circle cx="286.788" cy="162.814" r="3.14537" fill' +
+    '="#FFFFFF" stroke="none"/><path d="M 239.366 180.537 C 272.634 180.537 272.634 191.1' +
+    '22 266.585 212.293 C 262.049 221.366 249.951 221.366 245.415 212.293 C 239.366 191.1' +
+    '22 239.366 180.537 239.366 180.537 Z" fill="#FFFFFF" stroke="#303030" stroke-width="' +
+    '6" stroke-linejoin="round"/><path d="M 245.415 206.244 C 252.976 212.293 259.024 212' +
+    '.293 265.073 206.244" fill="none" stroke="#303030" stroke-width="4" stroke-linecap="' +
+    'round" stroke-linejoin="round"/><circle cx="212.146" cy="189.61" r="8.31707" fill="#' +
+    'FFFFFF" stroke="#303030" stroke-width="5"/><circle cx="299.854" cy="189.61" r="8.317' +
+    '07" fill="#FFFFFF" stroke="#303030" stroke-width="5"/>',
   ),
-
-  // 56 — shoebill (giant shoe bill)
   mk('birds-shoebill', 'کفش‌منقار', 'Shoebill', 2,
-    E(248, 258, 82, 62, 6) +
-    PN('M 314 232 C 338 212 352 182 350 148', 6) +
-    C(350, 118, 30, 6) +
-    P('M 366 96 C 398 88 434 98 456 122 C 462 140 456 158 440 166 C 414 152 386 146 364 148 Z', 7) +
-    P('M 366 148 C 390 148 416 154 438 168 C 442 182 434 196 418 198 C 398 184 380 176 364 174 Z', 5) +
-    DOT(362, 108, 6) +
-    P('M 226 314 C 224 354 228 400 238 440 L 270 434 C 262 398 262 354 266 320 Z', 6) +
-    P('M 298 326 C 304 336 306 348 304 362 L 330 362 C 332 346 328 332 320 324 Z', 5) +
-    PN('M 250 332 L 250 432 M 314 368 L 314 398', 4) +
-    PN('M 150 452 L 384 452', 5) +
-    PN('M 352 96 L 360 84 M 366 96 L 374 84 M 380 98 L 388 86', 4),
+    '<path d="M 240.643 382.498 C 215.582 406.939 210.561 403.655 201.36 420.651 C 201.62' +
+    '2 431.214 208.652 435.811 212 438 C 215.348 440.189 222.378 444.786 232.16 440.789 C' +
+    ' 244.039 425.545 239.018 422.261 251.357 389.502 Z" fill="#FFFFFF" stroke="#303030" ' +
+    'stroke-width="6" stroke-linejoin="round"/><path d="M 260.643 389.502 C 272.982 422.2' +
+    '61 267.961 425.545 279.84 440.789 C 289.622 444.786 296.652 440.189 300 438 C 303.34' +
+    '8 435.811 310.378 431.214 310.64 420.651 C 301.439 403.655 296.418 406.939 271.357 3' +
+    '82.498 Z" fill="#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/>' +
+    '<path d="M 248.96 390 C 240.6 424.1 234 424.1 235.76 443.32 C 242.36 452 251.6 452 2' +
+    '56 452 C 260.4 452 269.64 452 276.24 443.32 C 278 424.1 271.4 424.1 263.04 390 Z" fi' +
+    'll="#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><path d="M 2' +
+    '23.5 388 A 4.5 4.5 0 0 1 232.5 388 L 232.5 462 A 4.5 4.5 0 0 1 223.5 462 Z" fill="#F' +
+    'FFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><path d="M 232 462' +
+    ' L 216 472 M 232 462 L 232 474 M 232 462 L 248 472" fill="none" stroke="#303030" str' +
+    'oke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M 279.5 388 A' +
+    ' 4.5 4.5 0 0 1 288.5 388 L 288.5 462 A 4.5 4.5 0 0 1 279.5 462 Z" fill="#FFFFFF" str' +
+    'oke="#303030" stroke-width="6" stroke-linejoin="round"/><path d="M 280 462 L 264 472' +
+    ' M 280 462 L 280 474 M 280 462 L 296 472" fill="none" stroke="#303030" stroke-width=' +
+    '"4" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="256" cy="330" rx="8' +
+    '4" ry="72" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><ellipse cx="207.28" cy' +
+    '="324" rx="27" ry="43.2" fill="#FFFFFF" stroke="#303030" stroke-width="6"/><ellipse ' +
+    'cx="202.78" cy="331.2" rx="17.1" ry="28.8" fill="#FFFFFF" stroke="#303030" stroke-wi' +
+    'dth="5"/><path d="M 196.48 336.6 Q 207.28 347.4 218.08 334.8" fill="none" stroke="#3' +
+    '03030" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx=' +
+    '"304.72" cy="324" rx="27" ry="43.2" fill="#FFFFFF" stroke="#303030" stroke-width="6"' +
+    '/><ellipse cx="309.22" cy="331.2" rx="17.1" ry="28.8" fill="#FFFFFF" stroke="#303030' +
+    '" stroke-width="5"/><path d="M 293.92 336.6 Q 304.72 347.4 315.52 334.8" fill="none"' +
+    ' stroke="#303030" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><' +
+    'path d="M 299.276 289.819 A 7.5 7.5 0 0 1 284.724 286.181 L 296.724 238.181 A 7.5 7.' +
+    '5 0 0 1 311.276 241.819 Z" fill="#FFFFFF" stroke="#303030" stroke-width="6" stroke-l' +
+    'inejoin="round"/><path d="M 310.431 236.141 A 7.5 7.5 0 0 1 297.569 243.859 L 273.56' +
+    '9 203.859 A 7.5 7.5 0 0 1 286.431 196.141 Z" fill="#FFFFFF" stroke="#303030" stroke-' +
+    'width="6" stroke-linejoin="round"/><circle cx="256" cy="176" r="62" fill="#FFFFFF" s' +
+    'troke="#303030" stroke-width="7"/><circle cx="230.293" cy="166.927" r="12.0976" fill' +
+    '="#FFFFFF" stroke="#303030" stroke-width="6"/><circle cx="232.293" cy="169.927" r="7' +
+    '.50049" fill="#303030" stroke="none"/><circle cx="235.374" cy="162.814" r="3.14537" ' +
+    'fill="#FFFFFF" stroke="none"/><circle cx="281.707" cy="166.927" r="12.0976" fill="#F' +
+    'FFFFF" stroke="#303030" stroke-width="6"/><circle cx="283.707" cy="169.927" r="7.500' +
+    '49" fill="#303030" stroke="none"/><circle cx="286.788" cy="162.814" r="3.14537" fill' +
+    '="#FFFFFF" stroke="none"/><rect x="237.854" y="180.537" width="36.2927" height="33.2' +
+    '683" rx="10.5854" fill="#FFFFFF" stroke="#303030" stroke-width="6"/><path d="M 246.9' +
+    '27 180.537 L 246.927 213.805 M 265.073 180.537 L 265.073 213.805" fill="none" stroke' +
+    '="#303030" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle ' +
+    'cx="212.146" cy="189.61" r="8.31707" fill="#FFFFFF" stroke="#303030" stroke-width="5' +
+    '"/><circle cx="299.854" cy="189.61" r="8.31707" fill="#FFFFFF" stroke="#303030" stro' +
+    'ke-width="5"/>',
   ),
-
-  // 57 — swan (long curved neck)
   mk('birds-swan', 'قو', 'Swan', 1,
-    E(246, 300, 92, 70, 6) +
-    PN('M 318 274 C 352 250 370 210 362 164 C 356 132 338 110 312 104', 6) +
-    C(296, 100, 30, 6) +
-    P('M 282 88 C 274 70 256 62 240 68 C 246 84 262 94 278 94 Z', 5) +
-    P('M 254 94 L 204 104 C 194 114 196 126 208 130 L 260 116 Z', 5) +
-    DOT(286, 92, 6) +
-    P('M 180 356 C 176 384 180 410 192 430 L 226 424 C 218 408 216 386 220 364 Z', 6) +
-    P('M 280 362 C 284 372 286 384 284 396 L 312 396 C 314 382 310 370 302 362 Z', 5) +
-    PN('M 214 374 L 214 424 M 296 380 L 296 396', 4) +
-    PN('M 322 402 C 336 400 348 402 356 408', 4) +
-    PN('M 140 452 L 384 452', 5) +
-    PN('M 200 300 C 240 292 300 292 340 302 M 190 322 C 236 314 296 314 342 324', 4),
+    '<path d="M 240.643 382.498 C 215.582 406.939 210.561 403.655 201.36 420.651 C 201.62' +
+    '2 431.214 208.652 435.811 212 438 C 215.348 440.189 222.378 444.786 232.16 440.789 C' +
+    ' 244.039 425.545 239.018 422.261 251.357 389.502 Z" fill="#FFFFFF" stroke="#303030" ' +
+    'stroke-width="6" stroke-linejoin="round"/><path d="M 260.643 389.502 C 272.982 422.2' +
+    '61 267.961 425.545 279.84 440.789 C 289.622 444.786 296.652 440.189 300 438 C 303.34' +
+    '8 435.811 310.378 431.214 310.64 420.651 C 301.439 403.655 296.418 406.939 271.357 3' +
+    '82.498 Z" fill="#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/>' +
+    '<path d="M 248.96 390 C 240.6 424.1 234 424.1 235.76 443.32 C 242.36 452 251.6 452 2' +
+    '56 452 C 260.4 452 269.64 452 276.24 443.32 C 278 424.1 271.4 424.1 263.04 390 Z" fi' +
+    'll="#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><path d="M 2' +
+    '23.5 388 A 4.5 4.5 0 0 1 232.5 388 L 232.5 462 A 4.5 4.5 0 0 1 223.5 462 Z" fill="#F' +
+    'FFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><path d="M 232 462' +
+    ' L 216 472 M 232 462 L 232 474 M 232 462 L 248 472" fill="none" stroke="#303030" str' +
+    'oke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M 279.5 388 A' +
+    ' 4.5 4.5 0 0 1 288.5 388 L 288.5 462 A 4.5 4.5 0 0 1 279.5 462 Z" fill="#FFFFFF" str' +
+    'oke="#303030" stroke-width="6" stroke-linejoin="round"/><path d="M 280 462 L 264 472' +
+    ' M 280 462 L 280 474 M 280 462 L 296 472" fill="none" stroke="#303030" stroke-width=' +
+    '"4" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="256" cy="332" rx="8' +
+    '8" ry="72" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><ellipse cx="204.96" cy' +
+    '="326" rx="27" ry="43.2" fill="#FFFFFF" stroke="#303030" stroke-width="6"/><ellipse ' +
+    'cx="200.46" cy="333.2" rx="17.1" ry="28.8" fill="#FFFFFF" stroke="#303030" stroke-wi' +
+    'dth="5"/><path d="M 194.16 338.6 Q 204.96 349.4 215.76 336.8" fill="none" stroke="#3' +
+    '03030" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx=' +
+    '"307.04" cy="326" rx="27" ry="43.2" fill="#FFFFFF" stroke="#303030" stroke-width="6"' +
+    '/><ellipse cx="311.54" cy="333.2" rx="17.1" ry="28.8" fill="#FFFFFF" stroke="#303030' +
+    '" stroke-width="5"/><path d="M 296.24 338.6 Q 307.04 349.4 317.84 336.8" fill="none"' +
+    ' stroke="#303030" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><' +
+    'path d="M 299.276 289.819 A 7.5 7.5 0 0 1 284.724 286.181 L 296.724 238.181 A 7.5 7.' +
+    '5 0 0 1 311.276 241.819 Z" fill="#FFFFFF" stroke="#303030" stroke-width="6" stroke-l' +
+    'inejoin="round"/><path d="M 310.431 236.141 A 7.5 7.5 0 0 1 297.569 243.859 L 273.56' +
+    '9 203.859 A 7.5 7.5 0 0 1 286.431 196.141 Z" fill="#FFFFFF" stroke="#303030" stroke-' +
+    'width="6" stroke-linejoin="round"/><circle cx="256" cy="176" r="58" fill="#FFFFFF" s' +
+    'troke="#303030" stroke-width="7"/><circle cx="231.951" cy="167.512" r="11.3171" fill' +
+    '="#FFFFFF" stroke="#303030" stroke-width="6"/><circle cx="233.951" cy="170.512" r="7' +
+    '.01659" fill="#303030" stroke="none"/><circle cx="236.704" cy="163.664" r="2.94244" ' +
+    'fill="#FFFFFF" stroke="none"/><circle cx="280.049" cy="167.512" r="11.3171" fill="#F' +
+    'FFFFF" stroke="#303030" stroke-width="6"/><circle cx="282.049" cy="170.512" r="7.016' +
+    '59" fill="#303030" stroke="none"/><circle cx="284.802" cy="163.664" r="2.94244" fill' +
+    '="#FFFFFF" stroke="none"/><polygon points="242.561,183.073 269.439,183.073 256,201.4' +
+    '63" fill="#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><path ' +
+    'd="M 249.634 190.146 Q 256 196.512 262.366 190.146" fill="none" stroke="#303030" str' +
+    'oke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="214.976" c' +
+    'y="188.732" r="7.78049" fill="#FFFFFF" stroke="#303030" stroke-width="5"/><circle cx' +
+    '="297.024" cy="188.732" r="7.78049" fill="#FFFFFF" stroke="#303030" stroke-width="5"' +
+    '/><path d="M 182.679 317.633 C 157.435 279.448 161.821 275.354 143.291 257.845 C 131' +
+    '.065 253.539 124.924 259.271 122 262 C 119.076 264.729 112.935 270.461 116.389 282.9' +
+    '55 C 132.579 302.646 136.965 298.552 173.321 326.367 Z" fill="#FFFFFF" stroke="#3030' +
+    '30" stroke-width="5" stroke-linejoin="round"/><path d="M 338.679 326.367 C 375.035 2' +
+    '98.552 379.421 302.646 395.611 282.955 C 399.065 270.461 392.924 264.729 390 262 C 3' +
+    '87.076 259.271 380.935 253.539 368.709 257.845 C 350.179 275.354 354.565 279.448 329' +
+    '.321 317.633 Z" fill="#FFFFFF" stroke="#303030" stroke-width="5" stroke-linejoin="ro' +
+    'und"/>',
   ),
-
-  // 58 — black swan (red bill, both legs)
   mk('birds-black-swan', 'قوی سیاه', 'Black Swan', 2,
-    E(246, 300, 92, 70, 6) +
-    PN('M 318 274 C 352 250 370 210 362 164 C 356 132 338 110 312 104', 6) +
-    C(296, 100, 30, 6) +
-    P('M 282 88 C 274 70 256 62 240 68 C 246 84 262 94 278 94 Z', 5) +
-    P('M 254 94 L 204 104 C 194 114 196 126 208 130 L 260 116 Z', 5) +
-    DOT(286, 92, 6) +
-    P('M 180 356 C 176 384 180 410 192 430 L 226 424 C 218 408 216 386 220 364 Z', 6) +
-    P('M 262 358 C 260 384 264 410 276 430 L 308 424 C 298 406 296 384 298 362 Z', 6) +
-    PN('M 214 374 L 214 424 M 278 380 L 282 424', 4) +
-    PN('M 326 404 C 338 402 348 404 356 410', 4) +
-    PN('M 140 452 L 384 452', 5) +
-    PN('M 200 296 C 244 288 300 290 342 302', 4),
+    '<path d="M 240.643 382.498 C 215.582 406.939 210.561 403.655 201.36 420.651 C 201.62' +
+    '2 431.214 208.652 435.811 212 438 C 215.348 440.189 222.378 444.786 232.16 440.789 C' +
+    ' 244.039 425.545 239.018 422.261 251.357 389.502 Z" fill="#FFFFFF" stroke="#303030" ' +
+    'stroke-width="6" stroke-linejoin="round"/><path d="M 260.643 389.502 C 272.982 422.2' +
+    '61 267.961 425.545 279.84 440.789 C 289.622 444.786 296.652 440.189 300 438 C 303.34' +
+    '8 435.811 310.378 431.214 310.64 420.651 C 301.439 403.655 296.418 406.939 271.357 3' +
+    '82.498 Z" fill="#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/>' +
+    '<path d="M 248.96 390 C 240.6 424.1 234 424.1 235.76 443.32 C 242.36 452 251.6 452 2' +
+    '56 452 C 260.4 452 269.64 452 276.24 443.32 C 278 424.1 271.4 424.1 263.04 390 Z" fi' +
+    'll="#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><path d="M 2' +
+    '39.5 392 A 4.5 4.5 0 0 1 248.5 392 L 248.5 462 A 4.5 4.5 0 0 1 239.5 462 Z" fill="#F' +
+    'FFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><path d="M 240 462' +
+    ' L 226 472 M 240 462 L 240 474 M 240 462 L 254 472" fill="none" stroke="#303030" str' +
+    'oke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M 263.731 393' +
+    '.423 A 4.5 4.5 0 0 1 272.269 390.577 L 284.269 426.577 A 4.5 4.5 0 0 1 275.731 429.4' +
+    '23 Z" fill="#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><pat' +
+    'h d="M 275.928 426.084 A 4.5 4.5 0 0 1 284.072 429.916 L 268.072 463.916 A 4.5 4.5 0' +
+    ' 0 1 259.928 460.084 Z" fill="#FFFFFF" stroke="#303030" stroke-width="6" stroke-line' +
+    'join="round"/><path d="M 260 462 L 246 472 M 260 462 L 260 474 M 260 462 L 274 472" ' +
+    'fill="none" stroke="#303030" stroke-width="4" stroke-linecap="round" stroke-linejoin' +
+    '="round"/><ellipse cx="256" cy="332" rx="88" ry="72" fill="#FFFFFF" stroke="#303030"' +
+    ' stroke-width="7"/><ellipse cx="204.96" cy="326" rx="27" ry="43.2" fill="#FFFFFF" st' +
+    'roke="#303030" stroke-width="6"/><ellipse cx="200.46" cy="333.2" rx="17.1" ry="28.8"' +
+    ' fill="#FFFFFF" stroke="#303030" stroke-width="5"/><path d="M 194.16 338.6 Q 204.96 ' +
+    '349.4 215.76 336.8" fill="none" stroke="#303030" stroke-width="4" stroke-linecap="ro' +
+    'und" stroke-linejoin="round"/><ellipse cx="307.04" cy="326" rx="27" ry="43.2" fill="' +
+    '#FFFFFF" stroke="#303030" stroke-width="6"/><ellipse cx="311.54" cy="333.2" rx="17.1' +
+    '" ry="28.8" fill="#FFFFFF" stroke="#303030" stroke-width="5"/><path d="M 296.24 338.' +
+    '6 Q 307.04 349.4 317.84 336.8" fill="none" stroke="#303030" stroke-width="4" stroke-' +
+    'linecap="round" stroke-linejoin="round"/><path d="M 299.276 289.819 A 7.5 7.5 0 0 1 ' +
+    '284.724 286.181 L 296.724 238.181 A 7.5 7.5 0 0 1 311.276 241.819 Z" fill="#FFFFFF" ' +
+    'stroke="#303030" stroke-width="6" stroke-linejoin="round"/><path d="M 310.431 236.14' +
+    '1 A 7.5 7.5 0 0 1 297.569 243.859 L 273.569 203.859 A 7.5 7.5 0 0 1 286.431 196.141 ' +
+    'Z" fill="#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><circle' +
+    ' cx="256" cy="176" r="58" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><circle ' +
+    'cx="231.951" cy="167.512" r="11.3171" fill="#FFFFFF" stroke="#303030" stroke-width="' +
+    '6"/><circle cx="233.951" cy="170.512" r="7.01659" fill="#303030" stroke="none"/><cir' +
+    'cle cx="236.704" cy="163.664" r="2.94244" fill="#FFFFFF" stroke="none"/><circle cx="' +
+    '280.049" cy="167.512" r="11.3171" fill="#FFFFFF" stroke="#303030" stroke-width="6"/>' +
+    '<circle cx="282.049" cy="170.512" r="7.01659" fill="#303030" stroke="none"/><circle ' +
+    'cx="284.802" cy="163.664" r="2.94244" fill="#FFFFFF" stroke="none"/><polygon points=' +
+    '"244.683,181.659 267.317,181.659 265.902,207.122 246.098,207.122" fill="#FFFFFF" str' +
+    'oke="#303030" stroke-width="6" stroke-linejoin="round"/><path d="M 246.098 192.976 L' +
+    ' 265.902 192.976" fill="none" stroke="#303030" stroke-width="4" stroke-linecap="roun' +
+    'd" stroke-linejoin="round"/><circle cx="214.976" cy="188.732" r="7.78049" fill="#FFF' +
+    'FFF" stroke="#303030" stroke-width="5"/><circle cx="297.024" cy="188.732" r="7.78049' +
+    '" fill="#FFFFFF" stroke="#303030" stroke-width="5"/><path d="M 214 250 C 236 236 276' +
+    ' 236 298 250" fill="none" stroke="#303030" stroke-width="4" stroke-linecap="round" s' +
+    'troke-linejoin="round"/><path d="M 184.61 315.561 C 161.484 280.589 165.806 276.427 ' +
+    '148.534 260.797 C 136.932 257.399 130.881 263.225 128 266 C 125.119 268.775 119.068 ' +
+    '274.601 122.026 286.323 C 136.994 304.173 141.316 300.011 175.39 324.439 Z" fill="#F' +
+    'FFFFF" stroke="#303030" stroke-width="5" stroke-linejoin="round"/><path d="M 336.61 ' +
+    '324.439 C 370.684 300.011 375.006 304.173 389.974 286.323 C 392.932 274.601 386.881 ' +
+    '268.775 384 266 C 381.119 263.225 375.068 257.399 363.466 260.797 C 346.194 276.427 ' +
+    '350.516 280.589 327.39 315.561 Z" fill="#FFFFFF" stroke="#303030" stroke-width="5" s' +
+    'troke-linejoin="round"/>',
   ),
-]
-
-// =================================================================
-// WATER & SEABIRDS 61-70
-// =================================================================
-
-const BIRDS_SEA: ColoringTemplate[] = [
-  // 61 — seagull (grey wings, standing tall)
   mk('birds-seagull', 'مرغ دریایی', 'Seagull', 1,
-    C(248, 250, 84, 6) +
-    C(352, 190, 48, 6) +
-    eye(346, 184, 9) + eye(368, 184, 9) + smile(357, 200, 20, 8) +
-    P('M 386 178 C 398 170 416 172 430 186 C 420 200 400 206 384 200 L 376 190 Z', 5) +
-    L(430, 186, 412, 178, 5) +
-    P('M 314 240 L 238 282 C 230 304 250 320 274 310 L 348 264 Z', 5) +
-    P('M 316 268 C 350 276 386 272 422 254 L 456 268 C 422 296 386 306 356 298 L 316 286 Z', 5) +
-    P('M 220 332 C 214 364 220 398 234 424 L 268 418 C 260 394 258 364 262 340 Z', 5) +
-    PN('M 256 350 L 256 412 M 314 352 L 314 410', 4) +
-    PN('M 348 178 L 336 192', 4) +
-    PN('M 136 452 L 368 452', 5),
+    '<path d="M 240.643 382.498 C 215.582 406.939 210.561 403.655 201.36 420.651 C 201.62' +
+    '2 431.214 208.652 435.811 212 438 C 215.348 440.189 222.378 444.786 232.16 440.789 C' +
+    ' 244.039 425.545 239.018 422.261 251.357 389.502 Z" fill="#FFFFFF" stroke="#303030" ' +
+    'stroke-width="6" stroke-linejoin="round"/><path d="M 260.643 389.502 C 272.982 422.2' +
+    '61 267.961 425.545 279.84 440.789 C 289.622 444.786 296.652 440.189 300 438 C 303.34' +
+    '8 435.811 310.378 431.214 310.64 420.651 C 301.439 403.655 296.418 406.939 271.357 3' +
+    '82.498 Z" fill="#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/>' +
+    '<path d="M 248.96 390 C 240.6 424.1 234 424.1 235.76 443.32 C 242.36 452 251.6 452 2' +
+    '56 452 C 260.4 452 269.64 452 276.24 443.32 C 278 424.1 271.4 424.1 263.04 390 Z" fi' +
+    'll="#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><path d="M 2' +
+    '23.5 388 A 4.5 4.5 0 0 1 232.5 388 L 232.5 462 A 4.5 4.5 0 0 1 223.5 462 Z" fill="#F' +
+    'FFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><path d="M 232 462' +
+    ' L 216 472 M 232 462 L 232 474 M 232 462 L 248 472" fill="none" stroke="#303030" str' +
+    'oke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M 279.5 388 A' +
+    ' 4.5 4.5 0 0 1 288.5 388 L 288.5 462 A 4.5 4.5 0 0 1 279.5 462 Z" fill="#FFFFFF" str' +
+    'oke="#303030" stroke-width="6" stroke-linejoin="round"/><path d="M 280 462 L 264 472' +
+    ' M 280 462 L 280 474 M 280 462 L 296 472" fill="none" stroke="#303030" stroke-width=' +
+    '"4" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="256" cy="330" rx="8' +
+    '4" ry="72" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><ellipse cx="207.28" cy' +
+    '="324" rx="27" ry="43.2" fill="#FFFFFF" stroke="#303030" stroke-width="6"/><ellipse ' +
+    'cx="202.78" cy="331.2" rx="17.1" ry="28.8" fill="#FFFFFF" stroke="#303030" stroke-wi' +
+    'dth="5"/><path d="M 196.48 336.6 Q 207.28 347.4 218.08 334.8" fill="none" stroke="#3' +
+    '03030" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx=' +
+    '"304.72" cy="324" rx="27" ry="43.2" fill="#FFFFFF" stroke="#303030" stroke-width="6"' +
+    '/><ellipse cx="309.22" cy="331.2" rx="17.1" ry="28.8" fill="#FFFFFF" stroke="#303030' +
+    '" stroke-width="5"/><path d="M 293.92 336.6 Q 304.72 347.4 315.52 334.8" fill="none"' +
+    ' stroke="#303030" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><' +
+    'path d="M 299.276 289.819 A 7.5 7.5 0 0 1 284.724 286.181 L 296.724 238.181 A 7.5 7.' +
+    '5 0 0 1 311.276 241.819 Z" fill="#FFFFFF" stroke="#303030" stroke-width="6" stroke-l' +
+    'inejoin="round"/><path d="M 310.431 236.141 A 7.5 7.5 0 0 1 297.569 243.859 L 273.56' +
+    '9 203.859 A 7.5 7.5 0 0 1 286.431 196.141 Z" fill="#FFFFFF" stroke="#303030" stroke-' +
+    'width="6" stroke-linejoin="round"/><circle cx="256" cy="176" r="62" fill="#FFFFFF" s' +
+    'troke="#303030" stroke-width="7"/><circle cx="230.293" cy="166.927" r="12.0976" fill' +
+    '="#FFFFFF" stroke="#303030" stroke-width="6"/><circle cx="232.293" cy="169.927" r="7' +
+    '.50049" fill="#303030" stroke="none"/><circle cx="235.374" cy="162.814" r="3.14537" ' +
+    'fill="#FFFFFF" stroke="none"/><circle cx="281.707" cy="166.927" r="12.0976" fill="#F' +
+    'FFFFF" stroke="#303030" stroke-width="6"/><circle cx="283.707" cy="169.927" r="7.500' +
+    '49" fill="#303030" stroke="none"/><circle cx="286.788" cy="162.814" r="3.14537" fill' +
+    '="#FFFFFF" stroke="none"/><polygon points="243.902,182.049 268.098,182.049 266.585,2' +
+    '09.268 245.415,209.268" fill="#FFFFFF" stroke="#303030" stroke-width="6" stroke-line' +
+    'join="round"/><path d="M 245.415 194.146 L 266.585 194.146" fill="none" stroke="#303' +
+    '030" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="21' +
+    '2.146" cy="189.61" r="8.31707" fill="#FFFFFF" stroke="#303030" stroke-width="5"/><ci' +
+    'rcle cx="299.854" cy="189.61" r="8.31707" fill="#FFFFFF" stroke="#303030" stroke-wid' +
+    'th="5"/><path d="M 226 236 C 240 224 272 224 286 236" fill="none" stroke="#303030" s' +
+    'troke-width="4" stroke-linecap="round" stroke-linejoin="round"/>',
   ),
-
-  // 62 — albatross (huge gliding wings)
   mk('birds-albatross', 'آلباتروس', 'Albatross', 2,
-    E(240, 254, 84, 56, 6) +
-    C(342, 194, 46, 6) +
-    P('M 372 180 C 384 172 402 174 416 188 C 406 202 388 208 372 202 L 364 192 Z', 5) +
-    P('M 300 240 C 258 232 208 208 160 168 L 144 186 C 194 230 248 258 298 268 Z', 5) +
-    P('M 300 258 C 258 266 212 286 170 318 L 182 338 C 226 310 274 292 322 284 Z', 5) +
-    P('M 138 152 L 108 136 L 112 166 Z', 5) +
-    eye(358, 186, 11) +
-    PN('M 384 146 L 380 124 M 400 154 L 410 136', 4) +
-    PN('M 336 218 L 324 232', 4) +
-    PN('M 96 452 L 460 452', 5),
+    '<path d="M 240.643 382.498 C 215.582 406.939 210.561 403.655 201.36 420.651 C 201.62' +
+    '2 431.214 208.652 435.811 212 438 C 215.348 440.189 222.378 444.786 232.16 440.789 C' +
+    ' 244.039 425.545 239.018 422.261 251.357 389.502 Z" fill="#FFFFFF" stroke="#303030" ' +
+    'stroke-width="6" stroke-linejoin="round"/><path d="M 260.643 389.502 C 272.982 422.2' +
+    '61 267.961 425.545 279.84 440.789 C 289.622 444.786 296.652 440.189 300 438 C 303.34' +
+    '8 435.811 310.378 431.214 310.64 420.651 C 301.439 403.655 296.418 406.939 271.357 3' +
+    '82.498 Z" fill="#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/>' +
+    '<path d="M 248.96 390 C 240.6 424.1 234 424.1 235.76 443.32 C 242.36 452 251.6 452 2' +
+    '56 452 C 260.4 452 269.64 452 276.24 443.32 C 278 424.1 271.4 424.1 263.04 390 Z" fi' +
+    'll="#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><path d="M 2' +
+    '23.5 388 A 4.5 4.5 0 0 1 232.5 388 L 232.5 462 A 4.5 4.5 0 0 1 223.5 462 Z" fill="#F' +
+    'FFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><path d="M 232 462' +
+    ' L 216 472 M 232 462 L 232 474 M 232 462 L 248 472" fill="none" stroke="#303030" str' +
+    'oke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M 279.5 388 A' +
+    ' 4.5 4.5 0 0 1 288.5 388 L 288.5 462 A 4.5 4.5 0 0 1 279.5 462 Z" fill="#FFFFFF" str' +
+    'oke="#303030" stroke-width="6" stroke-linejoin="round"/><path d="M 280 462 L 264 472' +
+    ' M 280 462 L 280 474 M 280 462 L 296 472" fill="none" stroke="#303030" stroke-width=' +
+    '"4" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="256" cy="330" rx="9' +
+    '2" ry="74" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><ellipse cx="202.64" cy' +
+    '="324" rx="27" ry="43.2" fill="#FFFFFF" stroke="#303030" stroke-width="6"/><ellipse ' +
+    'cx="198.14" cy="331.2" rx="17.1" ry="28.8" fill="#FFFFFF" stroke="#303030" stroke-wi' +
+    'dth="5"/><path d="M 191.84 336.6 Q 202.64 347.4 213.44 334.8" fill="none" stroke="#3' +
+    '03030" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx=' +
+    '"309.36" cy="324" rx="27" ry="43.2" fill="#FFFFFF" stroke="#303030" stroke-width="6"' +
+    '/><ellipse cx="313.86" cy="331.2" rx="17.1" ry="28.8" fill="#FFFFFF" stroke="#303030' +
+    '" stroke-width="5"/><path d="M 298.56 336.6 Q 309.36 347.4 320.16 334.8" fill="none"' +
+    ' stroke="#303030" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><' +
+    'path d="M 299.276 289.819 A 7.5 7.5 0 0 1 284.724 286.181 L 296.724 238.181 A 7.5 7.' +
+    '5 0 0 1 311.276 241.819 Z" fill="#FFFFFF" stroke="#303030" stroke-width="6" stroke-l' +
+    'inejoin="round"/><path d="M 310.431 236.141 A 7.5 7.5 0 0 1 297.569 243.859 L 273.56' +
+    '9 203.859 A 7.5 7.5 0 0 1 286.431 196.141 Z" fill="#FFFFFF" stroke="#303030" stroke-' +
+    'width="6" stroke-linejoin="round"/><circle cx="256" cy="176" r="58" fill="#FFFFFF" s' +
+    'troke="#303030" stroke-width="7"/><circle cx="231.951" cy="167.512" r="11.3171" fill' +
+    '="#FFFFFF" stroke="#303030" stroke-width="6"/><circle cx="233.951" cy="170.512" r="7' +
+    '.01659" fill="#303030" stroke="none"/><circle cx="236.704" cy="163.664" r="2.94244" ' +
+    'fill="#FFFFFF" stroke="none"/><circle cx="280.049" cy="167.512" r="11.3171" fill="#F' +
+    'FFFFF" stroke="#303030" stroke-width="6"/><circle cx="282.049" cy="170.512" r="7.016' +
+    '59" fill="#303030" stroke="none"/><circle cx="284.802" cy="163.664" r="2.94244" fill' +
+    '="#FFFFFF" stroke="none"/><path d="M 244.683 181.659 C 265.902 181.659 274.39 187.31' +
+    '7 272.976 197.22 C 271.561 205.707 261.659 208.537 254.585 204.293 C 261.659 200.049' +
+    ' 264.488 192.976 260.244 188.732 C 254.585 185.902 247.512 187.317 244.683 181.659 Z' +
+    '" fill="#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><circle ' +
+    'cx="214.976" cy="188.732" r="7.78049" fill="#FFFFFF" stroke="#303030" stroke-width="' +
+    '5"/><circle cx="297.024" cy="188.732" r="7.78049" fill="#FFFFFF" stroke="#303030" st' +
+    'roke-width="5"/><path d="M 175.998 312.802 C 149.946 270.503 153.694 267.505 135.334' +
+    ' 246.604 C 123.746 239.803 118.499 244.001 116 246 C 113.501 247.999 108.254 252.197' +
+    ' 112.346 264.996 C 128.706 287.495 132.454 284.497 168.002 319.198 Z" fill="#FFFFFF"' +
+    ' stroke="#303030" stroke-width="5" stroke-linejoin="round"/><path d="M 343.998 319.1' +
+    '98 C 379.546 284.497 383.294 287.495 399.654 264.996 C 403.746 252.197 398.499 247.9' +
+    '99 396 246 C 393.501 244.001 388.254 239.803 376.666 246.604 C 358.306 267.505 362.0' +
+    '54 270.503 336.002 312.802 Z" fill="#FFFFFF" stroke="#303030" stroke-width="5" strok' +
+    'e-linejoin="round"/>',
   ),
-
-  // 63 — puffin (colorful tall beak)
   mk('birds-puffin', 'طوطی دریایی', 'Puffin', 1,
-    C(244, 260, 82, 6) +
-    C(344, 200, 48, 6) +
-    P('M 378 186 C 398 178 424 180 444 194 C 444 212 430 226 408 226 C 392 224 380 212 376 198 Z', 6) +
-    PN('M 380 204 L 442 204 M 376 192 L 444 192', 4) +
-    P('M 314 252 L 240 292 C 232 314 252 330 276 320 L 348 274 Z', 5) +
-    P('M 316 278 C 346 286 378 282 408 266 L 438 280 C 408 304 374 310 348 300 L 314 290 Z', 5) +
-    P('M 222 336 C 216 366 220 398 232 424 L 266 418 C 258 394 256 366 260 342 Z', 5) +
-    PN('M 256 354 L 256 414 M 312 356 L 312 412', 4) +
-    eye(356, 190, 11) +
-    PN('M 344 220 L 332 234', 4) +
-    PN('M 136 452 L 368 452', 5),
+    '<path d="M 240.643 382.498 C 215.582 406.939 210.561 403.655 201.36 420.651 C 201.62' +
+    '2 431.214 208.652 435.811 212 438 C 215.348 440.189 222.378 444.786 232.16 440.789 C' +
+    ' 244.039 425.545 239.018 422.261 251.357 389.502 Z" fill="#FFFFFF" stroke="#303030" ' +
+    'stroke-width="6" stroke-linejoin="round"/><path d="M 260.643 389.502 C 272.982 422.2' +
+    '61 267.961 425.545 279.84 440.789 C 289.622 444.786 296.652 440.189 300 438 C 303.34' +
+    '8 435.811 310.378 431.214 310.64 420.651 C 301.439 403.655 296.418 406.939 271.357 3' +
+    '82.498 Z" fill="#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/>' +
+    '<path d="M 248.96 390 C 240.6 424.1 234 424.1 235.76 443.32 C 242.36 452 251.6 452 2' +
+    '56 452 C 260.4 452 269.64 452 276.24 443.32 C 278 424.1 271.4 424.1 263.04 390 Z" fi' +
+    'll="#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><path d="M 2' +
+    '23.5 388 A 4.5 4.5 0 0 1 232.5 388 L 232.5 462 A 4.5 4.5 0 0 1 223.5 462 Z" fill="#F' +
+    'FFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><path d="M 232 462' +
+    ' L 216 472 M 232 462 L 232 474 M 232 462 L 248 472" fill="none" stroke="#303030" str' +
+    'oke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M 279.5 388 A' +
+    ' 4.5 4.5 0 0 1 288.5 388 L 288.5 462 A 4.5 4.5 0 0 1 279.5 462 Z" fill="#FFFFFF" str' +
+    'oke="#303030" stroke-width="6" stroke-linejoin="round"/><path d="M 280 462 L 264 472' +
+    ' M 280 462 L 280 474 M 280 462 L 296 472" fill="none" stroke="#303030" stroke-width=' +
+    '"4" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="256" cy="330" rx="8' +
+    '4" ry="72" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><ellipse cx="207.28" cy' +
+    '="324" rx="27" ry="43.2" fill="#FFFFFF" stroke="#303030" stroke-width="6"/><ellipse ' +
+    'cx="202.78" cy="331.2" rx="17.1" ry="28.8" fill="#FFFFFF" stroke="#303030" stroke-wi' +
+    'dth="5"/><path d="M 196.48 336.6 Q 207.28 347.4 218.08 334.8" fill="none" stroke="#3' +
+    '03030" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx=' +
+    '"304.72" cy="324" rx="27" ry="43.2" fill="#FFFFFF" stroke="#303030" stroke-width="6"' +
+    '/><ellipse cx="309.22" cy="331.2" rx="17.1" ry="28.8" fill="#FFFFFF" stroke="#303030' +
+    '" stroke-width="5"/><path d="M 293.92 336.6 Q 304.72 347.4 315.52 334.8" fill="none"' +
+    ' stroke="#303030" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><' +
+    'path d="M 299.276 289.819 A 7.5 7.5 0 0 1 284.724 286.181 L 296.724 238.181 A 7.5 7.' +
+    '5 0 0 1 311.276 241.819 Z" fill="#FFFFFF" stroke="#303030" stroke-width="6" stroke-l' +
+    'inejoin="round"/><path d="M 310.431 236.141 A 7.5 7.5 0 0 1 297.569 243.859 L 273.56' +
+    '9 203.859 A 7.5 7.5 0 0 1 286.431 196.141 Z" fill="#FFFFFF" stroke="#303030" stroke-' +
+    'width="6" stroke-linejoin="round"/><circle cx="256" cy="176" r="60" fill="#FFFFFF" s' +
+    'troke="#303030" stroke-width="7"/><circle cx="231.122" cy="167.22" r="11.7073" fill=' +
+    '"#FFFFFF" stroke="#303030" stroke-width="6"/><circle cx="233.122" cy="170.22" r="7.2' +
+    '5854" fill="#303030" stroke="none"/><circle cx="236.039" cy="163.239" r="3.0439" fil' +
+    'l="#FFFFFF" stroke="none"/><circle cx="280.878" cy="167.22" r="11.7073" fill="#FFFFF' +
+    'F" stroke="#303030" stroke-width="6"/><circle cx="282.878" cy="170.22" r="7.25854" f' +
+    'ill="#303030" stroke="none"/><circle cx="285.795" cy="163.239" r="3.0439" fill="#FFF' +
+    'FFF" stroke="none"/><polygon points="242.098,183.317 269.902,183.317 256,202.341" fi' +
+    'll="#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><path d="M 2' +
+    '49.415 190.634 Q 256 197.22 262.585 190.634" fill="none" stroke="#303030" stroke-wid' +
+    'th="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="213.561" cy="189.' +
+    '171" r="8.04878" fill="#FFFFFF" stroke="#303030" stroke-width="5"/><circle cx="298.4' +
+    '39" cy="189.171" r="8.04878" fill="#FFFFFF" stroke="#303030" stroke-width="5"/><elli' +
+    'pse cx="256" cy="206" rx="30" ry="24" fill="#FFFFFF" stroke="#303030" stroke-width="' +
+    '5"/>',
   ),
-
-  // 64 — booby (blue feet, pointed)
   mk('birds-booby', 'سولا', 'Booby', 1,
-    C(248, 248, 82, 6) +
-    C(350, 190, 46, 6) +
-    P('M 382 178 C 394 170 412 172 426 186 C 416 200 398 206 382 200 L 374 190 Z', 5) +
-    L(426, 186, 408, 178, 5) +
-    P('M 314 240 L 240 280 C 232 302 252 318 276 308 L 348 262 Z', 5) +
-    P('M 318 266 C 350 274 384 270 418 252 L 448 266 C 416 294 382 304 354 296 L 314 284 Z', 5) +
-    P('M 224 326 C 220 354 226 386 238 410 L 270 404 C 262 382 260 356 264 332 Z', 5) +
-    PN('M 258 344 L 258 402 M 314 346 L 314 400', 4) +
-    PN('M 348 178 L 336 192', 4) +
-    PN('M 140 452 L 368 452', 5) +
-    PN('M 316 158 C 336 152 366 152 386 158', 4) + eye(335, 202, 9) + eye(361, 202, 9) + smile(348, 220, 22, 9),
+    '<path d="M 240.643 382.498 C 215.582 406.939 210.561 403.655 201.36 420.651 C 201.62' +
+    '2 431.214 208.652 435.811 212 438 C 215.348 440.189 222.378 444.786 232.16 440.789 C' +
+    ' 244.039 425.545 239.018 422.261 251.357 389.502 Z" fill="#FFFFFF" stroke="#303030" ' +
+    'stroke-width="6" stroke-linejoin="round"/><path d="M 260.643 389.502 C 272.982 422.2' +
+    '61 267.961 425.545 279.84 440.789 C 289.622 444.786 296.652 440.189 300 438 C 303.34' +
+    '8 435.811 310.378 431.214 310.64 420.651 C 301.439 403.655 296.418 406.939 271.357 3' +
+    '82.498 Z" fill="#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/>' +
+    '<path d="M 248.96 390 C 240.6 424.1 234 424.1 235.76 443.32 C 242.36 452 251.6 452 2' +
+    '56 452 C 260.4 452 269.64 452 276.24 443.32 C 278 424.1 271.4 424.1 263.04 390 Z" fi' +
+    'll="#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><path d="M 2' +
+    '23.5 388 A 4.5 4.5 0 0 1 232.5 388 L 232.5 462 A 4.5 4.5 0 0 1 223.5 462 Z" fill="#F' +
+    'FFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><path d="M 232 462' +
+    ' L 216 472 M 232 462 L 232 474 M 232 462 L 248 472" fill="none" stroke="#303030" str' +
+    'oke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M 279.5 388 A' +
+    ' 4.5 4.5 0 0 1 288.5 388 L 288.5 462 A 4.5 4.5 0 0 1 279.5 462 Z" fill="#FFFFFF" str' +
+    'oke="#303030" stroke-width="6" stroke-linejoin="round"/><path d="M 280 462 L 264 472' +
+    ' M 280 462 L 280 474 M 280 462 L 296 472" fill="none" stroke="#303030" stroke-width=' +
+    '"4" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="256" cy="330" rx="8' +
+    '4" ry="72" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><ellipse cx="207.28" cy' +
+    '="324" rx="27" ry="43.2" fill="#FFFFFF" stroke="#303030" stroke-width="6"/><ellipse ' +
+    'cx="202.78" cy="331.2" rx="17.1" ry="28.8" fill="#FFFFFF" stroke="#303030" stroke-wi' +
+    'dth="5"/><path d="M 196.48 336.6 Q 207.28 347.4 218.08 334.8" fill="none" stroke="#3' +
+    '03030" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx=' +
+    '"304.72" cy="324" rx="27" ry="43.2" fill="#FFFFFF" stroke="#303030" stroke-width="6"' +
+    '/><ellipse cx="309.22" cy="331.2" rx="17.1" ry="28.8" fill="#FFFFFF" stroke="#303030' +
+    '" stroke-width="5"/><path d="M 293.92 336.6 Q 304.72 347.4 315.52 334.8" fill="none"' +
+    ' stroke="#303030" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><' +
+    'path d="M 299.276 289.819 A 7.5 7.5 0 0 1 284.724 286.181 L 296.724 238.181 A 7.5 7.' +
+    '5 0 0 1 311.276 241.819 Z" fill="#FFFFFF" stroke="#303030" stroke-width="6" stroke-l' +
+    'inejoin="round"/><path d="M 310.431 236.141 A 7.5 7.5 0 0 1 297.569 243.859 L 273.56' +
+    '9 203.859 A 7.5 7.5 0 0 1 286.431 196.141 Z" fill="#FFFFFF" stroke="#303030" stroke-' +
+    'width="6" stroke-linejoin="round"/><circle cx="256" cy="176" r="62" fill="#FFFFFF" s' +
+    'troke="#303030" stroke-width="7"/><path d="M 221.976 166.927 Q 230.293 159.366 238.6' +
+    '1 166.927" fill="none" stroke="#303030" stroke-width="5" stroke-linecap="round" stro' +
+    'ke-linejoin="round"/><path d="M 273.39 166.927 Q 281.707 159.366 290.024 166.927" fi' +
+    'll="none" stroke="#303030" stroke-width="5" stroke-linecap="round" stroke-linejoin="' +
+    'round"/><polygon points="243.902,182.049 268.098,182.049 266.585,209.268 245.415,209' +
+    '.268" fill="#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><pat' +
+    'h d="M 245.415 194.146 L 266.585 194.146" fill="none" stroke="#303030" stroke-width=' +
+    '"4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="212.146" cy="189.61"' +
+    ' r="8.31707" fill="#FFFFFF" stroke="#303030" stroke-width="5"/><circle cx="299.854" ' +
+    'cy="189.61" r="8.31707" fill="#FFFFFF" stroke="#303030" stroke-width="5"/><path d="M' +
+    ' 234 148 C 246 138 266 138 278 148" fill="none" stroke="#303030" stroke-width="4" st' +
+    'roke-linecap="round" stroke-linejoin="round"/>',
   ),
-
-  // 65 — cormorant (wings spread to dry)
   mk('birds-cormorant', 'باکلان', 'Cormorant', 2,
-    E(250, 280, 80, 60, 6) +
-    C(344, 200, 46, 6) +
-    eye(338, 194, 9) + eye(360, 194, 9) + smile(349, 210, 20, 8) +
-    P('M 374 188 C 386 180 404 182 418 196 C 408 210 390 216 374 210 L 366 200 Z', 5) +
-    L(418, 196, 400, 188, 5) +
-    P('M 254 250 C 216 226 172 216 128 220 L 116 244 C 162 242 208 254 246 278 Z', 5) +
-    P('M 254 268 C 216 262 174 268 136 288 L 130 312 C 174 296 218 292 258 296 Z', 5) +
-    PN('M 140 232 L 124 240 M 144 278 L 128 288', 4) +
-    P('M 226 334 C 222 364 226 396 238 422 L 270 416 C 262 392 260 364 264 340 Z', 5) +
-    P('M 294 340 C 296 364 300 390 310 412 L 340 404 C 332 384 328 362 328 344 Z', 5) +
-    PN('M 262 352 L 262 414 M 312 356 L 312 406', 4) +
-    PN('M 100 452 L 368 452', 5),
+    '<path d="M 240.643 382.498 C 215.582 406.939 210.561 403.655 201.36 420.651 C 201.62' +
+    '2 431.214 208.652 435.811 212 438 C 215.348 440.189 222.378 444.786 232.16 440.789 C' +
+    ' 244.039 425.545 239.018 422.261 251.357 389.502 Z" fill="#FFFFFF" stroke="#303030" ' +
+    'stroke-width="6" stroke-linejoin="round"/><path d="M 260.643 389.502 C 272.982 422.2' +
+    '61 267.961 425.545 279.84 440.789 C 289.622 444.786 296.652 440.189 300 438 C 303.34' +
+    '8 435.811 310.378 431.214 310.64 420.651 C 301.439 403.655 296.418 406.939 271.357 3' +
+    '82.498 Z" fill="#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/>' +
+    '<path d="M 248.96 390 C 240.6 424.1 234 424.1 235.76 443.32 C 242.36 452 251.6 452 2' +
+    '56 452 C 260.4 452 269.64 452 276.24 443.32 C 278 424.1 271.4 424.1 263.04 390 Z" fi' +
+    'll="#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><path d="M 2' +
+    '23.5 388 A 4.5 4.5 0 0 1 232.5 388 L 232.5 462 A 4.5 4.5 0 0 1 223.5 462 Z" fill="#F' +
+    'FFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><path d="M 232 462' +
+    ' L 216 472 M 232 462 L 232 474 M 232 462 L 248 472" fill="none" stroke="#303030" str' +
+    'oke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M 279.5 388 A' +
+    ' 4.5 4.5 0 0 1 288.5 388 L 288.5 462 A 4.5 4.5 0 0 1 279.5 462 Z" fill="#FFFFFF" str' +
+    'oke="#303030" stroke-width="6" stroke-linejoin="round"/><path d="M 280 462 L 264 472' +
+    ' M 280 462 L 280 474 M 280 462 L 296 472" fill="none" stroke="#303030" stroke-width=' +
+    '"4" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="256" cy="330" rx="8' +
+    '4" ry="72" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><ellipse cx="207.28" cy' +
+    '="324" rx="27" ry="43.2" fill="#FFFFFF" stroke="#303030" stroke-width="6"/><ellipse ' +
+    'cx="202.78" cy="331.2" rx="17.1" ry="28.8" fill="#FFFFFF" stroke="#303030" stroke-wi' +
+    'dth="5"/><path d="M 196.48 336.6 Q 207.28 347.4 218.08 334.8" fill="none" stroke="#3' +
+    '03030" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx=' +
+    '"304.72" cy="324" rx="27" ry="43.2" fill="#FFFFFF" stroke="#303030" stroke-width="6"' +
+    '/><ellipse cx="309.22" cy="331.2" rx="17.1" ry="28.8" fill="#FFFFFF" stroke="#303030' +
+    '" stroke-width="5"/><path d="M 293.92 336.6 Q 304.72 347.4 315.52 334.8" fill="none"' +
+    ' stroke="#303030" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><' +
+    'path d="M 299.276 289.819 A 7.5 7.5 0 0 1 284.724 286.181 L 296.724 238.181 A 7.5 7.' +
+    '5 0 0 1 311.276 241.819 Z" fill="#FFFFFF" stroke="#303030" stroke-width="6" stroke-l' +
+    'inejoin="round"/><path d="M 310.431 236.141 A 7.5 7.5 0 0 1 297.569 243.859 L 273.56' +
+    '9 203.859 A 7.5 7.5 0 0 1 286.431 196.141 Z" fill="#FFFFFF" stroke="#303030" stroke-' +
+    'width="6" stroke-linejoin="round"/><circle cx="256" cy="176" r="62" fill="#FFFFFF" s' +
+    'troke="#303030" stroke-width="7"/><circle cx="230.293" cy="166.927" r="12.0976" fill' +
+    '="#FFFFFF" stroke="#303030" stroke-width="6"/><circle cx="232.293" cy="169.927" r="7' +
+    '.50049" fill="#303030" stroke="none"/><circle cx="235.374" cy="162.814" r="3.14537" ' +
+    'fill="#FFFFFF" stroke="none"/><circle cx="281.707" cy="166.927" r="12.0976" fill="#F' +
+    'FFFFF" stroke="#303030" stroke-width="6"/><circle cx="283.707" cy="169.927" r="7.500' +
+    '49" fill="#303030" stroke="none"/><circle cx="286.788" cy="162.814" r="3.14537" fill' +
+    '="#FFFFFF" stroke="none"/><path d="M 243.902 182.049 C 266.585 182.049 275.659 188.0' +
+    '98 274.146 198.683 C 272.634 207.756 262.049 210.78 254.488 206.244 C 262.049 201.70' +
+    '7 265.073 194.146 260.537 189.61 C 254.488 186.585 246.927 188.098 243.902 182.049 Z' +
+    '" fill="#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><circle ' +
+    'cx="212.146" cy="189.61" r="8.31707" fill="#FFFFFF" stroke="#303030" stroke-width="5' +
+    '"/><circle cx="299.854" cy="189.61" r="8.31707" fill="#FFFFFF" stroke="#303030" stro' +
+    'ke-width="5"/>',
   ),
-
-  // 66 — penguin (upright, flippers)
   mk('birds-penguin', 'پنگوئن', 'Penguin', 1,
-    P('M 246 100 C 190 100 152 150 148 220 C 145 290 170 380 200 420 C 214 440 278 440 292 420 C 322 380 347 290 344 220 C 340 150 302 100 246 100 Z', 6) +
-    C(246, 150, 44, 6) +
-    eye(232, 142, 10) + eye(260, 142, 10) +
-    P('M 238 158 L 254 158 L 246 172 Z', 4) +
-    PN('M 220 120 C 214 128 210 138 210 148 M 272 120 C 278 128 282 138 282 148', 4) +
-    P('M 160 240 C 152 280 154 320 168 354 L 196 344 C 186 316 184 280 190 248 Z', 5) +
-    P('M 332 240 C 340 280 338 320 324 354 L 296 344 C 306 316 308 280 302 248 Z', 5) +
-    PN('M 210 428 C 230 436 262 436 282 428', 5) +
-    PN('M 186 448 L 226 448 M 266 448 L 306 448', 5),
+    '<path d="M 223.5 434 A 4.5 4.5 0 0 1 232.5 434 L 232.5 466 A 4.5 4.5 0 0 1 223.5 466' +
+    ' Z" fill="#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><path ' +
+    'd="M 232 466 L 216 476 M 232 466 L 232 478 M 232 466 L 248 476" fill="none" stroke="' +
+    '#303030" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M' +
+    ' 279.5 434 A 4.5 4.5 0 0 1 288.5 434 L 288.5 466 A 4.5 4.5 0 0 1 279.5 466 Z" fill="' +
+    '#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><path d="M 280 4' +
+    '66 L 264 476 M 280 466 L 280 478 M 280 466 L 296 476" fill="none" stroke="#303030" s' +
+    'troke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M 256 246 C' +
+    ' 350 246 370 344 360 400 C 348 452 302 470 256 470 C 210 470 164 452 152 400 C 142 3' +
+    '44 162 246 256 246 Z" fill="#FFFFFF" stroke="#303030" stroke-width="7" stroke-linejo' +
+    'in="round"/><ellipse cx="256" cy="384" rx="66" ry="64" fill="#FFFFFF" stroke="#30303' +
+    '0" stroke-width="5"/><ellipse cx="176" cy="366" rx="28.5" ry="45.6" fill="#FFFFFF" s' +
+    'troke="#303030" stroke-width="6"/><ellipse cx="171.25" cy="373.6" rx="18.05" ry="30.' +
+    '4" fill="#FFFFFF" stroke="#303030" stroke-width="5"/><path d="M 164.6 379.3 Q 176 39' +
+    '0.7 187.4 377.4" fill="none" stroke="#303030" stroke-width="4" stroke-linecap="round' +
+    '" stroke-linejoin="round"/><ellipse cx="336" cy="366" rx="28.5" ry="45.6" fill="#FFF' +
+    'FFF" stroke="#303030" stroke-width="6"/><ellipse cx="340.75" cy="373.6" rx="18.05" r' +
+    'y="30.4" fill="#FFFFFF" stroke="#303030" stroke-width="5"/><path d="M 324.6 379.3 Q ' +
+    '336 390.7 347.4 377.4" fill="none" stroke="#303030" stroke-width="4" stroke-linecap=' +
+    '"round" stroke-linejoin="round"/><circle cx="256" cy="204" r="70" fill="#FFFFFF" str' +
+    'oke="#303030" stroke-width="7"/><ellipse cx="256" cy="212" rx="48" ry="38" fill="#FF' +
+    'FFFF" stroke="#303030" stroke-width="5"/><circle cx="236" cy="202" r="14" fill="#FFF' +
+    'FFF" stroke="#303030" stroke-width="6"/><circle cx="238" cy="205" r="8.68" fill="#30' +
+    '3030" stroke="none"/><circle cx="241.88" cy="197.24" r="3.64" fill="#FFFFFF" stroke=' +
+    '"none"/><circle cx="276" cy="202" r="14" fill="#FFFFFF" stroke="#303030" stroke-widt' +
+    'h="6"/><circle cx="278" cy="205" r="8.68" fill="#303030" stroke="none"/><circle cx="' +
+    '281.88" cy="197.24" r="3.64" fill="#FFFFFF" stroke="none"/><polygon points="248,224 ' +
+    '264,224 256,236" fill="#FFFFFF" stroke="#303030" stroke-width="5" stroke-linejoin="r' +
+    'ound"/><circle cx="222" cy="224" r="9" fill="#FFFFFF" stroke="#303030" stroke-width=' +
+    '"4"/><circle cx="290" cy="224" r="9" fill="#FFFFFF" stroke="#303030" stroke-width="4' +
+    '"/><path d="M 186 204 C 186 162 216 134 256 134 C 296 134 326 162 326 204 C 326 178 ' +
+    '296 156 256 156 C 216 156 186 178 186 204 Z" fill="#303030" stroke="#303030" stroke-' +
+    'width="5" stroke-linejoin="round"/>',
   ),
-
-  // 67 — hummingbird (tiny, long bill)
   mk('birds-hummingbird', 'مرغ مگس‌خوار', 'Hummingbird', 2,
-    C(258, 262, 66, 6) +
-    C(340, 226, 40, 6) +
-    P('M 372 216 C 398 202 428 198 456 206 L 460 216 C 432 212 404 216 380 228 Z', 5) +
-    P('M 300 240 C 264 246 224 264 190 294 L 202 314 C 236 288 274 272 312 266 Z', 5) +
-    P('M 302 258 C 268 274 236 304 214 344 L 232 358 C 256 322 286 298 320 282 Z', 5) +
-    P('M 246 316 C 240 344 240 372 246 398 L 274 392 C 270 372 270 350 274 330 Z', 5) +
-    eye(356, 218, 11) +
-    PN('M 380 198 L 376 176 M 396 206 L 406 188', 4) +
-    PN('M 336 244 L 324 258', 4) +
-    PN('M 130 452 L 456 452', 5),
+    '<path d="M 210.719 284.697 C 185.522 236.774 189.946 233.678 171.406 209.703 C 159.1' +
+    '43 201.6 152.949 205.936 150 208 C 147.051 210.064 140.857 214.4 144.274 228.697 C 1' +
+    '60.454 254.322 164.878 251.226 201.281 291.303 Z" fill="#FFFFFF" stroke="#303030" st' +
+    'roke-width="6" stroke-linejoin="round"/><path d="M 310.719 291.303 C 347.122 251.226' +
+    ' 351.546 254.322 367.726 228.697 C 371.143 214.4 364.949 210.064 362 208 C 359.051 2' +
+    '05.936 352.857 201.6 340.594 209.703 C 322.054 233.678 326.478 236.774 301.281 284.6' +
+    '97 Z" fill="#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><pat' +
+    'h d="M 217.385 293.582 C 199.405 259.911 202.579 257.644 189.332 240.888 C 180.559 2' +
+    '35.315 176.116 238.489 174 240 C 171.884 241.511 167.441 244.685 169.868 254.792 C 1' +
+    '81.421 272.756 184.595 270.489 210.615 298.418 Z" fill="#FFFFFF" stroke="#303030" st' +
+    'roke-width="5" stroke-linejoin="round"/><path d="M 301.385 298.418 C 327.405 270.489' +
+    ' 330.579 272.756 342.132 254.792 C 344.559 244.685 340.116 241.511 338 240 C 335.884' +
+    ' 238.489 331.441 235.315 322.668 240.888 C 309.421 257.644 312.595 259.911 294.615 2' +
+    '93.582 Z" fill="#FFFFFF" stroke="#303030" stroke-width="5" stroke-linejoin="round"/>' +
+    '<path d="M 234 396 A 4 4 0 0 1 242 396 L 242 452 A 4 4 0 0 1 234 452 Z" fill="#FFFFF' +
+    'F" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><path d="M 234 452 L 2' +
+    '22 462 M 238 452 L 238 464 M 238 452 L 250 462" fill="none" stroke="#303030" stroke-' +
+    'width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M 270 396 A 4 4 0' +
+    ' 0 1 278 396 L 278 452 A 4 4 0 0 1 270 452 Z" fill="#FFFFFF" stroke="#303030" stroke' +
+    '-width="6" stroke-linejoin="round"/><path d="M 270 452 L 258 462 M 274 452 L 274 464' +
+    ' M 274 452 L 286 462" fill="none" stroke="#303030" stroke-width="4" stroke-linecap="' +
+    'round" stroke-linejoin="round"/><ellipse cx="256" cy="340" rx="72" ry="66" fill="#FF' +
+    'FFFF" stroke="#303030" stroke-width="7"/><circle cx="256" cy="208" r="62" fill="#FFF' +
+    'FFF" stroke="#303030" stroke-width="7"/><circle cx="230.293" cy="166.927" r="12.0976' +
+    '" fill="#FFFFFF" stroke="#303030" stroke-width="6"/><circle cx="232.293" cy="169.927' +
+    '" r="7.50049" fill="#303030" stroke="none"/><circle cx="235.374" cy="162.814" r="3.1' +
+    '4537" fill="#FFFFFF" stroke="none"/><circle cx="281.707" cy="166.927" r="12.0976" fi' +
+    'll="#FFFFFF" stroke="#303030" stroke-width="6"/><circle cx="283.707" cy="169.927" r=' +
+    '"7.50049" fill="#303030" stroke="none"/><circle cx="286.788" cy="162.814" r="3.14537' +
+    '" fill="#FFFFFF" stroke="none"/><polygon points="249.195,182.049 262.805,182.049 258' +
+    '.268,234.976 253.732,234.976" fill="#FFFFFF" stroke="#303030" stroke-width="5" strok' +
+    'e-linejoin="round"/><circle cx="212.146" cy="189.61" r="8.31707" fill="#FFFFFF" stro' +
+    'ke="#303030" stroke-width="5"/><circle cx="299.854" cy="189.61" r="8.31707" fill="#F' +
+    'FFFFF" stroke="#303030" stroke-width="5"/>',
   ),
-
-  // 68 — honeyeater (curved bill)
   mk('birds-honeyeater', 'عسل‌خوار', 'Honeyeater', 2,
-    C(248, 258, 80, 6) +
-    C(348, 204, 46, 6) +
-    P('M 382 190 C 398 178 420 176 436 188 C 430 204 410 212 392 206 L 382 198 Z', 5) +
-    PN('M 436 188 C 444 182 450 174 452 164', 5) +
-    P('M 314 250 L 240 290 C 232 312 252 328 276 318 L 346 272 Z', 5) +
-    P('M 316 276 C 346 284 378 280 408 264 L 436 276 C 406 300 374 308 348 298 L 314 288 Z', 5) +
-    P('M 224 334 C 220 362 224 390 236 414 L 268 408 C 260 386 258 360 262 338 Z', 5) +
-    PN('M 258 350 L 258 406 M 314 352 L 314 404', 4) +
-    eye(362, 196, 11) +
-    PN('M 344 224 L 332 238', 4) +
-    PN('M 136 452 L 368 452', 5) +
-    PN('M 368 216 L 352 230', 4),
+    '<path d="M 210.719 284.697 C 185.522 236.774 189.946 233.678 171.406 209.703 C 159.1' +
+    '43 201.6 152.949 205.936 150 208 C 147.051 210.064 140.857 214.4 144.274 228.697 C 1' +
+    '60.454 254.322 164.878 251.226 201.281 291.303 Z" fill="#FFFFFF" stroke="#303030" st' +
+    'roke-width="6" stroke-linejoin="round"/><path d="M 310.719 291.303 C 347.122 251.226' +
+    ' 351.546 254.322 367.726 228.697 C 371.143 214.4 364.949 210.064 362 208 C 359.051 2' +
+    '05.936 352.857 201.6 340.594 209.703 C 322.054 233.678 326.478 236.774 301.281 284.6' +
+    '97 Z" fill="#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><pat' +
+    'h d="M 217.385 293.582 C 199.405 259.911 202.579 257.644 189.332 240.888 C 180.559 2' +
+    '35.315 176.116 238.489 174 240 C 171.884 241.511 167.441 244.685 169.868 254.792 C 1' +
+    '81.421 272.756 184.595 270.489 210.615 298.418 Z" fill="#FFFFFF" stroke="#303030" st' +
+    'roke-width="5" stroke-linejoin="round"/><path d="M 301.385 298.418 C 327.405 270.489' +
+    ' 330.579 272.756 342.132 254.792 C 344.559 244.685 340.116 241.511 338 240 C 335.884' +
+    ' 238.489 331.441 235.315 322.668 240.888 C 309.421 257.644 312.595 259.911 294.615 2' +
+    '93.582 Z" fill="#FFFFFF" stroke="#303030" stroke-width="5" stroke-linejoin="round"/>' +
+    '<path d="M 234 396 A 4 4 0 0 1 242 396 L 242 452 A 4 4 0 0 1 234 452 Z" fill="#FFFFF' +
+    'F" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><path d="M 234 452 L 2' +
+    '22 462 M 238 452 L 238 464 M 238 452 L 250 462" fill="none" stroke="#303030" stroke-' +
+    'width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M 270 396 A 4 4 0' +
+    ' 0 1 278 396 L 278 452 A 4 4 0 0 1 270 452 Z" fill="#FFFFFF" stroke="#303030" stroke' +
+    '-width="6" stroke-linejoin="round"/><path d="M 270 452 L 258 462 M 274 452 L 274 464' +
+    ' M 274 452 L 286 462" fill="none" stroke="#303030" stroke-width="4" stroke-linecap="' +
+    'round" stroke-linejoin="round"/><ellipse cx="256" cy="340" rx="72" ry="66" fill="#FF' +
+    'FFFF" stroke="#303030" stroke-width="7"/><circle cx="256" cy="208" r="62" fill="#FFF' +
+    'FFF" stroke="#303030" stroke-width="7"/><circle cx="230.293" cy="166.927" r="12.0976' +
+    '" fill="#FFFFFF" stroke="#303030" stroke-width="6"/><circle cx="232.293" cy="169.927' +
+    '" r="7.50049" fill="#303030" stroke="none"/><circle cx="235.374" cy="162.814" r="3.1' +
+    '4537" fill="#FFFFFF" stroke="none"/><circle cx="281.707" cy="166.927" r="12.0976" fi' +
+    'll="#FFFFFF" stroke="#303030" stroke-width="6"/><circle cx="283.707" cy="169.927" r=' +
+    '"7.50049" fill="#303030" stroke="none"/><circle cx="286.788" cy="162.814" r="3.14537' +
+    '" fill="#FFFFFF" stroke="none"/><path d="M 246.171 182.049 C 265.829 182.049 265.829' +
+    ' 215.317 254.488 228.927 C 251.463 230.439 248.439 227.415 249.951 221.366 C 243.902' +
+    ' 206.244 243.146 189.61 246.171 182.049 Z" fill="#FFFFFF" stroke="#303030" stroke-wi' +
+    'dth="5" stroke-linejoin="round"/><circle cx="212.146" cy="189.61" r="8.31707" fill="' +
+    '#FFFFFF" stroke="#303030" stroke-width="5"/><circle cx="299.854" cy="189.61" r="8.31' +
+    '707" fill="#FFFFFF" stroke="#303030" stroke-width="5"/><path d="M 256 130 C 256 96 2' +
+    '64 82 274 72" fill="none" stroke="#303030" stroke-width="5" stroke-linecap="round" s' +
+    'troke-linejoin="round"/><path d="M 275.643 89.2143 C 287.669 67.5563 291.084 68.6947' +
+    ' 294.513 55.3712 C 293.058 48.3527 288.277 46.7589 286 46 C 283.723 45.2411 278.942 ' +
+    '43.6473 273.567 48.3888 C 268.316 61.1053 271.731 62.2437 268.357 86.7857 Z" fill="#' +
+    'FFFFFF" stroke="#303030" stroke-width="5" stroke-linejoin="round"/>',
   ),
-
-  // 69 — sunbird (down-curved bill, long tail)
   mk('birds-sunbird', 'شهدخوار', 'Sunbird', 2,
-    C(246, 260, 76, 6) +
-    C(344, 210, 44, 6) +
-    P('M 378 200 C 392 188 412 184 428 192 C 422 208 404 218 386 214 L 376 206 Z', 5) +
-    PN('M 428 192 C 434 200 436 210 434 220', 5) +
-    P('M 312 252 L 240 290 C 232 312 252 328 276 318 L 344 274 Z', 5) +
-    P('M 314 278 C 344 286 374 282 402 266 L 430 278 C 400 302 370 310 344 302 L 312 290 Z', 5) +
-    P('M 222 332 C 218 360 222 388 234 412 L 266 406 C 258 384 256 358 260 336 Z', 5) +
-    PN('M 256 348 L 256 404 M 310 350 L 310 402', 4) +
-    eye(358, 202, 10) +
-    PN('M 340 228 L 328 242', 4) +
-    PN('M 134 452 L 366 452', 5) +
-    P('M 420 288 C 456 300 478 326 486 362 L 466 368 C 456 334 438 310 412 300 Z', 4),
+    '<path d="M 210.719 284.697 C 185.522 236.774 189.946 233.678 171.406 209.703 C 159.1' +
+    '43 201.6 152.949 205.936 150 208 C 147.051 210.064 140.857 214.4 144.274 228.697 C 1' +
+    '60.454 254.322 164.878 251.226 201.281 291.303 Z" fill="#FFFFFF" stroke="#303030" st' +
+    'roke-width="6" stroke-linejoin="round"/><path d="M 310.719 291.303 C 347.122 251.226' +
+    ' 351.546 254.322 367.726 228.697 C 371.143 214.4 364.949 210.064 362 208 C 359.051 2' +
+    '05.936 352.857 201.6 340.594 209.703 C 322.054 233.678 326.478 236.774 301.281 284.6' +
+    '97 Z" fill="#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><pat' +
+    'h d="M 217.385 293.582 C 199.405 259.911 202.579 257.644 189.332 240.888 C 180.559 2' +
+    '35.315 176.116 238.489 174 240 C 171.884 241.511 167.441 244.685 169.868 254.792 C 1' +
+    '81.421 272.756 184.595 270.489 210.615 298.418 Z" fill="#FFFFFF" stroke="#303030" st' +
+    'roke-width="5" stroke-linejoin="round"/><path d="M 301.385 298.418 C 327.405 270.489' +
+    ' 330.579 272.756 342.132 254.792 C 344.559 244.685 340.116 241.511 338 240 C 335.884' +
+    ' 238.489 331.441 235.315 322.668 240.888 C 309.421 257.644 312.595 259.911 294.615 2' +
+    '93.582 Z" fill="#FFFFFF" stroke="#303030" stroke-width="5" stroke-linejoin="round"/>' +
+    '<path d="M 234 396 A 4 4 0 0 1 242 396 L 242 452 A 4 4 0 0 1 234 452 Z" fill="#FFFFF' +
+    'F" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><path d="M 234 452 L 2' +
+    '22 462 M 238 452 L 238 464 M 238 452 L 250 462" fill="none" stroke="#303030" stroke-' +
+    'width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M 270 396 A 4 4 0' +
+    ' 0 1 278 396 L 278 452 A 4 4 0 0 1 270 452 Z" fill="#FFFFFF" stroke="#303030" stroke' +
+    '-width="6" stroke-linejoin="round"/><path d="M 270 452 L 258 462 M 274 452 L 274 464' +
+    ' M 274 452 L 286 462" fill="none" stroke="#303030" stroke-width="4" stroke-linecap="' +
+    'round" stroke-linejoin="round"/><ellipse cx="256" cy="340" rx="72" ry="66" fill="#FF' +
+    'FFFF" stroke="#303030" stroke-width="7"/><circle cx="256" cy="208" r="62" fill="#FFF' +
+    'FFF" stroke="#303030" stroke-width="7"/><circle cx="230.293" cy="166.927" r="12.0976' +
+    '" fill="#FFFFFF" stroke="#303030" stroke-width="6"/><circle cx="232.293" cy="169.927' +
+    '" r="7.50049" fill="#303030" stroke="none"/><circle cx="235.374" cy="162.814" r="3.1' +
+    '4537" fill="#FFFFFF" stroke="none"/><circle cx="281.707" cy="166.927" r="12.0976" fi' +
+    'll="#FFFFFF" stroke="#303030" stroke-width="6"/><circle cx="283.707" cy="169.927" r=' +
+    '"7.50049" fill="#303030" stroke="none"/><circle cx="286.788" cy="162.814" r="3.14537' +
+    '" fill="#FFFFFF" stroke="none"/><path d="M 246.171 182.049 C 265.829 182.049 265.829' +
+    ' 215.317 254.488 228.927 C 251.463 230.439 248.439 227.415 249.951 221.366 C 243.902' +
+    ' 206.244 243.146 189.61 246.171 182.049 Z" fill="#FFFFFF" stroke="#303030" stroke-wi' +
+    'dth="5" stroke-linejoin="round"/><circle cx="212.146" cy="189.61" r="8.31707" fill="' +
+    '#FFFFFF" stroke="#303030" stroke-width="5"/><circle cx="299.854" cy="189.61" r="8.31' +
+    '707" fill="#FFFFFF" stroke="#303030" stroke-width="5"/><polygon points="238,296 274,' +
+    '296 256,330" fill="#FFFFFF" stroke="#303030" stroke-width="5" stroke-linejoin="round' +
+    '"/>',
   ),
-
-  // 70 — toucan (giant banana beak)
   mk('birds-toucan', 'توکان', 'Toucan', 2,
-    C(250, 258, 80, 6) +
-    C(350, 204, 46, 6) +
-    P('M 382 190 C 410 182 444 186 470 202 C 482 212 482 228 470 238 C 446 252 414 254 388 244 C 380 240 376 232 376 224 C 378 212 380 200 382 190 Z', 7) +
-    PN('M 392 212 L 462 208 M 392 228 L 456 230', 4) +
-    P('M 316 250 L 242 290 C 234 312 254 328 278 318 L 348 272 Z', 5) +
-    P('M 318 278 C 348 286 378 282 406 266 L 434 278 C 404 302 374 310 348 302 L 316 290 Z', 5) +
-    P('M 226 334 C 222 362 226 390 238 414 L 270 408 C 262 386 260 360 264 338 Z', 5) +
-    PN('M 258 350 L 258 406 M 314 352 L 314 404', 4) +
-    eye(358, 196, 11) +
-    PN('M 342 222 L 330 236', 4) +
-    PN('M 136 452 L 370 452', 5),
+    '<path d="M 306.379 376.199 C 356.762 341.279 362.18 346.89 385.265 321.706 C 390.924' +
+    ' 305.397 383.339 297.542 379.726 293.801 C 376.114 290.061 368.529 282.205 352.032 2' +
+    '87.292 C 326.058 309.484 331.476 315.095 294.82 364.229 Z" fill="#FFFFFF" stroke="#3' +
+    '03030" stroke-width="6" stroke-linejoin="round"/><path d="M 288.818 364.842 C 322.45' +
+    '2 313.591 329.577 316.764 341.547 284.766 C 340.685 267.525 330.709 263.083 325.959 ' +
+    '260.968 C 321.208 258.853 311.232 254.412 297.843 265.308 C 282.073 295.614 289.199 ' +
+    '298.786 273.617 358.074 Z" fill="#FFFFFF" stroke="#303030" stroke-width="6" stroke-l' +
+    'inejoin="round"/><path d="M 264.32 358 C 274.2 297.5 282 297.5 279.92 263.4 C 272.12' +
+    ' 248 261.2 248 256 248 C 250.8 248 239.88 248 232.08 263.4 C 230 297.5 237.8 297.5 2' +
+    '47.68 358 Z" fill="#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round' +
+    '"/><path d="M 238.383 358.074 C 222.801 298.786 229.927 295.614 214.157 265.308 C 20' +
+    '0.768 254.412 190.792 258.853 186.041 260.968 C 181.291 263.083 171.315 267.525 170.' +
+    '453 284.766 C 182.423 316.764 189.548 313.591 223.182 364.842 Z" fill="#FFFFFF" stro' +
+    'ke="#303030" stroke-width="6" stroke-linejoin="round"/><path d="M 217.18 364.229 C 1' +
+    '80.524 315.095 185.942 309.484 159.968 287.292 C 143.471 282.205 135.886 290.061 132' +
+    '.274 293.801 C 128.661 297.542 121.076 305.397 126.735 321.706 C 149.82 346.89 155.2' +
+    '38 341.279 205.621 376.199 Z" fill="#FFFFFF" stroke="#303030" stroke-width="6" strok' +
+    'e-linejoin="round"/><path d="M 217.5 414 A 4.5 4.5 0 0 1 226.5 414 L 226.5 462 A 4.5' +
+    ' 4.5 0 0 1 217.5 462 Z" fill="#FFFFFF" stroke="#303030" stroke-width="6" stroke-line' +
+    'join="round"/><path d="M 226 462 L 210 472 M 226 462 L 226 474 M 226 462 L 242 472" ' +
+    'fill="none" stroke="#303030" stroke-width="4" stroke-linecap="round" stroke-linejoin' +
+    '="round"/><path d="M 285.5 414 A 4.5 4.5 0 0 1 294.5 414 L 294.5 462 A 4.5 4.5 0 0 1' +
+    ' 285.5 462 Z" fill="#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="roun' +
+    'd"/><path d="M 286 462 L 270 472 M 286 462 L 286 474 M 286 462 L 302 472" fill="none' +
+    '" stroke="#303030" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>' +
+    '<ellipse cx="256" cy="330" rx="98" ry="90" fill="#FFFFFF" stroke="#303030" stroke-wi' +
+    'dth="7"/><ellipse cx="195.24" cy="326" rx="30" ry="48" fill="#FFFFFF" stroke="#30303' +
+    '0" stroke-width="6"/><ellipse cx="190.24" cy="334" rx="19" ry="32" fill="#FFFFFF" st' +
+    'roke="#303030" stroke-width="5"/><path d="M 183.24 340 Q 195.24 352 207.24 338" fill' +
+    '="none" stroke="#303030" stroke-width="4" stroke-linecap="round" stroke-linejoin="ro' +
+    'und"/><ellipse cx="316.76" cy="326" rx="30" ry="48" fill="#FFFFFF" stroke="#303030" ' +
+    'stroke-width="6"/><ellipse cx="321.76" cy="334" rx="19" ry="32" fill="#FFFFFF" strok' +
+    'e="#303030" stroke-width="5"/><path d="M 304.76 340 Q 316.76 352 328.76 338" fill="n' +
+    'one" stroke="#303030" stroke-width="4" stroke-linecap="round" stroke-linejoin="round' +
+    '"/><path d="M 202.1 300 C 177.6 340 207 388 256 392 C 305 388 334.4 340 309.9 300 Z"' +
+    ' fill="#FFFFFF" stroke="#303030" stroke-width="5" stroke-linejoin="round"/><circle c' +
+    'x="256" cy="176" r="82" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><circle cx' +
+    '="222" cy="164" r="16" fill="#FFFFFF" stroke="#303030" stroke-width="6"/><circle cx=' +
+    '"224" cy="167" r="9.92" fill="#303030" stroke="none"/><circle cx="228.72" cy="158.56' +
+    '" r="4.16" fill="#FFFFFF" stroke="none"/><circle cx="290" cy="164" r="16" fill="#FFF' +
+    'FFF" stroke="#303030" stroke-width="6"/><circle cx="292" cy="167" r="9.92" fill="#30' +
+    '3030" stroke="none"/><circle cx="296.72" cy="158.56" r="4.16" fill="#FFFFFF" stroke=' +
+    '"none"/><rect x="232" y="182" width="48" height="44" rx="14" fill="#FFFFFF" stroke="' +
+    '#303030" stroke-width="6"/><path d="M 244 182 L 244 226 M 268 182 L 268 226" fill="n' +
+    'one" stroke="#303030" stroke-width="4" stroke-linecap="round" stroke-linejoin="round' +
+    '"/><circle cx="198" cy="194" r="11" fill="#FFFFFF" stroke="#303030" stroke-width="5"' +
+    '/><circle cx="314" cy="194" r="11" fill="#FFFFFF" stroke="#303030" stroke-width="5"/' +
+    '>',
   ),
-]
-
-// =================================================================
-// FARMYARD BIRDS 78-86
-// =================================================================
-
-const BIRDS_FARM: ColoringTemplate[] = [
-  // 78 — rooster (comb, big tail, spurs)
   mk('birds-rooster', 'خروس', 'Rooster', 2,
-    C(252, 250, 80, 6) +
-    C(354, 190, 46, 6) +
-    eye(348, 184, 9) + eye(370, 184, 9) + smile(359, 200, 20, 8) +
-    P('M 330 150 C 326 132 334 116 350 110 C 354 124 354 138 348 150 Z', 5) +
-    P('M 348 150 C 348 134 358 122 374 120 C 374 134 370 148 360 156 Z', 5) +
-    P('M 362 156 C 374 152 386 156 392 168 C 382 178 368 178 358 170 Z', 5) +
-    P('M 316 240 L 240 282 C 232 304 252 320 276 310 L 348 264 Z', 5) +
-    P('M 316 268 C 350 276 388 270 428 248 L 468 262 C 432 296 392 308 358 298 L 316 286 Z', 5) +
-    P('M 424 254 C 458 258 488 276 506 304 L 498 320 C 474 296 448 284 424 280 Z', 5) +
-    P('M 224 326 C 220 354 226 386 238 410 L 270 404 C 262 382 260 356 264 332 Z', 5) +
-    PN('M 258 344 L 258 404 M 314 346 L 314 402', 4) +
-    PN('M 336 356 L 328 380 M 314 358 L 322 380', 4) +
-    PN('M 140 452 L 372 452', 5),
+    '<path d="M 311.695 381.999 C 385.19 343.427 389.217 349.396 426.693 321.802 C 440.07' +
+    '7 304.089 434.44 295.733 431.756 291.753 C 429.072 287.774 423.435 279.417 401.999 2' +
+    '85.191 C 362.375 309.602 366.401 315.571 303.106 369.265 Z" fill="#FFFFFF" stroke="#' +
+    '303030" stroke-width="6" stroke-linejoin="round"/><path d="M 293.651 367.199 C 342.7' +
+    '99 300.312 349.035 303.912 370.622 262.682 C 374.886 240.895 366.157 235.855 362 233' +
+    '.455 C 357.843 231.055 349.114 226.015 332.378 240.602 C 307.465 279.912 313.701 283' +
+    '.512 280.349 359.519 Z" fill="#FFFFFF" stroke="#303030" stroke-width="6" stroke-line' +
+    'join="round"/><path d="M 231.651 359.519 C 198.299 283.512 204.535 279.912 179.622 2' +
+    '40.602 C 162.886 226.015 154.157 231.055 150 233.455 C 145.843 235.855 137.114 240.8' +
+    '95 141.378 262.682 C 162.965 303.912 169.201 300.312 218.349 367.199 Z" fill="#FFFFF' +
+    'F" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><path d="M 208.894 369' +
+    '.265 C 145.599 315.571 149.625 309.602 110.001 285.191 C 88.5648 279.417 82.9282 287' +
+    '.774 80.244 291.753 C 77.5599 295.733 71.9232 304.089 85.3068 321.802 C 122.783 349.' +
+    '396 126.81 343.427 200.305 381.999 Z" fill="#FFFFFF" stroke="#303030" stroke-width="' +
+    '6" stroke-linejoin="round"/><path d="M 221.5 414 A 4.5 4.5 0 0 1 230.5 414 L 230.5 4' +
+    '62 A 4.5 4.5 0 0 1 221.5 462 Z" fill="#FFFFFF" stroke="#303030" stroke-width="6" str' +
+    'oke-linejoin="round"/><path d="M 230 462 L 214 472 M 230 462 L 230 474 M 230 462 L 2' +
+    '46 472" fill="none" stroke="#303030" stroke-width="4" stroke-linecap="round" stroke-' +
+    'linejoin="round"/><path d="M 281.5 414 A 4.5 4.5 0 0 1 290.5 414 L 290.5 462 A 4.5 4' +
+    '.5 0 0 1 281.5 462 Z" fill="#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejo' +
+    'in="round"/><path d="M 282 462 L 266 472 M 282 462 L 282 474 M 282 462 L 298 472" fi' +
+    'll="none" stroke="#303030" stroke-width="4" stroke-linecap="round" stroke-linejoin="' +
+    'round"/><ellipse cx="256" cy="332" rx="92" ry="86" fill="#FFFFFF" stroke="#303030" s' +
+    'troke-width="7"/><ellipse cx="176" cy="326" rx="27" ry="43.2" fill="#FFFFFF" stroke=' +
+    '"#303030" stroke-width="6"/><ellipse cx="171.5" cy="333.2" rx="17.1" ry="28.8" fill=' +
+    '"#FFFFFF" stroke="#303030" stroke-width="5"/><path d="M 165.2 338.6 Q 176 349.4 186.' +
+    '8 336.8" fill="none" stroke="#303030" stroke-width="4" stroke-linecap="round" stroke' +
+    '-linejoin="round"/><ellipse cx="336" cy="326" rx="27" ry="43.2" fill="#FFFFFF" strok' +
+    'e="#303030" stroke-width="6"/><ellipse cx="340.5" cy="333.2" rx="17.1" ry="28.8" fil' +
+    'l="#FFFFFF" stroke="#303030" stroke-width="5"/><path d="M 325.2 338.6 Q 336 349.4 34' +
+    '6.8 336.8" fill="none" stroke="#303030" stroke-width="4" stroke-linecap="round" stro' +
+    'ke-linejoin="round"/><circle cx="256" cy="190" r="76" fill="#FFFFFF" stroke="#303030' +
+    '" stroke-width="7"/><circle cx="224.488" cy="164.878" r="14.8293" fill="#FFFFFF" str' +
+    'oke="#303030" stroke-width="6"/><circle cx="226.488" cy="167.878" r="9.19415" fill="' +
+    '#303030" stroke="none"/><circle cx="230.716" cy="159.836" r="3.85561" fill="#FFFFFF"' +
+    ' stroke="none"/><circle cx="287.512" cy="164.878" r="14.8293" fill="#FFFFFF" stroke=' +
+    '"#303030" stroke-width="6"/><circle cx="289.512" cy="167.878" r="9.19415" fill="#303' +
+    '030" stroke="none"/><circle cx="293.74" cy="159.836" r="3.85561" fill="#FFFFFF" stro' +
+    'ke="none"/><polygon points="238.39,185.268 273.61,185.268 256,209.366" fill="#FFFFFF' +
+    '" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><path d="M 247.659 194.' +
+    '537 Q 256 202.878 264.341 194.537" fill="none" stroke="#303030" stroke-width="4" str' +
+    'oke-linecap="round" stroke-linejoin="round"/><circle cx="202.244" cy="192.683" r="10' +
+    '.1951" fill="#FFFFFF" stroke="#303030" stroke-width="5"/><circle cx="309.756" cy="19' +
+    '2.683" r="10.1951" fill="#FFFFFF" stroke="#303030" stroke-width="5"/><polygon points' +
+    '="222,122 234,92 246,122 258,92 270,122 282,92 294,122" fill="#FFFFFF" stroke="#3030' +
+    '30" stroke-width="5" stroke-linejoin="round"/><path d="M 238 207.512 C 234 229.512 2' +
+    '50 235.512 254 219.512 Z" fill="#FFFFFF" stroke="#303030" stroke-width="5" stroke-li' +
+    'nejoin="round"/><path d="M 276 207.512 C 280 231.512 264 235.512 260 219.512 Z" fill' +
+    '="#FFFFFF" stroke="#303030" stroke-width="5" stroke-linejoin="round"/>',
   ),
-
-  // 79 — little chick (tiny round)
   mk('birds-chick', 'جوجه‌ی مرغ', 'Little Chick', 1,
-    C(250, 280, 76, 6) +
-    C(330, 208, 44, 6) +
-    PG([[318, 168], [332, 150], [348, 164], [338, 180]], 4) +
-    P('M 366 198 C 378 194 390 200 394 212 C 384 222 370 222 362 212 Z', 4) +
-    P('M 312 268 L 250 300 C 244 320 262 334 282 324 L 344 290 Z', 5) +
-    P('M 224 348 C 222 372 226 398 238 418 L 268 412 C 260 394 258 372 262 352 Z', 5) +
-    P('M 298 352 C 302 374 308 396 320 414 L 348 406 C 340 390 336 372 336 356 Z', 5) +
-    PN('M 258 368 L 258 412 M 314 372 L 314 410', 4) +
-    eye(344, 200, 10) +
-    PN('M 320 228 L 310 240', 4) +
-    PN('M 146 452 L 372 452', 5),
+    '<path d="M 240.643 398.498 C 215.582 422.939 210.561 419.655 201.36 436.651 C 201.62' +
+    '2 447.214 208.652 451.811 212 454 C 215.348 456.189 222.378 460.786 232.16 456.789 C' +
+    ' 244.039 441.545 239.018 438.261 251.357 405.502 Z" fill="#FFFFFF" stroke="#303030" ' +
+    'stroke-width="6" stroke-linejoin="round"/><path d="M 260.643 405.502 C 272.982 438.2' +
+    '61 267.961 441.545 279.84 456.789 C 289.622 460.786 296.652 456.189 300 454 C 303.34' +
+    '8 451.811 310.378 447.214 310.64 436.651 C 301.439 419.655 296.418 422.939 271.357 3' +
+    '98.498 Z" fill="#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/>' +
+    '<path d="M 248.96 406 C 240.6 440.1 234 440.1 235.76 459.32 C 242.36 468 251.6 468 2' +
+    '56 468 C 260.4 468 269.64 468 276.24 459.32 C 278 440.1 271.4 440.1 263.04 406 Z" fi' +
+    'll="#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><path d="M 2' +
+    '17.5 414 A 4.5 4.5 0 0 1 226.5 414 L 226.5 462 A 4.5 4.5 0 0 1 217.5 462 Z" fill="#F' +
+    'FFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><path d="M 226 462' +
+    ' L 210 472 M 226 462 L 226 474 M 226 462 L 242 472" fill="none" stroke="#303030" str' +
+    'oke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M 285.5 414 A' +
+    ' 4.5 4.5 0 0 1 294.5 414 L 294.5 462 A 4.5 4.5 0 0 1 285.5 462 Z" fill="#FFFFFF" str' +
+    'oke="#303030" stroke-width="6" stroke-linejoin="round"/><path d="M 286 462 L 270 472' +
+    ' M 286 462 L 286 474 M 286 462 L 302 472" fill="none" stroke="#303030" stroke-width=' +
+    '"4" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="256" cy="344" rx="8' +
+    '4" ry="82" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><ellipse cx="200.56" cy' +
+    '="336" rx="23.4" ry="37.44" fill="#FFFFFF" stroke="#303030" stroke-width="6"/><ellip' +
+    'se cx="196.66" cy="342.24" rx="14.82" ry="24.96" fill="#FFFFFF" stroke="#303030" str' +
+    'oke-width="5"/><path d="M 191.2 346.92 Q 200.56 356.28 209.92 345.36" fill="none" st' +
+    'roke="#303030" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><ell' +
+    'ipse cx="311.44" cy="336" rx="23.4" ry="37.44" fill="#FFFFFF" stroke="#303030" strok' +
+    'e-width="6"/><ellipse cx="315.34" cy="342.24" rx="14.82" ry="24.96" fill="#FFFFFF" s' +
+    'troke="#303030" stroke-width="5"/><path d="M 302.08 346.92 Q 311.44 356.28 320.8 345' +
+    '.36" fill="none" stroke="#303030" stroke-width="4" stroke-linecap="round" stroke-lin' +
+    'ejoin="round"/><circle cx="256" cy="196" r="70" fill="#FFFFFF" stroke="#303030" stro' +
+    'ke-width="7"/><path d="M 217.585 185.756 Q 226.976 177.22 236.366 185.756" fill="non' +
+    'e" stroke="#303030" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/' +
+    '><path d="M 275.634 185.756 Q 285.024 177.22 294.415 185.756" fill="none" stroke="#3' +
+    '03030" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><polygon poi' +
+    'nts="247.463,204.537 264.537,204.537 256,221.61" fill="#FFFFFF" stroke="#303030" str' +
+    'oke-width="5" stroke-linejoin="round"/><circle cx="206.488" cy="211.366" r="9.39024"' +
+    ' fill="#FFFFFF" stroke="#303030" stroke-width="5"/><circle cx="305.512" cy="211.366"' +
+    ' r="9.39024" fill="#FFFFFF" stroke="#303030" stroke-width="5"/><path d="M 240 148 C ' +
+    '250 140 266 142 274 152" fill="none" stroke="#303030" stroke-width="4" stroke-lineca' +
+    'p="round" stroke-linejoin="round"/>',
   ),
-
-  // 80 — duck (flat bill, tail up)
   mk('birds-duck', 'اردک', 'Duck', 1,
-    C(254, 254, 80, 6) +
-    C(356, 200, 46, 6) +
-    P('M 396 190 C 418 186 440 192 452 204 C 440 216 418 220 400 214 L 392 202 Z', 5) +
-    PN('M 452 204 L 466 208', 5) +
-    P('M 316 244 L 242 286 C 234 308 254 324 278 314 L 350 268 Z', 5) +
-    P('M 320 290 C 348 296 374 292 398 278 L 424 292 C 400 312 372 318 350 310 L 318 300 Z', 5) +
-    P('M 228 330 C 224 358 228 386 240 410 L 272 404 C 264 382 262 358 266 334 Z', 6) +
-    P('M 316 296 C 330 296 342 302 350 312 L 326 318 Z', 5) +
-    PN('M 260 348 L 260 406 M 314 350 L 314 404', 4) +
-    eye(370, 192, 10) +
-    PN('M 140 452 L 372 452', 5),
+    '<path d="M 233.867 402.378 C 202.384 422.102 196.634 416.831 184.527 433.117 C 184.1' +
+    '17 445.107 192.167 452.486 196 456 C 199.833 459.514 207.883 466.893 219.793 465.443' +
+    ' C 234.966 451.969 229.216 446.698 246.133 413.622 Z" fill="#FFFFFF" stroke="#303030' +
+    '" stroke-width="6" stroke-linejoin="round"/><path d="M 265.993 413.757 C 284.16 446.' +
+    '993 278.528 452.39 294.29 465.83 C 306.362 467.154 314.246 459.598 318 456 C 321.754' +
+    ' 452.402 329.638 444.846 328.83 432.73 C 316.072 416.41 310.44 421.807 278.007 402.2' +
+    '43 Z" fill="#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><pat' +
+    'h d="M 223.5 416 A 4.5 4.5 0 0 1 232.5 416 L 232.5 462 A 4.5 4.5 0 0 1 223.5 462 Z" ' +
+    'fill="#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><path d="M' +
+    ' 232 462 L 216 472 M 232 462 L 232 474 M 232 462 L 248 472" fill="none" stroke="#303' +
+    '030" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M 279' +
+    '.5 416 A 4.5 4.5 0 0 1 288.5 416 L 288.5 462 A 4.5 4.5 0 0 1 279.5 462 Z" fill="#FFF' +
+    'FFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><path d="M 280 462 L' +
+    ' 264 472 M 280 462 L 280 474 M 280 462 L 296 472" fill="none" stroke="#303030" strok' +
+    'e-width="4" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="256" cy="33' +
+    '4" rx="96" ry="86" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><ellipse cx="19' +
+    '8" cy="328" rx="27.6" ry="44.16" fill="#FFFFFF" stroke="#303030" stroke-width="6"/><' +
+    'ellipse cx="193.4" cy="335.36" rx="17.48" ry="29.44" fill="#FFFFFF" stroke="#303030"' +
+    ' stroke-width="5"/><path d="M 186.96 340.88 Q 198 351.92 209.04 339.04" fill="none" ' +
+    'stroke="#303030" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><e' +
+    'llipse cx="314" cy="328" rx="27.6" ry="44.16" fill="#FFFFFF" stroke="#303030" stroke' +
+    '-width="6"/><ellipse cx="318.6" cy="335.36" rx="17.48" ry="29.44" fill="#FFFFFF" str' +
+    'oke="#303030" stroke-width="5"/><path d="M 302.96 340.88 Q 314 351.92 325.04 339.04"' +
+    ' fill="none" stroke="#303030" stroke-width="4" stroke-linecap="round" stroke-linejoi' +
+    'n="round"/><circle cx="256" cy="188" r="76" fill="#FFFFFF" stroke="#303030" stroke-w' +
+    'idth="7"/><circle cx="224.488" cy="164.878" r="14.8293" fill="#FFFFFF" stroke="#3030' +
+    '30" stroke-width="6"/><circle cx="226.488" cy="167.878" r="9.19415" fill="#303030" s' +
+    'troke="none"/><circle cx="230.716" cy="159.836" r="3.85561" fill="#FFFFFF" stroke="n' +
+    'one"/><circle cx="287.512" cy="164.878" r="14.8293" fill="#FFFFFF" stroke="#303030" ' +
+    'stroke-width="6"/><circle cx="289.512" cy="167.878" r="9.19415" fill="#303030" strok' +
+    'e="none"/><circle cx="293.74" cy="159.836" r="3.85561" fill="#FFFFFF" stroke="none"/' +
+    '><polygon points="228.195,187.122 283.805,187.122 278.244,205.659 233.756,205.659" f' +
+    'ill="#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><path d="M ' +
+    '228.195 196.39 L 283.805 196.39" fill="none" stroke="#303030" stroke-width="4" strok' +
+    'e-linecap="round" stroke-linejoin="round"/><circle cx="202.244" cy="192.683" r="10.1' +
+    '951" fill="#FFFFFF" stroke="#303030" stroke-width="5"/><circle cx="309.756" cy="192.' +
+    '683" r="10.1951" fill="#FFFFFF" stroke="#303030" stroke-width="5"/>',
   ),
-
-  // 81 — mandarin duck (fancy crest)
   mk('birds-mandarin-duck', 'اردک ماندارین', 'Mandarin Duck', 2,
-    C(254, 256, 78, 6) +
-    C(356, 202, 46, 6) +
-    P('M 330 162 C 344 148 364 146 378 158 C 372 174 356 184 342 182 Z', 6) +
-    PN('M 378 158 C 386 156 394 158 400 164', 5) +
-    P('M 396 190 C 418 186 440 192 452 204 C 440 216 418 220 400 214 L 392 202 Z', 5) +
-    PN('M 452 204 L 466 208', 5) +
-    P('M 316 246 L 242 288 C 234 310 254 326 278 316 L 350 270 Z', 5) +
-    P('M 320 292 C 348 298 374 294 398 280 L 424 294 C 400 314 372 320 350 312 L 318 302 Z', 5) +
-    P('M 228 332 C 224 360 228 388 240 412 L 272 406 C 264 384 262 360 266 336 Z', 6) +
-    P('M 316 298 C 330 298 342 304 350 314 L 326 320 Z', 5) +
-    PN('M 260 350 L 260 408 M 314 352 L 314 406', 4) +
-    eye(370, 194, 10) +
-    PN('M 140 452 L 372 452', 5),
+    '<path d="M 233.867 402.378 C 202.384 422.102 196.634 416.831 184.527 433.117 C 184.1' +
+    '17 445.107 192.167 452.486 196 456 C 199.833 459.514 207.883 466.893 219.793 465.443' +
+    ' C 234.966 451.969 229.216 446.698 246.133 413.622 Z" fill="#FFFFFF" stroke="#303030' +
+    '" stroke-width="6" stroke-linejoin="round"/><path d="M 265.993 413.757 C 284.16 446.' +
+    '993 278.528 452.39 294.29 465.83 C 306.362 467.154 314.246 459.598 318 456 C 321.754' +
+    ' 452.402 329.638 444.846 328.83 432.73 C 316.072 416.41 310.44 421.807 278.007 402.2' +
+    '43 Z" fill="#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><pat' +
+    'h d="M 223.5 416 A 4.5 4.5 0 0 1 232.5 416 L 232.5 462 A 4.5 4.5 0 0 1 223.5 462 Z" ' +
+    'fill="#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><path d="M' +
+    ' 232 462 L 216 472 M 232 462 L 232 474 M 232 462 L 248 472" fill="none" stroke="#303' +
+    '030" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M 279' +
+    '.5 416 A 4.5 4.5 0 0 1 288.5 416 L 288.5 462 A 4.5 4.5 0 0 1 279.5 462 Z" fill="#FFF' +
+    'FFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><path d="M 280 462 L' +
+    ' 264 472 M 280 462 L 280 474 M 280 462 L 296 472" fill="none" stroke="#303030" strok' +
+    'e-width="4" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="256" cy="33' +
+    '4" rx="96" ry="86" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><ellipse cx="19' +
+    '8" cy="328" rx="27.6" ry="44.16" fill="#FFFFFF" stroke="#303030" stroke-width="6"/><' +
+    'ellipse cx="193.4" cy="335.36" rx="17.48" ry="29.44" fill="#FFFFFF" stroke="#303030"' +
+    ' stroke-width="5"/><path d="M 186.96 340.88 Q 198 351.92 209.04 339.04" fill="none" ' +
+    'stroke="#303030" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><e' +
+    'llipse cx="314" cy="328" rx="27.6" ry="44.16" fill="#FFFFFF" stroke="#303030" stroke' +
+    '-width="6"/><ellipse cx="318.6" cy="335.36" rx="17.48" ry="29.44" fill="#FFFFFF" str' +
+    'oke="#303030" stroke-width="5"/><path d="M 302.96 340.88 Q 314 351.92 325.04 339.04"' +
+    ' fill="none" stroke="#303030" stroke-width="4" stroke-linecap="round" stroke-linejoi' +
+    'n="round"/><circle cx="256" cy="188" r="76" fill="#FFFFFF" stroke="#303030" stroke-w' +
+    'idth="7"/><circle cx="224.488" cy="164.878" r="14.8293" fill="#FFFFFF" stroke="#3030' +
+    '30" stroke-width="6"/><circle cx="226.488" cy="167.878" r="9.19415" fill="#303030" s' +
+    'troke="none"/><circle cx="230.716" cy="159.836" r="3.85561" fill="#FFFFFF" stroke="n' +
+    'one"/><circle cx="287.512" cy="164.878" r="14.8293" fill="#FFFFFF" stroke="#303030" ' +
+    'stroke-width="6"/><circle cx="289.512" cy="167.878" r="9.19415" fill="#303030" strok' +
+    'e="none"/><circle cx="293.74" cy="159.836" r="3.85561" fill="#FFFFFF" stroke="none"/' +
+    '><polygon points="228.195,187.122 283.805,187.122 278.244,205.659 233.756,205.659" f' +
+    'ill="#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><path d="M ' +
+    '228.195 196.39 L 283.805 196.39" fill="none" stroke="#303030" stroke-width="4" strok' +
+    'e-linecap="round" stroke-linejoin="round"/><circle cx="202.244" cy="192.683" r="10.1' +
+    '951" fill="#FFFFFF" stroke="#303030" stroke-width="5"/><circle cx="309.756" cy="192.' +
+    '683" r="10.1951" fill="#FFFFFF" stroke="#303030" stroke-width="5"/><polygon points="' +
+    '220,114 232,80 244,114 256,80 268,114 280,80 292,114 304,80 316,114" fill="#FFFFFF" ' +
+    'stroke="#303030" stroke-width="5" stroke-linejoin="round"/><ellipse cx="256" cy="356' +
+    '" rx="44" ry="40" fill="#FFFFFF" stroke="#303030" stroke-width="5"/>',
   ),
-
-  // 82 — duckling (fluffy, tiny)
   mk('birds-duckling', 'جوجه‌ی اردک', 'Duckling', 1,
-    C(254, 286, 70, 6) +
-    C(330, 216, 40, 6) +
-    P('M 358 206 C 376 202 394 208 404 220 C 394 232 376 236 362 230 L 354 220 Z', 5) +
-    PN('M 404 220 L 416 224', 5) +
-    P('M 314 276 L 252 312 C 246 332 264 346 284 336 L 342 296 Z', 5) +
-    P('M 232 350 C 230 374 234 398 244 418 L 274 412 C 266 392 264 372 266 352 Z', 5) +
-    P('M 296 356 C 300 378 306 398 318 416 L 346 408 C 338 392 334 374 334 358 Z', 5) +
-    PN('M 262 370 L 262 412 M 314 374 L 314 410', 4) +
-    PN('M 200 320 C 214 314 228 314 240 320', 4) +
-    eye(344, 208, 10) +
-    PN('M 152 452 L 372 452', 5),
+    '<path d="M 233.867 402.378 C 202.384 422.102 196.634 416.831 184.527 433.117 C 184.1' +
+    '17 445.107 192.167 452.486 196 456 C 199.833 459.514 207.883 466.893 219.793 465.443' +
+    ' C 234.966 451.969 229.216 446.698 246.133 413.622 Z" fill="#FFFFFF" stroke="#303030' +
+    '" stroke-width="6" stroke-linejoin="round"/><path d="M 265.993 413.757 C 284.16 446.' +
+    '993 278.528 452.39 294.29 465.83 C 306.362 467.154 314.246 459.598 318 456 C 321.754' +
+    ' 452.402 329.638 444.846 328.83 432.73 C 316.072 416.41 310.44 421.807 278.007 402.2' +
+    '43 Z" fill="#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><pat' +
+    'h d="M 223.5 416 A 4.5 4.5 0 0 1 232.5 416 L 232.5 462 A 4.5 4.5 0 0 1 223.5 462 Z" ' +
+    'fill="#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><path d="M' +
+    ' 232 462 L 216 472 M 232 462 L 232 474 M 232 462 L 248 472" fill="none" stroke="#303' +
+    '030" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M 279' +
+    '.5 416 A 4.5 4.5 0 0 1 288.5 416 L 288.5 462 A 4.5 4.5 0 0 1 279.5 462 Z" fill="#FFF' +
+    'FFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><path d="M 280 462 L' +
+    ' 264 472 M 280 462 L 280 474 M 280 462 L 296 472" fill="none" stroke="#303030" strok' +
+    'e-width="4" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="256" cy="34' +
+    '2" rx="82" ry="74" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><ellipse cx="19' +
+    '8" cy="336" rx="27.6" ry="44.16" fill="#FFFFFF" stroke="#303030" stroke-width="6"/><' +
+    'ellipse cx="193.4" cy="343.36" rx="17.48" ry="29.44" fill="#FFFFFF" stroke="#303030"' +
+    ' stroke-width="5"/><path d="M 186.96 348.88 Q 198 359.92 209.04 347.04" fill="none" ' +
+    'stroke="#303030" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><e' +
+    'llipse cx="314" cy="336" rx="27.6" ry="44.16" fill="#FFFFFF" stroke="#303030" stroke' +
+    '-width="6"/><ellipse cx="318.6" cy="343.36" rx="17.48" ry="29.44" fill="#FFFFFF" str' +
+    'oke="#303030" stroke-width="5"/><path d="M 302.96 348.88 Q 314 359.92 325.04 347.04"' +
+    ' fill="none" stroke="#303030" stroke-width="4" stroke-linecap="round" stroke-linejoi' +
+    'n="round"/><circle cx="256" cy="188" r="64" fill="#FFFFFF" stroke="#303030" stroke-w' +
+    'idth="7"/><path d="M 220.878 166.634 Q 229.463 158.829 238.049 166.634" fill="none" ' +
+    'stroke="#303030" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><p' +
+    'ath d="M 273.951 166.634 Q 282.537 158.829 291.122 166.634" fill="none" stroke="#303' +
+    '030" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><polygon point' +
+    's="232.585,185.366 279.415,185.366 274.732,200.976 237.268,200.976" fill="#FFFFFF" s' +
+    'troke="#303030" stroke-width="6" stroke-linejoin="round"/><path d="M 232.585 193.171' +
+    ' L 279.415 193.171" fill="none" stroke="#303030" stroke-width="4" stroke-linecap="ro' +
+    'und" stroke-linejoin="round"/><circle cx="210.732" cy="190.049" r="8.58537" fill="#F' +
+    'FFFFF" stroke="#303030" stroke-width="5"/><circle cx="301.268" cy="190.049" r="8.585' +
+    '37" fill="#FFFFFF" stroke="#303030" stroke-width="5"/><circle cx="238" cy="132" r="1' +
+    '2" fill="#FFFFFF" stroke="#303030" stroke-width="5"/><circle cx="256" cy="132" r="12' +
+    '" fill="#FFFFFF" stroke="#303030" stroke-width="5"/><circle cx="274" cy="132" r="12"' +
+    ' fill="#FFFFFF" stroke="#303030" stroke-width="5"/>',
   ),
-
-  // 83 — goose (long neck, orange bill)
   mk('birds-goose', 'غاز', 'Goose', 1,
-    C(250, 262, 80, 6) +
-    PN('M 316 234 C 342 214 354 188 352 158', 6) +
-    C(352, 134, 30, 6) +
-    P('M 374 122 C 396 118 418 126 432 142 C 420 156 398 162 380 156 L 372 144 Z', 5) +
-    PN('M 432 142 L 446 146', 5) +
-    DOT(364, 128, 6) +
-    P('M 228 316 C 226 356 230 402 240 442 L 272 436 C 264 400 264 356 268 322 Z', 6) +
-    P('M 298 326 C 304 336 306 348 304 362 L 330 362 C 332 346 328 332 320 324 Z', 5) +
-    PN('M 252 334 L 252 434 M 314 368 L 314 398', 4) +
-    PN('M 334 368 C 346 366 356 368 364 374', 4) +
-    PN('M 150 452 L 386 452', 5),
+    '<path d="M 233.867 402.378 C 202.384 422.102 196.634 416.831 184.527 433.117 C 184.1' +
+    '17 445.107 192.167 452.486 196 456 C 199.833 459.514 207.883 466.893 219.793 465.443' +
+    ' C 234.966 451.969 229.216 446.698 246.133 413.622 Z" fill="#FFFFFF" stroke="#303030' +
+    '" stroke-width="6" stroke-linejoin="round"/><path d="M 265.993 413.757 C 284.16 446.' +
+    '993 278.528 452.39 294.29 465.83 C 306.362 467.154 314.246 459.598 318 456 C 321.754' +
+    ' 452.402 329.638 444.846 328.83 432.73 C 316.072 416.41 310.44 421.807 278.007 402.2' +
+    '43 Z" fill="#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><pat' +
+    'h d="M 223.5 416 A 4.5 4.5 0 0 1 232.5 416 L 232.5 462 A 4.5 4.5 0 0 1 223.5 462 Z" ' +
+    'fill="#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><path d="M' +
+    ' 232 462 L 216 472 M 232 462 L 232 474 M 232 462 L 248 472" fill="none" stroke="#303' +
+    '030" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M 279' +
+    '.5 416 A 4.5 4.5 0 0 1 288.5 416 L 288.5 462 A 4.5 4.5 0 0 1 279.5 462 Z" fill="#FFF' +
+    'FFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><path d="M 280 462 L' +
+    ' 264 472 M 280 462 L 280 474 M 280 462 L 296 472" fill="none" stroke="#303030" strok' +
+    'e-width="4" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="256" cy="33' +
+    '4" rx="96" ry="86" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><ellipse cx="19' +
+    '8" cy="328" rx="27.6" ry="44.16" fill="#FFFFFF" stroke="#303030" stroke-width="6"/><' +
+    'ellipse cx="193.4" cy="335.36" rx="17.48" ry="29.44" fill="#FFFFFF" stroke="#303030"' +
+    ' stroke-width="5"/><path d="M 186.96 340.88 Q 198 351.92 209.04 339.04" fill="none" ' +
+    'stroke="#303030" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><e' +
+    'llipse cx="314" cy="328" rx="27.6" ry="44.16" fill="#FFFFFF" stroke="#303030" stroke' +
+    '-width="6"/><ellipse cx="318.6" cy="335.36" rx="17.48" ry="29.44" fill="#FFFFFF" str' +
+    'oke="#303030" stroke-width="5"/><path d="M 302.96 340.88 Q 314 351.92 325.04 339.04"' +
+    ' fill="none" stroke="#303030" stroke-width="4" stroke-linecap="round" stroke-linejoi' +
+    'n="round"/><circle cx="256" cy="188" r="70" fill="#FFFFFF" stroke="#303030" stroke-w' +
+    'idth="7"/><circle cx="226.976" cy="165.756" r="13.6585" fill="#FFFFFF" stroke="#3030' +
+    '30" stroke-width="6"/><circle cx="228.976" cy="168.756" r="8.46829" fill="#303030" s' +
+    'troke="none"/><circle cx="232.712" cy="161.112" r="3.55122" fill="#FFFFFF" stroke="n' +
+    'one"/><circle cx="285.024" cy="165.756" r="13.6585" fill="#FFFFFF" stroke="#303030" ' +
+    'stroke-width="6"/><circle cx="287.024" cy="168.756" r="8.46829" fill="#303030" strok' +
+    'e="none"/><circle cx="290.761" cy="161.112" r="3.55122" fill="#FFFFFF" stroke="none"' +
+    '/><polygon points="230.39,186.244 281.61,186.244 276.488,203.317 235.512,203.317" fi' +
+    'll="#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><path d="M 2' +
+    '30.39 194.78 L 281.61 194.78" fill="none" stroke="#303030" stroke-width="4" stroke-l' +
+    'inecap="round" stroke-linejoin="round"/><circle cx="206.488" cy="191.366" r="9.39024' +
+    '" fill="#FFFFFF" stroke="#303030" stroke-width="5"/><circle cx="305.512" cy="191.366' +
+    '" r="9.39024" fill="#FFFFFF" stroke="#303030" stroke-width="5"/><path d="M 234 240 L' +
+    ' 278 240" fill="none" stroke="#303030" stroke-width="5" stroke-linecap="round" strok' +
+    'e-linejoin="round"/>',
   ),
-
-  // 84 — turkey (fan tail, snood)
   mk('birds-turkey', 'بوقلمون', 'Turkey', 2,
-    C(252, 266, 84, 6) +
-    C(350, 196, 46, 6) +
-    eye(344, 190, 9) + eye(366, 190, 9) + smile(355, 206, 20, 8) +
-    P('M 336 156 C 332 144 336 132 348 126 C 356 134 358 146 354 158 Z', 5) +
-    PN('M 354 158 C 360 168 368 172 378 170', 5) +
-    P('M 384 184 C 402 178 420 184 430 198 C 418 214 398 220 380 214 L 372 200 Z', 5) +
-    P('M 316 250 L 242 290 C 234 312 254 328 278 318 L 350 272 Z', 5) +
-    (() => {
-      let s = ''
-      for (let i = 0; i < 7; i++) {
-        const a = Math.PI / 2 - (Math.PI / 8) * i
-        const x = 348 + 132 * Math.cos(a)
-        const y = 262 - 132 * Math.sin(a)
-        s += `<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="20" ry="42" transform="rotate(${(a * 180 / Math.PI).toFixed(1)} ${x.toFixed(1)} ${y.toFixed(1)})" fill="#FFFFFF" stroke="${INK}" stroke-width="5"/>`
-      }
-      return s
-    })() +
-    P('M 224 330 C 220 358 226 388 238 412 L 270 406 C 262 384 260 358 264 334 Z', 5) +
-    PN('M 256 348 L 256 404 M 314 350 L 314 402', 4) +
-    PN('M 138 452 L 370 452', 5),
+    '<path d="M 309.666 379.643 C 360.811 351.608 366.596 358.502 389.751 335.94 C 395.11' +
+    '9 319.687 387.02 310.035 383.163 305.439 C 379.307 300.842 371.208 291.19 354.269 29' +
+    '3.655 C 328.029 312.54 333.814 319.434 297.324 364.934 Z" fill="#FFFFFF" stroke="#30' +
+    '3030" stroke-width="6" stroke-linejoin="round"/><path d="M 291.807 366.257 C 327.129' +
+    ' 319.843 335.218 323.788 347.194 293.759 C 345.487 276.727 334.162 271.204 328.77 26' +
+    '8.574 C 323.377 265.943 312.052 260.42 297.58 269.561 C 281.29 297.486 289.379 301.4' +
+    '31 274.551 357.84 Z" fill="#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejoi' +
+    'n="round"/><path d="M 237.449 357.84 C 222.621 301.431 230.71 297.486 214.42 269.561' +
+    ' C 199.948 260.42 188.623 265.943 183.23 268.574 C 177.838 271.204 166.513 276.727 1' +
+    '64.806 293.759 C 176.782 323.788 184.871 319.843 220.193 366.257 Z" fill="#FFFFFF" s' +
+    'troke="#303030" stroke-width="6" stroke-linejoin="round"/><path d="M 214.676 364.934' +
+    ' C 178.186 319.434 183.971 312.54 157.731 293.655 C 140.792 291.19 132.693 300.842 1' +
+    '28.837 305.439 C 124.98 310.035 116.881 319.687 122.249 335.94 C 145.404 358.502 151' +
+    '.189 351.608 202.334 379.643 Z" fill="#FFFFFF" stroke="#303030" stroke-width="6" str' +
+    'oke-linejoin="round"/><path d="M 221.5 414 A 4.5 4.5 0 0 1 230.5 414 L 230.5 462 A 4' +
+    '.5 4.5 0 0 1 221.5 462 Z" fill="#FFFFFF" stroke="#303030" stroke-width="6" stroke-li' +
+    'nejoin="round"/><path d="M 230 462 L 214 472 M 230 462 L 230 474 M 230 462 L 246 472' +
+    '" fill="none" stroke="#303030" stroke-width="4" stroke-linecap="round" stroke-linejo' +
+    'in="round"/><path d="M 281.5 414 A 4.5 4.5 0 0 1 290.5 414 L 290.5 462 A 4.5 4.5 0 0' +
+    ' 1 281.5 462 Z" fill="#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="ro' +
+    'und"/><path d="M 282 462 L 266 472 M 282 462 L 282 474 M 282 462 L 298 472" fill="no' +
+    'ne" stroke="#303030" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"' +
+    '/><ellipse cx="256" cy="332" rx="92" ry="86" fill="#FFFFFF" stroke="#303030" stroke-' +
+    'width="7"/><ellipse cx="176" cy="326" rx="27" ry="43.2" fill="#FFFFFF" stroke="#3030' +
+    '30" stroke-width="6"/><ellipse cx="171.5" cy="333.2" rx="17.1" ry="28.8" fill="#FFFF' +
+    'FF" stroke="#303030" stroke-width="5"/><path d="M 165.2 338.6 Q 176 349.4 186.8 336.' +
+    '8" fill="none" stroke="#303030" stroke-width="4" stroke-linecap="round" stroke-linej' +
+    'oin="round"/><ellipse cx="336" cy="326" rx="27" ry="43.2" fill="#FFFFFF" stroke="#30' +
+    '3030" stroke-width="6"/><ellipse cx="340.5" cy="333.2" rx="17.1" ry="28.8" fill="#FF' +
+    'FFFF" stroke="#303030" stroke-width="5"/><path d="M 325.2 338.6 Q 336 349.4 346.8 33' +
+    '6.8" fill="none" stroke="#303030" stroke-width="4" stroke-linecap="round" stroke-lin' +
+    'ejoin="round"/><circle cx="256" cy="190" r="76" fill="#FFFFFF" stroke="#303030" stro' +
+    'ke-width="7"/><circle cx="224.488" cy="164.878" r="14.8293" fill="#FFFFFF" stroke="#' +
+    '303030" stroke-width="6"/><circle cx="226.488" cy="167.878" r="9.19415" fill="#30303' +
+    '0" stroke="none"/><circle cx="230.716" cy="159.836" r="3.85561" fill="#FFFFFF" strok' +
+    'e="none"/><circle cx="287.512" cy="164.878" r="14.8293" fill="#FFFFFF" stroke="#3030' +
+    '30" stroke-width="6"/><circle cx="289.512" cy="167.878" r="9.19415" fill="#303030" s' +
+    'troke="none"/><circle cx="293.74" cy="159.836" r="3.85561" fill="#FFFFFF" stroke="no' +
+    'ne"/><polygon points="238.39,185.268 273.61,185.268 256,209.366" fill="#FFFFFF" stro' +
+    'ke="#303030" stroke-width="6" stroke-linejoin="round"/><path d="M 247.659 194.537 Q ' +
+    '256 202.878 264.341 194.537" fill="none" stroke="#303030" stroke-width="4" stroke-li' +
+    'necap="round" stroke-linejoin="round"/><circle cx="202.244" cy="192.683" r="10.1951"' +
+    ' fill="#FFFFFF" stroke="#303030" stroke-width="5"/><circle cx="309.756" cy="192.683"' +
+    ' r="10.1951" fill="#FFFFFF" stroke="#303030" stroke-width="5"/><path d="M 261.705 11' +
+    '7.01 C 272.704 94.0102 276.177 94.9574 278.971 81.0648 C 277.178 73.9576 272.315 72.' +
+    '6315 270 72 C 267.685 71.3685 262.822 70.0424 257.669 75.2552 C 253.023 88.6426 256.' +
+    '496 89.5898 254.295 114.99 Z" fill="#FFFFFF" stroke="#303030" stroke-width="5" strok' +
+    'e-linejoin="round"/><path d="M 238 207.512 C 234 229.512 250 235.512 254 219.512 Z" ' +
+    'fill="#FFFFFF" stroke="#303030" stroke-width="5" stroke-linejoin="round"/><path d="M' +
+    ' 276 207.512 C 280 231.512 264 235.512 260 219.512 Z" fill="#FFFFFF" stroke="#303030' +
+    '" stroke-width="5" stroke-linejoin="round"/><path d="M 238 207.512 C 234 229.512 250' +
+    ' 235.512 254 219.512 Z" fill="#FFFFFF" stroke="#303030" stroke-width="5" stroke-line' +
+    'join="round"/><path d="M 276 207.512 C 280 231.512 264 235.512 260 219.512 Z" fill="' +
+    '#FFFFFF" stroke="#303030" stroke-width="5" stroke-linejoin="round"/><circle cx="216"' +
+    ' cy="316" r="6" fill="#303030" stroke="none"/><circle cx="296" cy="316" r="6" fill="' +
+    '#303030" stroke="none"/><circle cx="256" cy="344" r="6" fill="#303030" stroke="none"' +
+    '/>',
   ),
-]
-
-// =================================================================
-// BIRD OBJECTS 96-100
-// =================================================================
-
-const BIRDS_OBJECTS: ColoringTemplate[] = [
-  // 96 — nest with eggs
   mk('birds-nest-eggs', 'لانه و تخم‌ها', 'Nest & Eggs', 2,
-    C(190, 230, 46, 5) + C(260, 210, 46, 5) + C(330, 230, 46, 5) +
-    DOT(182, 222, 5) + DOT(206, 244, 5) + DOT(258, 202, 5) + DOT(272, 226, 5) + DOT(322, 222, 5) + DOT(346, 244, 5) +
-    P('M 92 250 C 100 296 120 330 148 348 L 364 348 C 392 330 412 296 420 250 C 380 276 348 262 320 270 C 292 254 262 254 236 268 C 208 254 178 254 152 268 C 132 262 108 262 92 250 Z', 6) +
-    PN('M 110 296 C 150 312 240 318 300 312 M 130 326 C 180 340 300 340 384 326', 4) +
-    PN('M 148 348 C 144 372 146 394 154 414 M 364 348 C 368 372 366 394 358 414', 5) +
-    PN('M 92 250 C 74 240 60 224 54 204', 5) +
-    PN('M 420 250 C 438 240 452 224 458 204', 5),
+    '<path d="M 120 400 C 128 380 148 368 172 372 M 392 400 C 384 380 364 368 340 372" fi' +
+    'll="none" stroke="#303030" stroke-width="4" stroke-linecap="round" stroke-linejoin="' +
+    'round"/><path d="M 128 380 C 132 330 168 306 256 306 C 344 306 380 330 384 380 C 378' +
+    ' 428 336 452 256 452 C 176 452 134 428 128 380 Z" fill="#FFFFFF" stroke="#303030" st' +
+    'roke-width="7" stroke-linejoin="round"/><path d="M 138 366 C 168 352 214 346 256 350' +
+    ' C 300 346 346 354 374 368" fill="none" stroke="#303030" stroke-width="4" stroke-lin' +
+    'ecap="round" stroke-linejoin="round"/><path d="M 150 400 C 186 388 226 384 256 386 C' +
+    ' 288 384 328 388 362 400" fill="none" stroke="#303030" stroke-width="4" stroke-linec' +
+    'ap="round" stroke-linejoin="round"/><ellipse cx="196" cy="350" rx="40" ry="48" fill=' +
+    '"#FFFFFF" stroke="#303030" stroke-width="6"/><ellipse cx="316" cy="350" rx="40" ry="' +
+    '48" fill="#FFFFFF" stroke="#303030" stroke-width="6"/><ellipse cx="256" cy="338" rx=' +
+    '"42" ry="50" fill="#FFFFFF" stroke="#303030" stroke-width="6"/><circle cx="182" cy="' +
+    '338" r="4" fill="#303030" stroke="none"/><circle cx="210" cy="360" r="4" fill="#3030' +
+    '30" stroke="none"/><circle cx="302" cy="336" r="4" fill="#303030" stroke="none"/><ci' +
+    'rcle cx="330" cy="362" r="4" fill="#303030" stroke="none"/><circle cx="244" cy="324"' +
+    ' r="4" fill="#303030" stroke="none"/><circle cx="268" cy="348" r="4" fill="#303030" ' +
+    'stroke="none"/>',
   ),
-
-  // 97 — happy feather
   mk('birds-feather', 'پر شاد', 'Happy Feather', 1,
-    P('M 256 40 C 200 110 160 200 160 290 C 160 366 204 424 256 424 C 308 424 352 366 352 290 C 352 200 312 110 256 40 Z', 6) +
-    PN('M 256 48 C 254 130 254 230 256 320 C 257 366 258 400 256 424', 5) +
-    PN('M 254 120 C 234 150 218 186 208 224 M 258 120 C 278 150 294 186 304 224 M 254 220 C 240 244 230 272 226 300 M 258 220 C 272 244 282 272 286 300', 4) +
-    PN('M 256 424 C 254 448 254 470 256 490', 5) +
-    eye(232, 170, 11) + eye(280, 170, 11) +
-    smile(256, 194, 26, 13) +
-    blush(212, 194, 9) + blush(300, 194, 9),
+    '<path d="M 273.92 440 C 295.2 247.5 312 247.5 307.52 139 C 290.72 90 267.2 90 256 90' +
+    ' C 244.8 90 221.28 90 204.48 139 C 200 247.5 216.8 247.5 238.08 440 Z" fill="#FFFFFF' +
+    '" stroke="#303030" stroke-width="7" stroke-linejoin="round"/><path d="M 256 440 L 25' +
+    '6 120" fill="none" stroke="#303030" stroke-width="5" stroke-linecap="round" stroke-l' +
+    'inejoin="round"/><path d="M 256 170 C 220 160 196 172 184 188" fill="none" stroke="#' +
+    '303030" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M ' +
+    '256 170 C 292 160 316 172 328 188" fill="none" stroke="#303030" stroke-width="4" str' +
+    'oke-linecap="round" stroke-linejoin="round"/><path d="M 256 214 C 220 204 196 216 18' +
+    '4 232" fill="none" stroke="#303030" stroke-width="4" stroke-linecap="round" stroke-l' +
+    'inejoin="round"/><path d="M 256 214 C 292 204 316 216 328 232" fill="none" stroke="#' +
+    '303030" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M ' +
+    '256 258 C 220 248 196 260 184 276" fill="none" stroke="#303030" stroke-width="4" str' +
+    'oke-linecap="round" stroke-linejoin="round"/><path d="M 256 258 C 292 248 316 260 32' +
+    '8 276" fill="none" stroke="#303030" stroke-width="4" stroke-linecap="round" stroke-l' +
+    'inejoin="round"/><path d="M 256 302 C 220 292 196 304 184 320" fill="none" stroke="#' +
+    '303030" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M ' +
+    '256 302 C 292 292 316 304 328 320" fill="none" stroke="#303030" stroke-width="4" str' +
+    'oke-linecap="round" stroke-linejoin="round"/><path d="M 256 346 C 220 336 196 348 18' +
+    '4 364" fill="none" stroke="#303030" stroke-width="4" stroke-linecap="round" stroke-l' +
+    'inejoin="round"/><path d="M 256 346 C 292 336 316 348 328 364" fill="none" stroke="#' +
+    '303030" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M ' +
+    '256 390 C 220 380 196 392 184 408" fill="none" stroke="#303030" stroke-width="4" str' +
+    'oke-linecap="round" stroke-linejoin="round"/><path d="M 256 390 C 292 380 316 392 32' +
+    '8 408" fill="none" stroke="#303030" stroke-width="4" stroke-linecap="round" stroke-l' +
+    'inejoin="round"/>',
   ),
-
-  // 98 — birdcage
   mk('birds-birdcage', 'قفس پرنده', 'Birdcage', 2,
-    R(156, 140, 200, 260, 10, 6) +
-    P('M 176 140 C 176 92 216 56 256 56 C 296 56 336 92 336 140', 6) +
-    C(256, 56, 12, 5) +
-    PN('M 196 140 L 196 400 M 236 140 L 236 400 M 276 140 L 276 400 M 316 140 L 316 400', 4) +
-    PN('M 156 190 L 356 190 M 156 250 L 356 250 M 156 310 L 356 310 M 176 140 C 210 170 302 170 336 140', 4) +
-    R(126, 400, 260, 30, 6, 6) +
-    PN('M 136 340 L 356 340 M 156 400 L 356 400', 4) +
-    DOT(256, 220, 6) +
-    PN('M 256 150 C 246 170 246 190 256 206', 4),
+    '<path d="M 256 60 L 256 96" fill="none" stroke="#303030" stroke-width="6" stroke-lin' +
+    'ecap="round" stroke-linejoin="round"/><circle cx="256" cy="52" r="14" fill="#FFFFFF"' +
+    ' stroke="#303030" stroke-width="5"/><path d="M 140 210 C 140 130 190 96 256 96 C 322' +
+    ' 96 372 130 372 210 Z" fill="#FFFFFF" stroke="#303030" stroke-width="7" stroke-linej' +
+    'oin="round"/><path d="M 136 210 C 128 260 128 330 140 380 L 372 380 C 384 330 384 26' +
+    '0 376 210 Z" fill="#FFFFFF" stroke="#303030" stroke-width="7" stroke-linejoin="round' +
+    '"/><rect x="128" y="380" width="256" height="26" rx="8" fill="#FFFFFF" stroke="#3030' +
+    '30" stroke-width="6"/><path d="M 176 208 C 172 264 172 324 176 378" fill="none" stro' +
+    'ke="#303030" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path ' +
+    'd="M 216 208 C 212 264 212 324 216 378" fill="none" stroke="#303030" stroke-width="5' +
+    '" stroke-linecap="round" stroke-linejoin="round"/><path d="M 256 208 C 252 264 252 3' +
+    '24 256 378" fill="none" stroke="#303030" stroke-width="5" stroke-linecap="round" str' +
+    'oke-linejoin="round"/><path d="M 296 208 C 292 264 292 324 296 378" fill="none" stro' +
+    'ke="#303030" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path ' +
+    'd="M 336 208 C 332 264 332 324 336 378" fill="none" stroke="#303030" stroke-width="5' +
+    '" stroke-linecap="round" stroke-linejoin="round"/><path d="M 226 250 L 286 250 L 286' +
+    ' 330 L 226 330 Z" fill="none" stroke="#303030" stroke-width="5" stroke-linecap="roun' +
+    'd" stroke-linejoin="round"/><path d="M 256 250 L 256 330" fill="none" stroke="#30303' +
+    '0" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="256' +
+    '" cy="356" rx="22" ry="12" fill="#FFFFFF" stroke="#303030" stroke-width="5"/>',
   ),
-
-  // 99 — bird flock
   mk('birds-flock', 'دسته‌ی پرندگان', 'Bird Flock', 1,
-    PG([[110, 190], [140, 164], [170, 190], [140, 200]], 5) +
-    PG([[210, 140], [240, 112], [270, 140], [240, 152]], 5) +
-    PG([[320, 170], [350, 142], [380, 170], [350, 182]], 5) +
-    PG([[150, 260], [176, 238], [202, 260], [176, 270]], 5) +
-    PG([[270, 230], [296, 208], [322, 230], [296, 242]], 5) +
-    PG([[390, 120], [416, 96], [442, 120], [416, 132]], 5) +
-    PG([[330, 300], [356, 276], [382, 300], [356, 312]], 5) +
-    PN('M 96 300 C 170 280 260 240 350 170 C 392 138 436 118 478 110', 4) +
-    PN('M 420 90 L 478 110 M 448 82 L 478 110', 4),
+    '<ellipse cx="150" cy="180" rx="30" ry="20" fill="#FFFFFF" stroke="#303030" stroke-wi' +
+    'dth="6"/><path d="M 124 174 C 98 146 106 128 136 154" fill="none" stroke="#303030" s' +
+    'troke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M 176 174 C' +
+    ' 202 146 194 128 164 154" fill="none" stroke="#303030" stroke-width="5" stroke-linec' +
+    'ap="round" stroke-linejoin="round"/><path d="M 130 198 C 110 220 114 236 138 214" fi' +
+    'll="none" stroke="#303030" stroke-width="4" stroke-linecap="round" stroke-linejoin="' +
+    'round"/><path d="M 170 198 C 190 220 186 236 162 214" fill="none" stroke="#303030" s' +
+    'troke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="142" cy=' +
+    '"176" r="4" fill="#303030" stroke="none"/><circle cx="158" cy="176" r="4" fill="#303' +
+    '030" stroke="none"/><polygon points="143,188 157,188 150,196" fill="#FFFFFF" stroke=' +
+    '"#303030" stroke-width="4" stroke-linejoin="round"/><ellipse cx="256" cy="120" rx="2' +
+    '7" ry="18" fill="#FFFFFF" stroke="#303030" stroke-width="6"/><path d="M 232.6 114.6 ' +
+    'C 209.2 89.4 216.4 73.2 243.4 96.6" fill="none" stroke="#303030" stroke-width="5" st' +
+    'roke-linecap="round" stroke-linejoin="round"/><path d="M 279.4 114.6 C 302.8 89.4 29' +
+    '5.6 73.2 268.6 96.6" fill="none" stroke="#303030" stroke-width="5" stroke-linecap="r' +
+    'ound" stroke-linejoin="round"/><path d="M 238 136.2 C 220 156 223.6 170.4 245.2 150.' +
+    '6" fill="none" stroke="#303030" stroke-width="4" stroke-linecap="round" stroke-linej' +
+    'oin="round"/><path d="M 274 136.2 C 292 156 288.4 170.4 266.8 150.6" fill="none" str' +
+    'oke="#303030" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circ' +
+    'le cx="248.8" cy="116.4" r="4" fill="#303030" stroke="none"/><circle cx="263.2" cy="' +
+    '116.4" r="4" fill="#303030" stroke="none"/><polygon points="249.7,127.2 262.3,127.2 ' +
+    '256,134.4" fill="#FFFFFF" stroke="#303030" stroke-width="4" stroke-linejoin="round"/' +
+    '><ellipse cx="362" cy="190" rx="30" ry="20" fill="#FFFFFF" stroke="#303030" stroke-w' +
+    'idth="6"/><path d="M 336 184 C 310 156 318 138 348 164" fill="none" stroke="#303030"' +
+    ' stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M 388 184' +
+    ' C 414 156 406 138 376 164" fill="none" stroke="#303030" stroke-width="5" stroke-lin' +
+    'ecap="round" stroke-linejoin="round"/><path d="M 342 208 C 322 230 326 246 350 224" ' +
+    'fill="none" stroke="#303030" stroke-width="4" stroke-linecap="round" stroke-linejoin' +
+    '="round"/><path d="M 382 208 C 402 230 398 246 374 224" fill="none" stroke="#303030"' +
+    ' stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="354" c' +
+    'y="186" r="4" fill="#303030" stroke="none"/><circle cx="370" cy="186" r="4" fill="#3' +
+    '03030" stroke="none"/><polygon points="355,198 369,198 362,206" fill="#FFFFFF" strok' +
+    'e="#303030" stroke-width="4" stroke-linejoin="round"/><ellipse cx="210" cy="300" rx=' +
+    '"24" ry="16" fill="#FFFFFF" stroke="#303030" stroke-width="6"/><path d="M 189.2 295.' +
+    '2 C 168.4 272.8 174.8 258.4 198.8 279.2" fill="none" stroke="#303030" stroke-width="' +
+    '5" stroke-linecap="round" stroke-linejoin="round"/><path d="M 230.8 295.2 C 251.6 27' +
+    '2.8 245.2 258.4 221.2 279.2" fill="none" stroke="#303030" stroke-width="5" stroke-li' +
+    'necap="round" stroke-linejoin="round"/><path d="M 194 314.4 C 178 332 181.2 344.8 20' +
+    '0.4 327.2" fill="none" stroke="#303030" stroke-width="4" stroke-linecap="round" stro' +
+    'ke-linejoin="round"/><path d="M 226 314.4 C 242 332 238.8 344.8 219.6 327.2" fill="n' +
+    'one" stroke="#303030" stroke-width="4" stroke-linecap="round" stroke-linejoin="round' +
+    '"/><circle cx="203.6" cy="296.8" r="4" fill="#303030" stroke="none"/><circle cx="216' +
+    '.4" cy="296.8" r="4" fill="#303030" stroke="none"/><polygon points="204.4,306.4 215.' +
+    '6,306.4 210,312.8" fill="#FFFFFF" stroke="#303030" stroke-width="4" stroke-linejoin=' +
+    '"round"/><ellipse cx="310" cy="310" rx="24" ry="16" fill="#FFFFFF" stroke="#303030" ' +
+    'stroke-width="6"/><path d="M 289.2 305.2 C 268.4 282.8 274.8 268.4 298.8 289.2" fill' +
+    '="none" stroke="#303030" stroke-width="5" stroke-linecap="round" stroke-linejoin="ro' +
+    'und"/><path d="M 330.8 305.2 C 351.6 282.8 345.2 268.4 321.2 289.2" fill="none" stro' +
+    'ke="#303030" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path ' +
+    'd="M 294 324.4 C 278 342 281.2 354.8 300.4 337.2" fill="none" stroke="#303030" strok' +
+    'e-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M 326 324.4 C 3' +
+    '42 342 338.8 354.8 319.6 337.2" fill="none" stroke="#303030" stroke-width="4" stroke' +
+    '-linecap="round" stroke-linejoin="round"/><circle cx="303.6" cy="306.8" r="4" fill="' +
+    '#303030" stroke="none"/><circle cx="316.4" cy="306.8" r="4" fill="#303030" stroke="n' +
+    'one"/><polygon points="304.4,316.4 315.6,316.4 310,322.8" fill="#FFFFFF" stroke="#30' +
+    '3030" stroke-width="4" stroke-linejoin="round"/>',
   ),
-
-  // 100 — bird feeder
   mk('birds-feeder', 'دانه‌خوری پرنده‌ها', 'Bird Feeder', 2,
-    L(256, 30, 256, 110, 6) +
-    R(156, 110, 200, 110, 8, 6) +
-    P('M 146 220 L 366 220 L 340 290 L 172 290 Z', 6) +
-    PN('M 156 130 L 356 130 M 156 190 L 356 190', 4) +
-    PG([[186, 150], [206, 134], [226, 150], [206, 166]], 4) +
-    PG([[306, 150], [326, 134], [346, 150], [326, 166]], 4) +
-    PG([[246, 156], [262, 144], [278, 156], [262, 168]], 4) +
-    PN('M 180 246 L 330 246 M 190 268 L 322 268', 4) +
-    PN('M 186 290 L 176 330 M 326 290 L 336 330', 5) +
-    DOT(256, 44, 7),
+    '<path d="M 256 60 L 256 100" fill="none" stroke="#303030" stroke-width="6" stroke-li' +
+    'necap="round" stroke-linejoin="round"/><polygon points="150,130 362,130 256,66" fill' +
+    '="#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><rect x="162" ' +
+    'y="130" width="188" height="130" rx="8" fill="#FFFFFF" stroke="#303030" stroke-width' +
+    '="7"/><rect x="210" y="180" width="92" height="80" rx="6" fill="#FFFFFF" stroke="#30' +
+    '3030" stroke-width="5"/><path d="M 210 200 L 302 200 M 210 220 L 302 220 M 210 240 L' +
+    ' 302 240" fill="none" stroke="#303030" stroke-width="4" stroke-linecap="round" strok' +
+    'e-linejoin="round"/><circle cx="226" cy="192" r="4" fill="#303030" stroke="none"/><c' +
+    'ircle cx="250" cy="192" r="4" fill="#303030" stroke="none"/><circle cx="274" cy="192' +
+    '" r="4" fill="#303030" stroke="none"/><circle cx="226" cy="212" r="4" fill="#303030"' +
+    ' stroke="none"/><circle cx="250" cy="212" r="4" fill="#303030" stroke="none"/><circl' +
+    'e cx="274" cy="212" r="4" fill="#303030" stroke="none"/><rect x="196" y="260" width=' +
+    '"56" height="20" rx="4" fill="#FFFFFF" stroke="#303030" stroke-width="5"/><rect x="2' +
+    '60" y="260" width="56" height="20" rx="4" fill="#FFFFFF" stroke="#303030" stroke-wid' +
+    'th="5"/><path d="M 224 280 L 224 300 M 288 280 L 288 300" fill="none" stroke="#30303' +
+    '0" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="300' +
+    '" cy="330" rx="40" ry="30" fill="#FFFFFF" stroke="#303030" stroke-width="6"/><circle' +
+    ' cx="300" cy="296" r="22" fill="#FFFFFF" stroke="#303030" stroke-width="6"/><circle ' +
+    'cx="294" cy="292" r="7" fill="#FFFFFF" stroke="#303030" stroke-width="6"/><circle cx' +
+    '="296" cy="295" r="4.34" fill="#303030" stroke="none"/><circle cx="296.94" cy="289.6' +
+    '2" r="1.82" fill="#FFFFFF" stroke="none"/><circle cx="308" cy="292" r="7" fill="#FFF' +
+    'FFF" stroke="#303030" stroke-width="6"/><circle cx="310" cy="295" r="4.34" fill="#30' +
+    '3030" stroke="none"/><circle cx="310.94" cy="289.62" r="1.82" fill="#FFFFFF" stroke=' +
+    '"none"/><polygon points="300,304 300,314 296,308 304,308" fill="#FFFFFF" stroke="#30' +
+    '3030" stroke-width="4" stroke-linejoin="round"/><path d="M 300 360 L 300 376 M 300 3' +
+    '76 L 292 384 M 300 376 L 308 384" fill="none" stroke="#303030" stroke-width="4" stro' +
+    'ke-linecap="round" stroke-linejoin="round"/>',
   ),
-]
-
-const BIRDS_MORE: ColoringTemplate[] = [
-  // emu — fluffy, blue face
   mk('birds-emu', 'اِمو', 'Emu', 2,
-    E(238, 246, 92, 80, 6) +
-    PN('M 318 220 C 342 192 354 154 352 112', 6) +
-    C(352, 88, 32, 6) +
-    P('M 374 68 C 386 62 398 64 404 74 C 398 84 386 88 376 84 Z', 5) +
-    DOT(366, 80, 6) +
-    P('M 240 320 C 226 356 222 400 230 442 L 262 436 C 256 402 260 364 270 330 Z', 6) +
-    P('M 288 322 C 298 358 300 400 292 440 L 324 434 C 330 398 326 356 312 324 Z', 6) +
-    PN('M 258 378 L 254 438 M 300 380 L 304 436', 4) +
-    PN('M 176 452 L 362 452', 5),
+    '<path d="M 240.003 394.233 C 205.381 415.985 199.758 410.579 185.758 428.141 C 184.3' +
+    '8 440.827 192.252 448.396 196 452 C 199.748 455.604 207.62 463.173 220.242 461.299 C' +
+    ' 237.242 446.621 231.619 441.215 251.997 405.767 Z" fill="#FFFFFF" stroke="#303030" ' +
+    'stroke-width="6" stroke-linejoin="round"/><path d="M 260.003 405.767 C 280.381 441.2' +
+    '15 274.758 446.621 291.758 461.299 C 304.38 463.173 312.252 455.604 316 452 C 319.74' +
+    '8 448.396 327.62 440.827 326.242 428.141 C 312.242 410.579 306.619 415.985 271.997 3' +
+    '94.233 Z" fill="#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/>' +
+    '<path d="M 225.5 418 A 4.5 4.5 0 0 1 234.5 418 L 234.5 468 A 4.5 4.5 0 0 1 225.5 468' +
+    ' Z" fill="#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><path ' +
+    'd="M 234 468 L 218 478 M 234 468 L 234 480 M 234 468 L 250 478" fill="none" stroke="' +
+    '#303030" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M' +
+    ' 277.5 418 A 4.5 4.5 0 0 1 286.5 418 L 286.5 468 A 4.5 4.5 0 0 1 277.5 468 Z" fill="' +
+    '#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><path d="M 278 4' +
+    '68 L 262 478 M 278 468 L 278 480 M 278 468 L 294 478" fill="none" stroke="#303030" s' +
+    'troke-width="4" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="256" cy' +
+    '="330" rx="96" ry="104" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><path d="M' +
+    ' 186 310 Q 206 286 236 284" fill="none" stroke="#303030" stroke-width="4" stroke-lin' +
+    'ecap="round" stroke-linejoin="round"/><path d="M 326 314 Q 306 288 274 284" fill="no' +
+    'ne" stroke="#303030" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"' +
+    '/><path d="M 196 380 Q 256 402 316 380" fill="none" stroke="#303030" stroke-width="4' +
+    '" stroke-linecap="round" stroke-linejoin="round"/><path d="M 263.5 258 A 7.5 7.5 0 0' +
+    ' 1 248.5 258 L 248.5 182 A 7.5 7.5 0 0 1 263.5 182 Z" fill="#FFFFFF" stroke="#303030' +
+    '" stroke-width="6" stroke-linejoin="round"/><circle cx="256" cy="132" r="38" fill="#' +
+    'FFFFFF" stroke="#303030" stroke-width="7"/><circle cx="240.244" cy="126.439" r="7.41' +
+    '463" fill="#FFFFFF" stroke="#303030" stroke-width="6"/><circle cx="242.244" cy="129.' +
+    '439" r="4.59707" fill="#303030" stroke="none"/><circle cx="243.358" cy="123.918" r="' +
+    '1.9278" fill="#FFFFFF" stroke="none"/><circle cx="271.756" cy="126.439" r="7.41463" ' +
+    'fill="#FFFFFF" stroke="#303030" stroke-width="6"/><circle cx="273.756" cy="129.439" ' +
+    'r="4.59707" fill="#303030" stroke="none"/><circle cx="274.87" cy="123.918" r="1.9278' +
+    '" fill="#FFFFFF" stroke="none"/><polygon points="247.195,136.634 264.805,136.634 256' +
+    ',148.683" fill="#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/>' +
+    '<path d="M 251.829 141.268 Q 256 145.439 260.171 141.268" fill="none" stroke="#30303' +
+    '0" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="229.' +
+    '122" cy="140.341" r="5.09756" fill="#FFFFFF" stroke="#303030" stroke-width="5"/><cir' +
+    'cle cx="282.878" cy="140.341" r="5.09756" fill="#FFFFFF" stroke="#303030" stroke-wid' +
+    'th="5"/><circle cx="238" cy="128" r="12" fill="#FFFFFF" stroke="#303030" stroke-widt' +
+    'h="4"/><circle cx="274" cy="128" r="12" fill="#FFFFFF" stroke="#303030" stroke-width' +
+    '="4"/>',
   ),
-
-  // rhea — grey with white belly
   mk('birds-rhea', 'ریا', 'Rhea', 2,
-    E(238, 244, 90, 78, 6) +
-    PN('M 316 220 C 340 190 352 150 350 108', 6) +
-    C(350, 84, 33, 6) +
-    P('M 370 68 C 382 62 394 64 400 74 C 394 84 382 88 372 84 Z', 5) +
-    DOT(362, 78, 6) +
-    P('M 240 318 C 226 354 222 400 230 442 L 262 436 C 256 402 260 364 270 330 Z', 6) +
-    P('M 288 320 C 298 356 300 400 292 440 L 324 434 C 330 398 326 356 312 324 Z', 6) +
-    PN('M 258 376 L 254 436 M 300 378 L 304 434', 4) +
-    PN('M 196 250 C 208 262 224 270 240 272', 4) +
-    PN('M 176 452 L 362 452', 5),
+    '<path d="M 240.003 394.233 C 205.381 415.985 199.758 410.579 185.758 428.141 C 184.3' +
+    '8 440.827 192.252 448.396 196 452 C 199.748 455.604 207.62 463.173 220.242 461.299 C' +
+    ' 237.242 446.621 231.619 441.215 251.997 405.767 Z" fill="#FFFFFF" stroke="#303030" ' +
+    'stroke-width="6" stroke-linejoin="round"/><path d="M 260.003 405.767 C 280.381 441.2' +
+    '15 274.758 446.621 291.758 461.299 C 304.38 463.173 312.252 455.604 316 452 C 319.74' +
+    '8 448.396 327.62 440.827 326.242 428.141 C 312.242 410.579 306.619 415.985 271.997 3' +
+    '94.233 Z" fill="#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/>' +
+    '<path d="M 225.5 418 A 4.5 4.5 0 0 1 234.5 418 L 234.5 468 A 4.5 4.5 0 0 1 225.5 468' +
+    ' Z" fill="#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><path ' +
+    'd="M 234 468 L 218 478 M 234 468 L 234 480 M 234 468 L 250 478" fill="none" stroke="' +
+    '#303030" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M' +
+    ' 277.5 418 A 4.5 4.5 0 0 1 286.5 418 L 286.5 468 A 4.5 4.5 0 0 1 277.5 468 Z" fill="' +
+    '#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><path d="M 278 4' +
+    '68 L 262 478 M 278 468 L 278 480 M 278 468 L 294 478" fill="none" stroke="#303030" s' +
+    'troke-width="4" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="256" cy' +
+    '="330" rx="96" ry="104" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><path d="M' +
+    ' 186 310 Q 206 286 236 284" fill="none" stroke="#303030" stroke-width="4" stroke-lin' +
+    'ecap="round" stroke-linejoin="round"/><path d="M 326 314 Q 306 288 274 284" fill="no' +
+    'ne" stroke="#303030" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"' +
+    '/><path d="M 196 380 Q 256 402 316 380" fill="none" stroke="#303030" stroke-width="4' +
+    '" stroke-linecap="round" stroke-linejoin="round"/><path d="M 263.5 258 A 7.5 7.5 0 0' +
+    ' 1 248.5 258 L 248.5 182 A 7.5 7.5 0 0 1 263.5 182 Z" fill="#FFFFFF" stroke="#303030' +
+    '" stroke-width="6" stroke-linejoin="round"/><circle cx="256" cy="132" r="38" fill="#' +
+    'FFFFFF" stroke="#303030" stroke-width="7"/><circle cx="240.244" cy="126.439" r="7.41' +
+    '463" fill="#FFFFFF" stroke="#303030" stroke-width="6"/><circle cx="242.244" cy="129.' +
+    '439" r="4.59707" fill="#303030" stroke="none"/><circle cx="243.358" cy="123.918" r="' +
+    '1.9278" fill="#FFFFFF" stroke="none"/><circle cx="271.756" cy="126.439" r="7.41463" ' +
+    'fill="#FFFFFF" stroke="#303030" stroke-width="6"/><circle cx="273.756" cy="129.439" ' +
+    'r="4.59707" fill="#303030" stroke="none"/><circle cx="274.87" cy="123.918" r="1.9278' +
+    '" fill="#FFFFFF" stroke="none"/><polygon points="251.366,136.634 260.634,136.634 256' +
+    ',145.902" fill="#FFFFFF" stroke="#303030" stroke-width="5" stroke-linejoin="round"/>' +
+    '<circle cx="229.122" cy="140.341" r="5.09756" fill="#FFFFFF" stroke="#303030" stroke' +
+    '-width="5"/><circle cx="282.878" cy="140.341" r="5.09756" fill="#FFFFFF" stroke="#30' +
+    '3030" stroke-width="5"/><path d="M 220 120 C 240 108 272 108 292 120" fill="none" st' +
+    'roke="#303030" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>',
   ),
-
-  // crowned pigeon — blue lace crown
   mk('birds-crowned-pigeon', 'کبوتر تاج‌دار', 'Crowned Pigeon', 2,
-    C(246, 258, 84, 6) +
-    C(346, 192, 48, 6) +
-    PN('M 306 152 C 312 134 326 122 344 120 C 356 130 362 146 360 162', 5) +
-    PN('M 314 148 C 308 132 312 116 324 108 M 330 140 C 328 124 334 110 346 104 M 346 132 C 348 118 356 108 368 104 M 360 148 C 366 136 376 128 388 126', 4) +
-    P('M 314 250 L 242 290 C 234 312 254 328 278 318 L 346 272 Z', 5) +
-    P('M 316 278 C 346 286 376 282 404 266 L 432 278 C 402 302 372 310 346 302 L 314 290 Z', 5) +
-    P('M 222 334 C 218 362 222 390 234 414 L 266 408 C 258 386 256 360 260 338 Z', 5) +
-    PN('M 256 350 L 256 406 M 310 352 L 310 404', 4) +
-    eye(362, 186, 10) +
-    PN('M 340 220 L 328 234', 4) +
-    PN('M 136 452 L 370 452', 5),
+    '<path d="M 291.323 365.987 C 316.779 335.918 322.607 339.017 331.24 319.031 C 330.01' +
+    '4 307.279 321.855 302.941 317.97 300.876 C 314.085 298.81 305.927 294.472 295.499 30' +
+    '0.027 C 283.757 318.36 289.584 321.459 278.891 359.377 Z" fill="#FFFFFF" stroke="#30' +
+    '3030" stroke-width="6" stroke-linejoin="round"/><path d="M 263.04 358 C 271.4 319.5 ' +
+    '278 319.5 276.24 297.8 C 269.64 288 260.4 288 256 288 C 251.6 288 242.36 288 235.76 ' +
+    '297.8 C 234 319.5 240.6 319.5 248.96 358 Z" fill="#FFFFFF" stroke="#303030" stroke-w' +
+    'idth="6" stroke-linejoin="round"/><path d="M 233.109 359.377 C 222.416 321.459 228.2' +
+    '43 318.36 216.501 300.027 C 206.073 294.472 197.915 298.81 194.03 300.876 C 190.145 ' +
+    '302.941 181.986 307.279 180.76 319.031 C 189.393 339.017 195.221 335.918 220.677 365' +
+    '.987 Z" fill="#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><p' +
+    'ath d="M 217.5 414 A 4.5 4.5 0 0 1 226.5 414 L 226.5 462 A 4.5 4.5 0 0 1 217.5 462 Z' +
+    '" fill="#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><path d=' +
+    '"M 226 462 L 210 472 M 226 462 L 226 474 M 226 462 L 242 472" fill="none" stroke="#3' +
+    '03030" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M 2' +
+    '85.5 414 A 4.5 4.5 0 0 1 294.5 414 L 294.5 462 A 4.5 4.5 0 0 1 285.5 462 Z" fill="#F' +
+    'FFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><path d="M 286 462' +
+    ' L 270 472 M 286 462 L 286 474 M 286 462 L 302 472" fill="none" stroke="#303030" str' +
+    'oke-width="4" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="256" cy="' +
+    '330" rx="98" ry="90" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><ellipse cx="' +
+    '191.32" cy="322" rx="23.4" ry="37.44" fill="#FFFFFF" stroke="#303030" stroke-width="' +
+    '6"/><ellipse cx="187.42" cy="328.24" rx="14.82" ry="24.96" fill="#FFFFFF" stroke="#3' +
+    '03030" stroke-width="5"/><path d="M 181.96 332.92 Q 191.32 342.28 200.68 331.36" fil' +
+    'l="none" stroke="#303030" stroke-width="4" stroke-linecap="round" stroke-linejoin="r' +
+    'ound"/><ellipse cx="320.68" cy="322" rx="23.4" ry="37.44" fill="#FFFFFF" stroke="#30' +
+    '3030" stroke-width="6"/><ellipse cx="324.58" cy="328.24" rx="14.82" ry="24.96" fill=' +
+    '"#FFFFFF" stroke="#303030" stroke-width="5"/><path d="M 311.32 332.92 Q 320.68 342.2' +
+    '8 330.04 331.36" fill="none" stroke="#303030" stroke-width="4" stroke-linecap="round' +
+    '" stroke-linejoin="round"/><circle cx="256" cy="176" r="82" fill="#FFFFFF" stroke="#' +
+    '303030" stroke-width="7"/><path d="M 211 164 Q 222 154 233 164" fill="none" stroke="' +
+    '#303030" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M' +
+    ' 279 164 Q 290 154 301 164" fill="none" stroke="#303030" stroke-width="5" stroke-lin' +
+    'ecap="round" stroke-linejoin="round"/><polygon points="237,186 275,186 256,212" fill' +
+    '="#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><path d="M 247' +
+    ' 196 Q 256 205 265 196" fill="none" stroke="#303030" stroke-width="4" stroke-linecap' +
+    '="round" stroke-linejoin="round"/><circle cx="198" cy="194" r="11" fill="#FFFFFF" st' +
+    'roke="#303030" stroke-width="5"/><circle cx="314" cy="194" r="11" fill="#FFFFFF" str' +
+    'oke="#303030" stroke-width="5"/><path d="M 212 112 C 212 92 300 92 300 112" fill="no' +
+    'ne" stroke="#303030" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"' +
+    '/><circle cx="224" cy="94" r="9" fill="none" stroke="#303030" stroke-width="5"/><cir' +
+    'cle cx="240" cy="94" r="9" fill="none" stroke="#303030" stroke-width="5"/><circle cx' +
+    '="256" cy="94" r="9" fill="none" stroke="#303030" stroke-width="5"/><circle cx="272"' +
+    ' cy="94" r="9" fill="none" stroke="#303030" stroke-width="5"/><circle cx="288" cy="9' +
+    '4" r="9" fill="none" stroke="#303030" stroke-width="5"/><ellipse cx="256" cy="352" r' +
+    'x="40" ry="46" fill="#FFFFFF" stroke="#303030" stroke-width="5"/>',
   ),
-
-  // golden pheasant — red body, yellow crest
   mk('birds-golden-pheasant', 'قرقاول طلایی', 'Golden Pheasant', 3,
-    C(238, 246, 82, 6) +
-    C(344, 188, 48, 6) +
-    PN('M 302 150 C 296 132 300 114 314 104 C 324 116 328 132 326 148', 5) +
-    P('M 372 176 C 386 166 406 168 420 184 C 410 200 390 208 372 202 L 362 190 Z', 6) +
-    P('M 312 238 L 236 280 C 228 302 248 318 272 308 L 344 262 Z', 5) +
-    P('M 314 264 C 346 270 384 262 426 240 L 462 252 C 426 284 388 294 356 286 L 314 276 Z', 5) +
-    P('M 420 246 C 456 248 490 260 512 282 L 504 298 C 478 280 448 268 420 266 Z', 5) +
-    P('M 212 328 C 208 358 214 390 228 414 L 262 408 C 254 384 252 356 256 332 Z', 5) +
-    PN('M 254 346 L 254 406 M 310 348 L 310 404', 4) +
-    eye(347, 178, 9) + eye(373, 178, 9) + smile(360, 196, 22, 9) +
-    PN('M 136 452 L 368 452', 5),
+    '<path d="M 311.695 381.999 C 385.19 343.427 389.217 349.396 426.693 321.802 C 440.07' +
+    '7 304.089 434.44 295.733 431.756 291.753 C 429.072 287.774 423.435 279.417 401.999 2' +
+    '85.191 C 362.375 309.602 366.401 315.571 303.106 369.265 Z" fill="#FFFFFF" stroke="#' +
+    '303030" stroke-width="6" stroke-linejoin="round"/><path d="M 293.651 367.199 C 342.7' +
+    '99 300.312 349.035 303.912 370.622 262.682 C 374.886 240.895 366.157 235.855 362 233' +
+    '.455 C 357.843 231.055 349.114 226.015 332.378 240.602 C 307.465 279.912 313.701 283' +
+    '.512 280.349 359.519 Z" fill="#FFFFFF" stroke="#303030" stroke-width="6" stroke-line' +
+    'join="round"/><path d="M 231.651 359.519 C 198.299 283.512 204.535 279.912 179.622 2' +
+    '40.602 C 162.886 226.015 154.157 231.055 150 233.455 C 145.843 235.855 137.114 240.8' +
+    '95 141.378 262.682 C 162.965 303.912 169.201 300.312 218.349 367.199 Z" fill="#FFFFF' +
+    'F" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><path d="M 208.894 369' +
+    '.265 C 145.599 315.571 149.625 309.602 110.001 285.191 C 88.5648 279.417 82.9282 287' +
+    '.774 80.244 291.753 C 77.5599 295.733 71.9232 304.089 85.3068 321.802 C 122.783 349.' +
+    '396 126.81 343.427 200.305 381.999 Z" fill="#FFFFFF" stroke="#303030" stroke-width="' +
+    '6" stroke-linejoin="round"/><path d="M 221.5 414 A 4.5 4.5 0 0 1 230.5 414 L 230.5 4' +
+    '62 A 4.5 4.5 0 0 1 221.5 462 Z" fill="#FFFFFF" stroke="#303030" stroke-width="6" str' +
+    'oke-linejoin="round"/><path d="M 230 462 L 214 472 M 230 462 L 230 474 M 230 462 L 2' +
+    '46 472" fill="none" stroke="#303030" stroke-width="4" stroke-linecap="round" stroke-' +
+    'linejoin="round"/><path d="M 281.5 414 A 4.5 4.5 0 0 1 290.5 414 L 290.5 462 A 4.5 4' +
+    '.5 0 0 1 281.5 462 Z" fill="#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejo' +
+    'in="round"/><path d="M 282 462 L 266 472 M 282 462 L 282 474 M 282 462 L 298 472" fi' +
+    'll="none" stroke="#303030" stroke-width="4" stroke-linecap="round" stroke-linejoin="' +
+    'round"/><ellipse cx="256" cy="332" rx="92" ry="86" fill="#FFFFFF" stroke="#303030" s' +
+    'troke-width="7"/><ellipse cx="176" cy="326" rx="27" ry="43.2" fill="#FFFFFF" stroke=' +
+    '"#303030" stroke-width="6"/><ellipse cx="171.5" cy="333.2" rx="17.1" ry="28.8" fill=' +
+    '"#FFFFFF" stroke="#303030" stroke-width="5"/><path d="M 165.2 338.6 Q 176 349.4 186.' +
+    '8 336.8" fill="none" stroke="#303030" stroke-width="4" stroke-linecap="round" stroke' +
+    '-linejoin="round"/><ellipse cx="336" cy="326" rx="27" ry="43.2" fill="#FFFFFF" strok' +
+    'e="#303030" stroke-width="6"/><ellipse cx="340.5" cy="333.2" rx="17.1" ry="28.8" fil' +
+    'l="#FFFFFF" stroke="#303030" stroke-width="5"/><path d="M 325.2 338.6 Q 336 349.4 34' +
+    '6.8 336.8" fill="none" stroke="#303030" stroke-width="4" stroke-linecap="round" stro' +
+    'ke-linejoin="round"/><circle cx="256" cy="190" r="76" fill="#FFFFFF" stroke="#303030' +
+    '" stroke-width="7"/><circle cx="224.488" cy="164.878" r="14.8293" fill="#FFFFFF" str' +
+    'oke="#303030" stroke-width="6"/><circle cx="226.488" cy="167.878" r="9.19415" fill="' +
+    '#303030" stroke="none"/><circle cx="230.716" cy="159.836" r="3.85561" fill="#FFFFFF"' +
+    ' stroke="none"/><circle cx="287.512" cy="164.878" r="14.8293" fill="#FFFFFF" stroke=' +
+    '"#303030" stroke-width="6"/><circle cx="289.512" cy="167.878" r="9.19415" fill="#303' +
+    '030" stroke="none"/><circle cx="293.74" cy="159.836" r="3.85561" fill="#FFFFFF" stro' +
+    'ke="none"/><polygon points="238.39,185.268 273.61,185.268 256,209.366" fill="#FFFFFF' +
+    '" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><path d="M 247.659 194.' +
+    '537 Q 256 202.878 264.341 194.537" fill="none" stroke="#303030" stroke-width="4" str' +
+    'oke-linecap="round" stroke-linejoin="round"/><circle cx="202.244" cy="192.683" r="10' +
+    '.1951" fill="#FFFFFF" stroke="#303030" stroke-width="5"/><circle cx="309.756" cy="19' +
+    '2.683" r="10.1951" fill="#FFFFFF" stroke="#303030" stroke-width="5"/><polygon points' +
+    '="222,122 234,92 246,122 258,92 270,122 282,92 294,122" fill="#FFFFFF" stroke="#3030' +
+    '30" stroke-width="5" stroke-linejoin="round"/><polygon points="206,280 306,280 296,3' +
+    '30 216,330" fill="#FFFFFF" stroke="#303030" stroke-width="5" stroke-linejoin="round"' +
+    '/>',
   ),
-
-  // barn owl — heart face
   mk('birds-barn-owl', 'جغد انبار', 'Barn Owl', 2,
-    P('M 246 116 C 190 110 156 150 148 216 C 142 296 176 396 246 404 C 316 396 350 296 344 216 C 336 150 302 110 246 116 Z', 6) +
-    C(216, 224, 36, 5) + C(278, 224, 36, 5) +
-    eye(214, 222, 9) + eye(236, 222, 9) + smile(225, 238, 20, 8) +
-    DOT(216, 224, 9) + DOT(278, 224, 9) +
-    PN('M 246 236 C 240 258 240 282 246 300 C 250 282 252 258 246 236 Z', 4) +
-    PN('M 208 280 C 222 296 268 296 284 280', 4) +
-    PN('M 178 180 C 192 168 210 162 228 164 M 314 180 C 300 168 282 162 264 164', 4) +
-    PN('M 160 268 C 152 306 154 348 166 380 M 332 268 C 340 306 338 348 326 380', 4) +
-    PN('M 206 452 L 290 452', 5),
+    '<path d="M 221.5 420 A 4.5 4.5 0 0 1 230.5 420 L 230.5 462 A 4.5 4.5 0 0 1 221.5 462' +
+    ' Z" fill="#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><path ' +
+    'd="M 230 462 L 214 472 M 230 462 L 230 474 M 230 462 L 246 472" fill="none" stroke="' +
+    '#303030" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M' +
+    ' 281.5 420 A 4.5 4.5 0 0 1 290.5 420 L 290.5 462 A 4.5 4.5 0 0 1 281.5 462 Z" fill="' +
+    '#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><path d="M 282 4' +
+    '62 L 266 472 M 282 462 L 282 474 M 282 462 L 298 472" fill="none" stroke="#303030" s' +
+    'troke-width="4" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="256" cy' +
+    '="330" rx="100" ry="96" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><ellipse c' +
+    'x="170" cy="330" rx="25.5" ry="40.8" fill="#FFFFFF" stroke="#303030" stroke-width="6' +
+    '"/><ellipse cx="165.75" cy="336.8" rx="16.15" ry="27.2" fill="#FFFFFF" stroke="#3030' +
+    '30" stroke-width="5"/><path d="M 159.8 341.9 Q 170 352.1 180.2 340.2" fill="none" st' +
+    'roke="#303030" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><ell' +
+    'ipse cx="342" cy="330" rx="25.5" ry="40.8" fill="#FFFFFF" stroke="#303030" stroke-wi' +
+    'dth="6"/><ellipse cx="346.25" cy="336.8" rx="16.15" ry="27.2" fill="#FFFFFF" stroke=' +
+    '"#303030" stroke-width="5"/><path d="M 331.8 341.9 Q 342 352.1 352.2 340.2" fill="no' +
+    'ne" stroke="#303030" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"' +
+    '/><circle cx="256" cy="186" r="88" fill="#FFFFFF" stroke="#303030" stroke-width="7"/' +
+    '><circle cx="219.512" cy="163.122" r="23.1805" fill="#FFFFFF" stroke="#303030" strok' +
+    'e-width="6"/><circle cx="221.512" cy="166.122" r="14.3719" fill="#303030" stroke="no' +
+    'ne"/><circle cx="229.248" cy="155.241" r="6.02693" fill="#FFFFFF" stroke="none"/><ci' +
+    'rcle cx="292.488" cy="163.122" r="23.1805" fill="#FFFFFF" stroke="#303030" stroke-wi' +
+    'dth="6"/><circle cx="294.488" cy="166.122" r="14.3719" fill="#303030" stroke="none"/' +
+    '><circle cx="302.224" cy="155.241" r="6.02693" fill="#FFFFFF" stroke="none"/><polygo' +
+    'n points="245.268,186.732 266.732,186.732 256,208.195" fill="#FFFFFF" stroke="#30303' +
+    '0" stroke-width="5" stroke-linejoin="round"/><circle cx="193.756" cy="195.317" r="11' +
+    '.8049" fill="#FFFFFF" stroke="#303030" stroke-width="5"/><circle cx="318.244" cy="19' +
+    '5.317" r="11.8049" fill="#FFFFFF" stroke="#303030" stroke-width="5"/><path d="M 216 ' +
+    '306 L 256 340 L 296 306" fill="none" stroke="#303030" stroke-width="5" stroke-lineca' +
+    'p="round" stroke-linejoin="round"/><path d="M 228 350 L 256 378 L 284 350" fill="non' +
+    'e" stroke="#303030" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/' +
+    '><polygon points="196,200 316,200 296,300 216,300" fill="#FFFFFF" stroke="#303030" s' +
+    'troke-width="5" stroke-linejoin="round"/>',
   ),
-
-  // kestrel — small falcon, hovering
   mk('birds-kestrel', 'دلیجه', 'Kestrel', 2,
-    C(246, 244, 80, 6) +
-    C(350, 188, 46, 6) +
-    eye(344, 182, 9) + eye(366, 182, 9) + smile(355, 198, 20, 8) +
-    P('M 380 170 C 394 160 414 162 428 178 C 418 194 398 202 380 196 L 372 184 Z', 5) +
-    P('M 314 236 L 240 276 C 232 298 252 314 276 304 L 348 258 Z', 5) +
-    P('M 316 262 C 348 268 384 262 418 244 L 450 258 C 418 286 382 296 352 288 L 316 278 Z', 5) +
-    P('M 220 326 C 216 354 222 386 234 410 L 266 404 C 258 382 256 356 260 332 Z', 5) +
-    PN('M 256 344 L 256 404 M 312 346 L 312 402', 4) +
-    PN('M 346 174 L 336 187', 4) +
-    PN('M 136 452 L 368 452', 5) +
-    PG([[300, 258], [316, 246], [332, 258], [316, 270]], 4),
+    '<path d="M 303.207 373.529 C 347.293 338.724 354.187 344.509 372.275 319.219 C 374.3' +
+    '8 302.71 364.728 294.611 360.132 290.754 C 355.535 286.897 345.883 278.798 329.99 28' +
+    '3.737 C 308.225 305.942 315.119 311.727 288.499 361.187 Z" fill="#FFFFFF" stroke="#3' +
+    '03030" stroke-width="6" stroke-linejoin="round"/><path d="M 280.314 361.511 C 304.68' +
+    '1 310.902 313.414 313.08 318.585 282.42 C 313.239 266.658 301.013 263.61 295.191 262' +
+    '.159 C 289.37 260.707 277.144 257.659 265.024 269.066 C 255.196 298.564 263.929 300.' +
+    '742 261.684 356.866 Z" fill="#FFFFFF" stroke="#303030" stroke-width="6" stroke-linej' +
+    'oin="round"/><path d="M 250.316 356.866 C 248.071 300.742 256.804 298.564 246.976 26' +
+    '9.066 C 234.856 257.659 222.63 260.707 216.809 262.159 C 210.987 263.61 198.761 266.' +
+    '658 193.415 282.42 C 198.586 313.08 207.319 310.902 231.686 361.511 Z" fill="#FFFFFF' +
+    '" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><path d="M 223.501 361.' +
+    '187 C 196.881 311.727 203.775 305.942 182.01 283.737 C 166.117 278.798 156.465 286.8' +
+    '97 151.868 290.754 C 147.272 294.611 137.62 302.71 139.725 319.219 C 157.813 344.509' +
+    ' 164.707 338.724 208.793 373.529 Z" fill="#FFFFFF" stroke="#303030" stroke-width="6"' +
+    ' stroke-linejoin="round"/><path d="M 221.5 414 A 4.5 4.5 0 0 1 230.5 414 L 230.5 462' +
+    ' A 4.5 4.5 0 0 1 221.5 462 Z" fill="#FFFFFF" stroke="#303030" stroke-width="6" strok' +
+    'e-linejoin="round"/><path d="M 230 462 L 214 472 M 230 462 L 230 474 M 230 462 L 246' +
+    ' 472" fill="none" stroke="#303030" stroke-width="4" stroke-linecap="round" stroke-li' +
+    'nejoin="round"/><path d="M 281.5 414 A 4.5 4.5 0 0 1 290.5 414 L 290.5 462 A 4.5 4.5' +
+    ' 0 0 1 281.5 462 Z" fill="#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejoin' +
+    '="round"/><path d="M 282 462 L 266 472 M 282 462 L 282 474 M 282 462 L 298 472" fill' +
+    '="none" stroke="#303030" stroke-width="4" stroke-linecap="round" stroke-linejoin="ro' +
+    'und"/><ellipse cx="256" cy="330" rx="94" ry="88" fill="#FFFFFF" stroke="#303030" str' +
+    'oke-width="7"/><ellipse cx="174" cy="324" rx="24" ry="38.4" fill="#FFFFFF" stroke="#' +
+    '303030" stroke-width="6"/><ellipse cx="170" cy="330.4" rx="15.2" ry="25.6" fill="#FF' +
+    'FFFF" stroke="#303030" stroke-width="5"/><path d="M 164.4 335.2 Q 174 344.8 183.6 33' +
+    '3.6" fill="none" stroke="#303030" stroke-width="4" stroke-linecap="round" stroke-lin' +
+    'ejoin="round"/><ellipse cx="338" cy="324" rx="24" ry="38.4" fill="#FFFFFF" stroke="#' +
+    '303030" stroke-width="6"/><ellipse cx="342" cy="330.4" rx="15.2" ry="25.6" fill="#FF' +
+    'FFFF" stroke="#303030" stroke-width="5"/><path d="M 328.4 335.2 Q 338 344.8 347.6 33' +
+    '3.6" fill="none" stroke="#303030" stroke-width="4" stroke-linecap="round" stroke-lin' +
+    'ejoin="round"/><circle cx="256" cy="178" r="80" fill="#FFFFFF" stroke="#303030" stro' +
+    'ke-width="7"/><circle cx="222.829" cy="164.293" r="15.6098" fill="#FFFFFF" stroke="#' +
+    '303030" stroke-width="6"/><circle cx="224.829" cy="167.293" r="9.67805" fill="#30303' +
+    '0" stroke="none"/><circle cx="229.385" cy="158.985" r="4.05854" fill="#FFFFFF" strok' +
+    'e="none"/><circle cx="289.171" cy="164.293" r="15.6098" fill="#FFFFFF" stroke="#3030' +
+    '30" stroke-width="6"/><circle cx="291.171" cy="167.293" r="9.67805" fill="#303030" s' +
+    'troke="none"/><circle cx="295.727" cy="158.985" r="4.05854" fill="#FFFFFF" stroke="n' +
+    'one"/><path d="M 240.39 183.805 C 269.659 183.805 281.366 191.61 279.415 205.268 C 2' +
+    '77.463 216.976 263.805 220.878 254.049 215.024 C 263.805 209.171 267.707 199.415 261' +
+    '.854 193.561 C 254.049 189.659 244.293 191.61 240.39 183.805 Z" fill="#FFFFFF" strok' +
+    'e="#303030" stroke-width="6" stroke-linejoin="round"/><circle cx="199.415" cy="193.5' +
+    '61" r="10.7317" fill="#FFFFFF" stroke="#303030" stroke-width="5"/><circle cx="312.58' +
+    '5" cy="193.561" r="10.7317" fill="#FFFFFF" stroke="#303030" stroke-width="5"/><path ' +
+    'd="M 204 146 L 242 156" fill="none" stroke="#303030" stroke-width="7" stroke-linecap' +
+    '="round" stroke-linejoin="round"/><path d="M 308 146 L 270 156" fill="none" stroke="' +
+    '#303030" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M' +
+    ' 236 156 C 248 148 264 148 276 156" fill="none" stroke="#303030" stroke-width="5" st' +
+    'roke-linecap="round" stroke-linejoin="round"/><circle cx="226" cy="340" r="6" fill="' +
+    '#303030" stroke="none"/><circle cx="286" cy="340" r="6" fill="#303030" stroke="none"' +
+    '/>',
   ),
-
-  // stonechat — tiny round chat
   mk('birds-stonechat', 'چک‌چک', 'Stonechat', 1,
-    C(254, 266, 70, 6) +
-    C(340, 216, 40, 6) +
-    P('M 370 202 C 382 196 398 198 408 210 C 400 222 384 228 372 222 L 366 212 Z', 5) +
-    P('M 314 254 L 248 288 C 240 308 258 322 280 312 L 346 274 Z', 5) +
-    P('M 316 280 C 342 286 368 282 392 268 L 416 278 C 392 300 366 306 346 298 L 314 288 Z', 5) +
-    P('M 228 330 C 226 354 230 380 240 402 L 268 396 C 262 376 260 354 262 334 Z', 5) +
-    PN('M 258 346 L 258 396 M 312 348 L 312 394', 4) +
-    eye(354, 208, 10) +
-    PN('M 336 232 L 324 246', 4) +
-    PN('M 148 452 L 370 452', 5),
+    '<path d="M 291.323 365.987 C 316.779 335.918 322.607 339.017 331.24 319.031 C 330.01' +
+    '4 307.279 321.855 302.941 317.97 300.876 C 314.085 298.81 305.927 294.472 295.499 30' +
+    '0.027 C 283.757 318.36 289.584 321.459 278.891 359.377 Z" fill="#FFFFFF" stroke="#30' +
+    '3030" stroke-width="6" stroke-linejoin="round"/><path d="M 263.04 358 C 271.4 319.5 ' +
+    '278 319.5 276.24 297.8 C 269.64 288 260.4 288 256 288 C 251.6 288 242.36 288 235.76 ' +
+    '297.8 C 234 319.5 240.6 319.5 248.96 358 Z" fill="#FFFFFF" stroke="#303030" stroke-w' +
+    'idth="6" stroke-linejoin="round"/><path d="M 233.109 359.377 C 222.416 321.459 228.2' +
+    '43 318.36 216.501 300.027 C 206.073 294.472 197.915 298.81 194.03 300.876 C 190.145 ' +
+    '302.941 181.986 307.279 180.76 319.031 C 189.393 339.017 195.221 335.918 220.677 365' +
+    '.987 Z" fill="#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><p' +
+    'ath d="M 217.5 414 A 4.5 4.5 0 0 1 226.5 414 L 226.5 462 A 4.5 4.5 0 0 1 217.5 462 Z' +
+    '" fill="#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><path d=' +
+    '"M 226 462 L 210 472 M 226 462 L 226 474 M 226 462 L 242 472" fill="none" stroke="#3' +
+    '03030" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M 2' +
+    '85.5 414 A 4.5 4.5 0 0 1 294.5 414 L 294.5 462 A 4.5 4.5 0 0 1 285.5 462 Z" fill="#F' +
+    'FFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><path d="M 286 462' +
+    ' L 270 472 M 286 462 L 286 474 M 286 462 L 302 472" fill="none" stroke="#303030" str' +
+    'oke-width="4" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="256" cy="' +
+    '330" rx="98" ry="90" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><ellipse cx="' +
+    '195.24" cy="326" rx="30" ry="48" fill="#FFFFFF" stroke="#303030" stroke-width="6"/><' +
+    'ellipse cx="190.24" cy="334" rx="19" ry="32" fill="#FFFFFF" stroke="#303030" stroke-' +
+    'width="5"/><path d="M 183.24 340 Q 195.24 352 207.24 338" fill="none" stroke="#30303' +
+    '0" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="316' +
+    '.76" cy="326" rx="30" ry="48" fill="#FFFFFF" stroke="#303030" stroke-width="6"/><ell' +
+    'ipse cx="321.76" cy="334" rx="19" ry="32" fill="#FFFFFF" stroke="#303030" stroke-wid' +
+    'th="5"/><path d="M 304.76 340 Q 316.76 352 328.76 338" fill="none" stroke="#303030" ' +
+    'stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><polygon points="23' +
+    '0,320 282,320 274,364 238,364" fill="#FFFFFF" stroke="#303030" stroke-width="5" stro' +
+    'ke-linejoin="round"/><circle cx="256" cy="176" r="82" fill="#FFFFFF" stroke="#303030' +
+    '" stroke-width="7"/><circle cx="222" cy="164" r="16" fill="#FFFFFF" stroke="#303030"' +
+    ' stroke-width="6"/><circle cx="224" cy="167" r="9.92" fill="#303030" stroke="none"/>' +
+    '<circle cx="228.72" cy="158.56" r="4.16" fill="#FFFFFF" stroke="none"/><circle cx="2' +
+    '90" cy="164" r="16" fill="#FFFFFF" stroke="#303030" stroke-width="6"/><circle cx="29' +
+    '2" cy="167" r="9.92" fill="#303030" stroke="none"/><circle cx="296.72" cy="158.56" r' +
+    '="4.16" fill="#FFFFFF" stroke="none"/><polygon points="246,186 266,186 256,206" fill' +
+    '="#FFFFFF" stroke="#303030" stroke-width="5" stroke-linejoin="round"/><circle cx="19' +
+    '8" cy="194" r="11" fill="#FFFFFF" stroke="#303030" stroke-width="5"/><circle cx="314' +
+    '" cy="194" r="11" fill="#FFFFFF" stroke="#303030" stroke-width="5"/><path d="M 190 3' +
+    '72 C 208 390 226 390 240 376" fill="none" stroke="#303030" stroke-width="4" stroke-l' +
+    'inecap="round" stroke-linejoin="round"/><path d="M 322 372 C 304 390 286 390 272 376' +
+    '" fill="none" stroke="#303030" stroke-width="4" stroke-linecap="round" stroke-linejo' +
+    'in="round"/>',
   ),
-
-  // arctic tern — streamer tail
   mk('birds-tern', 'پرستوی دریایی', 'Arctic Tern', 2,
-    E(244, 254, 82, 56, 6) +
-    C(346, 196, 46, 6) +
-    eye(340, 190, 9) + eye(362, 190, 9) + smile(351, 206, 20, 8) +
-    P('M 378 184 C 390 176 408 178 420 190 C 410 204 392 210 376 204 L 368 194 Z', 5) +
-    PN('M 348 174 C 344 164 336 158 326 156', 4) +
-    P('M 308 242 L 234 280 C 226 302 246 318 270 308 L 342 262 Z', 5) +
-    P('M 310 268 C 342 276 376 272 410 256 L 440 270 C 408 296 374 304 346 296 L 308 286 Z', 5) +
-    P('M 432 262 L 470 252 L 464 286 L 436 276 Z', 5) +
-    P('M 220 330 C 216 358 222 390 234 414 L 266 408 C 258 386 256 360 260 336 Z', 5) +
-    PN('M 256 348 L 256 406 M 312 350 L 312 404', 4) +
-    eye(362, 188, 11) +
-    PN('M 342 214 L 330 228', 4) +
-    PN('M 136 452 L 368 452', 5),
+    '<path d="M 240.643 382.498 C 215.582 406.939 210.561 403.655 201.36 420.651 C 201.62' +
+    '2 431.214 208.652 435.811 212 438 C 215.348 440.189 222.378 444.786 232.16 440.789 C' +
+    ' 244.039 425.545 239.018 422.261 251.357 389.502 Z" fill="#FFFFFF" stroke="#303030" ' +
+    'stroke-width="6" stroke-linejoin="round"/><path d="M 260.643 389.502 C 272.982 422.2' +
+    '61 267.961 425.545 279.84 440.789 C 289.622 444.786 296.652 440.189 300 438 C 303.34' +
+    '8 435.811 310.378 431.214 310.64 420.651 C 301.439 403.655 296.418 406.939 271.357 3' +
+    '82.498 Z" fill="#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/>' +
+    '<path d="M 248.96 390 C 240.6 424.1 234 424.1 235.76 443.32 C 242.36 452 251.6 452 2' +
+    '56 452 C 260.4 452 269.64 452 276.24 443.32 C 278 424.1 271.4 424.1 263.04 390 Z" fi' +
+    'll="#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><path d="M 2' +
+    '39.5 392 A 4.5 4.5 0 0 1 248.5 392 L 248.5 462 A 4.5 4.5 0 0 1 239.5 462 Z" fill="#F' +
+    'FFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><path d="M 240 462' +
+    ' L 226 472 M 240 462 L 240 474 M 240 462 L 254 472" fill="none" stroke="#303030" str' +
+    'oke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M 263.731 393' +
+    '.423 A 4.5 4.5 0 0 1 272.269 390.577 L 284.269 426.577 A 4.5 4.5 0 0 1 275.731 429.4' +
+    '23 Z" fill="#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><pat' +
+    'h d="M 275.928 426.084 A 4.5 4.5 0 0 1 284.072 429.916 L 268.072 463.916 A 4.5 4.5 0' +
+    ' 0 1 259.928 460.084 Z" fill="#FFFFFF" stroke="#303030" stroke-width="6" stroke-line' +
+    'join="round"/><path d="M 260 462 L 246 472 M 260 462 L 260 474 M 260 462 L 274 472" ' +
+    'fill="none" stroke="#303030" stroke-width="4" stroke-linecap="round" stroke-linejoin' +
+    '="round"/><ellipse cx="256" cy="334" rx="78" ry="64" fill="#FFFFFF" stroke="#303030"' +
+    ' stroke-width="7"/><ellipse cx="210.76" cy="328" rx="27" ry="43.2" fill="#FFFFFF" st' +
+    'roke="#303030" stroke-width="6"/><ellipse cx="206.26" cy="335.2" rx="17.1" ry="28.8"' +
+    ' fill="#FFFFFF" stroke="#303030" stroke-width="5"/><path d="M 199.96 340.6 Q 210.76 ' +
+    '351.4 221.56 338.8" fill="none" stroke="#303030" stroke-width="4" stroke-linecap="ro' +
+    'und" stroke-linejoin="round"/><ellipse cx="301.24" cy="328" rx="27" ry="43.2" fill="' +
+    '#FFFFFF" stroke="#303030" stroke-width="6"/><ellipse cx="305.74" cy="335.2" rx="17.1' +
+    '" ry="28.8" fill="#FFFFFF" stroke="#303030" stroke-width="5"/><path d="M 290.44 340.' +
+    '6 Q 301.24 351.4 312.04 338.8" fill="none" stroke="#303030" stroke-width="4" stroke-' +
+    'linecap="round" stroke-linejoin="round"/><path d="M 299.276 289.819 A 7.5 7.5 0 0 1 ' +
+    '284.724 286.181 L 296.724 238.181 A 7.5 7.5 0 0 1 311.276 241.819 Z" fill="#FFFFFF" ' +
+    'stroke="#303030" stroke-width="6" stroke-linejoin="round"/><path d="M 310.431 236.14' +
+    '1 A 7.5 7.5 0 0 1 297.569 243.859 L 273.569 203.859 A 7.5 7.5 0 0 1 286.431 196.141 ' +
+    'Z" fill="#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><circle' +
+    ' cx="256" cy="176" r="56" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><circle ' +
+    'cx="232.78" cy="167.805" r="10.9268" fill="#FFFFFF" stroke="#303030" stroke-width="6' +
+    '"/><circle cx="234.78" cy="170.805" r="6.77463" fill="#303030" stroke="none"/><circl' +
+    'e cx="237.37" cy="164.09" r="2.84098" fill="#FFFFFF" stroke="none"/><circle cx="279.' +
+    '22" cy="167.805" r="10.9268" fill="#FFFFFF" stroke="#303030" stroke-width="6"/><circ' +
+    'le cx="281.22" cy="170.805" r="6.77463" fill="#303030" stroke="none"/><circle cx="28' +
+    '3.809" cy="164.09" r="2.84098" fill="#FFFFFF" stroke="none"/><polygon points="249.85' +
+    '4,181.463 262.146,181.463 258.049,229.268 253.951,229.268" fill="#FFFFFF" stroke="#3' +
+    '03030" stroke-width="5" stroke-linejoin="round"/><circle cx="216.39" cy="188.293" r=' +
+    '"7.5122" fill="#FFFFFF" stroke="#303030" stroke-width="5"/><circle cx="295.61" cy="1' +
+    '88.293" r="7.5122" fill="#FFFFFF" stroke="#303030" stroke-width="5"/><path d="M 210 ' +
+    '388 L 256 448 L 302 388" fill="none" stroke="#303030" stroke-width="5" stroke-lineca' +
+    'p="round" stroke-linejoin="round"/>',
   ),
-
-  // oystercatcher — black-white, orange bill
   mk('birds-oystercatcher', 'صدف‌خوار', 'Oystercatcher', 2,
-    E(246, 256, 82, 58, 6) +
-    C(348, 196, 46, 6) +
-    P('M 378 186 C 394 178 414 180 428 192 C 422 208 402 214 384 208 L 374 198 Z', 5) +
-    PG([[424, 190], [466, 194], [428, 204]], 5) +
-    P('M 310 244 L 236 284 C 228 306 248 322 272 312 L 344 266 Z', 5) +
-    P('M 312 272 C 342 280 372 276 400 262 L 426 274 C 398 296 368 304 344 296 L 310 286 Z', 5) +
-    P('M 220 330 C 216 358 222 390 234 414 L 266 408 C 258 386 256 360 260 336 Z', 5) +
-    PN('M 256 348 L 256 406 M 312 350 L 312 404', 4) +
-    eye(360, 190, 11) +
-    PN('M 342 216 L 330 230', 4) +
-    PN('M 136 452 L 368 452', 5),
+    '<path d="M 240.643 382.498 C 215.582 406.939 210.561 403.655 201.36 420.651 C 201.62' +
+    '2 431.214 208.652 435.811 212 438 C 215.348 440.189 222.378 444.786 232.16 440.789 C' +
+    ' 244.039 425.545 239.018 422.261 251.357 389.502 Z" fill="#FFFFFF" stroke="#303030" ' +
+    'stroke-width="6" stroke-linejoin="round"/><path d="M 260.643 389.502 C 272.982 422.2' +
+    '61 267.961 425.545 279.84 440.789 C 289.622 444.786 296.652 440.189 300 438 C 303.34' +
+    '8 435.811 310.378 431.214 310.64 420.651 C 301.439 403.655 296.418 406.939 271.357 3' +
+    '82.498 Z" fill="#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/>' +
+    '<path d="M 248.96 390 C 240.6 424.1 234 424.1 235.76 443.32 C 242.36 452 251.6 452 2' +
+    '56 452 C 260.4 452 269.64 452 276.24 443.32 C 278 424.1 271.4 424.1 263.04 390 Z" fi' +
+    'll="#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><path d="M 2' +
+    '23.5 388 A 4.5 4.5 0 0 1 232.5 388 L 232.5 462 A 4.5 4.5 0 0 1 223.5 462 Z" fill="#F' +
+    'FFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><path d="M 232 462' +
+    ' L 216 472 M 232 462 L 232 474 M 232 462 L 248 472" fill="none" stroke="#303030" str' +
+    'oke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M 279.5 388 A' +
+    ' 4.5 4.5 0 0 1 288.5 388 L 288.5 462 A 4.5 4.5 0 0 1 279.5 462 Z" fill="#FFFFFF" str' +
+    'oke="#303030" stroke-width="6" stroke-linejoin="round"/><path d="M 280 462 L 264 472' +
+    ' M 280 462 L 280 474 M 280 462 L 296 472" fill="none" stroke="#303030" stroke-width=' +
+    '"4" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="256" cy="330" rx="8' +
+    '4" ry="72" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><ellipse cx="207.28" cy' +
+    '="324" rx="27" ry="43.2" fill="#FFFFFF" stroke="#303030" stroke-width="6"/><ellipse ' +
+    'cx="202.78" cy="331.2" rx="17.1" ry="28.8" fill="#FFFFFF" stroke="#303030" stroke-wi' +
+    'dth="5"/><path d="M 196.48 336.6 Q 207.28 347.4 218.08 334.8" fill="none" stroke="#3' +
+    '03030" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx=' +
+    '"304.72" cy="324" rx="27" ry="43.2" fill="#FFFFFF" stroke="#303030" stroke-width="6"' +
+    '/><ellipse cx="309.22" cy="331.2" rx="17.1" ry="28.8" fill="#FFFFFF" stroke="#303030' +
+    '" stroke-width="5"/><path d="M 293.92 336.6 Q 304.72 347.4 315.52 334.8" fill="none"' +
+    ' stroke="#303030" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><' +
+    'path d="M 299.276 289.819 A 7.5 7.5 0 0 1 284.724 286.181 L 296.724 238.181 A 7.5 7.' +
+    '5 0 0 1 311.276 241.819 Z" fill="#FFFFFF" stroke="#303030" stroke-width="6" stroke-l' +
+    'inejoin="round"/><path d="M 310.431 236.141 A 7.5 7.5 0 0 1 297.569 243.859 L 273.56' +
+    '9 203.859 A 7.5 7.5 0 0 1 286.431 196.141 Z" fill="#FFFFFF" stroke="#303030" stroke-' +
+    'width="6" stroke-linejoin="round"/><circle cx="256" cy="176" r="62" fill="#FFFFFF" s' +
+    'troke="#303030" stroke-width="7"/><circle cx="230.293" cy="166.927" r="12.0976" fill' +
+    '="#FFFFFF" stroke="#303030" stroke-width="6"/><circle cx="232.293" cy="169.927" r="7' +
+    '.50049" fill="#303030" stroke="none"/><circle cx="235.374" cy="162.814" r="3.14537" ' +
+    'fill="#FFFFFF" stroke="none"/><circle cx="281.707" cy="166.927" r="12.0976" fill="#F' +
+    'FFFFF" stroke="#303030" stroke-width="6"/><circle cx="283.707" cy="169.927" r="7.500' +
+    '49" fill="#303030" stroke="none"/><circle cx="286.788" cy="162.814" r="3.14537" fill' +
+    '="#FFFFFF" stroke="none"/><polygon points="243.902,182.049 268.098,182.049 266.585,2' +
+    '09.268 245.415,209.268" fill="#FFFFFF" stroke="#303030" stroke-width="6" stroke-line' +
+    'join="round"/><path d="M 245.415 194.146 L 266.585 194.146" fill="none" stroke="#303' +
+    '030" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="21' +
+    '2.146" cy="189.61" r="8.31707" fill="#FFFFFF" stroke="#303030" stroke-width="5"/><ci' +
+    'rcle cx="299.854" cy="189.61" r="8.31707" fill="#FFFFFF" stroke="#303030" stroke-wid' +
+    'th="5"/>',
   ),
-
-  // hatching chick — cracked egg
   mk('birds-hatching-egg', 'جوجه‌ی تازه از تخم', 'Hatching Chick', 1,
-    P('M 150 250 C 150 250 158 244 170 258 C 178 240 192 246 196 258 C 208 246 222 250 228 262 C 240 254 254 260 258 272 C 272 266 286 272 290 284 L 290 250 C 274 260 254 234 244 226 C 236 210 226 200 216 194 C 208 202 198 210 192 220 C 178 216 164 226 156 240 C 148 246 148 250 150 250 Z', 5) +
-    P('M 150 250 C 144 290 148 340 168 388 C 178 414 200 430 226 430 C 252 430 274 414 284 388 C 304 340 308 290 290 284 C 278 296 260 296 252 284 C 244 296 226 298 214 288 C 204 298 188 298 178 288 C 168 296 156 292 150 250 Z', 6) +
-    P('M 216 194 C 220 180 230 172 242 172 C 240 184 234 194 226 200 Z', 5) +
-    eye(206, 330, 13) + eye(248, 330, 13) +
-    smile(227, 352, 30, 14) +
-    blush(192, 348, 9) + blush(262, 348, 9) +
-    PN('M 170 250 C 180 262 194 268 208 268 M 228 262 C 240 274 254 278 268 274', 4) +
-    PN('M 200 430 L 194 452 M 258 430 L 266 452', 5),
+    '<path d="M 223.5 434 A 4.5 4.5 0 0 1 232.5 434 L 232.5 466 A 4.5 4.5 0 0 1 223.5 466' +
+    ' Z" fill="#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><path ' +
+    'd="M 232 466 L 216 476 M 232 466 L 232 478 M 232 466 L 248 476" fill="none" stroke="' +
+    '#303030" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M' +
+    ' 279.5 434 A 4.5 4.5 0 0 1 288.5 434 L 288.5 466 A 4.5 4.5 0 0 1 279.5 466 Z" fill="' +
+    '#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><path d="M 280 4' +
+    '66 L 264 476 M 280 466 L 280 478 M 280 466 L 296 476" fill="none" stroke="#303030" s' +
+    'troke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M 256 262 C' +
+    ' 330 262 348 340 340 396 C 332 442 300 462 256 462 C 212 462 180 442 172 396 C 164 3' +
+    '40 182 262 256 262 Z" fill="#FFFFFF" stroke="#303030" stroke-width="7" stroke-linejo' +
+    'in="round"/><ellipse cx="256" cy="390" rx="56" ry="52" fill="#FFFFFF" stroke="#30303' +
+    '0" stroke-width="5"/><ellipse cx="190" cy="372" rx="21" ry="33.6" fill="#FFFFFF" str' +
+    'oke="#303030" stroke-width="6"/><ellipse cx="186.5" cy="377.6" rx="13.3" ry="22.4" f' +
+    'ill="#FFFFFF" stroke="#303030" stroke-width="5"/><path d="M 181.6 381.8 Q 190 390.2 ' +
+    '198.4 380.4" fill="none" stroke="#303030" stroke-width="4" stroke-linecap="round" st' +
+    'roke-linejoin="round"/><ellipse cx="322" cy="372" rx="21" ry="33.6" fill="#FFFFFF" s' +
+    'troke="#303030" stroke-width="6"/><ellipse cx="325.5" cy="377.6" rx="13.3" ry="22.4"' +
+    ' fill="#FFFFFF" stroke="#303030" stroke-width="5"/><path d="M 313.6 381.8 Q 322 390.' +
+    '2 330.4 380.4" fill="none" stroke="#303030" stroke-width="4" stroke-linecap="round" ' +
+    'stroke-linejoin="round"/><circle cx="256" cy="218" r="64" fill="#FFFFFF" stroke="#30' +
+    '3030" stroke-width="7"/><ellipse cx="256" cy="226" rx="44" ry="36" fill="#FFFFFF" st' +
+    'roke="#303030" stroke-width="5"/><circle cx="238" cy="216" r="12" fill="#FFFFFF" str' +
+    'oke="#303030" stroke-width="6"/><circle cx="240" cy="219" r="7.44" fill="#303030" st' +
+    'roke="none"/><circle cx="243.04" cy="211.92" r="3.12" fill="#FFFFFF" stroke="none"/>' +
+    '<circle cx="274" cy="216" r="12" fill="#FFFFFF" stroke="#303030" stroke-width="6"/><' +
+    'circle cx="276" cy="219" r="7.44" fill="#303030" stroke="none"/><circle cx="279.04" ' +
+    'cy="211.92" r="3.12" fill="#FFFFFF" stroke="none"/><polygon points="250,234 262,234 ' +
+    '256,244" fill="#FFFFFF" stroke="#303030" stroke-width="5" stroke-linejoin="round"/><' +
+    'circle cx="226" cy="234" r="8" fill="#FFFFFF" stroke="#303030" stroke-width="4"/><ci' +
+    'rcle cx="286" cy="234" r="8" fill="#FFFFFF" stroke="#303030" stroke-width="4"/><circ' +
+    'le cx="238" cy="162" r="12" fill="#FFFFFF" stroke="#303030" stroke-width="5"/><circl' +
+    'e cx="256" cy="162" r="12" fill="#FFFFFF" stroke="#303030" stroke-width="5"/><circle' +
+    ' cx="274" cy="162" r="12" fill="#FFFFFF" stroke="#303030" stroke-width="5"/><polygon' +
+    ' points="180,250 332,250 320,210 192,210" fill="#FFFFFF" stroke="#303030" stroke-wid' +
+    'th="5" stroke-linejoin="round"/><path d="M 204 236 L 232 222 L 258 240 L 284 220 L 3' +
+    '12 234" fill="none" stroke="#303030" stroke-width="5" stroke-linecap="round" stroke-' +
+    'linejoin="round"/>',
   ),
-
-  // roadrunner — long legs, crest
   mk('birds-roadrunner', 'رودرانر', 'Roadrunner', 2,
-    E(244, 250, 88, 60, 6) +
-    C(346, 192, 46, 6) +
-    eye(340, 186, 9) + eye(362, 186, 9) + smile(351, 202, 20, 8) +
-    PN('M 308 158 C 316 144 330 136 346 138 C 352 150 350 166 342 178', 5) +
-    PN('M 346 138 L 358 126 M 342 178 L 352 166', 4) +
-    P('M 378 182 C 390 174 406 176 418 188 C 410 202 394 208 380 202 L 372 192 Z', 5) +
-    P('M 314 240 L 240 280 C 232 302 252 318 276 308 L 348 262 Z', 5) +
-    P('M 316 266 C 348 272 382 266 416 246 L 448 260 C 416 288 382 298 354 290 L 314 280 Z', 5) +
-    P('M 414 250 L 452 242 L 446 274 Z', 5) +
-    P('M 216 304 C 210 334 216 368 230 394 L 262 388 C 254 366 252 338 256 312 Z', 5) +
-    P('M 290 308 C 296 340 302 374 314 404 L 344 394 C 334 368 330 338 328 312 Z', 6) +
-    PN('M 254 322 L 254 390 M 306 326 L 310 398', 4) +
-    PN('M 208 440 L 260 440 M 330 440 L 380 440', 5),
+    '<path d="M 309.585 379.425 C 380.211 335.82 384.643 341.494 420.104 311.352 C 432.21' +
+    '9 292.75 426.013 284.807 423.058 281.024 C 420.103 277.242 413.897 269.299 392.916 2' +
+    '76.554 C 355.092 303.669 359.524 309.343 300.128 367.322 Z" fill="#FFFFFF" stroke="#' +
+    '303030" stroke-width="6" stroke-linejoin="round"/><path d="M 293.651 367.199 C 342.7' +
+    '99 300.312 349.035 303.912 370.622 262.682 C 374.886 240.895 366.157 235.855 362 233' +
+    '.455 C 357.843 231.055 349.114 226.015 332.378 240.602 C 307.465 279.912 313.701 283' +
+    '.512 280.349 359.519 Z" fill="#FFFFFF" stroke="#303030" stroke-width="6" stroke-line' +
+    'join="round"/><path d="M 231.651 359.519 C 198.299 283.512 204.535 279.912 179.622 2' +
+    '40.602 C 162.886 226.015 154.157 231.055 150 233.455 C 145.843 235.855 137.114 240.8' +
+    '95 141.378 262.682 C 162.965 303.912 169.201 300.312 218.349 367.199 Z" fill="#FFFFF' +
+    'F" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><path d="M 211.872 367' +
+    '.322 C 152.476 309.343 156.908 303.669 119.084 276.554 C 98.1028 269.299 91.8969 277' +
+    '.242 88.9417 281.024 C 85.9865 284.807 79.7807 292.75 91.8961 311.352 C 127.357 341.' +
+    '494 131.789 335.82 202.415 379.425 Z" fill="#FFFFFF" stroke="#303030" stroke-width="' +
+    '6" stroke-linejoin="round"/><path d="M 217.5 414 A 4.5 4.5 0 0 1 226.5 414 L 226.5 4' +
+    '62 A 4.5 4.5 0 0 1 217.5 462 Z" fill="#FFFFFF" stroke="#303030" stroke-width="6" str' +
+    'oke-linejoin="round"/><path d="M 226 462 L 210 472 M 226 462 L 226 474 M 226 462 L 2' +
+    '42 472" fill="none" stroke="#303030" stroke-width="4" stroke-linecap="round" stroke-' +
+    'linejoin="round"/><path d="M 285.5 414 A 4.5 4.5 0 0 1 294.5 414 L 294.5 462 A 4.5 4' +
+    '.5 0 0 1 285.5 462 Z" fill="#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejo' +
+    'in="round"/><path d="M 286 462 L 270 472 M 286 462 L 286 474 M 286 462 L 302 472" fi' +
+    'll="none" stroke="#303030" stroke-width="4" stroke-linecap="round" stroke-linejoin="' +
+    'round"/><ellipse cx="256" cy="330" rx="98" ry="90" fill="#FFFFFF" stroke="#303030" s' +
+    'troke-width="7"/><ellipse cx="195.24" cy="326" rx="30" ry="48" fill="#FFFFFF" stroke' +
+    '="#303030" stroke-width="6"/><ellipse cx="190.24" cy="334" rx="19" ry="32" fill="#FF' +
+    'FFFF" stroke="#303030" stroke-width="5"/><path d="M 183.24 340 Q 195.24 352 207.24 3' +
+    '38" fill="none" stroke="#303030" stroke-width="4" stroke-linecap="round" stroke-line' +
+    'join="round"/><ellipse cx="316.76" cy="326" rx="30" ry="48" fill="#FFFFFF" stroke="#' +
+    '303030" stroke-width="6"/><ellipse cx="321.76" cy="334" rx="19" ry="32" fill="#FFFFF' +
+    'F" stroke="#303030" stroke-width="5"/><path d="M 304.76 340 Q 316.76 352 328.76 338"' +
+    ' fill="none" stroke="#303030" stroke-width="4" stroke-linecap="round" stroke-linejoi' +
+    'n="round"/><path d="M 226 286 C 232 316 230 346 236 374" fill="none" stroke="#303030' +
+    '" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M 286 28' +
+    '6 C 280 316 282 346 276 374" fill="none" stroke="#303030" stroke-width="4" stroke-li' +
+    'necap="round" stroke-linejoin="round"/><circle cx="256" cy="176" r="82" fill="#FFFFF' +
+    'F" stroke="#303030" stroke-width="7"/><circle cx="222" cy="164" r="16" fill="#FFFFFF' +
+    '" stroke="#303030" stroke-width="6"/><circle cx="224" cy="167" r="9.92" fill="#30303' +
+    '0" stroke="none"/><circle cx="228.72" cy="158.56" r="4.16" fill="#FFFFFF" stroke="no' +
+    'ne"/><circle cx="290" cy="164" r="16" fill="#FFFFFF" stroke="#303030" stroke-width="' +
+    '6"/><circle cx="292" cy="167" r="9.92" fill="#303030" stroke="none"/><circle cx="296' +
+    '.72" cy="158.56" r="4.16" fill="#FFFFFF" stroke="none"/><polygon points="244,184 268' +
+    ',184 261,250 251,250" fill="#FFFFFF" stroke="#303030" stroke-width="5" stroke-linejo' +
+    'in="round"/><path d="M 252 192 L 252 238" fill="none" stroke="#303030" stroke-width=' +
+    '"4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="198" cy="194" r="11"' +
+    ' fill="#FFFFFF" stroke="#303030" stroke-width="5"/><circle cx="314" cy="194" r="11" ' +
+    'fill="#FFFFFF" stroke="#303030" stroke-width="5"/><path d="M 256 110 C 256 76 264 62' +
+    ' 274 52" fill="none" stroke="#303030" stroke-width="5" stroke-linecap="round" stroke' +
+    '-linejoin="round"/><path d="M 275.643 69.2143 C 287.669 47.5563 291.084 48.6947 294.' +
+    '513 35.3712 C 293.058 28.3527 288.277 26.7589 286 26 C 283.723 25.2411 278.942 23.64' +
+    '73 273.567 28.3888 C 268.316 41.1053 271.731 42.2437 268.357 66.7857 Z" fill="#FFFFF' +
+    'F" stroke="#303030" stroke-width="5" stroke-linejoin="round"/>',
   ),
-
-  // gannet — diving, yellow head
   mk('birds-gannet', 'گانت', 'Gannet', 2,
-    E(244, 254, 82, 56, 6) +
-    C(346, 196, 46, 6) +
-    eye(340, 190, 9) + eye(362, 190, 9) + smile(351, 206, 20, 8) +
-    P('M 378 182 C 390 174 408 176 420 188 C 410 202 392 208 376 202 L 368 192 Z', 5) +
-    PN('M 388 160 L 408 150 L 428 156', 5) +
-    P('M 306 242 L 232 280 C 224 302 244 318 268 308 L 340 262 Z', 5) +
-    P('M 308 268 C 340 276 374 272 408 256 L 438 270 C 406 296 372 304 344 296 L 306 286 Z', 5) +
-    P('M 430 262 L 468 252 L 462 286 L 434 276 Z', 5) +
-    P('M 220 330 C 216 358 222 390 234 414 L 266 408 C 258 386 256 360 260 336 Z', 5) +
-    PN('M 256 348 L 256 406 M 312 350 L 312 404', 4) +
-    eye(362, 188, 11) +
-    PN('M 342 214 L 330 228', 4) +
-    PN('M 136 452 L 368 452', 5),
+    '<path d="M 240.643 382.498 C 215.582 406.939 210.561 403.655 201.36 420.651 C 201.62' +
+    '2 431.214 208.652 435.811 212 438 C 215.348 440.189 222.378 444.786 232.16 440.789 C' +
+    ' 244.039 425.545 239.018 422.261 251.357 389.502 Z" fill="#FFFFFF" stroke="#303030" ' +
+    'stroke-width="6" stroke-linejoin="round"/><path d="M 260.643 389.502 C 272.982 422.2' +
+    '61 267.961 425.545 279.84 440.789 C 289.622 444.786 296.652 440.189 300 438 C 303.34' +
+    '8 435.811 310.378 431.214 310.64 420.651 C 301.439 403.655 296.418 406.939 271.357 3' +
+    '82.498 Z" fill="#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/>' +
+    '<path d="M 248.96 390 C 240.6 424.1 234 424.1 235.76 443.32 C 242.36 452 251.6 452 2' +
+    '56 452 C 260.4 452 269.64 452 276.24 443.32 C 278 424.1 271.4 424.1 263.04 390 Z" fi' +
+    'll="#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><path d="M 2' +
+    '23.5 388 A 4.5 4.5 0 0 1 232.5 388 L 232.5 462 A 4.5 4.5 0 0 1 223.5 462 Z" fill="#F' +
+    'FFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><path d="M 232 462' +
+    ' L 216 472 M 232 462 L 232 474 M 232 462 L 248 472" fill="none" stroke="#303030" str' +
+    'oke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M 279.5 388 A' +
+    ' 4.5 4.5 0 0 1 288.5 388 L 288.5 462 A 4.5 4.5 0 0 1 279.5 462 Z" fill="#FFFFFF" str' +
+    'oke="#303030" stroke-width="6" stroke-linejoin="round"/><path d="M 280 462 L 264 472' +
+    ' M 280 462 L 280 474 M 280 462 L 296 472" fill="none" stroke="#303030" stroke-width=' +
+    '"4" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="256" cy="330" rx="8' +
+    '4" ry="72" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><ellipse cx="207.28" cy' +
+    '="324" rx="27" ry="43.2" fill="#FFFFFF" stroke="#303030" stroke-width="6"/><ellipse ' +
+    'cx="202.78" cy="331.2" rx="17.1" ry="28.8" fill="#FFFFFF" stroke="#303030" stroke-wi' +
+    'dth="5"/><path d="M 196.48 336.6 Q 207.28 347.4 218.08 334.8" fill="none" stroke="#3' +
+    '03030" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx=' +
+    '"304.72" cy="324" rx="27" ry="43.2" fill="#FFFFFF" stroke="#303030" stroke-width="6"' +
+    '/><ellipse cx="309.22" cy="331.2" rx="17.1" ry="28.8" fill="#FFFFFF" stroke="#303030' +
+    '" stroke-width="5"/><path d="M 293.92 336.6 Q 304.72 347.4 315.52 334.8" fill="none"' +
+    ' stroke="#303030" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><' +
+    'path d="M 299.276 289.819 A 7.5 7.5 0 0 1 284.724 286.181 L 296.724 238.181 A 7.5 7.' +
+    '5 0 0 1 311.276 241.819 Z" fill="#FFFFFF" stroke="#303030" stroke-width="6" stroke-l' +
+    'inejoin="round"/><path d="M 310.431 236.141 A 7.5 7.5 0 0 1 297.569 243.859 L 273.56' +
+    '9 203.859 A 7.5 7.5 0 0 1 286.431 196.141 Z" fill="#FFFFFF" stroke="#303030" stroke-' +
+    'width="6" stroke-linejoin="round"/><circle cx="256" cy="176" r="64" fill="#FFFFFF" s' +
+    'troke="#303030" stroke-width="7"/><path d="M 220.878 163.512 Q 229.463 171.317 238.0' +
+    '49 163.512" fill="none" stroke="#303030" stroke-width="5" stroke-linecap="round" str' +
+    'oke-linejoin="round"/><path d="M 273.951 163.512 Q 282.537 171.317 291.122 163.512" ' +
+    'fill="none" stroke="#303030" stroke-width="5" stroke-linecap="round" stroke-linejoin' +
+    '="round"/><polygon points="248.976,182.244 263.024,182.244 258.341,236.878 253.659,2' +
+    '36.878" fill="#FFFFFF" stroke="#303030" stroke-width="5" stroke-linejoin="round"/><c' +
+    'ircle cx="210.732" cy="190.049" r="8.58537" fill="#FFFFFF" stroke="#303030" stroke-w' +
+    'idth="5"/><circle cx="301.268" cy="190.049" r="8.58537" fill="#FFFFFF" stroke="#3030' +
+    '30" stroke-width="5"/><path d="M 232 260 L 280 260" fill="none" stroke="#303030" str' +
+    'oke-width="5" stroke-linecap="round" stroke-linejoin="round"/>',
   ),
-
-  // ibis — long down-curved bill
   mk('birds-ibis', 'آی‌بیس', 'Ibis', 2,
-    E(248, 254, 78, 58, 6) +
-    PN('M 314 226 C 340 202 354 170 352 136', 6) +
-    C(352, 112, 28, 6) +
-    P('M 372 96 C 392 86 416 92 430 110 C 440 128 438 152 424 168 C 412 150 394 134 372 126 Z', 5) +
-    DOT(364, 104, 6) +
-    P('M 228 306 C 226 348 230 396 240 438 L 270 432 C 262 396 262 352 266 314 Z', 6) +
-    P('M 298 318 C 304 328 306 340 304 354 L 328 354 C 330 340 326 328 318 318 Z', 5) +
-    PN('M 252 324 L 252 430 M 314 360 L 314 390', 4) +
-    PN('M 332 360 C 344 358 354 360 362 366', 4) +
-    PN('M 150 452 L 382 452', 5),
+    '<path d="M 240.643 382.498 C 215.582 406.939 210.561 403.655 201.36 420.651 C 201.62' +
+    '2 431.214 208.652 435.811 212 438 C 215.348 440.189 222.378 444.786 232.16 440.789 C' +
+    ' 244.039 425.545 239.018 422.261 251.357 389.502 Z" fill="#FFFFFF" stroke="#303030" ' +
+    'stroke-width="6" stroke-linejoin="round"/><path d="M 260.643 389.502 C 272.982 422.2' +
+    '61 267.961 425.545 279.84 440.789 C 289.622 444.786 296.652 440.189 300 438 C 303.34' +
+    '8 435.811 310.378 431.214 310.64 420.651 C 301.439 403.655 296.418 406.939 271.357 3' +
+    '82.498 Z" fill="#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/>' +
+    '<path d="M 248.96 390 C 240.6 424.1 234 424.1 235.76 443.32 C 242.36 452 251.6 452 2' +
+    '56 452 C 260.4 452 269.64 452 276.24 443.32 C 278 424.1 271.4 424.1 263.04 390 Z" fi' +
+    'll="#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><path d="M 2' +
+    '23.5 388 A 4.5 4.5 0 0 1 232.5 388 L 232.5 462 A 4.5 4.5 0 0 1 223.5 462 Z" fill="#F' +
+    'FFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><path d="M 232 462' +
+    ' L 216 472 M 232 462 L 232 474 M 232 462 L 248 472" fill="none" stroke="#303030" str' +
+    'oke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M 279.5 388 A' +
+    ' 4.5 4.5 0 0 1 288.5 388 L 288.5 462 A 4.5 4.5 0 0 1 279.5 462 Z" fill="#FFFFFF" str' +
+    'oke="#303030" stroke-width="6" stroke-linejoin="round"/><path d="M 280 462 L 264 472' +
+    ' M 280 462 L 280 474 M 280 462 L 296 472" fill="none" stroke="#303030" stroke-width=' +
+    '"4" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="256" cy="330" rx="8' +
+    '4" ry="72" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><ellipse cx="207.28" cy' +
+    '="324" rx="27" ry="43.2" fill="#FFFFFF" stroke="#303030" stroke-width="6"/><ellipse ' +
+    'cx="202.78" cy="331.2" rx="17.1" ry="28.8" fill="#FFFFFF" stroke="#303030" stroke-wi' +
+    'dth="5"/><path d="M 196.48 336.6 Q 207.28 347.4 218.08 334.8" fill="none" stroke="#3' +
+    '03030" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx=' +
+    '"304.72" cy="324" rx="27" ry="43.2" fill="#FFFFFF" stroke="#303030" stroke-width="6"' +
+    '/><ellipse cx="309.22" cy="331.2" rx="17.1" ry="28.8" fill="#FFFFFF" stroke="#303030' +
+    '" stroke-width="5"/><path d="M 293.92 336.6 Q 304.72 347.4 315.52 334.8" fill="none"' +
+    ' stroke="#303030" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><' +
+    'path d="M 299.276 289.819 A 7.5 7.5 0 0 1 284.724 286.181 L 296.724 238.181 A 7.5 7.' +
+    '5 0 0 1 311.276 241.819 Z" fill="#FFFFFF" stroke="#303030" stroke-width="6" stroke-l' +
+    'inejoin="round"/><path d="M 310.431 236.141 A 7.5 7.5 0 0 1 297.569 243.859 L 273.56' +
+    '9 203.859 A 7.5 7.5 0 0 1 286.431 196.141 Z" fill="#FFFFFF" stroke="#303030" stroke-' +
+    'width="6" stroke-linejoin="round"/><circle cx="256" cy="176" r="62" fill="#FFFFFF" s' +
+    'troke="#303030" stroke-width="7"/><circle cx="230.293" cy="166.927" r="12.0976" fill' +
+    '="#FFFFFF" stroke="#303030" stroke-width="6"/><circle cx="232.293" cy="169.927" r="7' +
+    '.50049" fill="#303030" stroke="none"/><circle cx="235.374" cy="162.814" r="3.14537" ' +
+    'fill="#FFFFFF" stroke="none"/><circle cx="281.707" cy="166.927" r="12.0976" fill="#F' +
+    'FFFFF" stroke="#303030" stroke-width="6"/><circle cx="283.707" cy="169.927" r="7.500' +
+    '49" fill="#303030" stroke="none"/><circle cx="286.788" cy="162.814" r="3.14537" fill' +
+    '="#FFFFFF" stroke="none"/><path d="M 246.171 182.049 C 265.829 182.049 265.829 215.3' +
+    '17 254.488 228.927 C 251.463 230.439 248.439 227.415 249.951 221.366 C 243.902 206.2' +
+    '44 243.146 189.61 246.171 182.049 Z" fill="#FFFFFF" stroke="#303030" stroke-width="5' +
+    '" stroke-linejoin="round"/><circle cx="212.146" cy="189.61" r="8.31707" fill="#FFFFF' +
+    'F" stroke="#303030" stroke-width="5"/><circle cx="299.854" cy="189.61" r="8.31707" f' +
+    'ill="#FFFFFF" stroke="#303030" stroke-width="5"/><path d="M 226 150 C 240 136 272 13' +
+    '6 286 150" fill="none" stroke="#303030" stroke-width="4" stroke-linecap="round" stro' +
+    'ke-linejoin="round"/>',
   ),
-
-  // kakapo — flightless green parrot
   mk('birds-kakapo', 'کاکاپو', 'Kakapo', 2,
-    E(248, 268, 92, 78, 6) +
-    C(344, 190, 46, 6) +
-    P('M 376 176 C 390 166 410 168 424 184 C 414 200 394 208 376 202 L 366 190 Z', 6) +
-    PN('M 366 190 C 356 184 346 184 338 190', 5) +
-    P('M 314 250 L 240 290 C 232 312 252 328 276 318 L 346 272 Z', 5) +
-    PN('M 300 280 C 262 296 228 330 208 376 L 228 392 C 250 352 282 324 318 308 Z', 5) +
-    P('M 224 342 C 220 370 226 400 240 424 L 272 418 C 264 396 262 370 266 346 Z', 5) +
-    PN('M 258 360 L 258 416 M 314 362 L 314 414', 4) +
-    eye(360, 182, 11) +
-    PN('M 340 206 L 328 220', 4) +
-    PN('M 140 452 L 370 452', 5),
+    '<path d="M 291.323 365.987 C 316.779 335.918 322.607 339.017 331.24 319.031 C 330.01' +
+    '4 307.279 321.855 302.941 317.97 300.876 C 314.085 298.81 305.927 294.472 295.499 30' +
+    '0.027 C 283.757 318.36 289.584 321.459 278.891 359.377 Z" fill="#FFFFFF" stroke="#30' +
+    '3030" stroke-width="6" stroke-linejoin="round"/><path d="M 263.04 358 C 271.4 319.5 ' +
+    '278 319.5 276.24 297.8 C 269.64 288 260.4 288 256 288 C 251.6 288 242.36 288 235.76 ' +
+    '297.8 C 234 319.5 240.6 319.5 248.96 358 Z" fill="#FFFFFF" stroke="#303030" stroke-w' +
+    'idth="6" stroke-linejoin="round"/><path d="M 233.109 359.377 C 222.416 321.459 228.2' +
+    '43 318.36 216.501 300.027 C 206.073 294.472 197.915 298.81 194.03 300.876 C 190.145 ' +
+    '302.941 181.986 307.279 180.76 319.031 C 189.393 339.017 195.221 335.918 220.677 365' +
+    '.987 Z" fill="#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><p' +
+    'ath d="M 217.5 414 A 4.5 4.5 0 0 1 226.5 414 L 226.5 462 A 4.5 4.5 0 0 1 217.5 462 Z' +
+    '" fill="#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><path d=' +
+    '"M 226 462 L 210 472 M 226 462 L 226 474 M 226 462 L 242 472" fill="none" stroke="#3' +
+    '03030" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M 2' +
+    '85.5 414 A 4.5 4.5 0 0 1 294.5 414 L 294.5 462 A 4.5 4.5 0 0 1 285.5 462 Z" fill="#F' +
+    'FFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><path d="M 286 462' +
+    ' L 270 472 M 286 462 L 286 474 M 286 462 L 302 472" fill="none" stroke="#303030" str' +
+    'oke-width="4" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="256" cy="' +
+    '330" rx="98" ry="90" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><ellipse cx="' +
+    '195.24" cy="326" rx="30" ry="48" fill="#FFFFFF" stroke="#303030" stroke-width="6"/><' +
+    'ellipse cx="190.24" cy="334" rx="19" ry="32" fill="#FFFFFF" stroke="#303030" stroke-' +
+    'width="5"/><path d="M 183.24 340 Q 195.24 352 207.24 338" fill="none" stroke="#30303' +
+    '0" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="316' +
+    '.76" cy="326" rx="30" ry="48" fill="#FFFFFF" stroke="#303030" stroke-width="6"/><ell' +
+    'ipse cx="321.76" cy="334" rx="19" ry="32" fill="#FFFFFF" stroke="#303030" stroke-wid' +
+    'th="5"/><path d="M 304.76 340 Q 316.76 352 328.76 338" fill="none" stroke="#303030" ' +
+    'stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="216" cy' +
+    '="300" r="11" fill="#FFFFFF" stroke="#303030" stroke-width="4"/><circle cx="296" cy=' +
+    '"304" r="11" fill="#FFFFFF" stroke="#303030" stroke-width="4"/><circle cx="234" cy="' +
+    '360" r="11" fill="#FFFFFF" stroke="#303030" stroke-width="4"/><circle cx="278" cy="3' +
+    '64" r="11" fill="#FFFFFF" stroke="#303030" stroke-width="4"/><circle cx="256" cy="17' +
+    '6" r="82" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><circle cx="222" cy="164' +
+    '" r="16" fill="#FFFFFF" stroke="#303030" stroke-width="6"/><circle cx="224" cy="167"' +
+    ' r="9.92" fill="#303030" stroke="none"/><circle cx="228.72" cy="158.56" r="4.16" fil' +
+    'l="#FFFFFF" stroke="none"/><circle cx="290" cy="164" r="16" fill="#FFFFFF" stroke="#' +
+    '303030" stroke-width="6"/><circle cx="292" cy="167" r="9.92" fill="#303030" stroke="' +
+    'none"/><circle cx="296.72" cy="158.56" r="4.16" fill="#FFFFFF" stroke="none"/><polyg' +
+    'on points="246,186 266,186 256,206" fill="#FFFFFF" stroke="#303030" stroke-width="5"' +
+    ' stroke-linejoin="round"/><circle cx="198" cy="194" r="11" fill="#FFFFFF" stroke="#3' +
+    '03030" stroke-width="5"/><circle cx="314" cy="194" r="11" fill="#FFFFFF" stroke="#30' +
+    '3030" stroke-width="5"/><circle cx="238" cy="102" r="12" fill="#FFFFFF" stroke="#303' +
+    '030" stroke-width="5"/><circle cx="256" cy="102" r="12" fill="#FFFFFF" stroke="#3030' +
+    '30" stroke-width="5"/><circle cx="274" cy="102" r="12" fill="#FFFFFF" stroke="#30303' +
+    '0" stroke-width="5"/><path d="M 214 320 C 236 308 276 308 298 320" fill="none" strok' +
+    'e="#303030" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>',
   ),
-
-  // singing bird — head up, notes
   mk('birds-singing-bird', 'پرنده‌ی آوازه‌خوان', 'Singing Bird', 2,
-    C(258, 268, 74, 6) +
-    C(332, 200, 44, 6) +
-    P('M 366 186 C 378 180 394 182 404 192 C 396 204 380 210 368 206 L 360 196 Z', 5) +
-    P('M 310 256 L 250 284 C 242 304 260 318 282 308 L 344 272 Z', 5) +
-    P('M 310 282 C 338 288 364 284 388 270 L 412 280 C 388 302 362 308 342 300 L 308 290 Z', 5) +
-    P('M 230 336 C 228 360 232 384 242 404 L 272 398 C 264 378 262 356 266 336 Z', 5) +
-    PN('M 262 352 L 262 398 M 312 354 L 312 396', 4) +
-    eye(348, 192, 10) +
-    PN('M 352 224 L 342 238', 4) +
-    PN('M 408 128 C 402 120 402 112 408 106', 4) +
-    PN('M 428 148 C 422 140 422 132 428 126', 4) +
-    PN('M 148 452 L 370 452', 5),
+    '<path d="M 291.323 365.987 C 316.779 335.918 322.607 339.017 331.24 319.031 C 330.01' +
+    '4 307.279 321.855 302.941 317.97 300.876 C 314.085 298.81 305.927 294.472 295.499 30' +
+    '0.027 C 283.757 318.36 289.584 321.459 278.891 359.377 Z" fill="#FFFFFF" stroke="#30' +
+    '3030" stroke-width="6" stroke-linejoin="round"/><path d="M 263.04 358 C 271.4 319.5 ' +
+    '278 319.5 276.24 297.8 C 269.64 288 260.4 288 256 288 C 251.6 288 242.36 288 235.76 ' +
+    '297.8 C 234 319.5 240.6 319.5 248.96 358 Z" fill="#FFFFFF" stroke="#303030" stroke-w' +
+    'idth="6" stroke-linejoin="round"/><path d="M 233.109 359.377 C 222.416 321.459 228.2' +
+    '43 318.36 216.501 300.027 C 206.073 294.472 197.915 298.81 194.03 300.876 C 190.145 ' +
+    '302.941 181.986 307.279 180.76 319.031 C 189.393 339.017 195.221 335.918 220.677 365' +
+    '.987 Z" fill="#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><p' +
+    'ath d="M 217.5 414 A 4.5 4.5 0 0 1 226.5 414 L 226.5 462 A 4.5 4.5 0 0 1 217.5 462 Z' +
+    '" fill="#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><path d=' +
+    '"M 226 462 L 210 472 M 226 462 L 226 474 M 226 462 L 242 472" fill="none" stroke="#3' +
+    '03030" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M 2' +
+    '85.5 414 A 4.5 4.5 0 0 1 294.5 414 L 294.5 462 A 4.5 4.5 0 0 1 285.5 462 Z" fill="#F' +
+    'FFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><path d="M 286 462' +
+    ' L 270 472 M 286 462 L 286 474 M 286 462 L 302 472" fill="none" stroke="#303030" str' +
+    'oke-width="4" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="256" cy="' +
+    '330" rx="98" ry="90" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><ellipse cx="' +
+    '195.24" cy="326" rx="30" ry="48" fill="#FFFFFF" stroke="#303030" stroke-width="6"/><' +
+    'ellipse cx="190.24" cy="334" rx="19" ry="32" fill="#FFFFFF" stroke="#303030" stroke-' +
+    'width="5"/><path d="M 183.24 340 Q 195.24 352 207.24 338" fill="none" stroke="#30303' +
+    '0" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="316' +
+    '.76" cy="326" rx="30" ry="48" fill="#FFFFFF" stroke="#303030" stroke-width="6"/><ell' +
+    'ipse cx="321.76" cy="334" rx="19" ry="32" fill="#FFFFFF" stroke="#303030" stroke-wid' +
+    'th="5"/><path d="M 304.76 340 Q 316.76 352 328.76 338" fill="none" stroke="#303030" ' +
+    'stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="256" cy' +
+    '="176" r="82" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><path d="M 211 164 Q' +
+    ' 222 154 233 164" fill="none" stroke="#303030" stroke-width="5" stroke-linecap="roun' +
+    'd" stroke-linejoin="round"/><path d="M 279 164 Q 290 154 301 164" fill="none" stroke' +
+    '="#303030" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><polygon' +
+    ' points="237,186 275,186 256,212" fill="#FFFFFF" stroke="#303030" stroke-width="6" s' +
+    'troke-linejoin="round"/><path d="M 247 196 Q 256 205 265 196" fill="none" stroke="#3' +
+    '03030" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="' +
+    '198" cy="194" r="11" fill="#FFFFFF" stroke="#303030" stroke-width="5"/><circle cx="3' +
+    '14" cy="194" r="11" fill="#FFFFFF" stroke="#303030" stroke-width="5"/><circle cx="23' +
+    '8" cy="102" r="12" fill="#FFFFFF" stroke="#303030" stroke-width="5"/><circle cx="256' +
+    '" cy="102" r="12" fill="#FFFFFF" stroke="#303030" stroke-width="5"/><circle cx="274"' +
+    ' cy="102" r="12" fill="#FFFFFF" stroke="#303030" stroke-width="5"/><path d="M 336 16' +
+    '0 L 336 134 C 344 130 348 134 348 140" fill="none" stroke="#303030" stroke-width="4"' +
+    ' stroke-linecap="round" stroke-linejoin="round"/><circle cx="333" cy="163" r="5" fil' +
+    'l="#303030" stroke="none"/><path d="M 372 180 L 372 160 C 380 156 384 160 384 166" f' +
+    'ill="none" stroke="#303030" stroke-width="4" stroke-linecap="round" stroke-linejoin=' +
+    '"round"/><circle cx="369" cy="183" r="5" fill="#303030" stroke="none"/>',
   ),
-
-  // bird seeds — scattered grains
   mk('birds-seeds', 'دانه‌های پرندگان', 'Bird Seeds', 1,
-    E(256, 250, 60, 84, 6) +
-    PG([[256, 166], [276, 200], [256, 234], [236, 200]], 5) +
-    DOT(256, 200, 6) +
-    C(160, 200, 22, 4) + C(220, 150, 18, 4) + C(300, 140, 20, 4) + C(360, 190, 22, 4) +
-    C(150, 300, 20, 4) + C(210, 330, 18, 4) + C(300, 350, 22, 4) + C(370, 300, 20, 4) +
-    C(180, 420, 18, 4) + C(260, 430, 20, 4) + C(340, 420, 18, 4) +
-    DOT(160, 200, 5) + DOT(300, 140, 5) + DOT(210, 330, 5) + DOT(370, 300, 5) + DOT(340, 420, 5),
+    '<ellipse cx="256" cy="360" rx="120" ry="56" fill="#FFFFFF" stroke="#303030" stroke-w' +
+    'idth="7"/><path d="M 150 340 C 190 322 322 322 362 340" fill="none" stroke="#303030"' +
+    ' stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><polygon points="1' +
+    '68,306 184,306 182,332 170,332" fill="#FFFFFF" stroke="#303030" stroke-width="5" str' +
+    'oke-linejoin="round"/><polygon points="208,292 224,292 222,318 210,318" fill="#FFFFF' +
+    'F" stroke="#303030" stroke-width="5" stroke-linejoin="round"/><polygon points="248,2' +
+    '84 264,284 262,310 250,310" fill="#FFFFFF" stroke="#303030" stroke-width="5" stroke-' +
+    'linejoin="round"/><polygon points="288,292 304,292 302,318 290,318" fill="#FFFFFF" s' +
+    'troke="#303030" stroke-width="5" stroke-linejoin="round"/><polygon points="328,306 3' +
+    '44,306 342,332 330,332" fill="#FFFFFF" stroke="#303030" stroke-width="5" stroke-line' +
+    'join="round"/><polygon points="192,330 208,330 206,356 194,356" fill="#FFFFFF" strok' +
+    'e="#303030" stroke-width="5" stroke-linejoin="round"/><polygon points="248,322 264,3' +
+    '22 262,348 250,348" fill="#FFFFFF" stroke="#303030" stroke-width="5" stroke-linejoin' +
+    '="round"/><polygon points="304,330 320,330 318,356 306,356" fill="#FFFFFF" stroke="#' +
+    '303030" stroke-width="5" stroke-linejoin="round"/><polygon points="148,338 164,338 1' +
+    '62,364 150,364" fill="#FFFFFF" stroke="#303030" stroke-width="5" stroke-linejoin="ro' +
+    'und"/><polygon points="348,338 364,338 362,364 350,364" fill="#FFFFFF" stroke="#3030' +
+    '30" stroke-width="5" stroke-linejoin="round"/><path d="M 120 250 C 150 240 168 252 1' +
+    '72 272 C 150 278 132 268 120 250 Z" fill="none" stroke="#303030" stroke-width="5" st' +
+    'roke-linecap="round" stroke-linejoin="round"/><path d="M 392 250 C 362 240 344 252 3' +
+    '40 272 C 362 278 380 268 392 250 Z" fill="none" stroke="#303030" stroke-width="5" st' +
+    'roke-linecap="round" stroke-linejoin="round"/><circle cx="96" cy="210" r="16" fill="' +
+    '#FFFFFF" stroke="#303030" stroke-width="5"/><circle cx="416" cy="210" r="16" fill="#' +
+    'FFFFFF" stroke="#303030" stroke-width="5"/>',
   ),
-
-  // cygnet — baby swan
   mk('birds-cygnet', 'جوجه‌ی قو', 'Cygnet', 1,
-    C(254, 286, 68, 6) +
-    PN('M 310 258 C 322 246 330 230 332 212', 5) +
-    C(330, 196, 34, 6) +
-    P('M 356 186 C 368 180 382 184 390 196 C 380 208 364 212 352 206 L 344 196 Z', 5) +
-    P('M 322 190 L 282 198 C 274 206 276 216 286 220 L 326 210 Z', 5) +
-    DOT(344, 188, 6) +
-    P('M 314 276 L 252 310 C 246 330 264 344 284 334 L 342 296 Z', 5) +
-    P('M 234 348 C 232 372 236 396 246 416 L 276 410 C 268 392 266 372 268 352 Z', 5) +
-    P('M 298 354 C 302 376 308 396 320 414 L 348 406 C 340 390 336 372 336 356 Z', 5) +
-    PN('M 264 368 L 264 410 M 316 372 L 316 408', 4) +
-    PN('M 204 320 C 216 314 230 314 242 320', 4) +
-    PN('M 152 452 L 372 452', 5),
+    '<path d="M 240.643 398.498 C 215.582 422.939 210.561 419.655 201.36 436.651 C 201.62' +
+    '2 447.214 208.652 451.811 212 454 C 215.348 456.189 222.378 460.786 232.16 456.789 C' +
+    ' 244.039 441.545 239.018 438.261 251.357 405.502 Z" fill="#FFFFFF" stroke="#303030" ' +
+    'stroke-width="6" stroke-linejoin="round"/><path d="M 260.643 405.502 C 272.982 438.2' +
+    '61 267.961 441.545 279.84 456.789 C 289.622 460.786 296.652 456.189 300 454 C 303.34' +
+    '8 451.811 310.378 447.214 310.64 436.651 C 301.439 419.655 296.418 422.939 271.357 3' +
+    '98.498 Z" fill="#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/>' +
+    '<path d="M 248.96 406 C 240.6 440.1 234 440.1 235.76 459.32 C 242.36 468 251.6 468 2' +
+    '56 468 C 260.4 468 269.64 468 276.24 459.32 C 278 440.1 271.4 440.1 263.04 406 Z" fi' +
+    'll="#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><path d="M 2' +
+    '17.5 414 A 4.5 4.5 0 0 1 226.5 414 L 226.5 462 A 4.5 4.5 0 0 1 217.5 462 Z" fill="#F' +
+    'FFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><path d="M 226 462' +
+    ' L 210 472 M 226 462 L 226 474 M 226 462 L 242 472" fill="none" stroke="#303030" str' +
+    'oke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M 285.5 414 A' +
+    ' 4.5 4.5 0 0 1 294.5 414 L 294.5 462 A 4.5 4.5 0 0 1 285.5 462 Z" fill="#FFFFFF" str' +
+    'oke="#303030" stroke-width="6" stroke-linejoin="round"/><path d="M 286 462 L 270 472' +
+    ' M 286 462 L 286 474 M 286 462 L 302 472" fill="none" stroke="#303030" stroke-width=' +
+    '"4" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="256" cy="342" rx="8' +
+    '4" ry="76" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><ellipse cx="200.56" cy' +
+    '="334" rx="23.4" ry="37.44" fill="#FFFFFF" stroke="#303030" stroke-width="6"/><ellip' +
+    'se cx="196.66" cy="340.24" rx="14.82" ry="24.96" fill="#FFFFFF" stroke="#303030" str' +
+    'oke-width="5"/><path d="M 191.2 344.92 Q 200.56 354.28 209.92 343.36" fill="none" st' +
+    'roke="#303030" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><ell' +
+    'ipse cx="311.44" cy="334" rx="23.4" ry="37.44" fill="#FFFFFF" stroke="#303030" strok' +
+    'e-width="6"/><ellipse cx="315.34" cy="340.24" rx="14.82" ry="24.96" fill="#FFFFFF" s' +
+    'troke="#303030" stroke-width="5"/><path d="M 302.08 344.92 Q 311.44 354.28 320.8 343' +
+    '.36" fill="none" stroke="#303030" stroke-width="4" stroke-linecap="round" stroke-lin' +
+    'ejoin="round"/><circle cx="256" cy="198" r="68" fill="#FFFFFF" stroke="#303030" stro' +
+    'ke-width="7"/><path d="M 218.683 188.049 Q 227.805 179.756 236.927 188.049" fill="no' +
+    'ne" stroke="#303030" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"' +
+    '/><path d="M 275.073 188.049 Q 284.195 179.756 293.317 188.049" fill="none" stroke="' +
+    '#303030" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><polygon p' +
+    'oints="231.122,207.951 280.878,207.951 275.902,224.537 236.098,224.537" fill="#FFFFF' +
+    'F" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><path d="M 231.122 216' +
+    '.244 L 280.878 216.244" fill="none" stroke="#303030" stroke-width="4" stroke-linecap' +
+    '="round" stroke-linejoin="round"/><circle cx="207.902" cy="212.927" r="9.12195" fill' +
+    '="#FFFFFF" stroke="#303030" stroke-width="5"/><circle cx="304.098" cy="212.927" r="9' +
+    '.12195" fill="#FFFFFF" stroke="#303030" stroke-width="5"/><circle cx="238" cy="138" ' +
+    'r="12" fill="#FFFFFF" stroke="#303030" stroke-width="5"/><circle cx="256" cy="138" r' +
+    '="12" fill="#FFFFFF" stroke="#303030" stroke-width="5"/><circle cx="274" cy="138" r=' +
+    '"12" fill="#FFFFFF" stroke="#303030" stroke-width="5"/>',
   ),
-
-  // wood duck — crested fancy duck
   mk('birds-wood-duck', 'اردک جنگلی', 'Wood Duck', 2,
-    C(254, 256, 78, 6) +
-    C(356, 202, 46, 6) +
-    P('M 316 162 C 320 146 334 136 352 136 C 356 150 352 166 342 176 Z', 6) +
-    PN('M 352 136 C 364 132 376 136 384 146', 5) +
-    P('M 396 190 C 418 186 440 192 452 204 C 440 216 418 220 400 214 L 392 202 Z', 5) +
-    PN('M 452 204 L 466 208', 5) +
-    P('M 316 246 L 242 288 C 234 310 254 326 278 316 L 350 270 Z', 5) +
-    P('M 320 292 C 348 298 374 294 398 280 L 424 294 C 400 314 372 320 350 312 L 318 302 Z', 5) +
-    P('M 228 332 C 224 360 228 388 240 412 L 272 406 C 264 384 262 360 266 336 Z', 6) +
-    P('M 316 298 C 330 298 342 304 350 314 L 326 320 Z', 5) +
-    PN('M 260 350 L 260 408 M 314 352 L 314 406', 4) +
-    eye(370, 194, 10) +
-    PN('M 140 452 L 372 452', 5) +
-    PN('M 262 348 L 262 408 M 314 350 L 314 406 M 244 300 C 262 306 286 306 304 300', 4),
+    '<path d="M 233.867 402.378 C 202.384 422.102 196.634 416.831 184.527 433.117 C 184.1' +
+    '17 445.107 192.167 452.486 196 456 C 199.833 459.514 207.883 466.893 219.793 465.443' +
+    ' C 234.966 451.969 229.216 446.698 246.133 413.622 Z" fill="#FFFFFF" stroke="#303030' +
+    '" stroke-width="6" stroke-linejoin="round"/><path d="M 265.993 413.757 C 284.16 446.' +
+    '993 278.528 452.39 294.29 465.83 C 306.362 467.154 314.246 459.598 318 456 C 321.754' +
+    ' 452.402 329.638 444.846 328.83 432.73 C 316.072 416.41 310.44 421.807 278.007 402.2' +
+    '43 Z" fill="#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><pat' +
+    'h d="M 223.5 416 A 4.5 4.5 0 0 1 232.5 416 L 232.5 462 A 4.5 4.5 0 0 1 223.5 462 Z" ' +
+    'fill="#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><path d="M' +
+    ' 232 462 L 216 472 M 232 462 L 232 474 M 232 462 L 248 472" fill="none" stroke="#303' +
+    '030" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M 279' +
+    '.5 416 A 4.5 4.5 0 0 1 288.5 416 L 288.5 462 A 4.5 4.5 0 0 1 279.5 462 Z" fill="#FFF' +
+    'FFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><path d="M 280 462 L' +
+    ' 264 472 M 280 462 L 280 474 M 280 462 L 296 472" fill="none" stroke="#303030" strok' +
+    'e-width="4" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="256" cy="33' +
+    '4" rx="96" ry="86" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><ellipse cx="19' +
+    '8" cy="328" rx="27.6" ry="44.16" fill="#FFFFFF" stroke="#303030" stroke-width="6"/><' +
+    'ellipse cx="193.4" cy="335.36" rx="17.48" ry="29.44" fill="#FFFFFF" stroke="#303030"' +
+    ' stroke-width="5"/><path d="M 186.96 340.88 Q 198 351.92 209.04 339.04" fill="none" ' +
+    'stroke="#303030" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><e' +
+    'llipse cx="314" cy="328" rx="27.6" ry="44.16" fill="#FFFFFF" stroke="#303030" stroke' +
+    '-width="6"/><ellipse cx="318.6" cy="335.36" rx="17.48" ry="29.44" fill="#FFFFFF" str' +
+    'oke="#303030" stroke-width="5"/><path d="M 302.96 340.88 Q 314 351.92 325.04 339.04"' +
+    ' fill="none" stroke="#303030" stroke-width="4" stroke-linecap="round" stroke-linejoi' +
+    'n="round"/><circle cx="256" cy="188" r="76" fill="#FFFFFF" stroke="#303030" stroke-w' +
+    'idth="7"/><circle cx="224.488" cy="164.878" r="14.8293" fill="#FFFFFF" stroke="#3030' +
+    '30" stroke-width="6"/><circle cx="226.488" cy="167.878" r="9.19415" fill="#303030" s' +
+    'troke="none"/><circle cx="230.716" cy="159.836" r="3.85561" fill="#FFFFFF" stroke="n' +
+    'one"/><circle cx="287.512" cy="164.878" r="14.8293" fill="#FFFFFF" stroke="#303030" ' +
+    'stroke-width="6"/><circle cx="289.512" cy="167.878" r="9.19415" fill="#303030" strok' +
+    'e="none"/><circle cx="293.74" cy="159.836" r="3.85561" fill="#FFFFFF" stroke="none"/' +
+    '><polygon points="228.195,187.122 283.805,187.122 278.244,205.659 233.756,205.659" f' +
+    'ill="#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><path d="M ' +
+    '228.195 196.39 L 283.805 196.39" fill="none" stroke="#303030" stroke-width="4" strok' +
+    'e-linecap="round" stroke-linejoin="round"/><circle cx="202.244" cy="192.683" r="10.1' +
+    '951" fill="#FFFFFF" stroke="#303030" stroke-width="5"/><circle cx="309.756" cy="192.' +
+    '683" r="10.1951" fill="#FFFFFF" stroke="#303030" stroke-width="5"/><path d="M 242 11' +
+    '8 C 240 94 276 86 290 106 C 282 118 258 122 242 118 Z" fill="#FFFFFF" stroke="#30303' +
+    '0" stroke-width="5" stroke-linejoin="round"/><path d="M 210 224 C 236 210 276 210 30' +
+    '2 224" fill="none" stroke="#303030" stroke-width="5" stroke-linecap="round" stroke-l' +
+    'inejoin="round"/><path d="M 200 244 L 312 244" fill="none" stroke="#303030" stroke-w' +
+    'idth="4" stroke-linecap="round" stroke-linejoin="round"/>',
   ),
-
-  // nicobar pigeon — metallic mane
   mk('birds-nicobar-pigeon', 'نیکوبار', 'Nicobar Pigeon', 2,
-    C(244, 250, 84, 6) +
-    C(346, 194, 48, 6) +
-    P('M 312 232 C 296 212 296 186 312 168 C 326 178 334 196 334 214 Z', 5) +
-    P('M 318 232 C 306 214 306 190 320 172 C 334 182 342 200 342 218 Z', 5) +
-    PN('M 312 168 C 320 160 332 156 344 158 M 320 172 C 312 166 304 164 296 166', 4) +
-    P('M 374 180 C 386 172 402 174 414 186 C 406 200 390 206 376 200 L 368 190 Z', 5) +
-    P('M 312 240 L 238 282 C 230 304 250 320 274 310 L 346 264 Z', 5) +
-    P('M 314 268 C 344 276 374 272 402 256 L 430 268 C 400 292 370 300 344 292 L 312 280 Z', 5) +
-    P('M 220 332 C 216 360 222 392 234 416 L 266 410 C 258 388 256 362 260 338 Z', 5) +
-    PN('M 256 350 L 256 408 M 312 352 L 312 406', 4) +
-    eye(362, 188, 11) +
-    PN('M 136 452 L 368 452', 5),
+    '<path d="M 309.585 379.425 C 380.211 335.82 384.643 341.494 420.104 311.352 C 432.21' +
+    '9 292.75 426.013 284.807 423.058 281.024 C 420.103 277.242 413.897 269.299 392.916 2' +
+    '76.554 C 355.092 303.669 359.524 309.343 300.128 367.322 Z" fill="#FFFFFF" stroke="#' +
+    '303030" stroke-width="6" stroke-linejoin="round"/><path d="M 293.651 367.199 C 342.7' +
+    '99 300.312 349.035 303.912 370.622 262.682 C 374.886 240.895 366.157 235.855 362 233' +
+    '.455 C 357.843 231.055 349.114 226.015 332.378 240.602 C 307.465 279.912 313.701 283' +
+    '.512 280.349 359.519 Z" fill="#FFFFFF" stroke="#303030" stroke-width="6" stroke-line' +
+    'join="round"/><path d="M 231.651 359.519 C 198.299 283.512 204.535 279.912 179.622 2' +
+    '40.602 C 162.886 226.015 154.157 231.055 150 233.455 C 145.843 235.855 137.114 240.8' +
+    '95 141.378 262.682 C 162.965 303.912 169.201 300.312 218.349 367.199 Z" fill="#FFFFF' +
+    'F" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><path d="M 211.872 367' +
+    '.322 C 152.476 309.343 156.908 303.669 119.084 276.554 C 98.1028 269.299 91.8969 277' +
+    '.242 88.9417 281.024 C 85.9865 284.807 79.7807 292.75 91.8961 311.352 C 127.357 341.' +
+    '494 131.789 335.82 202.415 379.425 Z" fill="#FFFFFF" stroke="#303030" stroke-width="' +
+    '6" stroke-linejoin="round"/><path d="M 217.5 414 A 4.5 4.5 0 0 1 226.5 414 L 226.5 4' +
+    '62 A 4.5 4.5 0 0 1 217.5 462 Z" fill="#FFFFFF" stroke="#303030" stroke-width="6" str' +
+    'oke-linejoin="round"/><path d="M 226 462 L 210 472 M 226 462 L 226 474 M 226 462 L 2' +
+    '42 472" fill="none" stroke="#303030" stroke-width="4" stroke-linecap="round" stroke-' +
+    'linejoin="round"/><path d="M 285.5 414 A 4.5 4.5 0 0 1 294.5 414 L 294.5 462 A 4.5 4' +
+    '.5 0 0 1 285.5 462 Z" fill="#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejo' +
+    'in="round"/><path d="M 286 462 L 270 472 M 286 462 L 286 474 M 286 462 L 302 472" fi' +
+    'll="none" stroke="#303030" stroke-width="4" stroke-linecap="round" stroke-linejoin="' +
+    'round"/><ellipse cx="256" cy="330" rx="98" ry="90" fill="#FFFFFF" stroke="#303030" s' +
+    'troke-width="7"/><ellipse cx="195.24" cy="326" rx="30" ry="48" fill="#FFFFFF" stroke' +
+    '="#303030" stroke-width="6"/><ellipse cx="190.24" cy="334" rx="19" ry="32" fill="#FF' +
+    'FFFF" stroke="#303030" stroke-width="5"/><path d="M 183.24 340 Q 195.24 352 207.24 3' +
+    '38" fill="none" stroke="#303030" stroke-width="4" stroke-linecap="round" stroke-line' +
+    'join="round"/><ellipse cx="316.76" cy="326" rx="30" ry="48" fill="#FFFFFF" stroke="#' +
+    '303030" stroke-width="6"/><ellipse cx="321.76" cy="334" rx="19" ry="32" fill="#FFFFF' +
+    'F" stroke="#303030" stroke-width="5"/><path d="M 304.76 340 Q 316.76 352 328.76 338"' +
+    ' fill="none" stroke="#303030" stroke-width="4" stroke-linecap="round" stroke-linejoi' +
+    'n="round"/><path d="M 210 322 Q 226 336 242 322 M 242 322 Q 256 336 270 322 M 270 32' +
+    '2 Q 286 336 302 322" fill="none" stroke="#303030" stroke-width="4" stroke-linecap="r' +
+    'ound" stroke-linejoin="round"/><circle cx="256" cy="176" r="82" fill="#FFFFFF" strok' +
+    'e="#303030" stroke-width="7"/><path d="M 211 164 Q 222 154 233 164" fill="none" stro' +
+    'ke="#303030" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path ' +
+    'd="M 279 164 Q 290 154 301 164" fill="none" stroke="#303030" stroke-width="5" stroke' +
+    '-linecap="round" stroke-linejoin="round"/><polygon points="246,186 266,186 256,206" ' +
+    'fill="#FFFFFF" stroke="#303030" stroke-width="5" stroke-linejoin="round"/><circle cx' +
+    '="198" cy="194" r="11" fill="#FFFFFF" stroke="#303030" stroke-width="5"/><circle cx=' +
+    '"314" cy="194" r="11" fill="#FFFFFF" stroke="#303030" stroke-width="5"/>',
   ),
-
-  // hoatzin — spiky crest
   mk('birds-hoatzin', 'هواتزین', 'Hoatzin', 2,
-    C(246, 252, 84, 6) +
-    C(348, 194, 48, 6) +
-    PN('M 306 154 L 306 128 M 318 150 L 320 124 M 330 148 L 336 124 M 342 148 L 350 128', 5) +
-    DOT(306, 124, 5) + DOT(320, 120, 5) + DOT(336, 120, 5) + DOT(350, 124, 5) +
-    P('M 376 182 C 390 174 406 176 418 190 C 408 204 392 210 378 204 L 370 194 Z', 5) +
-    P('M 314 240 L 240 280 C 232 302 252 318 276 308 L 348 262 Z', 5) +
-    P('M 316 266 C 348 272 382 266 416 246 L 446 258 C 414 286 380 296 354 288 L 314 280 Z', 5) +
-    P('M 220 328 C 216 356 222 388 234 412 L 266 406 C 258 384 256 358 260 334 Z', 5) +
-    PN('M 256 346 L 256 404 M 312 348 L 312 402', 4) +
-    eye(362, 186, 11) +
-    PN('M 342 212 L 330 226', 4) +
-    PN('M 136 452 L 368 452', 5),
+    '<path d="M 309.585 379.425 C 380.211 335.82 384.643 341.494 420.104 311.352 C 432.21' +
+    '9 292.75 426.013 284.807 423.058 281.024 C 420.103 277.242 413.897 269.299 392.916 2' +
+    '76.554 C 355.092 303.669 359.524 309.343 300.128 367.322 Z" fill="#FFFFFF" stroke="#' +
+    '303030" stroke-width="6" stroke-linejoin="round"/><path d="M 293.651 367.199 C 342.7' +
+    '99 300.312 349.035 303.912 370.622 262.682 C 374.886 240.895 366.157 235.855 362 233' +
+    '.455 C 357.843 231.055 349.114 226.015 332.378 240.602 C 307.465 279.912 313.701 283' +
+    '.512 280.349 359.519 Z" fill="#FFFFFF" stroke="#303030" stroke-width="6" stroke-line' +
+    'join="round"/><path d="M 231.651 359.519 C 198.299 283.512 204.535 279.912 179.622 2' +
+    '40.602 C 162.886 226.015 154.157 231.055 150 233.455 C 145.843 235.855 137.114 240.8' +
+    '95 141.378 262.682 C 162.965 303.912 169.201 300.312 218.349 367.199 Z" fill="#FFFFF' +
+    'F" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><path d="M 211.872 367' +
+    '.322 C 152.476 309.343 156.908 303.669 119.084 276.554 C 98.1028 269.299 91.8969 277' +
+    '.242 88.9417 281.024 C 85.9865 284.807 79.7807 292.75 91.8961 311.352 C 127.357 341.' +
+    '494 131.789 335.82 202.415 379.425 Z" fill="#FFFFFF" stroke="#303030" stroke-width="' +
+    '6" stroke-linejoin="round"/><path d="M 217.5 414 A 4.5 4.5 0 0 1 226.5 414 L 226.5 4' +
+    '62 A 4.5 4.5 0 0 1 217.5 462 Z" fill="#FFFFFF" stroke="#303030" stroke-width="6" str' +
+    'oke-linejoin="round"/><path d="M 226 462 L 210 472 M 226 462 L 226 474 M 226 462 L 2' +
+    '42 472" fill="none" stroke="#303030" stroke-width="4" stroke-linecap="round" stroke-' +
+    'linejoin="round"/><path d="M 285.5 414 A 4.5 4.5 0 0 1 294.5 414 L 294.5 462 A 4.5 4' +
+    '.5 0 0 1 285.5 462 Z" fill="#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejo' +
+    'in="round"/><path d="M 286 462 L 270 472 M 286 462 L 286 474 M 286 462 L 302 472" fi' +
+    'll="none" stroke="#303030" stroke-width="4" stroke-linecap="round" stroke-linejoin="' +
+    'round"/><ellipse cx="256" cy="330" rx="98" ry="90" fill="#FFFFFF" stroke="#303030" s' +
+    'troke-width="7"/><ellipse cx="195.24" cy="326" rx="30" ry="48" fill="#FFFFFF" stroke' +
+    '="#303030" stroke-width="6"/><ellipse cx="190.24" cy="334" rx="19" ry="32" fill="#FF' +
+    'FFFF" stroke="#303030" stroke-width="5"/><path d="M 183.24 340 Q 195.24 352 207.24 3' +
+    '38" fill="none" stroke="#303030" stroke-width="4" stroke-linecap="round" stroke-line' +
+    'join="round"/><ellipse cx="316.76" cy="326" rx="30" ry="48" fill="#FFFFFF" stroke="#' +
+    '303030" stroke-width="6"/><ellipse cx="321.76" cy="334" rx="19" ry="32" fill="#FFFFF' +
+    'F" stroke="#303030" stroke-width="5"/><path d="M 304.76 340 Q 316.76 352 328.76 338"' +
+    ' fill="none" stroke="#303030" stroke-width="4" stroke-linecap="round" stroke-linejoi' +
+    'n="round"/><circle cx="256" cy="176" r="82" fill="#FFFFFF" stroke="#303030" stroke-w' +
+    'idth="7"/><circle cx="222" cy="164" r="16" fill="#FFFFFF" stroke="#303030" stroke-wi' +
+    'dth="6"/><circle cx="224" cy="167" r="9.92" fill="#303030" stroke="none"/><circle cx' +
+    '="228.72" cy="158.56" r="4.16" fill="#FFFFFF" stroke="none"/><circle cx="290" cy="16' +
+    '4" r="16" fill="#FFFFFF" stroke="#303030" stroke-width="6"/><circle cx="292" cy="167' +
+    '" r="9.92" fill="#303030" stroke="none"/><circle cx="296.72" cy="158.56" r="4.16" fi' +
+    'll="#FFFFFF" stroke="none"/><polygon points="240,184 272,184 270,220 242,220" fill="' +
+    '#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><path d="M 242 2' +
+    '00 L 270 200" fill="none" stroke="#303030" stroke-width="4" stroke-linecap="round" s' +
+    'troke-linejoin="round"/><circle cx="198" cy="194" r="11" fill="#FFFFFF" stroke="#303' +
+    '030" stroke-width="5"/><circle cx="314" cy="194" r="11" fill="#FFFFFF" stroke="#3030' +
+    '30" stroke-width="5"/><polygon points="220,108 229,82 238,108 247,82 256,108 265,82 ' +
+    '274,108 283,82 292,108 301,82 310,108" fill="#FFFFFF" stroke="#303030" stroke-width=' +
+    '"5" stroke-linejoin="round"/><path d="M 196 262 C 220 250 292 250 316 262" fill="non' +
+    'e" stroke="#303030" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/' +
+    '>',
   ),
 ]
 
-/** دسته ۹ «پرنده‌های شاد» — 100 hand-crafted unique drawings. */
 export const BIRDS_TEMPLATES: ColoringTemplate[] = [
-  ...BIRDS_SONG,
-  ...BIRDS_SPECIAL,
-  ...BIRDS_PARROT_RAPTOR,
-  ...BIRDS_BIG,
-  ...BIRDS_SEA,
-  ...BIRDS_FARM,
-  ...BIRDS_OBJECTS,
-  ...BIRDS_MORE,
+  ...HAPPY_BIRDS,
 ]
