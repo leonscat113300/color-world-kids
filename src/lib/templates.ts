@@ -177,8 +177,8 @@ export const templatesByCategory = (cat: string): ColoringTemplate[] =>
 /** Representative template used as a category card preview. */
 export const categoryPreview = (cat: string): ColoringTemplate => {
   const preferred: Record<string, string> = {
-    animals: 'cat',
-    vehicles: 'race-car',
+    animals: 'animals-cat',
+    vehicles: 'vehicle-fire-truck',
     magic: 'magic-unicorn',
     nature: 'nature-sun-smile',
     food: 'food-ice-cream-cone',
@@ -197,19 +197,6 @@ export const categoryPreview = (cat: string): ColoringTemplate => {
     party: 'party-birthday-cake',
     farm: 'farm-cow',
     castle: 'castle-fortress',
-    vehicles: 'vehicle-fire-truck',
-    animals: 'animals-lion',
-    stickman: 'stick-brush',
-    dino: 'dino-g1',
-    weather: 'weather-g1',
-    space: 'space-g1',
-    sports: 'sports-g1',
-    music: 'music-g1',
-    clothes: 'clothes-g1',
-    school: 'school-g1',
-    party: 'party-g1',
-    farm: 'farm-g1',
-    castle: 'castle-g1',
   }
   return templateById(preferred[cat]) ?? templatesByCategory(cat)[0]
 }

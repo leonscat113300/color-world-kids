@@ -1,1979 +1,3031 @@
 // ============================================================ CUTE ANIMALS
-// دسته ۱ «حیوانات بامزه» — 100 hand-crafted drawings (each a different thing).
+// دسته ۱ «حیوانات بامزه» — 100 hand-crafted drawings inspired by the
+// kawaii reference-cat style: bold 8/6/4 strokes, big shiny eyes with
+// pupils + shine, inner-ear detail, whiskers, blush, oval feet, ground line.
 // Style contract: viewBox "0 0 512 512", colorable fill="#FFFFFF",
-// details fill="#303030", strokes stroke="#303030" width 5/6 (4 fine).
+// details fill="#303030", strokes stroke="#303030" width 8/6/4.
 
-import { ColoringTemplate, INK, svgWrap, eye, smile, blush, star, limb, glove, cloud } from './template-types'
-const W = '#FFFFFF'
-
-const P = (d: string, sw = 5, fill = W): string =>
-  `<path d="${d}" fill="${fill}" stroke="${INK}" stroke-width="${sw}" stroke-linejoin="round"/>`
-
-const PN = (d: string, sw = 5): string =>
-  `<path d="${d}" fill="none" stroke="${INK}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round"/>`
-
-const C = (cx: number, cy: number, r: number, sw = 5, fill = W): string =>
-  `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${fill}" stroke="${INK}" stroke-width="${sw}"/>`
-
-const E = (cx: number, cy: number, rx: number, ry: number, sw = 5, fill = W): string =>
-  `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="${fill}" stroke="${INK}" stroke-width="${sw}"/>`
-
-const R = (x: number, y: number, w: number, h: number, rx = 0, sw = 5, fill = W): string =>
-  `<rect x="${x}" y="${y}" width="${w}" height="${h}"${rx ? ` rx="${rx}"` : ''} fill="${fill}" stroke="${INK}" stroke-width="${sw}"/>`
-
-const L = (x1: number, y1: number, x2: number, y2: number, sw = 5): string =>
-  `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${INK}" stroke-width="${sw}" stroke-linecap="round"/>`
-
-const DOT = (cx: number, cy: number, r = 5): string =>
-  `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${INK}" stroke="none"/>`
-
-const PG = (pts: Array<[number, number]>, sw = 5, fill = W): string =>
-  `<polygon points="${pts.map(([x, y]) => `${x},${y}`).join(' ')}" fill="${fill}" stroke="${INK}" stroke-width="${sw}" stroke-linejoin="round"/>`
+import { ColoringTemplate, svgWrap } from './template-types'
 
 const mk = (
   id: string, fa: string, en: string, difficulty: 1 | 2 | 3, body: string,
 ): ColoringTemplate => ({ id, fa, en, category: 'animals', difficulty, svg: svgWrap(body) })
 
-// =================================================================
-// BIG CATS — new compositions 1-12
-// =================================================================
-
-const ANIMALS_BIGCATS: ColoringTemplate[] = [
-  // lion — sitting with big mane
-  mk('animals-lion', 'شیر', 'Lion', 2,
-    C(250, 150, 48, 6) +
-    C(250, 150, 64, 5) +
-    eye(234, 138, 12) + eye(266, 138, 12) +
-    DOT(234, 138, 6) + DOT(266, 138, 6) +
-    PN('M 250 164 L 250 170', 5) +
-    smile(250, 176, 24, 10) +
-    PN('M 208 142 C 198 128 200 112 212 102 M 292 142 C 302 128 300 112 288 102', 5) +
-    E(250, 290, 78, 62, 6) +
-    limb(188, 306, 172, 372, 30) +
-    E(168, 382, 26, 14, 5) +
-    limb(312, 306, 328, 372, 30) +
-    E(332, 382, 26, 14, 5) +
-    limb(230, 348, 228, 414, 26) +
-    E(226, 422, 24, 12, 5) +
-    limb(274, 348, 276, 414, 26) +
-    E(280, 422, 24, 12, 5) +
-    PN('M 138 452 L 372 452', 5),
+const ANIMALS_PETS: ColoringTemplate[] = [
+  mk('animals-cat', 'گربه', 'Cat', 1,
+    '<path d="M 128 462 L 384 462" fill="none" stroke="#303030" stroke-width="8" stroke-l' +
+    'inecap="round" stroke-linejoin="round"/><path d="M 352 408 C 440 398 458 306 404 262' +
+    ' C 434 322 420 384 348 390 Z" fill="#FFFFFF" stroke="#303030" stroke-width="8" strok' +
+    'e-linejoin="round"/><ellipse cx="256" cy="372" rx="116" ry="90" fill="#FFFFFF" strok' +
+    'e="#303030" stroke-width="8"/><ellipse cx="256" cy="390" rx="60" ry="52" fill="#FFFF' +
+    'FF" stroke="#303030" stroke-width="6"/><polygon points="222.8,100.8 162.8,20.8 168.8' +
+    ',120.8" fill="#FFFFFF" stroke="#303030" stroke-width="7" stroke-linejoin="round"/><p' +
+    'olygon points="201.9,89.8 177.6,98.8 174.9,53.8" fill="#FFFFFF" stroke="#303030" str' +
+    'oke-width="5" stroke-linejoin="round"/><polygon points="289.2,100.8 349.2,20.8 343.2' +
+    ',120.8" fill="#FFFFFF" stroke="#303030" stroke-width="7" stroke-linejoin="round"/><p' +
+    'olygon points="310.1,89.8 334.4,98.8 337.1,53.8" fill="#FFFFFF" stroke="#303030" str' +
+    'oke-width="5" stroke-linejoin="round"/><circle cx="256" cy="158" r="112" fill="#FFFF' +
+    'FF" stroke="#303030" stroke-width="8"/><circle cx="211" cy="148" r="26" fill="#FFFFF' +
+    'F" stroke="#303030" stroke-width="7"/><circle cx="213.08" cy="151.64" r="13" fill="#' +
+    '303030" stroke="none"/><circle cx="220.88" cy="139.68" r="4.42" fill="#FFFFFF" strok' +
+    'e="none"/><circle cx="301" cy="148" r="26" fill="#FFFFFF" stroke="#303030" stroke-wi' +
+    'dth="7"/><circle cx="303.08" cy="151.64" r="13" fill="#303030" stroke="none"/><circl' +
+    'e cx="310.88" cy="139.68" r="4.42" fill="#FFFFFF" stroke="none"/><polygon points="24' +
+    '3,184 269,184 256,200" fill="#303030" stroke="#303030" stroke-width="5" stroke-linej' +
+    'oin="round"/><path d="M 236 200 Q 246 212 256 200 Q 266 212 276 200" fill="none" str' +
+    'oke="#303030" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><line' +
+    ' x1="164.16" y1="187.6" x2="120.16" y2="182" stroke="#303030" stroke-width="4" strok' +
+    'e-linecap="round"/><line x1="164.16" y1="196" x2="120.16" y2="196" stroke="#303030" ' +
+    'stroke-width="4" stroke-linecap="round"/><line x1="164.16" y1="204.4" x2="120.16" y2' +
+    '="210" stroke="#303030" stroke-width="4" stroke-linecap="round"/><line x1="347.84" y' +
+    '1="187.6" x2="391.84" y2="182" stroke="#303030" stroke-width="4" stroke-linecap="rou' +
+    'nd"/><line x1="347.84" y1="196" x2="391.84" y2="196" stroke="#303030" stroke-width="' +
+    '4" stroke-linecap="round"/><line x1="347.84" y1="204.4" x2="391.84" y2="210" stroke=' +
+    '"#303030" stroke-width="4" stroke-linecap="round"/><line x1="248" y1="84" x2="248" y' +
+    '2="100" stroke="#303030" stroke-width="5" stroke-linecap="round"/><line x1="264" y1=' +
+    '"84" x2="264" y2="100" stroke="#303030" stroke-width="5" stroke-linecap="round"/><ci' +
+    'rcle cx="168" cy="194" r="14" fill="#FFFFFF" stroke="#303030" stroke-width="4"/><cir' +
+    'cle cx="168" cy="194" r="5.6" fill="#FFFFFF" stroke="#303030" stroke-width="4"/><cir' +
+    'cle cx="344" cy="194" r="14" fill="#FFFFFF" stroke="#303030" stroke-width="4"/><circ' +
+    'le cx="344" cy="194" r="5.6" fill="#FFFFFF" stroke="#303030" stroke-width="4"/><elli' +
+    'pse cx="212" cy="446" rx="27" ry="16" fill="#FFFFFF" stroke="#303030" stroke-width="' +
+    '7"/><ellipse cx="300" cy="446" rx="27" ry="16" fill="#FFFFFF" stroke="#303030" strok' +
+    'e-width="7"/>',
   ),
-
-  // tiger — prowling
-  mk('animals-tiger', 'ببر', 'Tiger', 3,
-    E(292, 258, 94, 44, 6) +
-    P('M 310 214 C 324 200 340 194 356 198 L 354 214 C 342 212 330 216 320 226 Z', 6) +
-    C(380, 178, 40, 6) +
-    eye(366, 170, 11) + eye(394, 170, 11) +
-    DOT(366, 170, 6) + DOT(394, 170, 6) +
-    P('M 364 196 L 384 196 L 374 208 Z', 5) +
-    PG([[348, 144], [340, 122], [364, 134]], 5) +
-    PG([[404, 144], [412, 122], [388, 134]], 5) +
-    PN('M 246 258 C 262 250 280 246 298 248 M 252 286 C 268 280 286 278 302 280 M 258 310 C 274 306 290 306 304 308', 5) +
-    PN('M 200 262 C 184 268 172 280 166 294 C 180 292 192 286 202 278', 6) +
-    limb(238, 296, 224, 396, 24) +
-    limb(300, 300, 286, 400, 24) +
-    limb(322, 296, 336, 396, 24) +
-    limb(366, 300, 372, 400, 24) +
-    PN('M 138 452 L 372 452', 5),
+  mk('animals-kitten', 'بچه‌گربه', 'Kitten', 1,
+    '<path d="M 128 462 L 384 462" fill="none" stroke="#303030" stroke-width="8" stroke-l' +
+    'inecap="round" stroke-linejoin="round"/><path d="M 352 408 C 440 398 458 306 404 262' +
+    ' C 434 322 420 384 348 390 Z" fill="#FFFFFF" stroke="#303030" stroke-width="8" strok' +
+    'e-linejoin="round"/><ellipse cx="256" cy="372" rx="116" ry="90" fill="#FFFFFF" strok' +
+    'e="#303030" stroke-width="8"/><ellipse cx="256" cy="390" rx="60" ry="52" fill="#FFFF' +
+    'FF" stroke="#303030" stroke-width="6"/><polygon points="231.2,101.2 171.2,21.2 177.2' +
+    ',121.2" fill="#FFFFFF" stroke="#303030" stroke-width="7" stroke-linejoin="round"/><p' +
+    'olygon points="210.3,90.2 186,99.2 183.3,54.2" fill="#FFFFFF" stroke="#303030" strok' +
+    'e-width="5" stroke-linejoin="round"/><polygon points="280.8,101.2 340.8,21.2 334.8,1' +
+    '21.2" fill="#FFFFFF" stroke="#303030" stroke-width="7" stroke-linejoin="round"/><pol' +
+    'ygon points="301.7,90.2 326,99.2 328.7,54.2" fill="#FFFFFF" stroke="#303030" stroke-' +
+    'width="5" stroke-linejoin="round"/><circle cx="256" cy="150" r="98" fill="#FFFFFF" s' +
+    'troke="#303030" stroke-width="8"/><circle cx="216" cy="140" r="30" fill="#FFFFFF" st' +
+    'roke="#303030" stroke-width="7"/><circle cx="218.4" cy="144.2" r="15" fill="#303030"' +
+    ' stroke="none"/><circle cx="227.4" cy="130.4" r="5.1" fill="#FFFFFF" stroke="none"/>' +
+    '<circle cx="296" cy="140" r="30" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><' +
+    'circle cx="298.4" cy="144.2" r="15" fill="#303030" stroke="none"/><circle cx="307.4"' +
+    ' cy="130.4" r="5.1" fill="#FFFFFF" stroke="none"/><polygon points="243,176 269,176 2' +
+    '56,192" fill="#303030" stroke="#303030" stroke-width="5" stroke-linejoin="round"/><p' +
+    'ath d="M 236 192 Q 246 204 256 192 Q 266 204 276 192" fill="none" stroke="#303030" s' +
+    'troke-width="6" stroke-linecap="round" stroke-linejoin="round"/><line x1="175.64" y1' +
+    '="179.6" x2="131.64" y2="174" stroke="#303030" stroke-width="4" stroke-linecap="roun' +
+    'd"/><line x1="175.64" y1="188" x2="131.64" y2="188" stroke="#303030" stroke-width="4' +
+    '" stroke-linecap="round"/><line x1="175.64" y1="196.4" x2="131.64" y2="202" stroke="' +
+    '#303030" stroke-width="4" stroke-linecap="round"/><line x1="336.36" y1="179.6" x2="3' +
+    '80.36" y2="174" stroke="#303030" stroke-width="4" stroke-linecap="round"/><line x1="' +
+    '336.36" y1="188" x2="380.36" y2="188" stroke="#303030" stroke-width="4" stroke-linec' +
+    'ap="round"/><line x1="336.36" y1="196.4" x2="380.36" y2="202" stroke="#303030" strok' +
+    'e-width="4" stroke-linecap="round"/><line x1="248" y1="76" x2="248" y2="92" stroke="' +
+    '#303030" stroke-width="5" stroke-linecap="round"/><line x1="264" y1="76" x2="264" y2' +
+    '="92" stroke="#303030" stroke-width="5" stroke-linecap="round"/><circle cx="168" cy=' +
+    '"186" r="14" fill="#FFFFFF" stroke="#303030" stroke-width="4"/><circle cx="168" cy="' +
+    '186" r="5.6" fill="#FFFFFF" stroke="#303030" stroke-width="4"/><circle cx="344" cy="' +
+    '186" r="14" fill="#FFFFFF" stroke="#303030" stroke-width="4"/><circle cx="344" cy="1' +
+    '86" r="5.6" fill="#FFFFFF" stroke="#303030" stroke-width="4"/><ellipse cx="212" cy="' +
+    '446" rx="27" ry="16" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><ellipse cx="' +
+    '300" cy="446" rx="27" ry="16" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><cir' +
+    'cle cx="148" cy="436" r="26" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><path' +
+    ' d="M 122 428.2 Q 148 412.6 174 430.8 M 127.2 449 Q 148 430.8 171.4 446.4" fill="non' +
+    'e" stroke="#303030" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/' +
+    '><path d="M 166 436 C 188 430 192 446 180 452" fill="none" stroke="#303030" stroke-w' +
+    'idth="5" stroke-linecap="round" stroke-linejoin="round"/>',
   ),
-
-  // leopard — lying on branch
-  mk('animals-leopard', 'پلنگ', 'Leopard', 3,
-    P('M 90 190 L 430 170 L 434 190 L 94 210 Z', 6) +
-    PN('M 130 210 L 124 300 M 390 190 L 398 300 M 260 200 L 258 300', 6) +
-    E(288, 168, 66, 30, 6) +
-    C(196, 138, 34, 6) +
-    eye(182, 132, 10) + eye(210, 132, 10) +
-    DOT(182, 132, 5) + DOT(210, 132, 5) +
-    P('M 170 152 L 188 152 L 178 164 Z', 5) +
-    PG([[164, 112], [156, 92], [180, 102]], 5) +
-    PG([[222, 112], [230, 92], [206, 102]], 5) +
-    C(240, 160, 11, 5) + C(272, 156, 11, 5) + C(304, 162, 11, 5) +
-    PN('M 348 172 C 362 174 374 172 384 166', 5) +
-    limb(210, 192, 214, 240, 16) +
-    limb(240, 194, 246, 240, 16) +
-    PN('M 138 452 L 372 452', 5),
+  mk('animals-dog', 'سگ', 'Dog', 1,
+    '<path d="M 128 462 L 384 462" fill="none" stroke="#303030" stroke-width="8" stroke-l' +
+    'inecap="round" stroke-linejoin="round"/><path d="M 356 408 C 430 400 444 330 400 292' +
+    ' C 436 318 442 384 356 396" fill="none" stroke="#303030" stroke-width="7" stroke-lin' +
+    'ecap="round" stroke-linejoin="round"/><ellipse cx="256" cy="372" rx="116" ry="90" fi' +
+    'll="#FFFFFF" stroke="#303030" stroke-width="8"/><ellipse cx="256" cy="390" rx="60" r' +
+    'y="52" fill="#FFFFFF" stroke="#303030" stroke-width="6"/><path d="M 175.36 138 C 117' +
+    '.36 144 101.36 222 135.36 254 C 163.36 240 173.36 184 187.36 140 Z" fill="#FFFFFF" s' +
+    'troke="#303030" stroke-width="7" stroke-linejoin="round"/><path d="M 336.64 138 C 39' +
+    '4.64 144 410.64 222 376.64 254 C 348.64 240 338.64 184 324.64 140 Z" fill="#FFFFFF" ' +
+    'stroke="#303030" stroke-width="7" stroke-linejoin="round"/><circle cx="256" cy="158"' +
+    ' r="112" fill="#FFFFFF" stroke="#303030" stroke-width="8"/><circle cx="211" cy="148"' +
+    ' r="26" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><circle cx="213.08" cy="15' +
+    '1.64" r="13" fill="#303030" stroke="none"/><circle cx="220.88" cy="139.68" r="4.42" ' +
+    'fill="#FFFFFF" stroke="none"/><circle cx="301" cy="148" r="26" fill="#FFFFFF" stroke' +
+    '="#303030" stroke-width="7"/><circle cx="303.08" cy="151.64" r="13" fill="#303030" s' +
+    'troke="none"/><circle cx="310.88" cy="139.68" r="4.42" fill="#FFFFFF" stroke="none"/' +
+    '><ellipse cx="256" cy="198" rx="54" ry="42" fill="#FFFFFF" stroke="#303030" stroke-w' +
+    'idth="7"/><polygon points="243,184 269,184 256,199" fill="#303030" stroke="#303030" ' +
+    'stroke-width="5" stroke-linejoin="round"/><path d="M 239 202 Q 247.5 212 256 202 Q 2' +
+    '64.5 212 273 202" fill="none" stroke="#303030" stroke-width="6" stroke-linecap="roun' +
+    'd" stroke-linejoin="round"/><circle cx="238" cy="192" r="5" fill="#303030" stroke="n' +
+    'one"/><circle cx="274" cy="192" r="5" fill="#303030" stroke="none"/><circle cx="168"' +
+    ' cy="194" r="14" fill="#FFFFFF" stroke="#303030" stroke-width="4"/><circle cx="168" ' +
+    'cy="194" r="5.6" fill="#FFFFFF" stroke="#303030" stroke-width="4"/><circle cx="344" ' +
+    'cy="194" r="14" fill="#FFFFFF" stroke="#303030" stroke-width="4"/><circle cx="344" c' +
+    'y="194" r="5.6" fill="#FFFFFF" stroke="#303030" stroke-width="4"/><ellipse cx="212" ' +
+    'cy="446" rx="27" ry="16" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><ellipse ' +
+    'cx="300" cy="446" rx="27" ry="16" fill="#FFFFFF" stroke="#303030" stroke-width="7"/>' +
+    '<path d="M 130 416 C 116 402 98 414 106 428 C 98 442 116 454 130 440 L 170 440 C 184' +
+    ' 454 202 442 194 428 C 202 414 184 402 170 416 Z" fill="#FFFFFF" stroke="#303030" st' +
+    'roke-width="6" stroke-linejoin="round"/>',
   ),
-
-  // cheetah — running
-  mk('animals-cheetah', 'یوزپلنگ', 'Cheetah', 3,
-    E(280, 250, 84, 40, 6) +
-    P('M 214 224 C 228 208 244 200 262 202 L 262 216 C 250 214 236 218 228 226 Z', 6) +
-    C(190, 188, 38, 6) +
-    eye(176, 180, 11) + eye(206, 180, 11) +
-    DOT(176, 180, 6) + DOT(206, 180, 6) +
-    PN('M 164 172 C 172 166 182 166 188 170 M 194 172 C 202 166 212 166 218 170', 5) +
-    P('M 150 206 L 168 206 L 158 218 Z', 5) +
-    PN('M 360 240 C 378 234 396 236 408 246 C 400 258 386 262 372 258', 7) +
-    limb(232, 284, 196, 360, 22) +
-    limb(262, 288, 250, 368, 22) +
-    limb(300, 288, 330, 362, 22) +
-    limb(332, 284, 356, 366, 22) +
-    PN('M 138 452 L 372 452', 5),
+  mk('animals-puppy', 'سگ کوچولو', 'Puppy', 1,
+    '<path d="M 128 462 L 384 462" fill="none" stroke="#303030" stroke-width="8" stroke-l' +
+    'inecap="round" stroke-linejoin="round"/><path d="M 356 408 C 430 400 444 330 400 292' +
+    ' C 436 318 442 384 356 396" fill="none" stroke="#303030" stroke-width="7" stroke-lin' +
+    'ecap="round" stroke-linejoin="round"/><ellipse cx="256" cy="372" rx="116" ry="90" fi' +
+    'll="#FFFFFF" stroke="#303030" stroke-width="8"/><ellipse cx="256" cy="390" rx="60" r' +
+    'y="52" fill="#FFFFFF" stroke="#303030" stroke-width="6"/><path d="M 182.56 132 C 124' +
+    '.56 138 108.56 216 142.56 248 C 170.56 234 180.56 178 194.56 134 Z" fill="#FFFFFF" s' +
+    'troke="#303030" stroke-width="7" stroke-linejoin="round"/><path d="M 329.44 132 C 38' +
+    '7.44 138 403.44 216 369.44 248 C 341.44 234 331.44 178 317.44 134 Z" fill="#FFFFFF" ' +
+    'stroke="#303030" stroke-width="7" stroke-linejoin="round"/><circle cx="256" cy="152"' +
+    ' r="102" fill="#FFFFFF" stroke="#303030" stroke-width="8"/><circle cx="211" cy="142"' +
+    ' r="28" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><circle cx="213.24" cy="14' +
+    '5.92" r="14" fill="#303030" stroke="none"/><circle cx="221.64" cy="133.04" r="4.76" ' +
+    'fill="#FFFFFF" stroke="none"/><circle cx="301" cy="142" r="28" fill="#FFFFFF" stroke' +
+    '="#303030" stroke-width="7"/><circle cx="303.24" cy="145.92" r="14" fill="#303030" s' +
+    'troke="none"/><circle cx="311.64" cy="133.04" r="4.76" fill="#FFFFFF" stroke="none"/' +
+    '><ellipse cx="256" cy="192" rx="54" ry="42" fill="#FFFFFF" stroke="#303030" stroke-w' +
+    'idth="7"/><polygon points="243,178 269,178 256,193" fill="#303030" stroke="#303030" ' +
+    'stroke-width="5" stroke-linejoin="round"/><path d="M 239 196 Q 247.5 206 256 196 Q 2' +
+    '64.5 206 273 196" fill="none" stroke="#303030" stroke-width="6" stroke-linecap="roun' +
+    'd" stroke-linejoin="round"/><circle cx="238" cy="186" r="5" fill="#303030" stroke="n' +
+    'one"/><circle cx="274" cy="186" r="5" fill="#303030" stroke="none"/><circle cx="168"' +
+    ' cy="188" r="14" fill="#FFFFFF" stroke="#303030" stroke-width="4"/><circle cx="168" ' +
+    'cy="188" r="5.6" fill="#FFFFFF" stroke="#303030" stroke-width="4"/><circle cx="344" ' +
+    'cy="188" r="14" fill="#FFFFFF" stroke="#303030" stroke-width="4"/><circle cx="344" c' +
+    'y="188" r="5.6" fill="#FFFFFF" stroke="#303030" stroke-width="4"/><ellipse cx="212" ' +
+    'cy="446" rx="27" ry="16" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><ellipse ' +
+    'cx="300" cy="446" rx="27" ry="16" fill="#FFFFFF" stroke="#303030" stroke-width="7"/>' +
+    '<circle cx="148" cy="428" r="28" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><' +
+    'path d="M 120 433.6 Q 148 408.4 176 433.6" fill="none" stroke="#303030" stroke-width' +
+    '="5" stroke-linecap="round" stroke-linejoin="round"/>',
   ),
-
-  // jaguar — swimming
-  mk('animals-jaguar', 'جگوار', 'Jaguar', 3,
-    P('M 80 340 C 120 330 180 328 240 330 C 300 332 360 330 410 340 L 410 400 L 80 400 Z', 6) +
-    PN('M 100 368 C 140 362 200 362 260 366 M 160 384 C 210 380 270 380 320 384', 5) +
-    E(286, 286, 80, 42, 6) +
-    C(184, 240, 38, 6) +
-    eye(170, 232, 11) + eye(200, 232, 11) +
-    DOT(170, 232, 6) + DOT(200, 232, 6) +
-    P('M 162 256 L 182 256 L 172 268 Z', 5) +
-    C(248, 262, 11, 5) + C(282, 256, 11, 5) + C(314, 266, 11, 5) +
-    PN('M 358 254 C 376 250 390 254 398 266', 6) +
-    limb(238, 326, 230, 356, 22) +
-    limb(310, 326, 320, 356, 22) +
-    PN('M 138 452 L 372 452', 5),
+  mk('animals-rabbit', 'خرگوش', 'Rabbit', 1,
+    '<path d="M 128 462 L 384 462" fill="none" stroke="#303030" stroke-width="8" stroke-l' +
+    'inecap="round" stroke-linejoin="round"/><path d="M 356 388 C 420 380 428 330 386 312' +
+    ' C 424 322 436 368 396 402 C 380 408 364 402 356 388 Z" fill="#FFFFFF" stroke="#3030' +
+    '30" stroke-width="8" stroke-linejoin="round"/><path d="M 256 278 C 348 278 366 360 3' +
+    '58 406 C 348 448 300 462 256 462 C 212 462 164 448 154 406 C 146 360 164 278 256 278' +
+    ' Z" fill="#FFFFFF" stroke="#303030" stroke-width="8" stroke-linejoin="round"/><ellip' +
+    'se cx="256" cy="396" rx="58" ry="50" fill="#FFFFFF" stroke="#303030" stroke-width="6' +
+    '"/><ellipse cx="191.76" cy="46.76" rx="30" ry="76" fill="#FFFFFF" stroke="#303030" s' +
+    'troke-width="7"/><ellipse cx="191.76" cy="56.64" rx="15" ry="47.12" fill="#FFFFFF" s' +
+    'troke="#303030" stroke-width="5"/><ellipse cx="320.24" cy="46.76" rx="30" ry="76" fi' +
+    'll="#FFFFFF" stroke="#303030" stroke-width="7"/><ellipse cx="320.24" cy="56.64" rx="' +
+    '15" ry="47.12" fill="#FFFFFF" stroke="#303030" stroke-width="5"/><circle cx="256" cy' +
+    '="158" r="112" fill="#FFFFFF" stroke="#303030" stroke-width="8"/><circle cx="216" cy' +
+    '="148" r="26" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><circle cx="218.08" ' +
+    'cy="151.64" r="13" fill="#303030" stroke="none"/><circle cx="225.88" cy="139.68" r="' +
+    '4.42" fill="#FFFFFF" stroke="none"/><circle cx="296" cy="148" r="26" fill="#FFFFFF" ' +
+    'stroke="#303030" stroke-width="7"/><circle cx="298.08" cy="151.64" r="13" fill="#303' +
+    '030" stroke="none"/><circle cx="305.88" cy="139.68" r="4.42" fill="#FFFFFF" stroke="' +
+    'none"/><polygon points="243,184 269,184 256,200" fill="#303030" stroke="#303030" str' +
+    'oke-width="5" stroke-linejoin="round"/><path d="M 236 200 Q 246 212 256 200 Q 266 21' +
+    '2 276 200" fill="none" stroke="#303030" stroke-width="6" stroke-linecap="round" stro' +
+    'ke-linejoin="round"/><circle cx="168" cy="194" r="14" fill="#FFFFFF" stroke="#303030' +
+    '" stroke-width="4"/><circle cx="168" cy="194" r="5.6" fill="#FFFFFF" stroke="#303030' +
+    '" stroke-width="4"/><circle cx="344" cy="194" r="14" fill="#FFFFFF" stroke="#303030"' +
+    ' stroke-width="4"/><circle cx="344" cy="194" r="5.6" fill="#FFFFFF" stroke="#303030"' +
+    ' stroke-width="4"/><ellipse cx="212" cy="446" rx="27" ry="16" fill="#FFFFFF" stroke=' +
+    '"#303030" stroke-width="7"/><ellipse cx="300" cy="446" rx="27" ry="16" fill="#FFFFFF' +
+    '" stroke="#303030" stroke-width="7"/><polygon points="130,394 162,394 146,456" fill=' +
+    '"#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><path d="M 138 ' +
+    '394 C 128 374 116 368 104 370 M 154 394 C 162 372 174 364 186 366" fill="none" strok' +
+    'e="#303030" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d' +
+    '="M 138 410 L 154 408 M 140 424 L 152 422" fill="none" stroke="#303030" stroke-width' +
+    '="4" stroke-linecap="round" stroke-linejoin="round"/>',
   ),
-
-  // panther — crouching
-  mk('animals-panther', 'پلنگ سیاه', 'Black Panther', 2,
-    P('M 180 210 C 190 190 210 178 236 176 L 320 176 C 350 178 372 196 378 222 L 380 260 C 382 292 372 314 352 318 L 210 318 C 190 316 180 296 180 272 Z', 6) +
-    C(150, 178, 38, 6) +
-    eye(136, 170, 11) + eye(164, 170, 11) +
-    DOT(136, 170, 6) + DOT(164, 170, 6) +
-    P('M 128 194 L 148 194 L 138 206 Z', 5) +
-    PG([[120, 146], [112, 122], [138, 134]], 5) +
-    PG([[172, 146], [180, 122], [154, 134]], 5) +
-    PN('M 238 210 C 254 202 272 200 290 204 M 244 244 C 258 238 274 236 290 238', 5) +
-    PN('M 380 234 C 396 228 408 230 416 240 C 410 252 398 256 386 252', 7) +
-    limb(206, 318, 200, 408, 24) +
-    limb(240, 318, 236, 408, 24) +
-    limb(320, 318, 326, 408, 24) +
-    limb(352, 318, 356, 408, 24) +
-    PN('M 138 452 L 372 452', 5),
+  mk('animals-mouse', 'موش', 'Mouse', 1,
+    '<path d="M 128 462 L 384 462" fill="none" stroke="#303030" stroke-width="8" stroke-l' +
+    'inecap="round" stroke-linejoin="round"/><path d="M 350 420 C 444 430 470 380 452 300' +
+    ' C 460 372 430 420 348 404 Z" fill="#FFFFFF" stroke="#303030" stroke-width="8" strok' +
+    'e-linejoin="round"/><ellipse cx="256" cy="372" rx="116" ry="90" fill="#FFFFFF" strok' +
+    'e="#303030" stroke-width="8"/><ellipse cx="256" cy="390" rx="60" ry="52" fill="#FFFF' +
+    'FF" stroke="#303030" stroke-width="6"/><circle cx="186.64" cy="88.84" r="44" fill="#' +
+    'FFFFFF" stroke="#303030" stroke-width="7"/><circle cx="186.64" cy="88.84" r="24.2" f' +
+    'ill="#FFFFFF" stroke="#303030" stroke-width="5"/><circle cx="325.36" cy="88.84" r="4' +
+    '4" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><circle cx="325.36" cy="88.84" ' +
+    'r="24.2" fill="#FFFFFF" stroke="#303030" stroke-width="5"/><circle cx="256" cy="152"' +
+    ' r="102" fill="#FFFFFF" stroke="#303030" stroke-width="8"/><circle cx="211" cy="142"' +
+    ' r="22" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><circle cx="212.76" cy="14' +
+    '5.08" r="11" fill="#303030" stroke="none"/><circle cx="219.36" cy="134.96" r="3.74" ' +
+    'fill="#FFFFFF" stroke="none"/><circle cx="301" cy="142" r="22" fill="#FFFFFF" stroke' +
+    '="#303030" stroke-width="7"/><circle cx="302.76" cy="145.08" r="11" fill="#303030" s' +
+    'troke="none"/><circle cx="309.36" cy="134.96" r="3.74" fill="#FFFFFF" stroke="none"/' +
+    '><polygon points="243,178 269,178 256,194" fill="#303030" stroke="#303030" stroke-wi' +
+    'dth="5" stroke-linejoin="round"/><path d="M 236 194 Q 246 206 256 194 Q 266 206 276 ' +
+    '194" fill="none" stroke="#303030" stroke-width="6" stroke-linecap="round" stroke-lin' +
+    'ejoin="round"/><line x1="172.36" y1="185.8" x2="128.36" y2="183" stroke="#303030" st' +
+    'roke-width="4" stroke-linecap="round"/><line x1="172.36" y1="194.2" x2="128.36" y2="' +
+    '197" stroke="#303030" stroke-width="4" stroke-linecap="round"/><line x1="339.64" y1=' +
+    '"185.8" x2="383.64" y2="183" stroke="#303030" stroke-width="4" stroke-linecap="round' +
+    '"/><line x1="339.64" y1="194.2" x2="383.64" y2="197" stroke="#303030" stroke-width="' +
+    '4" stroke-linecap="round"/><circle cx="168" cy="188" r="14" fill="#FFFFFF" stroke="#' +
+    '303030" stroke-width="4"/><circle cx="168" cy="188" r="5.6" fill="#FFFFFF" stroke="#' +
+    '303030" stroke-width="4"/><circle cx="344" cy="188" r="14" fill="#FFFFFF" stroke="#3' +
+    '03030" stroke-width="4"/><circle cx="344" cy="188" r="5.6" fill="#FFFFFF" stroke="#3' +
+    '03030" stroke-width="4"/><ellipse cx="212" cy="446" rx="27" ry="16" fill="#FFFFFF" s' +
+    'troke="#303030" stroke-width="7"/><ellipse cx="300" cy="446" rx="27" ry="16" fill="#' +
+    'FFFFFF" stroke="#303030" stroke-width="7"/><polygon points="96,450 184,450 184,396" ' +
+    'fill="#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><circle cx' +
+    '="132" cy="428" r="7" fill="#303030" stroke="none"/><circle cx="158" cy="436" r="6" ' +
+    'fill="#303030" stroke="none"/><circle cx="166" cy="416" r="5" fill="#303030" stroke=' +
+    '"none"/>',
   ),
-
-  // snow leopard — on cliff
-  mk('animals-snow-leopard', 'پلنگ برفی', 'Snow Leopard', 3,
-    P('M 80 340 L 200 230 L 410 240 L 420 400 L 80 400 Z', 6) +
-    PN('M 200 230 L 240 340 M 340 240 L 350 380', 5) +
-    E(286, 218, 72, 36, 6) +
-    C(200, 172, 36, 6) +
-    eye(186, 164, 11) + eye(214, 164, 11) +
-    DOT(186, 164, 6) + DOT(214, 164, 6) +
-    P('M 174 188 L 192 188 L 182 200 Z', 5) +
-    PG([[166, 134], [158, 114], [182, 124]], 5) +
-    PG([[224, 134], [232, 114], [208, 124]], 5) +
-    E(254, 202, 14, 10, 4) + E(288, 198, 14, 10, 4) + E(318, 210, 14, 10, 4) +
-    PN('M 352 182 C 366 176 380 178 390 188', 6) +
-    limb(240, 254, 236, 300, 20) +
-    limb(288, 254, 292, 300, 20) +
-    PN('M 138 452 L 372 452', 5),
+  mk('animals-hamster', 'همستر', 'Hamster', 1,
+    '<path d="M 128 462 L 384 462" fill="none" stroke="#303030" stroke-width="8" stroke-l' +
+    'inecap="round" stroke-linejoin="round"/><path d="M 352 408 C 440 398 458 306 404 262' +
+    ' C 434 322 420 384 348 390 Z" fill="#FFFFFF" stroke="#303030" stroke-width="8" strok' +
+    'e-linejoin="round"/><path d="M 256 278 C 348 278 366 360 358 406 C 348 448 300 462 2' +
+    '56 462 C 212 462 164 448 154 406 C 146 360 164 278 256 278 Z" fill="#FFFFFF" stroke=' +
+    '"#303030" stroke-width="8" stroke-linejoin="round"/><ellipse cx="256" cy="396" rx="5' +
+    '8" ry="50" fill="#FFFFFF" stroke="#303030" stroke-width="6"/><circle cx="183.92" cy=' +
+    '"88.52" r="22" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><circle cx="183.92"' +
+    ' cy="88.52" r="12.1" fill="#FFFFFF" stroke="#303030" stroke-width="5"/><circle cx="3' +
+    '28.08" cy="88.52" r="22" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><circle c' +
+    'x="328.08" cy="88.52" r="12.1" fill="#FFFFFF" stroke="#303030" stroke-width="5"/><ci' +
+    'rcle cx="256" cy="154" r="106" fill="#FFFFFF" stroke="#303030" stroke-width="8"/><ci' +
+    'rcle cx="211" cy="144" r="24" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><cir' +
+    'cle cx="212.92" cy="147.36" r="12" fill="#303030" stroke="none"/><circle cx="220.12"' +
+    ' cy="136.32" r="4.08" fill="#FFFFFF" stroke="none"/><circle cx="301" cy="144" r="24"' +
+    ' fill="#FFFFFF" stroke="#303030" stroke-width="7"/><circle cx="302.92" cy="147.36" r' +
+    '="12" fill="#303030" stroke="none"/><circle cx="310.12" cy="136.32" r="4.08" fill="#' +
+    'FFFFFF" stroke="none"/><polygon points="243,180 269,180 256,196" fill="#303030" stro' +
+    'ke="#303030" stroke-width="5" stroke-linejoin="round"/><path d="M 236 196 Q 246 208 ' +
+    '256 196 Q 266 208 276 196" fill="none" stroke="#303030" stroke-width="6" stroke-line' +
+    'cap="round" stroke-linejoin="round"/><circle cx="168" cy="190" r="14" fill="#FFFFFF"' +
+    ' stroke="#303030" stroke-width="4"/><circle cx="168" cy="190" r="5.6" fill="#FFFFFF"' +
+    ' stroke="#303030" stroke-width="4"/><circle cx="344" cy="190" r="14" fill="#FFFFFF" ' +
+    'stroke="#303030" stroke-width="4"/><circle cx="344" cy="190" r="5.6" fill="#FFFFFF" ' +
+    'stroke="#303030" stroke-width="4"/><ellipse cx="212" cy="446" rx="27" ry="16" fill="' +
+    '#FFFFFF" stroke="#303030" stroke-width="7"/><ellipse cx="300" cy="446" rx="27" ry="1' +
+    '6" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><circle cx="190" cy="192" r="22' +
+    '" fill="#FFFFFF" stroke="#303030" stroke-width="6"/><circle cx="322" cy="192" r="22"' +
+    ' fill="#FFFFFF" stroke="#303030" stroke-width="6"/><polygon points="138,408 158,408 ' +
+    '156,438 140,438" fill="#FFFFFF" stroke="#303030" stroke-width="5" stroke-linejoin="r' +
+    'ound"/><path d="M 144 408 L 144 438" fill="none" stroke="#303030" stroke-width="4" s' +
+    'troke-linecap="round" stroke-linejoin="round"/>',
   ),
-
-  // cougar — leaping
-  mk('animals-cougar', 'پوما', 'Cougar', 3,
-    E(286, 230, 80, 40, 6) +
-    P('M 206 196 C 220 182 238 176 256 178 L 256 192 C 244 190 232 194 222 202 Z', 6) +
-    C(166, 172, 38, 6) +
-    eye(152, 164, 11) + eye(180, 164, 11) +
-    DOT(152, 164, 6) + DOT(180, 164, 6) +
-    P('M 144 188 L 162 188 L 152 200 Z', 5) +
-    PG([[136, 134], [128, 110], [154, 122]], 5) +
-    PG([[196, 134], [204, 110], [178, 122]], 5) +
-    PN('M 362 222 C 380 216 396 218 408 228 C 400 240 386 244 372 240', 7) +
-    limb(220, 268, 180, 330, 22) +
-    limb(250, 270, 210, 342, 22) +
-    limb(310, 270, 348, 330, 22) +
-    limb(334, 268, 366, 338, 22) +
-    PN('M 138 452 L 372 452', 5),
+  mk('animals-guinea-pig', 'خوک گینه‌ای', 'Guinea Pig', 1,
+    '<path d="M 128 462 L 384 462" fill="none" stroke="#303030" stroke-width="8" stroke-l' +
+    'inecap="round" stroke-linejoin="round"/><ellipse cx="256" cy="380" rx="128" ry="86" ' +
+    'fill="#FFFFFF" stroke="#303030" stroke-width="8"/><ellipse cx="256" cy="396" rx="70"' +
+    ' ry="52" fill="#FFFFFF" stroke="#303030" stroke-width="6"/><circle cx="186.64" cy="9' +
+    '2.84" r="22" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><circle cx="186.64" c' +
+    'y="92.84" r="12.1" fill="#FFFFFF" stroke="#303030" stroke-width="5"/><circle cx="325' +
+    '.36" cy="92.84" r="22" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><circle cx=' +
+    '"325.36" cy="92.84" r="12.1" fill="#FFFFFF" stroke="#303030" stroke-width="5"/><circ' +
+    'le cx="256" cy="156" r="102" fill="#FFFFFF" stroke="#303030" stroke-width="8"/><circ' +
+    'le cx="211" cy="146" r="24" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><circl' +
+    'e cx="212.92" cy="149.36" r="12" fill="#303030" stroke="none"/><circle cx="220.12" c' +
+    'y="138.32" r="4.08" fill="#FFFFFF" stroke="none"/><circle cx="301" cy="146" r="24" f' +
+    'ill="#FFFFFF" stroke="#303030" stroke-width="7"/><circle cx="302.92" cy="149.36" r="' +
+    '12" fill="#303030" stroke="none"/><circle cx="310.12" cy="138.32" r="4.08" fill="#FF' +
+    'FFFF" stroke="none"/><polygon points="243,182 269,182 256,198" fill="#303030" stroke' +
+    '="#303030" stroke-width="5" stroke-linejoin="round"/><path d="M 236 198 Q 246 210 25' +
+    '6 198 Q 266 210 276 198" fill="none" stroke="#303030" stroke-width="6" stroke-lineca' +
+    'p="round" stroke-linejoin="round"/><line x1="172.36" y1="189.8" x2="128.36" y2="187"' +
+    ' stroke="#303030" stroke-width="4" stroke-linecap="round"/><line x1="172.36" y1="198' +
+    '.2" x2="128.36" y2="201" stroke="#303030" stroke-width="4" stroke-linecap="round"/><' +
+    'line x1="339.64" y1="189.8" x2="383.64" y2="187" stroke="#303030" stroke-width="4" s' +
+    'troke-linecap="round"/><line x1="339.64" y1="198.2" x2="383.64" y2="201" stroke="#30' +
+    '3030" stroke-width="4" stroke-linecap="round"/><circle cx="168" cy="192" r="14" fill' +
+    '="#FFFFFF" stroke="#303030" stroke-width="4"/><circle cx="168" cy="192" r="5.6" fill' +
+    '="#FFFFFF" stroke="#303030" stroke-width="4"/><circle cx="344" cy="192" r="14" fill=' +
+    '"#FFFFFF" stroke="#303030" stroke-width="4"/><circle cx="344" cy="192" r="5.6" fill=' +
+    '"#FFFFFF" stroke="#303030" stroke-width="4"/><ellipse cx="212" cy="446" rx="27" ry="' +
+    '16" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><ellipse cx="300" cy="446" rx=' +
+    '"27" ry="16" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><path d="M 114 438 C ' +
+    '104 412 124 392 148 394 C 172 392 192 412 182 438 C 168 448 128 448 114 438 Z" fill=' +
+    '"#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><path d="M 128 ' +
+    '418 Q 148 408 168 418" fill="none" stroke="#303030" stroke-width="4" stroke-linecap=' +
+    '"round" stroke-linejoin="round"/>',
   ),
-
-  // lynx — sitting alert
-  mk('animals-lynx', 'لینکس', 'Lynx', 2,
-    C(246, 150, 44, 6) +
-    C(246, 150, 58, 5) +
-    PG([[206, 110], [198, 82], [236, 100]], 5) +
-    PG([[286, 110], [294, 82], [256, 100]], 5) +
-    PN('M 204 92 L 200 76 M 298 92 L 302 76', 4) +
-    eye(230, 140, 12) + eye(262, 140, 12) +
-    PN('M 246 182 L 246 188', 5) +
-    smile(246, 194, 22, 10) +
-    blush(218, 196, 9) + blush(274, 196, 9) +
-    R(212, 240, 76, 110, 18, 6) +
-    PN('M 252 262 C 262 256 272 256 280 262', 5) +
-    limb(214, 258, 170, 300, 18) +
-    glove(166, 304, 14) +
-    limb(288, 258, 332, 300, 18) +
-    glove(336, 304, 14) +
-    limb(232, 350, 228, 412, 20) +
-    limb(268, 350, 272, 412, 20) +
-    E(224, 420, 22, 10, 5) +
-    E(276, 420, 22, 10, 5) +
-    PN('M 138 452 L 372 452', 5),
+  mk('animals-squirrel', 'سنجاب', 'Squirrel', 2,
+    '<path d="M 128 462 L 384 462" fill="none" stroke="#303030" stroke-width="8" stroke-l' +
+    'inecap="round" stroke-linejoin="round"/><path d="M 344 410 C 448 406 470 302 396 244' +
+    ' C 416 300 446 306 438 360 C 426 404 384 412 344 410 Z" fill="#FFFFFF" stroke="#3030' +
+    '30" stroke-width="8" stroke-linejoin="round"/><ellipse cx="256" cy="372" rx="116" ry' +
+    '="90" fill="#FFFFFF" stroke="#303030" stroke-width="8"/><ellipse cx="256" cy="390" r' +
+    'x="60" ry="52" fill="#FFFFFF" stroke="#303030" stroke-width="6"/><circle cx="188" cy' +
+    '="90" r="22" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><circle cx="188" cy="' +
+    '90" r="12.1" fill="#FFFFFF" stroke="#303030" stroke-width="5"/><circle cx="324" cy="' +
+    '90" r="22" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><circle cx="324" cy="90' +
+    '" r="12.1" fill="#FFFFFF" stroke="#303030" stroke-width="5"/><circle cx="256" cy="15' +
+    '2" r="100" fill="#FFFFFF" stroke="#303030" stroke-width="8"/><circle cx="211" cy="14' +
+    '2" r="24" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><circle cx="212.92" cy="' +
+    '145.36" r="12" fill="#303030" stroke="none"/><circle cx="220.12" cy="134.32" r="4.08' +
+    '" fill="#FFFFFF" stroke="none"/><circle cx="301" cy="142" r="24" fill="#FFFFFF" stro' +
+    'ke="#303030" stroke-width="7"/><circle cx="302.92" cy="145.36" r="12" fill="#303030"' +
+    ' stroke="none"/><circle cx="310.12" cy="134.32" r="4.08" fill="#FFFFFF" stroke="none' +
+    '"/><polygon points="243,178 269,178 256,194" fill="#303030" stroke="#303030" stroke-' +
+    'width="5" stroke-linejoin="round"/><path d="M 236 194 Q 246 206 256 194 Q 266 206 27' +
+    '6 194" fill="none" stroke="#303030" stroke-width="6" stroke-linecap="round" stroke-l' +
+    'inejoin="round"/><line x1="174" y1="185.8" x2="130" y2="183" stroke="#303030" stroke' +
+    '-width="4" stroke-linecap="round"/><line x1="174" y1="194.2" x2="130" y2="197" strok' +
+    'e="#303030" stroke-width="4" stroke-linecap="round"/><line x1="338" y1="185.8" x2="3' +
+    '82" y2="183" stroke="#303030" stroke-width="4" stroke-linecap="round"/><line x1="338' +
+    '" y1="194.2" x2="382" y2="197" stroke="#303030" stroke-width="4" stroke-linecap="rou' +
+    'nd"/><circle cx="168" cy="188" r="14" fill="#FFFFFF" stroke="#303030" stroke-width="' +
+    '4"/><circle cx="168" cy="188" r="5.6" fill="#FFFFFF" stroke="#303030" stroke-width="' +
+    '4"/><circle cx="344" cy="188" r="14" fill="#FFFFFF" stroke="#303030" stroke-width="4' +
+    '"/><circle cx="344" cy="188" r="5.6" fill="#FFFFFF" stroke="#303030" stroke-width="4' +
+    '"/><ellipse cx="212" cy="446" rx="27" ry="16" fill="#FFFFFF" stroke="#303030" stroke' +
+    '-width="7"/><ellipse cx="300" cy="446" rx="27" ry="16" fill="#FFFFFF" stroke="#30303' +
+    '0" stroke-width="7"/><ellipse cx="146" cy="428" rx="20" ry="24" fill="#FFFFFF" strok' +
+    'e="#303030" stroke-width="6"/><polygon points="124,408 168,408 161,392 131,392" fill' +
+    '="#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><line x1="146"' +
+    ' y1="392" x2="156" y2="376" stroke="#303030" stroke-width="5" stroke-linecap="round"' +
+    '/>',
   ),
-
-  // caracal — jumping for bird
-  mk('animals-caracal', 'کاراکال', 'Caracal', 3,
-    C(250, 160, 44, 6) +
-    C(250, 160, 58, 5) +
-    C(216, 112, 18, 5) +
-    C(286, 112, 18, 5) +
-    PN('M 212 106 L 204 66 M 296 106 L 304 66', 6) +
-    PN('M 206 80 L 198 72 M 304 80 L 312 72', 5) +
-    eye(234, 150, 12) + eye(266, 150, 12) +
-    PN('M 250 176 L 250 182', 5) +
-    smile(250, 188, 22, 10) +
-    blush(222, 190, 9) + blush(278, 190, 9) +
-    E(256, 258, 60, 50, 5) +
-    limb(214, 258, 178, 210, 20) +
-    limb(298, 258, 326, 210, 20) +
-    limb(236, 306, 200, 372, 20) +
-    limb(276, 306, 312, 372, 20) +
-    PN('M 352 176 C 364 168 374 158 380 148', 6) +
-    star(388, 128, 14) +
-    PN('M 138 452 L 372 452', 5),
+  mk('animals-hedgehog', 'جوجه‌تیغی', 'Hedgehog', 2,
+    '<path d="M 128 462 L 384 462" fill="none" stroke="#303030" stroke-width="8" stroke-l' +
+    'inecap="round" stroke-linejoin="round"/><ellipse cx="256" cy="372" rx="116" ry="90" ' +
+    'fill="#FFFFFF" stroke="#303030" stroke-width="8"/><ellipse cx="256" cy="390" rx="60"' +
+    ' ry="52" fill="#FFFFFF" stroke="#303030" stroke-width="6"/><polygon points="178.08,3' +
+    '07.739 185.688,247.739 206.08,307.739" fill="#FFFFFF" stroke="#303030" stroke-width=' +
+    '"6" stroke-linejoin="round"/><polygon points="227.963,292.694 240.559,232.694 255.96' +
+    '3,292.694" fill="#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/' +
+    '><polygon points="281.04,297.519 298.944,237.519 309.04,297.519" fill="#FFFFFF" stro' +
+    'ke="#303030" stroke-width="6" stroke-linejoin="round"/><polygon points="325.232,321.' +
+    '117 347.555,261.117 353.232,321.117" fill="#FFFFFF" stroke="#303030" stroke-width="6' +
+    '" stroke-linejoin="round"/><circle cx="189.36" cy="95.16" r="22" fill="#FFFFFF" stro' +
+    'ke="#303030" stroke-width="7"/><circle cx="189.36" cy="95.16" r="12.1" fill="#FFFFFF' +
+    '" stroke="#303030" stroke-width="5"/><circle cx="322.64" cy="95.16" r="22" fill="#FF' +
+    'FFFF" stroke="#303030" stroke-width="7"/><circle cx="322.64" cy="95.16" r="12.1" fil' +
+    'l="#FFFFFF" stroke="#303030" stroke-width="5"/><circle cx="256" cy="156" r="98" fill' +
+    '="#FFFFFF" stroke="#303030" stroke-width="8"/><circle cx="211" cy="146" r="22" fill=' +
+    '"#FFFFFF" stroke="#303030" stroke-width="7"/><circle cx="212.76" cy="149.08" r="11" ' +
+    'fill="#303030" stroke="none"/><circle cx="219.36" cy="138.96" r="3.74" fill="#FFFFFF' +
+    '" stroke="none"/><circle cx="301" cy="146" r="22" fill="#FFFFFF" stroke="#303030" st' +
+    'roke-width="7"/><circle cx="302.76" cy="149.08" r="11" fill="#303030" stroke="none"/' +
+    '><circle cx="309.36" cy="138.96" r="3.74" fill="#FFFFFF" stroke="none"/><polygon poi' +
+    'nts="243,182 269,182 256,198" fill="#303030" stroke="#303030" stroke-width="5" strok' +
+    'e-linejoin="round"/><path d="M 236 198 Q 246 210 256 198 Q 266 210 276 198" fill="no' +
+    'ne" stroke="#303030" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"' +
+    '/><line x1="175.64" y1="189.8" x2="131.64" y2="187" stroke="#303030" stroke-width="4' +
+    '" stroke-linecap="round"/><line x1="175.64" y1="198.2" x2="131.64" y2="201" stroke="' +
+    '#303030" stroke-width="4" stroke-linecap="round"/><line x1="336.36" y1="189.8" x2="3' +
+    '80.36" y2="187" stroke="#303030" stroke-width="4" stroke-linecap="round"/><line x1="' +
+    '336.36" y1="198.2" x2="380.36" y2="201" stroke="#303030" stroke-width="4" stroke-lin' +
+    'ecap="round"/><circle cx="168" cy="192" r="14" fill="#FFFFFF" stroke="#303030" strok' +
+    'e-width="4"/><circle cx="168" cy="192" r="5.6" fill="#FFFFFF" stroke="#303030" strok' +
+    'e-width="4"/><circle cx="344" cy="192" r="14" fill="#FFFFFF" stroke="#303030" stroke' +
+    '-width="4"/><circle cx="344" cy="192" r="5.6" fill="#FFFFFF" stroke="#303030" stroke' +
+    '-width="4"/><ellipse cx="212" cy="446" rx="27" ry="16" fill="#FFFFFF" stroke="#30303' +
+    '0" stroke-width="7"/><ellipse cx="300" cy="446" rx="27" ry="16" fill="#FFFFFF" strok' +
+    'e="#303030" stroke-width="7"/><circle cx="146" cy="418" r="21.6" fill="#FFFFFF" stro' +
+    'ke="#303030" stroke-width="7"/><path d="M 146 396.4 C 144.2 387.4 144.2 382 147.8 37' +
+    '6.6" fill="none" stroke="#303030" stroke-width="5" stroke-linecap="round" stroke-lin' +
+    'ejoin="round"/><path d="M 147.8 383.8 C 162.2 378.4 173 383.8 174.8 392.8 C 165.8 39' +
+    '6.4 153.2 392.8 147.8 383.8 Z" fill="#FFFFFF" stroke="#303030" stroke-width="5" stro' +
+    'ke-linejoin="round"/>',
   ),
-
-  // ocelot — walking
-  mk('animals-ocelot', 'اوسلوت', 'Ocelot', 2,
-    E(288, 262, 84, 44, 6) +
-    P('M 356 220 C 368 214 380 216 388 226 L 382 240 C 372 234 362 234 354 240 Z', 6) +
-    C(182, 188, 38, 6) +
-    eye(168, 180, 11) + eye(198, 180, 11) +
-    DOT(168, 180, 6) + DOT(198, 180, 6) +
-    P('M 154 204 L 172 204 L 163 216 Z', 5) +
-    PG([[144, 152], [136, 128], [162, 140]], 5) +
-    PG([[202, 152], [210, 128], [184, 140]], 5) +
-    C(246, 244, 11, 5) + C(282, 240, 11, 5) + C(314, 250, 11, 5) +
-    limb(244, 306, 240, 400, 22) +
-    limb(288, 306, 292, 400, 22) +
-    limb(320, 306, 324, 400, 22) +
-    limb(338, 306, 342, 400, 22) +
-    PN('M 138 452 L 372 452', 5),
+  mk('animals-bat', 'خفاش', 'Bat', 2,
+    '<circle cx="430" cy="88" r="42" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><p' +
+    'ath d="M 196 214 C 130 154 68 174 42 244 C 94 220 120 244 138 280 C 158 248 178 236 ' +
+    '200 242 Z" fill="#FFFFFF" stroke="#303030" stroke-width="8" stroke-linejoin="round"/' +
+    '><path d="M 316 214 C 382 154 444 174 470 244 C 418 220 392 244 374 280 C 354 248 33' +
+    '4 236 312 242 Z" fill="#FFFFFF" stroke="#303030" stroke-width="8" stroke-linejoin="r' +
+    'ound"/><path d="M 72 236 L 122 254 M 100 220 L 130 262 M 440 236 L 390 254 M 412 220' +
+    ' L 382 262" fill="none" stroke="#303030" stroke-width="5" stroke-linecap="round" str' +
+    'oke-linejoin="round"/><ellipse cx="256" cy="324" rx="78" ry="96" fill="#FFFFFF" stro' +
+    'ke="#303030" stroke-width="8"/><ellipse cx="256" cy="354" rx="44" ry="54" fill="#FFF' +
+    'FFF" stroke="#303030" stroke-width="6"/><circle cx="256" cy="192" r="74" fill="#FFFF' +
+    'FF" stroke="#303030" stroke-width="8"/><circle cx="198" cy="134" r="26" fill="#FFFFF' +
+    'F" stroke="#303030" stroke-width="7"/><circle cx="314" cy="134" r="26" fill="#FFFFFF' +
+    '" stroke="#303030" stroke-width="7"/><circle cx="228" cy="184" r="22" fill="#FFFFFF"' +
+    ' stroke="#303030" stroke-width="7"/><circle cx="229.76" cy="187.08" r="11" fill="#30' +
+    '3030" stroke="none"/><circle cx="236.36" cy="176.96" r="3.74" fill="#FFFFFF" stroke=' +
+    '"none"/><circle cx="284" cy="184" r="22" fill="#FFFFFF" stroke="#303030" stroke-widt' +
+    'h="7"/><circle cx="285.76" cy="187.08" r="11" fill="#303030" stroke="none"/><circle ' +
+    'cx="292.36" cy="176.96" r="3.74" fill="#FFFFFF" stroke="none"/><polygon points="247,' +
+    '210 265,210 256,221" fill="#303030" stroke="#303030" stroke-width="5" stroke-linejoi' +
+    'n="round"/><path d="M 243 226 Q 256 236 269 226" fill="none" stroke="#303030" stroke' +
+    '-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M 244 234 L 249 ' +
+    '248 M 268 234 L 263 248" fill="none" stroke="#303030" stroke-width="4" stroke-lineca' +
+    'p="round" stroke-linejoin="round"/><circle cx="198" cy="216" r="10" fill="#FFFFFF" s' +
+    'troke="#303030" stroke-width="4"/><circle cx="198" cy="216" r="4" fill="#FFFFFF" str' +
+    'oke="#303030" stroke-width="4"/><circle cx="314" cy="216" r="10" fill="#FFFFFF" stro' +
+    'ke="#303030" stroke-width="4"/><circle cx="314" cy="216" r="4" fill="#FFFFFF" stroke' +
+    '="#303030" stroke-width="4"/><ellipse cx="232" cy="430" rx="20" ry="12" fill="#FFFFF' +
+    'F" stroke="#303030" stroke-width="7"/><ellipse cx="280" cy="430" rx="20" ry="12" fil' +
+    'l="#FFFFFF" stroke="#303030" stroke-width="7"/>',
+  ),
+  mk('animals-skunk', 'راسو', 'Skunk', 2,
+    '<path d="M 128 462 L 384 462" fill="none" stroke="#303030" stroke-width="8" stroke-l' +
+    'inecap="round" stroke-linejoin="round"/><path d="M 344 410 C 448 406 470 302 396 244' +
+    ' C 416 300 446 306 438 360 C 426 404 384 412 344 410 Z" fill="#FFFFFF" stroke="#3030' +
+    '30" stroke-width="8" stroke-linejoin="round"/><ellipse cx="256" cy="372" rx="116" ry' +
+    '="90" fill="#FFFFFF" stroke="#303030" stroke-width="8"/><ellipse cx="256" cy="390" r' +
+    'x="60" ry="52" fill="#FFFFFF" stroke="#303030" stroke-width="6"/><circle cx="179.84"' +
+    ' cy="89.04" r="22" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><circle cx="179' +
+    '.84" cy="89.04" r="12.1" fill="#FFFFFF" stroke="#303030" stroke-width="5"/><circle c' +
+    'x="332.16" cy="89.04" r="22" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><circ' +
+    'le cx="332.16" cy="89.04" r="12.1" fill="#FFFFFF" stroke="#303030" stroke-width="5"/' +
+    '><circle cx="256" cy="158" r="112" fill="#FFFFFF" stroke="#303030" stroke-width="8"/' +
+    '><circle cx="211" cy="148" r="24" fill="#FFFFFF" stroke="#303030" stroke-width="7"/>' +
+    '<circle cx="212.92" cy="151.36" r="12" fill="#303030" stroke="none"/><circle cx="220' +
+    '.12" cy="140.32" r="4.08" fill="#FFFFFF" stroke="none"/><circle cx="301" cy="148" r=' +
+    '"24" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><circle cx="302.92" cy="151.3' +
+    '6" r="12" fill="#303030" stroke="none"/><circle cx="310.12" cy="140.32" r="4.08" fil' +
+    'l="#FFFFFF" stroke="none"/><polygon points="243,184 269,184 256,200" fill="#303030" ' +
+    'stroke="#303030" stroke-width="5" stroke-linejoin="round"/><path d="M 236 200 Q 246 ' +
+    '212 256 200 Q 266 212 276 200" fill="none" stroke="#303030" stroke-width="6" stroke-' +
+    'linecap="round" stroke-linejoin="round"/><line x1="164.16" y1="191.8" x2="120.16" y2' +
+    '="189" stroke="#303030" stroke-width="4" stroke-linecap="round"/><line x1="164.16" y' +
+    '1="200.2" x2="120.16" y2="203" stroke="#303030" stroke-width="4" stroke-linecap="rou' +
+    'nd"/><line x1="347.84" y1="191.8" x2="391.84" y2="189" stroke="#303030" stroke-width' +
+    '="4" stroke-linecap="round"/><line x1="347.84" y1="200.2" x2="391.84" y2="203" strok' +
+    'e="#303030" stroke-width="4" stroke-linecap="round"/><circle cx="168" cy="194" r="14' +
+    '" fill="#FFFFFF" stroke="#303030" stroke-width="4"/><circle cx="168" cy="194" r="5.6' +
+    '" fill="#FFFFFF" stroke="#303030" stroke-width="4"/><circle cx="344" cy="194" r="14"' +
+    ' fill="#FFFFFF" stroke="#303030" stroke-width="4"/><circle cx="344" cy="194" r="5.6"' +
+    ' fill="#FFFFFF" stroke="#303030" stroke-width="4"/><ellipse cx="212" cy="446" rx="27' +
+    '" ry="16" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><ellipse cx="300" cy="44' +
+    '6" rx="27" ry="16" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><path d="M 232 ' +
+    '56 C 224 120 226 220 244 290" fill="none" stroke="#303030" stroke-width="8" stroke-l' +
+    'inecap="round" stroke-linejoin="round"/><path d="M 280 56 C 288 120 286 220 268 290"' +
+    ' fill="none" stroke="#303030" stroke-width="8" stroke-linecap="round" stroke-linejoi' +
+    'n="round"/><path d="M 392 300 C 380 348 372 380 360 398" fill="none" stroke="#303030' +
+    '" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>',
   ),
 ]
 
-// =================================================================
-// WILD DOGS & BEARS 13-21
-// =================================================================
+const ANIMALS_WOOD: ColoringTemplate[] = [
+  mk('animals-bear', 'خرس', 'Bear', 1,
+    '<path d="M 128 462 L 384 462" fill="none" stroke="#303030" stroke-width="8" stroke-l' +
+    'inecap="round" stroke-linejoin="round"/><path d="M 352 396 C 400 392 412 362 396 344' +
+    ' C 414 350 424 382 402 404 C 384 414 362 410 352 396 Z" fill="#FFFFFF" stroke="#3030' +
+    '30" stroke-width="7" stroke-linejoin="round"/><ellipse cx="256" cy="372" rx="116" ry' +
+    '="90" fill="#FFFFFF" stroke="#303030" stroke-width="8"/><ellipse cx="256" cy="390" r' +
+    'x="60" ry="52" fill="#FFFFFF" stroke="#303030" stroke-width="6"/><circle cx="179.84"' +
+    ' cy="89.04" r="34" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><circle cx="179' +
+    '.84" cy="89.04" r="18.7" fill="#FFFFFF" stroke="#303030" stroke-width="5"/><circle c' +
+    'x="332.16" cy="89.04" r="34" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><circ' +
+    'le cx="332.16" cy="89.04" r="18.7" fill="#FFFFFF" stroke="#303030" stroke-width="5"/' +
+    '><circle cx="256" cy="158" r="112" fill="#FFFFFF" stroke="#303030" stroke-width="8"/' +
+    '><circle cx="211" cy="148" r="26" fill="#FFFFFF" stroke="#303030" stroke-width="7"/>' +
+    '<circle cx="213.08" cy="151.64" r="13" fill="#303030" stroke="none"/><circle cx="220' +
+    '.88" cy="139.68" r="4.42" fill="#FFFFFF" stroke="none"/><circle cx="301" cy="148" r=' +
+    '"26" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><circle cx="303.08" cy="151.6' +
+    '4" r="13" fill="#303030" stroke="none"/><circle cx="310.88" cy="139.68" r="4.42" fil' +
+    'l="#FFFFFF" stroke="none"/><ellipse cx="256" cy="198" rx="54" ry="42" fill="#FFFFFF"' +
+    ' stroke="#303030" stroke-width="7"/><polygon points="243,184 269,184 256,199" fill="' +
+    '#303030" stroke="#303030" stroke-width="5" stroke-linejoin="round"/><path d="M 239 2' +
+    '02 Q 247.5 212 256 202 Q 264.5 212 273 202" fill="none" stroke="#303030" stroke-widt' +
+    'h="6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="238" cy="192" r="5' +
+    '" fill="#303030" stroke="none"/><circle cx="274" cy="192" r="5" fill="#303030" strok' +
+    'e="none"/><circle cx="168" cy="194" r="14" fill="#FFFFFF" stroke="#303030" stroke-wi' +
+    'dth="4"/><circle cx="168" cy="194" r="5.6" fill="#FFFFFF" stroke="#303030" stroke-wi' +
+    'dth="4"/><circle cx="344" cy="194" r="14" fill="#FFFFFF" stroke="#303030" stroke-wid' +
+    'th="4"/><circle cx="344" cy="194" r="5.6" fill="#FFFFFF" stroke="#303030" stroke-wid' +
+    'th="4"/><ellipse cx="212" cy="446" rx="27" ry="16" fill="#FFFFFF" stroke="#303030" s' +
+    'troke-width="7"/><ellipse cx="300" cy="446" rx="27" ry="16" fill="#FFFFFF" stroke="#' +
+    '303030" stroke-width="7"/><path d="M 118 394 C 108 430 114 452 148 452 C 182 452 188' +
+    ' 430 178 394 Z" fill="#FFFFFF" stroke="#303030" stroke-width="7" stroke-linejoin="ro' +
+    'und"/><rect x="112" y="378" width="72" height="18" rx="8" fill="#FFFFFF" stroke="#30' +
+    '3030" stroke-width="6"/><path d="M 132 404 C 136 400 160 400 164 404" fill="none" st' +
+    'roke="#303030" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>',
+  ),
+  mk('animals-panda', 'پاندا', 'Panda', 2,
+    '<path d="M 128 462 L 384 462" fill="none" stroke="#303030" stroke-width="8" stroke-l' +
+    'inecap="round" stroke-linejoin="round"/><path d="M 256 278 C 348 278 366 360 358 406' +
+    ' C 348 448 300 462 256 462 C 212 462 164 448 154 406 C 146 360 164 278 256 278 Z" fi' +
+    'll="#FFFFFF" stroke="#303030" stroke-width="8" stroke-linejoin="round"/><ellipse cx=' +
+    '"256" cy="396" rx="58" ry="50" fill="#FFFFFF" stroke="#303030" stroke-width="6"/><ci' +
+    'rcle cx="179.84" cy="89.04" r="34" fill="#303030" stroke="#303030" stroke-width="7"/' +
+    '><circle cx="179.84" cy="89.04" r="18.7" fill="#FFFFFF" stroke="#303030" stroke-widt' +
+    'h="5"/><circle cx="332.16" cy="89.04" r="34" fill="#303030" stroke="#303030" stroke-' +
+    'width="7"/><circle cx="332.16" cy="89.04" r="18.7" fill="#FFFFFF" stroke="#303030" s' +
+    'troke-width="5"/><circle cx="256" cy="158" r="112" fill="#FFFFFF" stroke="#303030" s' +
+    'troke-width="8"/><ellipse cx="211" cy="148" rx="34" ry="40" fill="#303030" stroke="#' +
+    '303030" stroke-width="6"/><ellipse cx="301" cy="148" rx="34" ry="40" fill="#303030" ' +
+    'stroke="#303030" stroke-width="6"/><circle cx="211" cy="148" r="26" fill="#FFFFFF" s' +
+    'troke="#303030" stroke-width="7"/><circle cx="213.08" cy="151.64" r="13" fill="#3030' +
+    '30" stroke="none"/><circle cx="220.88" cy="139.68" r="4.42" fill="#FFFFFF" stroke="n' +
+    'one"/><circle cx="301" cy="148" r="26" fill="#FFFFFF" stroke="#303030" stroke-width=' +
+    '"7"/><circle cx="303.08" cy="151.64" r="13" fill="#303030" stroke="none"/><circle cx' +
+    '="310.88" cy="139.68" r="4.42" fill="#FFFFFF" stroke="none"/><polygon points="243,18' +
+    '4 269,184 256,200" fill="#303030" stroke="#303030" stroke-width="5" stroke-linejoin=' +
+    '"round"/><path d="M 236 200 Q 246 212 256 200 Q 266 212 276 200" fill="none" stroke=' +
+    '"#303030" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><circle c' +
+    'x="168" cy="194" r="14" fill="#FFFFFF" stroke="#303030" stroke-width="4"/><circle cx' +
+    '="168" cy="194" r="5.6" fill="#FFFFFF" stroke="#303030" stroke-width="4"/><circle cx' +
+    '="344" cy="194" r="14" fill="#FFFFFF" stroke="#303030" stroke-width="4"/><circle cx=' +
+    '"344" cy="194" r="5.6" fill="#FFFFFF" stroke="#303030" stroke-width="4"/><ellipse cx' +
+    '="212" cy="446" rx="27" ry="16" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><e' +
+    'llipse cx="300" cy="446" rx="27" ry="16" fill="#FFFFFF" stroke="#303030" stroke-widt' +
+    'h="7"/>',
+  ),
+  mk('animals-polar-bear', 'خرس قطبی', 'Polar Bear', 2,
+    '<path d="M 128 462 L 384 462" fill="none" stroke="#303030" stroke-width="8" stroke-l' +
+    'inecap="round" stroke-linejoin="round"/><path d="M 352 396 C 400 392 412 362 396 344' +
+    ' C 414 350 424 382 402 404 C 384 414 362 410 352 396 Z" fill="#FFFFFF" stroke="#3030' +
+    '30" stroke-width="7" stroke-linejoin="round"/><ellipse cx="256" cy="372" rx="116" ry' +
+    '="90" fill="#FFFFFF" stroke="#303030" stroke-width="8"/><ellipse cx="256" cy="390" r' +
+    'x="60" ry="52" fill="#FFFFFF" stroke="#303030" stroke-width="6"/><circle cx="179.84"' +
+    ' cy="89.04" r="22" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><circle cx="179' +
+    '.84" cy="89.04" r="12.1" fill="#FFFFFF" stroke="#303030" stroke-width="5"/><circle c' +
+    'x="332.16" cy="89.04" r="22" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><circ' +
+    'le cx="332.16" cy="89.04" r="12.1" fill="#FFFFFF" stroke="#303030" stroke-width="5"/' +
+    '><circle cx="256" cy="158" r="112" fill="#FFFFFF" stroke="#303030" stroke-width="8"/' +
+    '><circle cx="211" cy="148" r="26" fill="#FFFFFF" stroke="#303030" stroke-width="7"/>' +
+    '<circle cx="213.08" cy="151.64" r="13" fill="#303030" stroke="none"/><circle cx="220' +
+    '.88" cy="139.68" r="4.42" fill="#FFFFFF" stroke="none"/><circle cx="301" cy="148" r=' +
+    '"26" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><circle cx="303.08" cy="151.6' +
+    '4" r="13" fill="#303030" stroke="none"/><circle cx="310.88" cy="139.68" r="4.42" fil' +
+    'l="#FFFFFF" stroke="none"/><ellipse cx="256" cy="198" rx="54" ry="42" fill="#FFFFFF"' +
+    ' stroke="#303030" stroke-width="7"/><polygon points="243,184 269,184 256,199" fill="' +
+    '#303030" stroke="#303030" stroke-width="5" stroke-linejoin="round"/><path d="M 239 2' +
+    '02 Q 247.5 212 256 202 Q 264.5 212 273 202" fill="none" stroke="#303030" stroke-widt' +
+    'h="6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="238" cy="192" r="5' +
+    '" fill="#303030" stroke="none"/><circle cx="274" cy="192" r="5" fill="#303030" strok' +
+    'e="none"/><circle cx="168" cy="194" r="14" fill="#FFFFFF" stroke="#303030" stroke-wi' +
+    'dth="4"/><circle cx="168" cy="194" r="5.6" fill="#FFFFFF" stroke="#303030" stroke-wi' +
+    'dth="4"/><circle cx="344" cy="194" r="14" fill="#FFFFFF" stroke="#303030" stroke-wid' +
+    'th="4"/><circle cx="344" cy="194" r="5.6" fill="#FFFFFF" stroke="#303030" stroke-wid' +
+    'th="4"/><ellipse cx="212" cy="446" rx="27" ry="16" fill="#FFFFFF" stroke="#303030" s' +
+    'troke-width="7"/><ellipse cx="300" cy="446" rx="27" ry="16" fill="#FFFFFF" stroke="#' +
+    '303030" stroke-width="7"/><path d="M 70 434 C 100 418 140 418 170 432 M 340 430 C 37' +
+    '0 416 410 418 442 432" fill="none" stroke="#303030" stroke-width="6" stroke-linecap=' +
+    '"round" stroke-linejoin="round"/><path d="M 92.4 110 L 127.6 110 M 97.9 100.1 L 122.' +
+    '1 119.9 M 97.9 119.9 L 122.1 100.1" fill="none" stroke="#303030" stroke-width="5" st' +
+    'roke-linecap="round" stroke-linejoin="round"/><path d="M 389.6 150 L 418.4 150 M 394' +
+    '.1 141.9 L 413.9 158.1 M 394.1 158.1 L 413.9 141.9" fill="none" stroke="#303030" str' +
+    'oke-width="5" stroke-linecap="round" stroke-linejoin="round"/>',
+  ),
+  mk('animals-koala', 'کوالا', 'Koala', 2,
+    '<ellipse cx="256" cy="372" rx="116" ry="90" fill="#FFFFFF" stroke="#303030" stroke-w' +
+    'idth="8"/><ellipse cx="256" cy="390" rx="60" ry="52" fill="#FFFFFF" stroke="#303030"' +
+    ' stroke-width="6"/><circle cx="179.84" cy="89.04" r="44" fill="#FFFFFF" stroke="#303' +
+    '030" stroke-width="7"/><circle cx="179.84" cy="89.04" r="24.2" fill="#FFFFFF" stroke' +
+    '="#303030" stroke-width="5"/><circle cx="332.16" cy="89.04" r="44" fill="#FFFFFF" st' +
+    'roke="#303030" stroke-width="7"/><circle cx="332.16" cy="89.04" r="24.2" fill="#FFFF' +
+    'FF" stroke="#303030" stroke-width="5"/><circle cx="256" cy="158" r="112" fill="#FFFF' +
+    'FF" stroke="#303030" stroke-width="8"/><circle cx="211" cy="148" r="26" fill="#FFFFF' +
+    'F" stroke="#303030" stroke-width="7"/><circle cx="213.08" cy="151.64" r="13" fill="#' +
+    '303030" stroke="none"/><circle cx="220.88" cy="139.68" r="4.42" fill="#FFFFFF" strok' +
+    'e="none"/><circle cx="301" cy="148" r="26" fill="#FFFFFF" stroke="#303030" stroke-wi' +
+    'dth="7"/><circle cx="303.08" cy="151.64" r="13" fill="#303030" stroke="none"/><circl' +
+    'e cx="310.88" cy="139.68" r="4.42" fill="#FFFFFF" stroke="none"/><polygon points="24' +
+    '3,184 269,184 256,200" fill="#303030" stroke="#303030" stroke-width="5" stroke-linej' +
+    'oin="round"/><path d="M 236 200 Q 246 212 256 200 Q 266 212 276 200" fill="none" str' +
+    'oke="#303030" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><circ' +
+    'le cx="168" cy="194" r="14" fill="#FFFFFF" stroke="#303030" stroke-width="4"/><circl' +
+    'e cx="168" cy="194" r="5.6" fill="#FFFFFF" stroke="#303030" stroke-width="4"/><circl' +
+    'e cx="344" cy="194" r="14" fill="#FFFFFF" stroke="#303030" stroke-width="4"/><circle' +
+    ' cx="344" cy="194" r="5.6" fill="#FFFFFF" stroke="#303030" stroke-width="4"/><ellips' +
+    'e cx="212" cy="446" rx="27" ry="16" fill="#FFFFFF" stroke="#303030" stroke-width="7"' +
+    '/><ellipse cx="300" cy="446" rx="27" ry="16" fill="#FFFFFF" stroke="#303030" stroke-' +
+    'width="7"/><ellipse cx="256" cy="188" rx="20" ry="28" fill="#303030" stroke="#303030' +
+    '" stroke-width="7"/><path d="M 70 452 L 340 444" fill="none" stroke="#303030" stroke' +
+    '-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M 322 414 C 340 ' +
+    '398 366 400 376 418 C 362 434 336 434 322 414 Z" fill="#FFFFFF" stroke="#303030" str' +
+    'oke-width="6" stroke-linejoin="round"/><path d="M 316 442 L 340 420" fill="none" str' +
+    'oke="#303030" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>',
+  ),
+  mk('animals-raccoon', 'راکون', 'Raccoon', 2,
+    '<path d="M 128 462 L 384 462" fill="none" stroke="#303030" stroke-width="8" stroke-l' +
+    'inecap="round" stroke-linejoin="round"/><path d="M 344 410 C 448 406 470 302 396 244' +
+    ' C 416 300 446 306 438 360 C 426 404 384 412 344 410 Z" fill="#FFFFFF" stroke="#3030' +
+    '30" stroke-width="8" stroke-linejoin="round"/><ellipse cx="256" cy="372" rx="116" ry' +
+    '="90" fill="#FFFFFF" stroke="#303030" stroke-width="8"/><ellipse cx="256" cy="390" r' +
+    'x="60" ry="52" fill="#FFFFFF" stroke="#303030" stroke-width="6"/><circle cx="179.84"' +
+    ' cy="89.04" r="34" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><circle cx="179' +
+    '.84" cy="89.04" r="18.7" fill="#FFFFFF" stroke="#303030" stroke-width="5"/><circle c' +
+    'x="332.16" cy="89.04" r="34" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><circ' +
+    'le cx="332.16" cy="89.04" r="18.7" fill="#FFFFFF" stroke="#303030" stroke-width="5"/' +
+    '><circle cx="256" cy="158" r="112" fill="#FFFFFF" stroke="#303030" stroke-width="8"/' +
+    '><ellipse cx="211" cy="148" rx="34" ry="40" fill="#303030" stroke="#303030" stroke-w' +
+    'idth="6"/><ellipse cx="301" cy="148" rx="34" ry="40" fill="#303030" stroke="#303030"' +
+    ' stroke-width="6"/><circle cx="211" cy="148" r="26" fill="#FFFFFF" stroke="#303030" ' +
+    'stroke-width="7"/><circle cx="213.08" cy="151.64" r="13" fill="#303030" stroke="none' +
+    '"/><circle cx="220.88" cy="139.68" r="4.42" fill="#FFFFFF" stroke="none"/><circle cx' +
+    '="301" cy="148" r="26" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><circle cx=' +
+    '"303.08" cy="151.64" r="13" fill="#303030" stroke="none"/><circle cx="310.88" cy="13' +
+    '9.68" r="4.42" fill="#FFFFFF" stroke="none"/><polygon points="243,184 269,184 256,20' +
+    '0" fill="#303030" stroke="#303030" stroke-width="5" stroke-linejoin="round"/><path d' +
+    '="M 236 200 Q 246 212 256 200 Q 266 212 276 200" fill="none" stroke="#303030" stroke' +
+    '-width="6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="168" cy="194"' +
+    ' r="14" fill="#FFFFFF" stroke="#303030" stroke-width="4"/><circle cx="168" cy="194" ' +
+    'r="5.6" fill="#FFFFFF" stroke="#303030" stroke-width="4"/><circle cx="344" cy="194" ' +
+    'r="14" fill="#FFFFFF" stroke="#303030" stroke-width="4"/><circle cx="344" cy="194" r' +
+    '="5.6" fill="#FFFFFF" stroke="#303030" stroke-width="4"/><ellipse cx="212" cy="446" ' +
+    'rx="27" ry="16" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><ellipse cx="300" ' +
+    'cy="446" rx="27" ry="16" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><path d="' +
+    'M 372 300 C 388 330 384 366 366 388" fill="none" stroke="#303030" stroke-width="6" s' +
+    'troke-linecap="round" stroke-linejoin="round"/><path d="M 398 286 C 414 320 410 356 ' +
+    '394 378" fill="none" stroke="#303030" stroke-width="6" stroke-linecap="round" stroke' +
+    '-linejoin="round"/>',
+  ),
+  mk('animals-red-panda', 'پاندای قرمز', 'Red Panda', 2,
+    '<path d="M 128 462 L 384 462" fill="none" stroke="#303030" stroke-width="8" stroke-l' +
+    'inecap="round" stroke-linejoin="round"/><path d="M 350 420 C 444 430 470 380 452 300' +
+    ' C 460 372 430 420 348 404 Z" fill="#FFFFFF" stroke="#303030" stroke-width="8" strok' +
+    'e-linejoin="round"/><ellipse cx="256" cy="372" rx="116" ry="90" fill="#FFFFFF" strok' +
+    'e="#303030" stroke-width="8"/><ellipse cx="256" cy="390" rx="60" ry="52" fill="#FFFF' +
+    'FF" stroke="#303030" stroke-width="6"/><circle cx="179.84" cy="89.04" r="34" fill="#' +
+    'FFFFFF" stroke="#303030" stroke-width="7"/><circle cx="179.84" cy="89.04" r="18.7" f' +
+    'ill="#FFFFFF" stroke="#303030" stroke-width="5"/><circle cx="332.16" cy="89.04" r="3' +
+    '4" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><circle cx="332.16" cy="89.04" ' +
+    'r="18.7" fill="#FFFFFF" stroke="#303030" stroke-width="5"/><circle cx="256" cy="158"' +
+    ' r="112" fill="#FFFFFF" stroke="#303030" stroke-width="8"/><ellipse cx="211" cy="148' +
+    '" rx="34" ry="40" fill="#303030" stroke="#303030" stroke-width="6"/><ellipse cx="301' +
+    '" cy="148" rx="34" ry="40" fill="#303030" stroke="#303030" stroke-width="6"/><circle' +
+    ' cx="211" cy="148" r="24" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><circle ' +
+    'cx="212.92" cy="151.36" r="12" fill="#303030" stroke="none"/><circle cx="220.12" cy=' +
+    '"140.32" r="4.08" fill="#FFFFFF" stroke="none"/><circle cx="301" cy="148" r="24" fil' +
+    'l="#FFFFFF" stroke="#303030" stroke-width="7"/><circle cx="302.92" cy="151.36" r="12' +
+    '" fill="#303030" stroke="none"/><circle cx="310.12" cy="140.32" r="4.08" fill="#FFFF' +
+    'FF" stroke="none"/><polygon points="243,184 269,184 256,200" fill="#303030" stroke="' +
+    '#303030" stroke-width="5" stroke-linejoin="round"/><path d="M 236 200 Q 246 212 256 ' +
+    '200 Q 266 212 276 200" fill="none" stroke="#303030" stroke-width="6" stroke-linecap=' +
+    '"round" stroke-linejoin="round"/><circle cx="168" cy="194" r="14" fill="#FFFFFF" str' +
+    'oke="#303030" stroke-width="4"/><circle cx="168" cy="194" r="5.6" fill="#FFFFFF" str' +
+    'oke="#303030" stroke-width="4"/><circle cx="344" cy="194" r="14" fill="#FFFFFF" stro' +
+    'ke="#303030" stroke-width="4"/><circle cx="344" cy="194" r="5.6" fill="#FFFFFF" stro' +
+    'ke="#303030" stroke-width="4"/><ellipse cx="212" cy="446" rx="27" ry="16" fill="#FFF' +
+    'FFF" stroke="#303030" stroke-width="7"/><ellipse cx="300" cy="446" rx="27" ry="16" f' +
+    'ill="#FFFFFF" stroke="#303030" stroke-width="7"/><path d="M 380 420 C 428 416 448 38' +
+    '6 446 352" fill="none" stroke="#303030" stroke-width="6" stroke-linecap="round" stro' +
+    'ke-linejoin="round"/><path d="M 420 404 C 452 396 462 368 458 338" fill="none" strok' +
+    'e="#303030" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>',
+  ),
+  mk('animals-fox', 'روباه', 'Fox', 2,
+    '<path d="M 128 462 L 384 462" fill="none" stroke="#303030" stroke-width="8" stroke-l' +
+    'inecap="round" stroke-linejoin="round"/><path d="M 344 410 C 448 406 470 302 396 244' +
+    ' C 416 300 446 306 438 360 C 426 404 384 412 344 410 Z" fill="#FFFFFF" stroke="#3030' +
+    '30" stroke-width="8" stroke-linejoin="round"/><ellipse cx="256" cy="372" rx="116" ry' +
+    '="90" fill="#FFFFFF" stroke="#303030" stroke-width="8"/><ellipse cx="256" cy="390" r' +
+    'x="60" ry="52" fill="#FFFFFF" stroke="#303030" stroke-width="6"/><polygon points="23' +
+    '1.3,103.3 156.3,3.3 163.8,128.3" fill="#FFFFFF" stroke="#303030" stroke-width="7" st' +
+    'roke-linejoin="round"/><polygon points="205.175,89.55 174.8,100.8 171.425,44.55" fil' +
+    'l="#FFFFFF" stroke="#303030" stroke-width="5" stroke-linejoin="round"/><polygon poin' +
+    'ts="280.7,103.3 355.7,3.3 348.2,128.3" fill="#FFFFFF" stroke="#303030" stroke-width=' +
+    '"7" stroke-linejoin="round"/><polygon points="306.825,89.55 337.2,100.8 340.575,44.5' +
+    '5" fill="#FFFFFF" stroke="#303030" stroke-width="5" stroke-linejoin="round"/><circle' +
+    ' cx="256" cy="158" r="112" fill="#FFFFFF" stroke="#303030" stroke-width="8"/><circle' +
+    ' cx="211" cy="148" r="26" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><circle ' +
+    'cx="213.08" cy="151.64" r="13" fill="#303030" stroke="none"/><circle cx="220.88" cy=' +
+    '"139.68" r="4.42" fill="#FFFFFF" stroke="none"/><circle cx="301" cy="148" r="26" fil' +
+    'l="#FFFFFF" stroke="#303030" stroke-width="7"/><circle cx="303.08" cy="151.64" r="13' +
+    '" fill="#303030" stroke="none"/><circle cx="310.88" cy="139.68" r="4.42" fill="#FFFF' +
+    'FF" stroke="none"/><polygon points="243,184 269,184 256,200" fill="#303030" stroke="' +
+    '#303030" stroke-width="5" stroke-linejoin="round"/><path d="M 236 200 Q 246 212 256 ' +
+    '200 Q 266 212 276 200" fill="none" stroke="#303030" stroke-width="6" stroke-linecap=' +
+    '"round" stroke-linejoin="round"/><line x1="164.16" y1="191.8" x2="120.16" y2="189" s' +
+    'troke="#303030" stroke-width="4" stroke-linecap="round"/><line x1="164.16" y1="200.2' +
+    '" x2="120.16" y2="203" stroke="#303030" stroke-width="4" stroke-linecap="round"/><li' +
+    'ne x1="347.84" y1="191.8" x2="391.84" y2="189" stroke="#303030" stroke-width="4" str' +
+    'oke-linecap="round"/><line x1="347.84" y1="200.2" x2="391.84" y2="203" stroke="#3030' +
+    '30" stroke-width="4" stroke-linecap="round"/><circle cx="168" cy="194" r="14" fill="' +
+    '#FFFFFF" stroke="#303030" stroke-width="4"/><circle cx="168" cy="194" r="5.6" fill="' +
+    '#FFFFFF" stroke="#303030" stroke-width="4"/><circle cx="344" cy="194" r="14" fill="#' +
+    'FFFFFF" stroke="#303030" stroke-width="4"/><circle cx="344" cy="194" r="5.6" fill="#' +
+    'FFFFFF" stroke="#303030" stroke-width="4"/><ellipse cx="212" cy="446" rx="27" ry="16' +
+    '" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><ellipse cx="300" cy="446" rx="2' +
+    '7" ry="16" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><path d="M 396 262 C 42' +
+    '8 276 442 306 436 336" fill="none" stroke="#303030" stroke-width="6" stroke-linecap=' +
+    '"round" stroke-linejoin="round"/>',
+  ),
+  mk('animals-wolf', 'گرگ', 'Wolf', 2,
+    '<path d="M 128 462 L 384 462" fill="none" stroke="#303030" stroke-width="8" stroke-l' +
+    'inecap="round" stroke-linejoin="round"/><path d="M 344 410 C 448 406 470 302 396 244' +
+    ' C 416 300 446 306 438 360 C 426 404 384 412 344 410 Z" fill="#FFFFFF" stroke="#3030' +
+    '30" stroke-width="8" stroke-linejoin="round"/><ellipse cx="256" cy="372" rx="116" ry' +
+    '="90" fill="#FFFFFF" stroke="#303030" stroke-width="8"/><ellipse cx="256" cy="390" r' +
+    'x="60" ry="52" fill="#FFFFFF" stroke="#303030" stroke-width="6"/><polygon points="22' +
+    '2.8,100.8 162.8,20.8 168.8,120.8" fill="#FFFFFF" stroke="#303030" stroke-width="7" s' +
+    'troke-linejoin="round"/><polygon points="201.9,89.8 177.6,98.8 174.9,53.8" fill="#FF' +
+    'FFFF" stroke="#303030" stroke-width="5" stroke-linejoin="round"/><polygon points="28' +
+    '9.2,100.8 349.2,20.8 343.2,120.8" fill="#FFFFFF" stroke="#303030" stroke-width="7" s' +
+    'troke-linejoin="round"/><polygon points="310.1,89.8 334.4,98.8 337.1,53.8" fill="#FF' +
+    'FFFF" stroke="#303030" stroke-width="5" stroke-linejoin="round"/><circle cx="256" cy' +
+    '="158" r="112" fill="#FFFFFF" stroke="#303030" stroke-width="8"/><circle cx="211" cy' +
+    '="148" r="26" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><circle cx="213.08" ' +
+    'cy="151.64" r="13" fill="#303030" stroke="none"/><circle cx="220.88" cy="139.68" r="' +
+    '4.42" fill="#FFFFFF" stroke="none"/><circle cx="301" cy="148" r="26" fill="#FFFFFF" ' +
+    'stroke="#303030" stroke-width="7"/><circle cx="303.08" cy="151.64" r="13" fill="#303' +
+    '030" stroke="none"/><circle cx="310.88" cy="139.68" r="4.42" fill="#FFFFFF" stroke="' +
+    'none"/><path d="M 189 118 L 219 126" fill="none" stroke="#303030" stroke-width="7" s' +
+    'troke-linecap="round" stroke-linejoin="round"/><path d="M 323 118 L 293 126" fill="n' +
+    'one" stroke="#303030" stroke-width="7" stroke-linecap="round" stroke-linejoin="round' +
+    '"/><ellipse cx="256" cy="198" rx="54" ry="42" fill="#FFFFFF" stroke="#303030" stroke' +
+    '-width="7"/><polygon points="243,184 269,184 256,199" fill="#303030" stroke="#303030' +
+    '" stroke-width="5" stroke-linejoin="round"/><path d="M 239 202 Q 247.5 212 256 202 Q' +
+    ' 264.5 212 273 202" fill="none" stroke="#303030" stroke-width="6" stroke-linecap="ro' +
+    'und" stroke-linejoin="round"/><circle cx="238" cy="192" r="5" fill="#303030" stroke=' +
+    '"none"/><circle cx="274" cy="192" r="5" fill="#303030" stroke="none"/><circle cx="16' +
+    '8" cy="194" r="14" fill="#FFFFFF" stroke="#303030" stroke-width="4"/><circle cx="168' +
+    '" cy="194" r="5.6" fill="#FFFFFF" stroke="#303030" stroke-width="4"/><circle cx="344' +
+    '" cy="194" r="14" fill="#FFFFFF" stroke="#303030" stroke-width="4"/><circle cx="344"' +
+    ' cy="194" r="5.6" fill="#FFFFFF" stroke="#303030" stroke-width="4"/><ellipse cx="212' +
+    '" cy="446" rx="27" ry="16" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><ellips' +
+    'e cx="300" cy="446" rx="27" ry="16" fill="#FFFFFF" stroke="#303030" stroke-width="7"' +
+    '/><circle cx="412" cy="92" r="40" fill="#FFFFFF" stroke="#303030" stroke-width="7"/>' +
+    '<path d="M 100.8 110 L 139.2 110 M 106.8 99.2 L 133.2 120.8 M 106.8 120.8 L 133.2 99' +
+    '.2" fill="none" stroke="#303030" stroke-width="5" stroke-linecap="round" stroke-line' +
+    'join="round"/>',
+  ),
+  mk('animals-otter', 'سمور آبی', 'Otter', 2,
+    '<path d="M 96 440 Q 144 418 192 440 Q 240 462 288 440 Q 336 418 384 440 Q 410 452 42' +
+    '8 446" fill="none" stroke="#303030" stroke-width="7" stroke-linecap="round" stroke-l' +
+    'inejoin="round"/><ellipse cx="256" cy="372" rx="116" ry="90" fill="#FFFFFF" stroke="' +
+    '#303030" stroke-width="8"/><ellipse cx="256" cy="390" rx="60" ry="52" fill="#FFFFFF"' +
+    ' stroke="#303030" stroke-width="6"/><circle cx="179.84" cy="89.04" r="22" fill="#FFF' +
+    'FFF" stroke="#303030" stroke-width="7"/><circle cx="179.84" cy="89.04" r="12.1" fill' +
+    '="#FFFFFF" stroke="#303030" stroke-width="5"/><circle cx="332.16" cy="89.04" r="22" ' +
+    'fill="#FFFFFF" stroke="#303030" stroke-width="7"/><circle cx="332.16" cy="89.04" r="' +
+    '12.1" fill="#FFFFFF" stroke="#303030" stroke-width="5"/><circle cx="256" cy="158" r=' +
+    '"112" fill="#FFFFFF" stroke="#303030" stroke-width="8"/><circle cx="211" cy="148" r=' +
+    '"26" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><circle cx="213.08" cy="151.6' +
+    '4" r="13" fill="#303030" stroke="none"/><circle cx="220.88" cy="139.68" r="4.42" fil' +
+    'l="#FFFFFF" stroke="none"/><circle cx="301" cy="148" r="26" fill="#FFFFFF" stroke="#' +
+    '303030" stroke-width="7"/><circle cx="303.08" cy="151.64" r="13" fill="#303030" stro' +
+    'ke="none"/><circle cx="310.88" cy="139.68" r="4.42" fill="#FFFFFF" stroke="none"/><p' +
+    'olygon points="243,184 269,184 256,200" fill="#303030" stroke="#303030" stroke-width' +
+    '="5" stroke-linejoin="round"/><path d="M 236 200 Q 246 212 256 200 Q 266 212 276 200' +
+    '" fill="none" stroke="#303030" stroke-width="6" stroke-linecap="round" stroke-linejo' +
+    'in="round"/><line x1="164.16" y1="187.6" x2="120.16" y2="182" stroke="#303030" strok' +
+    'e-width="4" stroke-linecap="round"/><line x1="164.16" y1="196" x2="120.16" y2="196" ' +
+    'stroke="#303030" stroke-width="4" stroke-linecap="round"/><line x1="164.16" y1="204.' +
+    '4" x2="120.16" y2="210" stroke="#303030" stroke-width="4" stroke-linecap="round"/><l' +
+    'ine x1="347.84" y1="187.6" x2="391.84" y2="182" stroke="#303030" stroke-width="4" st' +
+    'roke-linecap="round"/><line x1="347.84" y1="196" x2="391.84" y2="196" stroke="#30303' +
+    '0" stroke-width="4" stroke-linecap="round"/><line x1="347.84" y1="204.4" x2="391.84"' +
+    ' y2="210" stroke="#303030" stroke-width="4" stroke-linecap="round"/><circle cx="168"' +
+    ' cy="194" r="14" fill="#FFFFFF" stroke="#303030" stroke-width="4"/><circle cx="168" ' +
+    'cy="194" r="5.6" fill="#FFFFFF" stroke="#303030" stroke-width="4"/><circle cx="344" ' +
+    'cy="194" r="14" fill="#FFFFFF" stroke="#303030" stroke-width="4"/><circle cx="344" c' +
+    'y="194" r="5.6" fill="#FFFFFF" stroke="#303030" stroke-width="4"/><ellipse cx="212" ' +
+    'cy="446" rx="27" ry="16" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><ellipse ' +
+    'cx="300" cy="446" rx="27" ry="16" fill="#FFFFFF" stroke="#303030" stroke-width="7"/>' +
+    '<ellipse cx="256" cy="396" rx="40" ry="14" fill="#FFFFFF" stroke="#303030" stroke-wi' +
+    'dth="6"/><ellipse cx="214" cy="380" rx="22" ry="16" fill="#FFFFFF" stroke="#303030" ' +
+    'stroke-width="6"/><ellipse cx="298" cy="380" rx="22" ry="16" fill="#FFFFFF" stroke="' +
+    '#303030" stroke-width="6"/>',
+  ),
+  mk('animals-beaver', 'بیور', 'Beaver', 2,
+    '<path d="M 128 462 L 384 462" fill="none" stroke="#303030" stroke-width="8" stroke-l' +
+    'inecap="round" stroke-linejoin="round"/><ellipse cx="256" cy="372" rx="116" ry="90" ' +
+    'fill="#FFFFFF" stroke="#303030" stroke-width="8"/><ellipse cx="256" cy="390" rx="60"' +
+    ' ry="52" fill="#FFFFFF" stroke="#303030" stroke-width="6"/><circle cx="179.84" cy="8' +
+    '9.04" r="22" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><circle cx="179.84" c' +
+    'y="89.04" r="12.1" fill="#FFFFFF" stroke="#303030" stroke-width="5"/><circle cx="332' +
+    '.16" cy="89.04" r="22" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><circle cx=' +
+    '"332.16" cy="89.04" r="12.1" fill="#FFFFFF" stroke="#303030" stroke-width="5"/><circ' +
+    'le cx="256" cy="158" r="112" fill="#FFFFFF" stroke="#303030" stroke-width="8"/><circ' +
+    'le cx="211" cy="148" r="24" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><circl' +
+    'e cx="212.92" cy="151.36" r="12" fill="#303030" stroke="none"/><circle cx="220.12" c' +
+    'y="140.32" r="4.08" fill="#FFFFFF" stroke="none"/><circle cx="301" cy="148" r="24" f' +
+    'ill="#FFFFFF" stroke="#303030" stroke-width="7"/><circle cx="302.92" cy="151.36" r="' +
+    '12" fill="#303030" stroke="none"/><circle cx="310.12" cy="140.32" r="4.08" fill="#FF' +
+    'FFFF" stroke="none"/><polygon points="243,184 269,184 256,200" fill="#303030" stroke' +
+    '="#303030" stroke-width="5" stroke-linejoin="round"/><path d="M 236 200 Q 246 212 25' +
+    '6 200 Q 266 212 276 200" fill="none" stroke="#303030" stroke-width="6" stroke-lineca' +
+    'p="round" stroke-linejoin="round"/><circle cx="168" cy="194" r="14" fill="#FFFFFF" s' +
+    'troke="#303030" stroke-width="4"/><circle cx="168" cy="194" r="5.6" fill="#FFFFFF" s' +
+    'troke="#303030" stroke-width="4"/><circle cx="344" cy="194" r="14" fill="#FFFFFF" st' +
+    'roke="#303030" stroke-width="4"/><circle cx="344" cy="194" r="5.6" fill="#FFFFFF" st' +
+    'roke="#303030" stroke-width="4"/><ellipse cx="212" cy="446" rx="27" ry="16" fill="#F' +
+    'FFFFF" stroke="#303030" stroke-width="7"/><ellipse cx="300" cy="446" rx="27" ry="16"' +
+    ' fill="#FFFFFF" stroke="#303030" stroke-width="7"/><path d="M 356 400 C 420 396 452 ' +
+    '380 456 360 C 440 344 400 344 366 356 Z" fill="#FFFFFF" stroke="#303030" stroke-widt' +
+    'h="7" stroke-linejoin="round"/><rect x="247" y="208" width="9" height="16" rx="2" fi' +
+    'll="#FFFFFF" stroke="#303030" stroke-width="4"/><rect x="258" y="208" width="9" heig' +
+    'ht="16" rx="2" fill="#FFFFFF" stroke="#303030" stroke-width="4"/><path d="M 150 380 ' +
+    'C 170 370 200 366 226 372" fill="none" stroke="#303030" stroke-width="6" stroke-line' +
+    'cap="round" stroke-linejoin="round"/>',
+  ),
+]
 
 const ANIMALS_WILD: ColoringTemplate[] = [
-  // wolf — howling at moon
-  mk('animals-wolf', 'گرگ', 'Wolf', 3,
-    C(430, 100, 40, 5) +
-    P('M 240 268 C 246 250 244 230 254 214 C 262 226 264 242 258 256 L 254 268', 7) +
-    P('M 254 214 C 258 200 270 192 284 196 L 282 208 L 296 214 L 296 270 C 296 300 288 326 274 344 L 278 402 L 300 402 L 298 346 C 310 324 312 296 306 270 L 296 214', 7) +
-    C(284, 196, 36, 6) +
-    PN('M 292 172 C 292 156 300 144 314 140 C 320 148 318 158 310 164 C 316 162 322 164 326 170', 6) +
-    P('M 306 216 L 282 216 L 292 232 Z', 5) +
-    PG([[266, 160], [258, 136], [284, 150]], 5) +
-    limb(240, 344, 236, 420, 24) +
-    limb(300, 402, 302, 430, 20) +
-    PN('M 138 452 L 372 452', 5),
+  mk('animals-lion', 'شیر', 'Lion', 2,
+    '<path d="M 128 462 L 384 462" fill="none" stroke="#303030" stroke-width="8" stroke-l' +
+    'inecap="round" stroke-linejoin="round"/><path d="M 350 420 C 444 430 470 380 452 300' +
+    ' C 460 372 430 420 348 404 Z" fill="#FFFFFF" stroke="#303030" stroke-width="8" strok' +
+    'e-linejoin="round"/><polygon points="256,10 280.972,42.4595 316.464,22.027 327.113,6' +
+    '1.5719 367.723,56.2771 362.428,96.887 401.973,107.536 381.541,143.028 414,168 381.54' +
+    '1,192.972 401.973,228.464 362.428,239.113 367.723,279.723 327.113,274.428 316.464,31' +
+    '3.973 280.972,293.541 256,326 231.028,293.541 195.536,313.973 184.887,274.428 144.27' +
+    '7,279.723 149.572,239.113 110.027,228.464 130.459,192.972 98,168 130.459,143.028 110' +
+    '.027,107.536 149.572,96.887 144.277,56.2771 184.887,61.5719 195.536,22.027 231.028,4' +
+    '2.4595" fill="#FFFFFF" stroke="#303030" stroke-width="7" stroke-linejoin="round"/><e' +
+    'llipse cx="256" cy="380" rx="92" ry="62" fill="#FFFFFF" stroke="#303030" stroke-widt' +
+    'h="8"/><ellipse cx="256" cy="394" rx="48" ry="38" fill="#FFFFFF" stroke="#303030" st' +
+    'roke-width="6"/><circle cx="256" cy="158" r="112" fill="#FFFFFF" stroke="#303030" st' +
+    'roke-width="8"/><circle cx="211" cy="148" r="26" fill="#FFFFFF" stroke="#303030" str' +
+    'oke-width="7"/><circle cx="213.08" cy="151.64" r="13" fill="#303030" stroke="none"/>' +
+    '<circle cx="220.88" cy="139.68" r="4.42" fill="#FFFFFF" stroke="none"/><circle cx="3' +
+    '01" cy="148" r="26" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><circle cx="30' +
+    '3.08" cy="151.64" r="13" fill="#303030" stroke="none"/><circle cx="310.88" cy="139.6' +
+    '8" r="4.42" fill="#FFFFFF" stroke="none"/><polygon points="243,184 269,184 256,200" ' +
+    'fill="#303030" stroke="#303030" stroke-width="5" stroke-linejoin="round"/><path d="M' +
+    ' 236 200 Q 246 212 256 200 Q 266 212 276 200" fill="none" stroke="#303030" stroke-wi' +
+    'dth="6" stroke-linecap="round" stroke-linejoin="round"/><line x1="164.16" y1="191.8"' +
+    ' x2="120.16" y2="189" stroke="#303030" stroke-width="4" stroke-linecap="round"/><lin' +
+    'e x1="164.16" y1="200.2" x2="120.16" y2="203" stroke="#303030" stroke-width="4" stro' +
+    'ke-linecap="round"/><line x1="347.84" y1="191.8" x2="391.84" y2="189" stroke="#30303' +
+    '0" stroke-width="4" stroke-linecap="round"/><line x1="347.84" y1="200.2" x2="391.84"' +
+    ' y2="203" stroke="#303030" stroke-width="4" stroke-linecap="round"/><line x1="248" y' +
+    '1="84" x2="248" y2="100" stroke="#303030" stroke-width="5" stroke-linecap="round"/><' +
+    'line x1="264" y1="84" x2="264" y2="100" stroke="#303030" stroke-width="5" stroke-lin' +
+    'ecap="round"/><circle cx="168" cy="194" r="14" fill="#FFFFFF" stroke="#303030" strok' +
+    'e-width="4"/><circle cx="168" cy="194" r="5.6" fill="#FFFFFF" stroke="#303030" strok' +
+    'e-width="4"/><circle cx="344" cy="194" r="14" fill="#FFFFFF" stroke="#303030" stroke' +
+    '-width="4"/><circle cx="344" cy="194" r="5.6" fill="#FFFFFF" stroke="#303030" stroke' +
+    '-width="4"/><ellipse cx="212" cy="446" rx="27" ry="16" fill="#FFFFFF" stroke="#30303' +
+    '0" stroke-width="7"/><ellipse cx="300" cy="446" rx="27" ry="16" fill="#FFFFFF" strok' +
+    'e="#303030" stroke-width="7"/><polygon points="430,244 462,224 458,256 430,266" fill' +
+    '="#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/>',
   ),
-
-  // coyote — running
-  mk('animals-coyote', 'کایوت', 'Coyote', 2,
-    E(280, 258, 86, 42, 6) +
-    P('M 214 224 C 226 210 242 204 258 208 L 254 222 C 244 218 234 220 226 228 Z', 6) +
-    C(170, 186, 38, 6) +
-    eye(156, 178, 11) + eye(186, 178, 11) +
-    DOT(156, 178, 6) + DOT(186, 178, 6) +
-    P('M 144 202 L 162 202 L 152 214 Z', 5) +
-    PG([[138, 146], [130, 120], [162, 138]], 5) +
-    PG([[196, 146], [204, 120], [172, 138]], 5) +
-    PN('M 362 232 C 382 226 398 228 408 240 C 400 252 386 256 372 252', 7) +
-    PN('M 380 244 L 396 240 M 384 256 L 400 252', 4) +
-    limb(238, 296, 224, 390, 22) +
-    limb(268, 298, 254, 396, 22) +
-    limb(300, 296, 318, 392, 22) +
-    limb(334, 298, 348, 394, 22) +
-    PN('M 138 452 L 372 452', 5),
+  mk('animals-tiger', 'ببر', 'Tiger', 2,
+    '<path d="M 128 462 L 384 462" fill="none" stroke="#303030" stroke-width="8" stroke-l' +
+    'inecap="round" stroke-linejoin="round"/><path d="M 350 420 C 444 430 470 380 452 300' +
+    ' C 460 372 430 420 348 404 Z" fill="#FFFFFF" stroke="#303030" stroke-width="8" strok' +
+    'e-linejoin="round"/><ellipse cx="256" cy="372" rx="116" ry="90" fill="#FFFFFF" strok' +
+    'e="#303030" stroke-width="8"/><ellipse cx="256" cy="390" rx="60" ry="52" fill="#FFFF' +
+    'FF" stroke="#303030" stroke-width="6"/><path d="M 176 300 C 166 340 170 380 180 428"' +
+    ' fill="none" stroke="#303030" stroke-width="8" stroke-linecap="round" stroke-linejoi' +
+    'n="round"/><path d="M 232 300 C 222 340 226 380 236 428" fill="none" stroke="#303030' +
+    '" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M 288 30' +
+    '0 C 278 340 282 380 292 428" fill="none" stroke="#303030" stroke-width="8" stroke-li' +
+    'necap="round" stroke-linejoin="round"/><path d="M 344 300 C 334 340 338 380 348 428"' +
+    ' fill="none" stroke="#303030" stroke-width="8" stroke-linecap="round" stroke-linejoi' +
+    'n="round"/><path d="M 200 292 C 210 316 206 336 214 352" fill="none" stroke="#303030' +
+    '" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><polygon points="' +
+    '222.8,100.8 162.8,20.8 168.8,120.8" fill="#FFFFFF" stroke="#303030" stroke-width="7"' +
+    ' stroke-linejoin="round"/><polygon points="201.9,89.8 177.6,98.8 174.9,53.8" fill="#' +
+    'FFFFFF" stroke="#303030" stroke-width="5" stroke-linejoin="round"/><polygon points="' +
+    '289.2,100.8 349.2,20.8 343.2,120.8" fill="#FFFFFF" stroke="#303030" stroke-width="7"' +
+    ' stroke-linejoin="round"/><polygon points="310.1,89.8 334.4,98.8 337.1,53.8" fill="#' +
+    'FFFFFF" stroke="#303030" stroke-width="5" stroke-linejoin="round"/><circle cx="256" ' +
+    'cy="158" r="112" fill="#FFFFFF" stroke="#303030" stroke-width="8"/><circle cx="211" ' +
+    'cy="148" r="26" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><circle cx="213.08' +
+    '" cy="151.64" r="13" fill="#303030" stroke="none"/><circle cx="220.88" cy="139.68" r' +
+    '="4.42" fill="#FFFFFF" stroke="none"/><circle cx="301" cy="148" r="26" fill="#FFFFFF' +
+    '" stroke="#303030" stroke-width="7"/><circle cx="303.08" cy="151.64" r="13" fill="#3' +
+    '03030" stroke="none"/><circle cx="310.88" cy="139.68" r="4.42" fill="#FFFFFF" stroke' +
+    '="none"/><polygon points="243,184 269,184 256,200" fill="#303030" stroke="#303030" s' +
+    'troke-width="5" stroke-linejoin="round"/><path d="M 236 200 Q 246 212 256 200 Q 266 ' +
+    '212 276 200" fill="none" stroke="#303030" stroke-width="6" stroke-linecap="round" st' +
+    'roke-linejoin="round"/><line x1="164.16" y1="187.6" x2="120.16" y2="182" stroke="#30' +
+    '3030" stroke-width="4" stroke-linecap="round"/><line x1="164.16" y1="196" x2="120.16' +
+    '" y2="196" stroke="#303030" stroke-width="4" stroke-linecap="round"/><line x1="164.1' +
+    '6" y1="204.4" x2="120.16" y2="210" stroke="#303030" stroke-width="4" stroke-linecap=' +
+    '"round"/><line x1="347.84" y1="187.6" x2="391.84" y2="182" stroke="#303030" stroke-w' +
+    'idth="4" stroke-linecap="round"/><line x1="347.84" y1="196" x2="391.84" y2="196" str' +
+    'oke="#303030" stroke-width="4" stroke-linecap="round"/><line x1="347.84" y1="204.4" ' +
+    'x2="391.84" y2="210" stroke="#303030" stroke-width="4" stroke-linecap="round"/><line' +
+    ' x1="248" y1="84" x2="248" y2="100" stroke="#303030" stroke-width="5" stroke-linecap' +
+    '="round"/><line x1="264" y1="84" x2="264" y2="100" stroke="#303030" stroke-width="5"' +
+    ' stroke-linecap="round"/><circle cx="168" cy="194" r="14" fill="#FFFFFF" stroke="#30' +
+    '3030" stroke-width="4"/><circle cx="168" cy="194" r="5.6" fill="#FFFFFF" stroke="#30' +
+    '3030" stroke-width="4"/><circle cx="344" cy="194" r="14" fill="#FFFFFF" stroke="#303' +
+    '030" stroke-width="4"/><circle cx="344" cy="194" r="5.6" fill="#FFFFFF" stroke="#303' +
+    '030" stroke-width="4"/><ellipse cx="212" cy="446" rx="27" ry="16" fill="#FFFFFF" str' +
+    'oke="#303030" stroke-width="7"/><ellipse cx="300" cy="446" rx="27" ry="16" fill="#FF' +
+    'FFFF" stroke="#303030" stroke-width="7"/><path d="M 386 320 C 408 312 428 314 444 32' +
+    '4" fill="none" stroke="#303030" stroke-width="6" stroke-linecap="round" stroke-linej' +
+    'oin="round"/><path d="M 396 352 C 416 346 432 348 444 354" fill="none" stroke="#3030' +
+    '30" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M 186 ' +
+    '118 L 172 130 M 326 118 L 340 130" fill="none" stroke="#303030" stroke-width="5" str' +
+    'oke-linecap="round" stroke-linejoin="round"/>',
   ),
-
-  // jackal — ears up standing
-  mk('animals-jackal', 'شغال', 'Jackal', 2,
-    E(284, 262, 82, 44, 6) +
-    C(174, 192, 38, 6) +
-    eye(160, 184, 11) + eye(190, 184, 11) +
-    DOT(160, 184, 6) + DOT(190, 184, 6) +
-    P('M 146 208 L 164 208 L 154 220 Z', 5) +
-    PG([[140, 152], [132, 122], [164, 142]], 5) +
-    PG([[202, 152], [210, 122], [178, 142]], 5) +
-    PN('M 356 224 C 376 218 392 220 402 232 C 394 244 380 246 368 242', 7) +
-    PN('M 250 244 C 262 238 276 236 290 240', 5) +
-    limb(238, 306, 234, 400, 22) +
-    limb(272, 306, 276, 400, 22) +
-    limb(310, 306, 314, 400, 22) +
-    limb(336, 306, 340, 400, 22) +
-    PN('M 138 452 L 372 452', 5),
+  mk('animals-leopard', 'پلنگ', 'Leopard', 2,
+    '<path d="M 128 462 L 384 462" fill="none" stroke="#303030" stroke-width="8" stroke-l' +
+    'inecap="round" stroke-linejoin="round"/><path d="M 350 420 C 444 430 470 380 452 300' +
+    ' C 460 372 430 420 348 404 Z" fill="#FFFFFF" stroke="#303030" stroke-width="8" strok' +
+    'e-linejoin="round"/><ellipse cx="256" cy="372" rx="116" ry="90" fill="#FFFFFF" strok' +
+    'e="#303030" stroke-width="8"/><ellipse cx="256" cy="390" rx="60" ry="52" fill="#FFFF' +
+    'FF" stroke="#303030" stroke-width="6"/><circle cx="206" cy="330" r="17" fill="#FFFFF' +
+    'F" stroke="#303030" stroke-width="6"/><circle cx="292" cy="344" r="17" fill="#FFFFFF' +
+    '" stroke="#303030" stroke-width="6"/><circle cx="244" cy="396" r="17" fill="#FFFFFF"' +
+    ' stroke="#303030" stroke-width="6"/><circle cx="322" cy="396" r="17" fill="#FFFFFF" ' +
+    'stroke="#303030" stroke-width="6"/><polygon points="222.8,100.8 162.8,20.8 168.8,120' +
+    '.8" fill="#FFFFFF" stroke="#303030" stroke-width="7" stroke-linejoin="round"/><polyg' +
+    'on points="201.9,89.8 177.6,98.8 174.9,53.8" fill="#FFFFFF" stroke="#303030" stroke-' +
+    'width="5" stroke-linejoin="round"/><polygon points="289.2,100.8 349.2,20.8 343.2,120' +
+    '.8" fill="#FFFFFF" stroke="#303030" stroke-width="7" stroke-linejoin="round"/><polyg' +
+    'on points="310.1,89.8 334.4,98.8 337.1,53.8" fill="#FFFFFF" stroke="#303030" stroke-' +
+    'width="5" stroke-linejoin="round"/><circle cx="256" cy="158" r="112" fill="#FFFFFF" ' +
+    'stroke="#303030" stroke-width="8"/><circle cx="211" cy="148" r="24" fill="#FFFFFF" s' +
+    'troke="#303030" stroke-width="7"/><circle cx="212.92" cy="151.36" r="12" fill="#3030' +
+    '30" stroke="none"/><circle cx="220.12" cy="140.32" r="4.08" fill="#FFFFFF" stroke="n' +
+    'one"/><circle cx="301" cy="148" r="24" fill="#FFFFFF" stroke="#303030" stroke-width=' +
+    '"7"/><circle cx="302.92" cy="151.36" r="12" fill="#303030" stroke="none"/><circle cx' +
+    '="310.12" cy="140.32" r="4.08" fill="#FFFFFF" stroke="none"/><polygon points="243,18' +
+    '4 269,184 256,200" fill="#303030" stroke="#303030" stroke-width="5" stroke-linejoin=' +
+    '"round"/><path d="M 236 200 Q 246 212 256 200 Q 266 212 276 200" fill="none" stroke=' +
+    '"#303030" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><line x1=' +
+    '"164.16" y1="187.6" x2="120.16" y2="182" stroke="#303030" stroke-width="4" stroke-li' +
+    'necap="round"/><line x1="164.16" y1="196" x2="120.16" y2="196" stroke="#303030" stro' +
+    'ke-width="4" stroke-linecap="round"/><line x1="164.16" y1="204.4" x2="120.16" y2="21' +
+    '0" stroke="#303030" stroke-width="4" stroke-linecap="round"/><line x1="347.84" y1="1' +
+    '87.6" x2="391.84" y2="182" stroke="#303030" stroke-width="4" stroke-linecap="round"/' +
+    '><line x1="347.84" y1="196" x2="391.84" y2="196" stroke="#303030" stroke-width="4" s' +
+    'troke-linecap="round"/><line x1="347.84" y1="204.4" x2="391.84" y2="210" stroke="#30' +
+    '3030" stroke-width="4" stroke-linecap="round"/><circle cx="168" cy="194" r="14" fill' +
+    '="#FFFFFF" stroke="#303030" stroke-width="4"/><circle cx="168" cy="194" r="5.6" fill' +
+    '="#FFFFFF" stroke="#303030" stroke-width="4"/><circle cx="344" cy="194" r="14" fill=' +
+    '"#FFFFFF" stroke="#303030" stroke-width="4"/><circle cx="344" cy="194" r="5.6" fill=' +
+    '"#FFFFFF" stroke="#303030" stroke-width="4"/><ellipse cx="212" cy="446" rx="27" ry="' +
+    '16" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><ellipse cx="300" cy="446" rx=' +
+    '"27" ry="16" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><circle cx="196" cy="' +
+    '96" r="10" fill="#FFFFFF" stroke="#303030" stroke-width="5"/><circle cx="316" cy="96' +
+    '" r="10" fill="#FFFFFF" stroke="#303030" stroke-width="5"/><circle cx="402" cy="340"' +
+    ' r="10" fill="#FFFFFF" stroke="#303030" stroke-width="5"/><circle cx="426" cy="300" ' +
+    'r="9" fill="#FFFFFF" stroke="#303030" stroke-width="5"/>',
   ),
-
-  // dingo — sitting
-  mk('animals-dingo', 'دینگو', 'Dingo', 2,
-    C(250, 160, 42, 6) +
-    C(250, 160, 56, 5) +
-    C(216, 116, 17, 5) +
-    C(286, 116, 17, 5) +
-    eye(234, 150, 12) + eye(266, 150, 12) +
-    PN('M 250 174 L 250 180', 5) +
-    smile(250, 186, 22, 10) +
-    blush(222, 188, 9) + blush(278, 188, 9) +
-    E(252, 254, 58, 52, 5) +
-    limb(214, 258, 168, 306, 20) +
-    glove(164, 310, 14) +
-    limb(290, 258, 336, 306, 20) +
-    glove(340, 310, 14) +
-    limb(228, 306, 226, 410, 22) +
-    limb(274, 306, 276, 410, 22) +
-    E(220, 418, 22, 10, 5) +
-    E(280, 418, 22, 10, 5) +
-    PN('M 138 452 L 372 452', 5),
+  mk('animals-monkey', 'میمون', 'Monkey', 2,
+    '<path d="M 128 462 L 384 462" fill="none" stroke="#303030" stroke-width="8" stroke-l' +
+    'inecap="round" stroke-linejoin="round"/><path d="M 352 408 C 440 398 458 306 404 262' +
+    ' C 434 322 420 384 348 390 Z" fill="#FFFFFF" stroke="#303030" stroke-width="8" strok' +
+    'e-linejoin="round"/><ellipse cx="256" cy="372" rx="116" ry="90" fill="#FFFFFF" strok' +
+    'e="#303030" stroke-width="8"/><ellipse cx="256" cy="390" rx="60" ry="52" fill="#FFFF' +
+    'FF" stroke="#303030" stroke-width="6"/><circle cx="179.84" cy="89.04" r="34" fill="#' +
+    'FFFFFF" stroke="#303030" stroke-width="7"/><circle cx="179.84" cy="89.04" r="18.7" f' +
+    'ill="#FFFFFF" stroke="#303030" stroke-width="5"/><circle cx="332.16" cy="89.04" r="3' +
+    '4" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><circle cx="332.16" cy="89.04" ' +
+    'r="18.7" fill="#FFFFFF" stroke="#303030" stroke-width="5"/><circle cx="256" cy="158"' +
+    ' r="112" fill="#FFFFFF" stroke="#303030" stroke-width="8"/><ellipse cx="256" cy="184' +
+    '" rx="62" ry="52" fill="#FFFFFF" stroke="#303030" stroke-width="6"/><circle cx="211"' +
+    ' cy="148" r="26" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><circle cx="213.0' +
+    '8" cy="151.64" r="13" fill="#303030" stroke="none"/><circle cx="220.88" cy="139.68" ' +
+    'r="4.42" fill="#FFFFFF" stroke="none"/><circle cx="301" cy="148" r="26" fill="#FFFFF' +
+    'F" stroke="#303030" stroke-width="7"/><circle cx="303.08" cy="151.64" r="13" fill="#' +
+    '303030" stroke="none"/><circle cx="310.88" cy="139.68" r="4.42" fill="#FFFFFF" strok' +
+    'e="none"/><polygon points="243,184 269,184 256,200" fill="#303030" stroke="#303030" ' +
+    'stroke-width="5" stroke-linejoin="round"/><path d="M 236 200 Q 246 212 256 200 Q 266' +
+    ' 212 276 200" fill="none" stroke="#303030" stroke-width="6" stroke-linecap="round" s' +
+    'troke-linejoin="round"/><circle cx="168" cy="194" r="14" fill="#FFFFFF" stroke="#303' +
+    '030" stroke-width="4"/><circle cx="168" cy="194" r="5.6" fill="#FFFFFF" stroke="#303' +
+    '030" stroke-width="4"/><circle cx="344" cy="194" r="14" fill="#FFFFFF" stroke="#3030' +
+    '30" stroke-width="4"/><circle cx="344" cy="194" r="5.6" fill="#FFFFFF" stroke="#3030' +
+    '30" stroke-width="4"/><ellipse cx="212" cy="446" rx="27" ry="16" fill="#FFFFFF" stro' +
+    'ke="#303030" stroke-width="7"/><ellipse cx="300" cy="446" rx="27" ry="16" fill="#FFF' +
+    'FFF" stroke="#303030" stroke-width="7"/><path d="M 110 434 C 116 386 164 372 190 392' +
+    ' C 186 398 180 400 174 398 C 150 388 126 402 124 432 Z" fill="#FFFFFF" stroke="#3030' +
+    '30" stroke-width="6" stroke-linejoin="round"/>',
   ),
-
-  // maned wolf — tall legs
-  mk('animals-maned-wolf', 'گرگ یال‌دار', 'Maned Wolf', 3,
-    C(250, 140, 42, 6) +
-    C(250, 140, 56, 5) +
-    PG([[210, 96], [200, 66], [240, 86]], 5) +
-    PG([[290, 96], [300, 66], [260, 86]], 5) +
-    PN('M 198 72 L 194 58 M 302 72 L 306 58', 4) +
-    eye(234, 130, 12) + eye(266, 130, 12) +
-    PN('M 250 154 L 250 160', 5) +
-    smile(250, 166, 22, 10) +
-    blush(222, 168, 9) + blush(278, 168, 9) +
-    E(252, 240, 56, 48, 5) +
-    PN('M 238 236 C 230 226 226 214 228 204', 6) +
-    limb(240, 288, 236, 428, 18) +
-    limb(276, 288, 280, 428, 18) +
-    limb(300, 288, 304, 428, 18) +
-    limb(324, 288, 328, 428, 18) +
-    PN('M 138 452 L 372 452', 5),
+  mk('animals-gorilla', 'گوریلا', 'Gorilla', 3,
+    '<path d="M 128 462 L 384 462" fill="none" stroke="#303030" stroke-width="8" stroke-l' +
+    'inecap="round" stroke-linejoin="round"/><ellipse cx="256" cy="380" rx="128" ry="86" ' +
+    'fill="#FFFFFF" stroke="#303030" stroke-width="8"/><ellipse cx="256" cy="396" rx="70"' +
+    ' ry="52" fill="#FFFFFF" stroke="#303030" stroke-width="6"/><circle cx="188" cy="86" ' +
+    'r="22" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><circle cx="188" cy="86" r=' +
+    '"12.1" fill="#FFFFFF" stroke="#303030" stroke-width="5"/><circle cx="324" cy="86" r=' +
+    '"22" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><circle cx="324" cy="86" r="1' +
+    '2.1" fill="#FFFFFF" stroke="#303030" stroke-width="5"/><circle cx="256" cy="148" r="' +
+    '100" fill="#FFFFFF" stroke="#303030" stroke-width="8"/><circle cx="211" cy="138" r="' +
+    '24" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><circle cx="212.92" cy="141.36' +
+    '" r="12" fill="#303030" stroke="none"/><circle cx="220.12" cy="130.32" r="4.08" fill' +
+    '="#FFFFFF" stroke="none"/><circle cx="301" cy="138" r="24" fill="#FFFFFF" stroke="#3' +
+    '03030" stroke-width="7"/><circle cx="302.92" cy="141.36" r="12" fill="#303030" strok' +
+    'e="none"/><circle cx="310.12" cy="130.32" r="4.08" fill="#FFFFFF" stroke="none"/><po' +
+    'lygon points="243,174 269,174 256,190" fill="#303030" stroke="#303030" stroke-width=' +
+    '"5" stroke-linejoin="round"/><path d="M 236 190 Q 246 202 256 190 Q 266 202 276 190"' +
+    ' fill="none" stroke="#303030" stroke-width="6" stroke-linecap="round" stroke-linejoi' +
+    'n="round"/><circle cx="168" cy="184" r="14" fill="#FFFFFF" stroke="#303030" stroke-w' +
+    'idth="4"/><circle cx="168" cy="184" r="5.6" fill="#FFFFFF" stroke="#303030" stroke-w' +
+    'idth="4"/><circle cx="344" cy="184" r="14" fill="#FFFFFF" stroke="#303030" stroke-wi' +
+    'dth="4"/><circle cx="344" cy="184" r="5.6" fill="#FFFFFF" stroke="#303030" stroke-wi' +
+    'dth="4"/><ellipse cx="212" cy="446" rx="27" ry="16" fill="#FFFFFF" stroke="#303030" ' +
+    'stroke-width="7"/><ellipse cx="300" cy="446" rx="27" ry="16" fill="#FFFFFF" stroke="' +
+    '#303030" stroke-width="7"/><ellipse cx="146" cy="384" rx="36" ry="66" fill="#FFFFFF"' +
+    ' stroke="#303030" stroke-width="8"/><ellipse cx="366" cy="384" rx="36" ry="66" fill=' +
+    '"#FFFFFF" stroke="#303030" stroke-width="8"/><path d="M 206 322 C 236 338 276 338 30' +
+    '6 322" fill="none" stroke="#303030" stroke-width="5" stroke-linecap="round" stroke-l' +
+    'inejoin="round"/>',
   ),
-
-  // giant panda — eating bamboo
-  mk('animals-giant-panda', 'پاندا', 'Giant Panda', 2,
-    C(238, 176, 44, 6) +
-    C(238, 176, 56, 5) +
-    C(204, 130, 18, 5) +
-    C(274, 130, 18, 5) +
-    E(214, 164, 20, 26, 5) +
-    E(262, 164, 20, 26, 5) +
-    eye(224, 162, 12) + eye(254, 162, 12) +
-    PN('M 238 186 L 238 192', 5) +
-    smile(238, 198, 20, 9) +
-    R(238, 226, 90, 110, 18, 6) +
-    PN('M 280 238 L 280 260 L 268 260', 6) +
-    PN('M 268 260 C 262 254 256 252 250 254', 5) +
-    PN('M 276 200 L 276 250 M 276 260 L 276 310 M 268 260 L 268 300', 6) +
-    limb(248, 336, 246, 414, 28) +
-    limb(314, 336, 316, 414, 28) +
-    PN('M 138 452 L 372 452', 5),
+  mk('animals-elephant', 'فیل', 'Elephant', 2,
+    '<path d="M 128 464 L 384 464" fill="none" stroke="#303030" stroke-width="8" stroke-l' +
+    'inecap="round" stroke-linejoin="round"/><ellipse cx="256" cy="398" rx="122" ry="74" ' +
+    'fill="#FFFFFF" stroke="#303030" stroke-width="8"/><ellipse cx="158" cy="150" rx="64"' +
+    ' ry="82" fill="#FFFFFF" stroke="#303030" stroke-width="8"/><ellipse cx="354" cy="150' +
+    '" rx="64" ry="82" fill="#FFFFFF" stroke="#303030" stroke-width="8"/><ellipse cx="158' +
+    '" cy="150" rx="38" ry="50" fill="#FFFFFF" stroke="#303030" stroke-width="5"/><ellips' +
+    'e cx="354" cy="150" rx="38" ry="50" fill="#FFFFFF" stroke="#303030" stroke-width="5"' +
+    '/><circle cx="256" cy="158" r="88" fill="#FFFFFF" stroke="#303030" stroke-width="8"/' +
+    '><circle cx="220" cy="138" r="22" fill="#FFFFFF" stroke="#303030" stroke-width="7"/>' +
+    '<circle cx="221.76" cy="141.08" r="11" fill="#303030" stroke="none"/><circle cx="228' +
+    '.36" cy="130.96" r="3.74" fill="#FFFFFF" stroke="none"/><circle cx="292" cy="138" r=' +
+    '"22" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><circle cx="293.76" cy="141.0' +
+    '8" r="11" fill="#303030" stroke="none"/><circle cx="300.36" cy="130.96" r="3.74" fil' +
+    'l="#FFFFFF" stroke="none"/><path d="M 256 172 C 250 232 252 282 244 322 C 240 350 25' +
+    '8 362 274 350 C 262 352 254 344 258 328 C 266 290 264 234 268 174 Z" fill="#FFFFFF" ' +
+    'stroke="#303030" stroke-width="8" stroke-linejoin="round"/><path d="M 246 212 C 238 ' +
+    '210 232 212 226 216 M 268 214 C 274 212 282 214 288 220" fill="none" stroke="#303030' +
+    '" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M 214 20' +
+    '8 C 206 218 206 232 214 242" fill="none" stroke="#303030" stroke-width="6" stroke-li' +
+    'necap="round" stroke-linejoin="round"/><path d="M 298 208 C 306 218 306 232 298 242"' +
+    ' fill="none" stroke="#303030" stroke-width="6" stroke-linecap="round" stroke-linejoi' +
+    'n="round"/><path d="M 245 178 Q 256 186 267 178" fill="none" stroke="#303030" stroke' +
+    '-width="6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="182" cy="180"' +
+    ' r="12" fill="#FFFFFF" stroke="#303030" stroke-width="4"/><circle cx="182" cy="180" ' +
+    'r="4.8" fill="#FFFFFF" stroke="#303030" stroke-width="4"/><circle cx="330" cy="180" ' +
+    'r="12" fill="#FFFFFF" stroke="#303030" stroke-width="4"/><circle cx="330" cy="180" r' +
+    '="4.8" fill="#FFFFFF" stroke="#303030" stroke-width="4"/><ellipse cx="196" cy="452" ' +
+    'rx="30" ry="18" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><ellipse cx="316" ' +
+    'cy="452" rx="30" ry="18" fill="#FFFFFF" stroke="#303030" stroke-width="7"/>',
   ),
-
-  // red panda — on branch
-  mk('animals-red-panda', 'پاندا سرخ', 'Red Panda', 3,
-    P('M 80 210 L 430 180 L 434 200 L 84 230 Z', 6) +
-    PN('M 120 230 L 116 310 M 400 200 L 406 310 M 260 200 L 258 310', 6) +
-    E(288, 168, 62, 32, 6) +
-    C(216, 138, 34, 6) +
-    eye(202, 132, 11) + eye(230, 132, 11) +
-    DOT(202, 132, 6) + DOT(230, 132, 6) +
-    P('M 190 156 L 208 156 L 198 168 Z', 5) +
-    C(184, 100, 16, 5) + C(246, 100, 16, 5) +
-    PN('M 348 176 C 372 170 392 158 404 142 C 408 158 402 176 388 188', 7) +
-    PN('M 348 176 L 342 168 M 388 188 L 380 182', 4) +
-    limb(240, 196, 244, 224, 14) +
-    limb(272, 194, 276, 222, 14) +
-    PN('M 138 452 L 372 452', 5),
-  ),
-
-  // polar bear — walking on ice
-  mk('animals-polar-bear', 'خرس قطبی', 'Polar Bear', 3,
-    P('M 100 380 C 140 372 220 370 300 374 C 350 376 400 374 430 368 L 434 452 L 96 452 Z', 6) +
-    PN('M 120 396 C 160 390 220 390 270 394', 5) +
-    E(286, 260, 84, 52, 6) +
-    C(178, 210, 42, 6) +
-    eye(162, 202, 11) + eye(194, 202, 11) +
-    DOT(162, 202, 6) + DOT(194, 202, 6) +
-    E(178, 230, 18, 13, 5) +
-    PN('M 172 240 C 180 246 192 246 200 240', 5) +
-    C(148, 166, 15, 5) + C(204, 166, 15, 5) +
-    PN('M 254 260 C 268 252 286 250 302 254', 5) +
-    limb(238, 312, 230, 396, 30) +
-    limb(322, 312, 326, 396, 30) +
-    PN('M 138 452 L 372 452', 5),
-  ),
-
-  // sun bear — climbing tree
-  mk('animals-sun-bear', 'خرس خرمایی', 'Sun Bear', 3,
-    R(400, 100, 50, 350, 8, 6) +
-    PN('M 410 140 L 400 200 M 440 180 L 430 240 M 412 260 L 402 320', 5) +
-    E(288, 250, 80, 52, 6) +
-    P('M 288 200 C 280 180 282 158 296 142 L 350 156 C 344 176 340 196 342 216', 6) +
-    C(224, 166, 38, 6) +
-    eye(210, 158, 11) + eye(240, 158, 11) +
-    DOT(210, 158, 6) + DOT(240, 158, 6) +
-    P('M 198 182 L 218 182 L 208 194 Z', 5) +
-    C(192, 128, 15, 5) + C(248, 128, 15, 5) +
-    E(312, 250, 28, 36, 5) +
-    limb(288, 252, 360, 244, 24) +
-    glove(364, 242, 13) +
-    limb(240, 302, 238, 414, 26) +
-    limb(316, 302, 318, 414, 26) +
-    PN('M 138 452 L 372 452', 5),
-  ),
-]
-
-// =================================================================
-// AFRICAN GIANTS 22-33
-// =================================================================
-
-const ANIMALS_AFRICA: ColoringTemplate[] = [
-  // giraffe — bending to drink
   mk('animals-giraffe', 'زرافه', 'Giraffe', 3,
-    P('M 236 180 C 232 150 240 120 264 102 C 282 88 306 88 322 102 C 334 114 336 132 326 146 C 344 160 356 182 360 206 L 368 300', 6) +
-    C(280, 110, 40, 6) +
-    eye(266, 100, 11) + eye(296, 100, 11) +
-    DOT(266, 100, 6) + DOT(296, 100, 6) +
-    P('M 266 128 L 288 128 L 277 142 Z', 5) +
-    PG([[246, 74], [256, 58], [268, 74]], 5) +
-    PG([[292, 72], [302, 56], [314, 72]], 5) +
-    E(290, 296, 86, 52, 6) +
-    C(246, 296, 13, 5) + C(290, 310, 13, 5) + C(326, 268, 13, 5) +
-    P('M 200 356 L 320 356 L 320 380 L 200 380 Z', 6) +
-    PN('M 220 368 L 300 368', 5) +
-    limb(250, 346, 248, 430, 20) +
-    limb(312, 346, 314, 430, 20) +
-    PN('M 138 452 L 372 452', 5),
+    '<path d="M 128 496 L 384 496" fill="none" stroke="#303030" stroke-width="8" stroke-l' +
+    'inecap="round" stroke-linejoin="round"/><ellipse cx="330" cy="372" rx="94" ry="72" f' +
+    'ill="#FFFFFF" stroke="#303030" stroke-width="8"/><path d="M 268 330 C 240 300 234 24' +
+    '0 242 170 C 246 130 264 108 288 106 C 312 106 324 126 320 156 C 316 214 314 280 322 ' +
+    '330 Z" fill="#FFFFFF" stroke="#303030" stroke-width="8" stroke-linejoin="round"/><el' +
+    'lipse cx="286" cy="116" rx="46" ry="34" fill="#FFFFFF" stroke="#303030" stroke-width' +
+    '="8"/><line x1="266" y1="88" x2="258" y2="56" stroke="#303030" stroke-width="6" stro' +
+    'ke-linecap="round"/><circle cx="256" cy="46" r="12" fill="#FFFFFF" stroke="#303030" ' +
+    'stroke-width="6"/><line x1="300" y1="88" x2="308" y2="56" stroke="#303030" stroke-wi' +
+    'dth="6" stroke-linecap="round"/><circle cx="310" cy="46" r="12" fill="#FFFFFF" strok' +
+    'e="#303030" stroke-width="6"/><circle cx="250" cy="92" r="18" fill="#FFFFFF" stroke=' +
+    '"#303030" stroke-width="6"/><circle cx="322" cy="92" r="18" fill="#FFFFFF" stroke="#' +
+    '303030" stroke-width="6"/><circle cx="268" cy="106" r="15" fill="#FFFFFF" stroke="#3' +
+    '03030" stroke-width="7"/><circle cx="269.2" cy="108.1" r="7.5" fill="#303030" stroke' +
+    '="none"/><circle cx="273.7" cy="101.2" r="3" fill="#FFFFFF" stroke="none"/><path d="' +
+    'M 280 132 Q 294 140 308 134" fill="none" stroke="#303030" stroke-width="6" stroke-li' +
+    'necap="round" stroke-linejoin="round"/><polygon points="296,338 322,334 330,360 304,' +
+    '366" fill="#FFFFFF" stroke="#303030" stroke-width="5" stroke-linejoin="round"/><poly' +
+    'gon points="352,330 380,344 368,368 344,356" fill="#FFFFFF" stroke="#303030" stroke-' +
+    'width="5" stroke-linejoin="round"/><polygon points="266,226 290,222 296,250 272,254"' +
+    ' fill="#FFFFFF" stroke="#303030" stroke-width="5" stroke-linejoin="round"/><polygon ' +
+    'points="264,292 286,296 284,320 262,316" fill="#FFFFFF" stroke="#303030" stroke-widt' +
+    'h="5" stroke-linejoin="round"/><rect x="298" y="440" width="26" height="52" rx="10" ' +
+    'fill="#FFFFFF" stroke="#303030" stroke-width="7"/><rect x="356" y="444" width="26" h' +
+    'eight="50" rx="10" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><ellipse cx="31' +
+    '1" cy="494" rx="19" ry="11" fill="#FFFFFF" stroke="#303030" stroke-width="6"/><ellip' +
+    'se cx="369" cy="496" rx="19" ry="11" fill="#FFFFFF" stroke="#303030" stroke-width="6' +
+    '"/><path d="M 424 350 C 468 340 478 302 462 282 C 470 320 452 344 420 336 Z" fill="#' +
+    'FFFFFF" stroke="#303030" stroke-width="7" stroke-linejoin="round"/>',
   ),
-
-  // zebra — galloping
-  mk('animals-zebra', 'گورخر', 'Zebra', 3,
-    P('M 180 210 C 200 196 240 188 280 192 L 340 196 C 366 200 384 216 388 238 L 390 270 C 390 292 380 306 362 310 L 190 310 C 168 306 154 290 154 270 L 154 240', 6) +
-    C(160, 190, 40, 6) +
-    eye(146, 182, 11) + eye(176, 182, 11) +
-    DOT(146, 182, 6) + DOT(176, 182, 6) +
-    P('M 128 208 L 148 208 L 138 220 Z', 5) +
-    PG([[120, 148], [112, 122], [140, 138]], 5) +
-    PG([[178, 148], [186, 122], [158, 138]], 5) +
-    PN('M 216 206 C 214 220 216 236 220 250 M 266 200 C 264 216 264 234 266 250 M 316 198 C 314 214 314 232 316 248 M 360 202 C 358 216 358 230 360 244', 5) +
-    PN('M 236 310 C 228 340 226 372 232 402', 7) +
-    PN('M 232 402 L 242 410 M 232 402 L 222 410 M 232 402 L 232 414', 5) +
-    PN('M 316 310 C 326 338 332 368 334 396', 7) +
-    PN('M 334 396 L 344 404 M 334 396 L 326 404 M 334 396 L 334 408', 5) +
-    PN('M 138 452 L 372 452', 5),
+  mk('animals-hippo', 'اسب آبی', 'Hippo', 2,
+    '<path d="M 96 440 Q 144 418 192 440 Q 240 462 288 440 Q 336 418 384 440 Q 410 452 42' +
+    '8 446" fill="none" stroke="#303030" stroke-width="7" stroke-linecap="round" stroke-l' +
+    'inejoin="round"/><ellipse cx="256" cy="380" rx="128" ry="86" fill="#FFFFFF" stroke="' +
+    '#303030" stroke-width="8"/><ellipse cx="256" cy="396" rx="70" ry="52" fill="#FFFFFF"' +
+    ' stroke="#303030" stroke-width="6"/><circle cx="179.84" cy="89.04" r="22" fill="#FFF' +
+    'FFF" stroke="#303030" stroke-width="7"/><circle cx="179.84" cy="89.04" r="12.1" fill' +
+    '="#FFFFFF" stroke="#303030" stroke-width="5"/><circle cx="332.16" cy="89.04" r="22" ' +
+    'fill="#FFFFFF" stroke="#303030" stroke-width="7"/><circle cx="332.16" cy="89.04" r="' +
+    '12.1" fill="#FFFFFF" stroke="#303030" stroke-width="5"/><circle cx="256" cy="158" r=' +
+    '"112" fill="#FFFFFF" stroke="#303030" stroke-width="8"/><circle cx="211" cy="148" r=' +
+    '"26" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><circle cx="213.08" cy="151.6' +
+    '4" r="13" fill="#303030" stroke="none"/><circle cx="220.88" cy="139.68" r="4.42" fil' +
+    'l="#FFFFFF" stroke="none"/><circle cx="301" cy="148" r="26" fill="#FFFFFF" stroke="#' +
+    '303030" stroke-width="7"/><circle cx="303.08" cy="151.64" r="13" fill="#303030" stro' +
+    'ke="none"/><circle cx="310.88" cy="139.68" r="4.42" fill="#FFFFFF" stroke="none"/><e' +
+    'llipse cx="256" cy="202" rx="66" ry="40" fill="#FFFFFF" stroke="#303030" stroke-widt' +
+    'h="7"/><ellipse cx="256" cy="196" rx="44" ry="24" fill="#FFFFFF" stroke="#303030" st' +
+    'roke-width="6"/><circle cx="238" cy="196" r="6" fill="#303030" stroke="none"/><circl' +
+    'e cx="274" cy="196" r="6" fill="#303030" stroke="none"/><path d="M 243 216 Q 256 226' +
+    ' 269 216" fill="none" stroke="#303030" stroke-width="6" stroke-linecap="round" strok' +
+    'e-linejoin="round"/><circle cx="168" cy="194" r="14" fill="#FFFFFF" stroke="#303030"' +
+    ' stroke-width="4"/><circle cx="168" cy="194" r="5.6" fill="#FFFFFF" stroke="#303030"' +
+    ' stroke-width="4"/><circle cx="344" cy="194" r="14" fill="#FFFFFF" stroke="#303030" ' +
+    'stroke-width="4"/><circle cx="344" cy="194" r="5.6" fill="#FFFFFF" stroke="#303030" ' +
+    'stroke-width="4"/><ellipse cx="212" cy="446" rx="27" ry="16" fill="#FFFFFF" stroke="' +
+    '#303030" stroke-width="7"/><ellipse cx="300" cy="446" rx="27" ry="16" fill="#FFFFFF"' +
+    ' stroke="#303030" stroke-width="7"/>',
   ),
-
-  // hippo — mouth open in water
-  mk('animals-hippo', 'اسب آبی', 'Hippo', 3,
-    P('M 90 380 C 120 370 180 366 250 368 C 310 370 360 366 400 358 L 400 452 L 90 452 Z', 6) +
-    PN('M 110 404 C 160 396 230 396 300 402', 5) +
-    E(290, 290, 88, 58, 6) +
-    C(178, 210, 44, 6) +
-    eye(162, 202, 11) + eye(196, 202, 11) +
-    DOT(162, 202, 6) + DOT(196, 202, 6) +
-    C(150, 170, 15, 5) + C(200, 170, 15, 5) +
-    P('M 148 236 C 158 258 182 274 214 278 L 262 278 C 272 276 278 270 280 262 L 278 232 C 268 224 254 220 240 222', 7) +
-    PN('M 168 258 L 168 266 M 186 264 L 186 272 M 204 268 L 204 276', 5) +
-    PN('M 288 292 C 288 310 288 328 290 344', 5) +
-    
-    PN('M 138 452 L 372 452', 5),
+  mk('animals-rhino', 'کرگدن', 'Rhino', 2,
+    '<path d="M 128 462 L 384 462" fill="none" stroke="#303030" stroke-width="8" stroke-l' +
+    'inecap="round" stroke-linejoin="round"/><ellipse cx="256" cy="372" rx="116" ry="90" ' +
+    'fill="#FFFFFF" stroke="#303030" stroke-width="8"/><ellipse cx="256" cy="390" rx="60"' +
+    ' ry="52" fill="#FFFFFF" stroke="#303030" stroke-width="6"/><circle cx="179.84" cy="8' +
+    '9.04" r="22" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><circle cx="179.84" c' +
+    'y="89.04" r="12.1" fill="#FFFFFF" stroke="#303030" stroke-width="5"/><circle cx="332' +
+    '.16" cy="89.04" r="22" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><circle cx=' +
+    '"332.16" cy="89.04" r="12.1" fill="#FFFFFF" stroke="#303030" stroke-width="5"/><circ' +
+    'le cx="256" cy="158" r="112" fill="#FFFFFF" stroke="#303030" stroke-width="8"/><circ' +
+    'le cx="211" cy="148" r="26" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><circl' +
+    'e cx="213.08" cy="151.64" r="13" fill="#303030" stroke="none"/><circle cx="220.88" c' +
+    'y="139.68" r="4.42" fill="#FFFFFF" stroke="none"/><circle cx="301" cy="148" r="26" f' +
+    'ill="#FFFFFF" stroke="#303030" stroke-width="7"/><circle cx="303.08" cy="151.64" r="' +
+    '13" fill="#303030" stroke="none"/><circle cx="310.88" cy="139.68" r="4.42" fill="#FF' +
+    'FFFF" stroke="none"/><ellipse cx="256" cy="198" rx="54" ry="42" fill="#FFFFFF" strok' +
+    'e="#303030" stroke-width="7"/><polygon points="243,184 269,184 256,199" fill="#30303' +
+    '0" stroke="#303030" stroke-width="5" stroke-linejoin="round"/><path d="M 239 202 Q 2' +
+    '47.5 212 256 202 Q 264.5 212 273 202" fill="none" stroke="#303030" stroke-width="6" ' +
+    'stroke-linecap="round" stroke-linejoin="round"/><circle cx="238" cy="192" r="5" fill' +
+    '="#303030" stroke="none"/><circle cx="274" cy="192" r="5" fill="#303030" stroke="non' +
+    'e"/><circle cx="168" cy="194" r="14" fill="#FFFFFF" stroke="#303030" stroke-width="4' +
+    '"/><circle cx="168" cy="194" r="5.6" fill="#FFFFFF" stroke="#303030" stroke-width="4' +
+    '"/><circle cx="344" cy="194" r="14" fill="#FFFFFF" stroke="#303030" stroke-width="4"' +
+    '/><circle cx="344" cy="194" r="5.6" fill="#FFFFFF" stroke="#303030" stroke-width="4"' +
+    '/><ellipse cx="212" cy="446" rx="27" ry="16" fill="#FFFFFF" stroke="#303030" stroke-' +
+    'width="7"/><ellipse cx="300" cy="446" rx="27" ry="16" fill="#FFFFFF" stroke="#303030' +
+    '" stroke-width="7"/><polygon points="252,126 238,64 276,92" fill="#FFFFFF" stroke="#' +
+    '303030" stroke-width="7" stroke-linejoin="round"/><path d="M 164 310 C 184 300 206 3' +
+    '02 222 312" fill="none" stroke="#303030" stroke-width="5" stroke-linecap="round" str' +
+    'oke-linejoin="round"/><path d="M 300 320 C 318 312 336 314 350 322" fill="none" stro' +
+    'ke="#303030" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>',
   ),
-
-  // rhino — charging
-  mk('animals-rhino', 'کرگدن', 'Rhinoceros', 3,
-    P('M 150 210 C 180 190 230 180 290 182 C 350 184 400 202 420 236 L 428 268 C 430 292 418 308 396 312 L 160 312 C 138 310 126 296 128 274', 6) +
-    C(154, 206, 42, 6) +
-    eye(138, 198, 11) + eye(170, 198, 11) +
-    DOT(138, 198, 6) + DOT(170, 198, 6) +
-    P('M 130 224 L 150 224 L 140 236 Z', 5) +
-    PG([[124, 180], [112, 152], [138, 166]], 6) +
-    PG([[112, 152], [102, 122], [128, 140]], 5) +
-    PN('M 96 122 C 90 108 92 96 104 90', 5) +
-    PN('M 250 254 C 268 246 288 242 308 244 M 254 296 C 272 288 292 286 312 290', 5) +
-    limb(250, 312, 248, 408, 30) +
-    limb(330, 312, 332, 408, 30) +
-    PN('M 138 452 L 372 452', 5),
+  mk('animals-zebra', 'گورخر', 'Zebra', 2,
+    '<path d="M 128 462 L 384 462" fill="none" stroke="#303030" stroke-width="8" stroke-l' +
+    'inecap="round" stroke-linejoin="round"/><path d="M 350 420 C 444 430 470 380 452 300' +
+    ' C 460 372 430 420 348 404 Z" fill="#FFFFFF" stroke="#303030" stroke-width="8" strok' +
+    'e-linejoin="round"/><ellipse cx="256" cy="372" rx="116" ry="90" fill="#FFFFFF" strok' +
+    'e="#303030" stroke-width="8"/><ellipse cx="256" cy="390" rx="60" ry="52" fill="#FFFF' +
+    'FF" stroke="#303030" stroke-width="6"/><path d="M 176 300 C 166 340 170 380 180 428"' +
+    ' fill="none" stroke="#303030" stroke-width="8" stroke-linecap="round" stroke-linejoi' +
+    'n="round"/><path d="M 218 300 C 208 340 212 380 222 428" fill="none" stroke="#303030' +
+    '" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M 260 30' +
+    '0 C 250 340 254 380 264 428" fill="none" stroke="#303030" stroke-width="8" stroke-li' +
+    'necap="round" stroke-linejoin="round"/><path d="M 302 300 C 292 340 296 380 306 428"' +
+    ' fill="none" stroke="#303030" stroke-width="8" stroke-linecap="round" stroke-linejoi' +
+    'n="round"/><path d="M 344 300 C 334 340 338 380 348 428" fill="none" stroke="#303030' +
+    '" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M 200 29' +
+    '2 C 210 316 206 336 214 352" fill="none" stroke="#303030" stroke-width="8" stroke-li' +
+    'necap="round" stroke-linejoin="round"/><polygon points="222.8,100.8 162.8,20.8 168.8' +
+    ',120.8" fill="#FFFFFF" stroke="#303030" stroke-width="7" stroke-linejoin="round"/><p' +
+    'olygon points="201.9,89.8 177.6,98.8 174.9,53.8" fill="#FFFFFF" stroke="#303030" str' +
+    'oke-width="5" stroke-linejoin="round"/><polygon points="289.2,100.8 349.2,20.8 343.2' +
+    ',120.8" fill="#FFFFFF" stroke="#303030" stroke-width="7" stroke-linejoin="round"/><p' +
+    'olygon points="310.1,89.8 334.4,98.8 337.1,53.8" fill="#FFFFFF" stroke="#303030" str' +
+    'oke-width="5" stroke-linejoin="round"/><circle cx="256" cy="158" r="112" fill="#FFFF' +
+    'FF" stroke="#303030" stroke-width="8"/><circle cx="211" cy="148" r="26" fill="#FFFFF' +
+    'F" stroke="#303030" stroke-width="7"/><circle cx="213.08" cy="151.64" r="13" fill="#' +
+    '303030" stroke="none"/><circle cx="220.88" cy="139.68" r="4.42" fill="#FFFFFF" strok' +
+    'e="none"/><circle cx="301" cy="148" r="26" fill="#FFFFFF" stroke="#303030" stroke-wi' +
+    'dth="7"/><circle cx="303.08" cy="151.64" r="13" fill="#303030" stroke="none"/><circl' +
+    'e cx="310.88" cy="139.68" r="4.42" fill="#FFFFFF" stroke="none"/><ellipse cx="256" c' +
+    'y="198" rx="54" ry="42" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><polygon p' +
+    'oints="243,184 269,184 256,199" fill="#303030" stroke="#303030" stroke-width="5" str' +
+    'oke-linejoin="round"/><path d="M 239 202 Q 247.5 212 256 202 Q 264.5 212 273 202" fi' +
+    'll="none" stroke="#303030" stroke-width="6" stroke-linecap="round" stroke-linejoin="' +
+    'round"/><circle cx="238" cy="192" r="5" fill="#303030" stroke="none"/><circle cx="27' +
+    '4" cy="192" r="5" fill="#303030" stroke="none"/><circle cx="168" cy="194" r="14" fil' +
+    'l="#FFFFFF" stroke="#303030" stroke-width="4"/><circle cx="168" cy="194" r="5.6" fil' +
+    'l="#FFFFFF" stroke="#303030" stroke-width="4"/><circle cx="344" cy="194" r="14" fill' +
+    '="#FFFFFF" stroke="#303030" stroke-width="4"/><circle cx="344" cy="194" r="5.6" fill' +
+    '="#FFFFFF" stroke="#303030" stroke-width="4"/><ellipse cx="212" cy="446" rx="27" ry=' +
+    '"16" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><ellipse cx="300" cy="446" rx' +
+    '="27" ry="16" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><path d="M 232 46 L ' +
+    '240 96 L 226 110 L 242 122" fill="none" stroke="#303030" stroke-width="6" stroke-lin' +
+    'ecap="round" stroke-linejoin="round"/><path d="M 392 320 C 410 314 428 316 440 324" ' +
+    'fill="none" stroke="#303030" stroke-width="5" stroke-linecap="round" stroke-linejoin' +
+    '="round"/>',
   ),
-
-  // elephant — trunk up spraying
-  mk('animals-elephant', 'فیل', 'Elephant', 3,
-    E(290, 290, 94, 64, 6) +
-    P('M 148 170 C 146 152 152 136 168 128 C 164 144 164 160 170 174', 6) +
-    C(160, 210, 42, 6) +
-    eye(146, 200, 11) + eye(178, 200, 11) +
-    DOT(146, 200, 6) + DOT(178, 200, 6) +
-    C(132, 164, 30, 5) + C(192, 164, 30, 5) +
-    P('M 140 250 C 122 260 108 278 104 300 C 102 314 112 322 124 316 C 118 296 126 274 142 260', 8) +
-    PN('M 168 240 C 170 246 170 252 168 258', 5) +
-    PN('M 360 270 C 380 266 398 270 410 282 C 402 292 388 296 374 292', 6) +
-    limb(246, 352, 244, 430, 34) +
-    limb(322, 352, 324, 430, 34) +
-    PN('M 138 452 L 372 452', 5),
+  mk('animals-camel', 'شتر', 'Camel', 3,
+    '<path d="M 128 494 L 384 494" fill="none" stroke="#303030" stroke-width="8" stroke-l' +
+    'inecap="round" stroke-linejoin="round"/><rect x="178" y="400" width="24" height="88"' +
+    ' rx="10" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><rect x="236" y="404" wid' +
+    'th="24" height="84" rx="10" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><rect ' +
+    'x="330" y="404" width="24" height="84" rx="10" fill="#FFFFFF" stroke="#303030" strok' +
+    'e-width="7"/><rect x="386" y="400" width="24" height="88" rx="10" fill="#FFFFFF" str' +
+    'oke="#303030" stroke-width="7"/><ellipse cx="190" cy="492" rx="19" ry="11" fill="#FF' +
+    'FFFF" stroke="#303030" stroke-width="6"/><ellipse cx="248" cy="492" rx="19" ry="11" ' +
+    'fill="#FFFFFF" stroke="#303030" stroke-width="6"/><ellipse cx="342" cy="492" rx="19"' +
+    ' ry="11" fill="#FFFFFF" stroke="#303030" stroke-width="6"/><ellipse cx="398" cy="492' +
+    '" rx="19" ry="11" fill="#FFFFFF" stroke="#303030" stroke-width="6"/><path d="M 148 4' +
+    '10 C 142 342 180 322 216 322 C 236 322 246 334 254 322 C 264 306 288 296 312 300 C 3' +
+    '58 306 392 330 388 372 C 386 400 366 414 340 416 L 196 416 C 172 416 152 416 148 410' +
+    ' Z" fill="#FFFFFF" stroke="#303030" stroke-width="8" stroke-linejoin="round"/><path ' +
+    'd="M 148 410 C 130 372 124 332 130 292 C 134 262 148 248 168 248 C 188 248 198 264 1' +
+    '94 290 C 190 332 188 368 196 404 Z" fill="#FFFFFF" stroke="#303030" stroke-width="8"' +
+    ' stroke-linejoin="round"/><ellipse cx="166" cy="234" rx="44" ry="32" fill="#FFFFFF" ' +
+    'stroke="#303030" stroke-width="8"/><circle cx="134" cy="210" r="16" fill="#FFFFFF" s' +
+    'troke="#303030" stroke-width="6"/><circle cx="198" cy="210" r="16" fill="#FFFFFF" st' +
+    'roke="#303030" stroke-width="6"/><circle cx="150" cy="226" r="13" fill="#FFFFFF" str' +
+    'oke="#303030" stroke-width="7"/><circle cx="151.04" cy="227.82" r="6.5" fill="#30303' +
+    '0" stroke="none"/><circle cx="154.94" cy="221.84" r="3" fill="#FFFFFF" stroke="none"' +
+    '/><path d="M 139 248 Q 150 256 161 248" fill="none" stroke="#303030" stroke-width="6' +
+    '" stroke-linecap="round" stroke-linejoin="round"/><polygon points="240,330 330,330 3' +
+    '18,392 252,392" fill="#FFFFFF" stroke="#303030" stroke-width="7" stroke-linejoin="ro' +
+    'und"/><path d="M 258 348 L 312 348 M 256 374 L 314 374" fill="none" stroke="#303030"' +
+    ' stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M 392 400' +
+    ' C 430 394 440 370 432 350" fill="#FFFFFF" stroke="#303030" stroke-width="7" stroke-' +
+    'linejoin="round"/>',
   ),
-
-  // warthog — kneeling to eat
-  mk('animals-warthog', 'گراز جنگلی', 'Warthog', 3,
-    E(288, 282, 86, 56, 6) +
-    C(174, 216, 42, 6) +
-    eye(158, 208, 11) + eye(190, 208, 11) +
-    DOT(158, 208, 6) + DOT(190, 208, 6) +
-    P('M 146 232 L 168 232 L 156 246 Z', 5) +
-    PG([[136, 240], [118, 232], [136, 224]], 5) +
-    PG([[132, 224], [114, 216], [130, 210]], 5) +
-    PN('M 136 194 C 132 182 132 170 138 160', 5) +
-    PN('M 252 258 C 266 248 284 244 302 246', 5) +
-    P('M 220 342 C 220 314 218 288 212 268 L 236 264 C 234 288 236 314 238 340 Z', 6) +
-    limb(250, 342, 248, 418, 28) +
-    limb(320, 342, 322, 418, 28) +
-    PN('M 138 452 L 372 452', 5),
+  mk('animals-llama', 'لاما', 'Llama', 2,
+    '<path d="M 128 464 L 384 464" fill="none" stroke="#303030" stroke-width="8" stroke-l' +
+    'inecap="round" stroke-linejoin="round"/><ellipse cx="256" cy="396" rx="108" ry="70" ' +
+    'fill="#FFFFFF" stroke="#303030" stroke-width="8"/><rect x="226" y="220" width="60" h' +
+    'eight="118" rx="24" fill="#FFFFFF" stroke="#303030" stroke-width="8"/><circle cx="25' +
+    '6" cy="196" r="54" fill="#FFFFFF" stroke="#303030" stroke-width="8"/><ellipse cx="22' +
+    '4" cy="150" rx="15" ry="32" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><ellip' +
+    'se cx="288" cy="150" rx="15" ry="32" fill="#FFFFFF" stroke="#303030" stroke-width="7' +
+    '"/><circle cx="234" cy="190" r="16" fill="#FFFFFF" stroke="#303030" stroke-width="7"' +
+    '/><circle cx="235.28" cy="192.24" r="8" fill="#303030" stroke="none"/><circle cx="24' +
+    '0.08" cy="184.88" r="3" fill="#FFFFFF" stroke="none"/><circle cx="278" cy="190" r="1' +
+    '6" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><circle cx="279.28" cy="192.24"' +
+    ' r="8" fill="#303030" stroke="none"/><circle cx="284.08" cy="184.88" r="3" fill="#FF' +
+    'FFFF" stroke="none"/><ellipse cx="256" cy="222" rx="22" ry="14" fill="#FFFFFF" strok' +
+    'e="#303030" stroke-width="6"/><circle cx="246" cy="220" r="4" fill="#303030" stroke=' +
+    '"none"/><circle cx="266" cy="220" r="4" fill="#303030" stroke="none"/><path d="M 208' +
+    ' 254 L 226 276 L 244 256 L 262 278 L 280 256 L 298 274 L 310 254" fill="none" stroke' +
+    '="#303030" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><polygon' +
+    ' points="180,352 332,352 324,430 188,430" fill="#FFFFFF" stroke="#303030" stroke-wid' +
+    'th="7" stroke-linejoin="round"/><path d="M 200 376 L 312 376 M 200 404 L 312 404" fi' +
+    'll="none" stroke="#303030" stroke-width="5" stroke-linecap="round" stroke-linejoin="' +
+    'round"/><circle cx="256" cy="390" r="6" fill="#303030" stroke="none"/><path d="M 358' +
+    ' 400 C 392 396 400 372 392 356" fill="#FFFFFF" stroke="#303030" stroke-width="7" str' +
+    'oke-linejoin="round"/><ellipse cx="206" cy="452" rx="26" ry="16" fill="#FFFFFF" stro' +
+    'ke="#303030" stroke-width="7"/><ellipse cx="306" cy="452" rx="26" ry="16" fill="#FFF' +
+    'FFF" stroke="#303030" stroke-width="7"/>',
   ),
-
-  // okapi — standing in forest
-  mk('animals-okapi', 'اوکاپی', 'Okapi', 3,
-    E(288, 292, 86, 52, 6) +
-    P('M 240 268 C 236 232 240 194 258 160 C 268 142 284 132 304 132 L 312 158 C 300 160 292 172 290 188 C 288 214 290 244 294 268', 6) +
-    C(296, 132, 34, 6) +
-    eye(284, 124, 11) + eye(310, 124, 11) +
-    DOT(284, 124, 6) + DOT(310, 124, 6) +
-    P('M 286 152 L 306 152 L 296 166 Z', 5) +
-    PG([[268, 100], [276, 84], [290, 98]], 5) +
-    PG([[304, 98], [312, 82], [326, 98]], 5) +
-    R(180, 200, 40, 60, 4, 5) +
-    PN('M 248 296 L 246 414 M 292 296 L 296 414', 7) +
-    PN('M 240 320 L 256 324 M 284 324 L 300 328 M 240 376 L 256 380 M 288 380 L 304 384', 4) +
-    PN('M 138 452 L 372 452', 5),
+  mk('animals-deer', 'گوزن', 'Deer', 2,
+    '<path d="M 128 462 L 384 462" fill="none" stroke="#303030" stroke-width="8" stroke-l' +
+    'inecap="round" stroke-linejoin="round"/><path d="M 352 396 C 400 392 412 362 396 344' +
+    ' C 414 350 424 382 402 404 C 384 414 362 410 352 396 Z" fill="#FFFFFF" stroke="#3030' +
+    '30" stroke-width="7" stroke-linejoin="round"/><ellipse cx="256" cy="372" rx="116" ry' +
+    '="90" fill="#FFFFFF" stroke="#303030" stroke-width="8"/><ellipse cx="256" cy="390" r' +
+    'x="60" ry="52" fill="#FFFFFF" stroke="#303030" stroke-width="6"/><circle cx="206" cy' +
+    '="330" r="17" fill="#FFFFFF" stroke="#303030" stroke-width="6"/><circle cx="292" cy=' +
+    '"344" r="17" fill="#FFFFFF" stroke="#303030" stroke-width="6"/><polygon points="222.' +
+    '8,100.8 162.8,20.8 168.8,120.8" fill="#FFFFFF" stroke="#303030" stroke-width="7" str' +
+    'oke-linejoin="round"/><polygon points="201.9,89.8 177.6,98.8 174.9,53.8" fill="#FFFF' +
+    'FF" stroke="#303030" stroke-width="5" stroke-linejoin="round"/><polygon points="289.' +
+    '2,100.8 349.2,20.8 343.2,120.8" fill="#FFFFFF" stroke="#303030" stroke-width="7" str' +
+    'oke-linejoin="round"/><polygon points="310.1,89.8 334.4,98.8 337.1,53.8" fill="#FFFF' +
+    'FF" stroke="#303030" stroke-width="5" stroke-linejoin="round"/><circle cx="256" cy="' +
+    '158" r="112" fill="#FFFFFF" stroke="#303030" stroke-width="8"/><path d="M 190 70 C 1' +
+    '78 40 182 20 198 8 M 198 34 C 212 30 222 20 226 6" fill="none" stroke="#303030" stro' +
+    'ke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M 322 70 C 334' +
+    ' 40 330 20 314 8 M 314 34 C 300 30 290 20 286 6" fill="none" stroke="#303030" stroke' +
+    '-width="7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="211" cy="148"' +
+    ' r="24" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><circle cx="212.92" cy="15' +
+    '1.36" r="12" fill="#303030" stroke="none"/><circle cx="220.12" cy="140.32" r="4.08" ' +
+    'fill="#FFFFFF" stroke="none"/><circle cx="301" cy="148" r="24" fill="#FFFFFF" stroke' +
+    '="#303030" stroke-width="7"/><circle cx="302.92" cy="151.36" r="12" fill="#303030" s' +
+    'troke="none"/><circle cx="310.12" cy="140.32" r="4.08" fill="#FFFFFF" stroke="none"/' +
+    '><polygon points="243,184 269,184 256,200" fill="#303030" stroke="#303030" stroke-wi' +
+    'dth="5" stroke-linejoin="round"/><path d="M 236 200 Q 246 212 256 200 Q 266 212 276 ' +
+    '200" fill="none" stroke="#303030" stroke-width="6" stroke-linecap="round" stroke-lin' +
+    'ejoin="round"/><circle cx="168" cy="194" r="14" fill="#FFFFFF" stroke="#303030" stro' +
+    'ke-width="4"/><circle cx="168" cy="194" r="5.6" fill="#FFFFFF" stroke="#303030" stro' +
+    'ke-width="4"/><circle cx="344" cy="194" r="14" fill="#FFFFFF" stroke="#303030" strok' +
+    'e-width="4"/><circle cx="344" cy="194" r="5.6" fill="#FFFFFF" stroke="#303030" strok' +
+    'e-width="4"/><ellipse cx="212" cy="446" rx="27" ry="16" fill="#FFFFFF" stroke="#3030' +
+    '30" stroke-width="7"/><ellipse cx="300" cy="446" rx="27" ry="16" fill="#FFFFFF" stro' +
+    'ke="#303030" stroke-width="7"/>',
   ),
-
-  // wildebeest — running
-  mk('animals-wildebeest', 'گنو', 'Wildebeest', 3,
-    P('M 170 210 C 190 196 230 190 274 192 L 330 196 C 360 200 382 214 390 234 L 394 262 C 394 282 382 294 362 296 L 180 296 C 158 294 146 280 146 262 L 146 236', 6) +
-    C(166, 202, 42, 6) +
-    eye(150, 194, 11) + eye(182, 194, 11) +
-    DOT(150, 194, 6) + DOT(182, 194, 6) +
-    P('M 144 218 L 164 218 L 154 230 Z', 5) +
-    PN('M 160 162 C 146 150 130 144 112 146 M 184 162 C 198 150 214 144 230 146', 6) +
-    PN('M 112 146 C 104 138 100 128 102 120 C 110 126 116 136 120 146', 5) +
-    PN('M 230 146 C 238 138 242 128 240 120 C 232 126 228 136 230 146', 5) +
-    PN('M 246 260 C 258 252 274 250 290 254', 5) +
-    limb(238, 296, 226, 390, 24) +
-    limb(268, 296, 282, 396, 24) +
-    limb(310, 296, 322, 392, 24) +
-    limb(344, 296, 358, 394, 24) +
-    PN('M 138 452 L 372 452', 5),
+  mk('animals-moose', 'گوزن شمالی', 'Moose', 3,
+    '<path d="M 128 462 L 384 462" fill="none" stroke="#303030" stroke-width="8" stroke-l' +
+    'inecap="round" stroke-linejoin="round"/><ellipse cx="256" cy="380" rx="128" ry="86" ' +
+    'fill="#FFFFFF" stroke="#303030" stroke-width="8"/><ellipse cx="256" cy="396" rx="70"' +
+    ' ry="52" fill="#FFFFFF" stroke="#303030" stroke-width="6"/><circle cx="179.84" cy="8' +
+    '9.04" r="22" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><circle cx="179.84" c' +
+    'y="89.04" r="12.1" fill="#FFFFFF" stroke="#303030" stroke-width="5"/><circle cx="332' +
+    '.16" cy="89.04" r="22" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><circle cx=' +
+    '"332.16" cy="89.04" r="12.1" fill="#FFFFFF" stroke="#303030" stroke-width="5"/><circ' +
+    'le cx="256" cy="158" r="112" fill="#FFFFFF" stroke="#303030" stroke-width="8"/><path' +
+    ' d="M 178 84 C 130 60 96 66 88 108 C 110 100 128 106 138 122 C 116 122 104 134 104 1' +
+    '50 C 126 142 146 146 158 160" fill="none" stroke="#303030" stroke-width="7" stroke-l' +
+    'inecap="round" stroke-linejoin="round"/><path d="M 334 84 C 382 60 416 66 424 108 C ' +
+    '402 100 384 106 374 122 C 396 122 408 134 408 150 C 386 142 366 146 354 160" fill="n' +
+    'one" stroke="#303030" stroke-width="7" stroke-linecap="round" stroke-linejoin="round' +
+    '"/><circle cx="211" cy="148" r="26" fill="#FFFFFF" stroke="#303030" stroke-width="7"' +
+    '/><circle cx="213.08" cy="151.64" r="13" fill="#303030" stroke="none"/><circle cx="2' +
+    '20.88" cy="139.68" r="4.42" fill="#FFFFFF" stroke="none"/><circle cx="301" cy="148" ' +
+    'r="26" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><circle cx="303.08" cy="151' +
+    '.64" r="13" fill="#303030" stroke="none"/><circle cx="310.88" cy="139.68" r="4.42" f' +
+    'ill="#FFFFFF" stroke="none"/><ellipse cx="256" cy="202" rx="66" ry="40" fill="#FFFFF' +
+    'F" stroke="#303030" stroke-width="7"/><ellipse cx="256" cy="196" rx="44" ry="24" fil' +
+    'l="#FFFFFF" stroke="#303030" stroke-width="6"/><circle cx="238" cy="196" r="6" fill=' +
+    '"#303030" stroke="none"/><circle cx="274" cy="196" r="6" fill="#303030" stroke="none' +
+    '"/><path d="M 243 216 Q 256 226 269 216" fill="none" stroke="#303030" stroke-width="' +
+    '6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="168" cy="194" r="14" ' +
+    'fill="#FFFFFF" stroke="#303030" stroke-width="4"/><circle cx="168" cy="194" r="5.6" ' +
+    'fill="#FFFFFF" stroke="#303030" stroke-width="4"/><circle cx="344" cy="194" r="14" f' +
+    'ill="#FFFFFF" stroke="#303030" stroke-width="4"/><circle cx="344" cy="194" r="5.6" f' +
+    'ill="#FFFFFF" stroke="#303030" stroke-width="4"/><ellipse cx="212" cy="446" rx="27" ' +
+    'ry="16" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><ellipse cx="300" cy="446"' +
+    ' rx="27" ry="16" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><path d="M 256 25' +
+    '0 C 252 268 254 282 260 292" fill="none" stroke="#303030" stroke-width="5" stroke-li' +
+    'necap="round" stroke-linejoin="round"/>',
   ),
-
-  // antelope — leaping
-  mk('animals-antelope', 'آنتلوپ', 'Antelope', 3,
-    E(282, 240, 84, 46, 6) +
-    C(174, 198, 40, 6) +
-    eye(158, 190, 11) + eye(190, 190, 11) +
-    DOT(158, 190, 6) + DOT(190, 190, 6) +
-    P('M 146 214 L 164 214 L 154 226 Z', 5) +
-    PN('M 164 162 C 152 150 138 146 124 148 C 130 154 142 160 154 164', 6) +
-    PN('M 180 162 C 192 150 206 146 220 148 C 214 154 202 160 190 164', 6) +
-    PN('M 124 148 C 118 134 120 120 130 112 C 134 120 132 134 126 146', 5) +
-    PN('M 220 148 C 226 134 224 120 214 112 C 210 120 212 134 218 146', 5) +
-    PN('M 250 252 C 262 246 276 244 290 246', 5) +
-    limb(240, 284, 200, 356, 22) +
-    limb(270, 286, 240, 364, 22) +
-    limb(306, 284, 340, 356, 22) +
-    limb(334, 282, 358, 362, 22) +
-    PN('M 138 452 L 372 452', 5),
-  ),
-
-  // gazelle — leaping
-  mk('animals-gazelle', 'غزال', 'Gazelle', 3,
-    E(284, 240, 82, 44, 6) +
-    C(176, 196, 38, 6) +
-    eye(160, 188, 11) + eye(192, 188, 11) +
-    DOT(160, 188, 6) + DOT(192, 188, 6) +
-    P('M 146 212 L 164 212 L 154 224 Z', 5) +
-    PN('M 164 160 C 152 148 138 144 124 146 C 130 152 142 158 154 162', 6) +
-    PN('M 180 160 C 192 148 206 144 220 146 C 214 152 202 158 190 162', 6) +
-    PN('M 124 146 C 118 132 120 118 130 110 C 134 118 132 132 126 146', 5) +
-    PN('M 122 134 L 132 130 M 124 122 L 132 118', 4) +
-    PN('M 220 146 C 226 132 224 118 214 110 C 210 118 212 132 218 146', 5) +
-    PN('M 248 250 C 260 244 274 242 288 244', 5) +
-    limb(238, 282, 198, 354, 20) +
-    limb(266, 284, 236, 362, 20) +
-    limb(302, 282, 338, 354, 20) +
-    limb(330, 280, 354, 360, 20) +
-    PN('M 138 452 L 372 452', 5),
-  ),
-
-  // meerkat — sentinel standing
-  mk('animals-meerkat', 'سورک افریقایی', 'Meerkat', 2,
-    P('M 262 246 C 258 210 262 170 278 140 C 284 126 296 118 310 122 C 322 128 326 142 322 156 C 314 188 312 224 316 256 L 320 330 L 260 330 Z', 6) +
-    C(296, 122, 32, 6) +
-    eye(284, 114, 11) + eye(308, 114, 11) +
-    DOT(284, 114, 6) + DOT(308, 114, 6) +
-    P('M 284 140 L 304 140 L 294 152 Z', 5) +
-    C(270, 92, 15, 5) + C(312, 92, 15, 5) +
-    PN('M 276 80 C 282 72 292 70 300 76', 5) +
-    limb(266, 330, 262, 428, 20) +
-    limb(310, 330, 312, 428, 20) +
-    PN('M 138 452 L 372 452', 5),
-  ),
-
-  // aardvark — digging
-  mk('animals-aardvark', 'خرگوش خاکی افریقایی', 'Aardvark', 3,
-    E(286, 284, 86, 54, 6) +
-    P('M 178 240 C 166 236 152 234 142 226 C 134 214 138 202 152 198 C 170 194 186 202 196 218', 7) +
-    C(180, 216, 36, 6) +
-    eye(166, 208, 11) + eye(196, 208, 11) +
-    DOT(166, 208, 6) + DOT(196, 208, 6) +
-    P('M 160 234 L 180 234 L 170 246 Z', 5) +
-    C(158, 178, 15, 5) + C(198, 178, 15, 5) +
-    P('M 130 350 L 90 346 C 80 344 78 334 88 332 L 130 338 Z', 5) +
-    PN('M 254 258 C 268 250 284 248 300 250', 5) +
-    limb(250, 338, 248, 418, 28) +
-    limb(322, 338, 324, 418, 28) +
-    PN('M 138 452 L 372 452', 5),
-  ),
-]
-
-// =================================================================
-// PRIMATES 34-41
-// =================================================================
-
-const ANIMALS_PRIMATES: ColoringTemplate[] = [
-  // monkey — hanging by tail
-  mk('animals-monkey', 'میمون', 'Monkey', 3,
-    PN('M 300 90 C 320 130 320 180 300 220', 8) +
-    PN('M 300 90 L 308 70', 6) +
-    E(270, 230, 56, 48, 6) +
-    C(226, 158, 40, 6) +
-    E(194, 150, 14, 20, 5) + E(260, 150, 14, 20, 5) +
-    eye(206, 148, 11) + eye(248, 148, 11) +
-    DOT(206, 148, 6) + DOT(248, 148, 6) +
-    PN('M 226 174 L 226 180', 5) +
-    smile(226, 186, 22, 10) +
-    PN('M 300 220 C 290 232 274 236 258 232', 7) +
-    limb(214, 244, 178, 300, 20) +
-    glove(174, 306, 14) +
-    limb(296, 262, 330, 320, 20) +
-    glove(334, 326, 14) +
-    limb(240, 278, 236, 336, 20) +
-    limb(294, 278, 296, 336, 20) +
-    PN('M 138 452 L 372 452', 5),
-  ),
-
-  // gorilla — knuckle walking
-  mk('animals-gorilla', 'گوریل', 'Gorilla', 3,
-    E(284, 240, 74, 66, 6) +
-    C(238, 158, 44, 6) +
-    eye(222, 148, 12) + eye(254, 148, 12) +
-    DOT(222, 148, 6) + DOT(254, 148, 6) +
-    PN('M 238 182 L 238 190', 5) +
-    smile(238, 196, 24, 10) +
-    P('M 216 118 C 222 100 234 90 238 90 C 242 90 254 100 260 118', 6) +
-    limb(214, 260, 146, 380, 34) +
-    glove(142, 386, 16) +
-    limb(316, 260, 384, 380, 34) +
-    glove(388, 386, 16) +
-    limb(258, 304, 250, 400, 28) +
-    limb(308, 304, 316, 400, 28) +
-    PN('M 138 452 L 372 452', 5),
-  ),
-
-  // chimpanzee — sitting
-  mk('animals-chimpanzee', 'شمپانزه', 'Chimpanzee', 2,
-    C(230, 168, 44, 6) +
-    E(196, 158, 15, 21, 5) + E(266, 158, 15, 21, 5) +
-    eye(208, 156, 12) + eye(254, 156, 12) +
-    DOT(208, 156, 6) + DOT(254, 156, 6) +
-    PN('M 230 180 L 230 186', 5) +
-    smile(230, 192, 22, 10) +
-    blush(202, 194, 9) + blush(260, 194, 9) +
-    E(258, 282, 62, 58, 5) +
-    E(240, 294, 26, 32, 5) +
-    PN('M 236 268 C 224 262 214 254 208 244', 6) +
-    limb(216, 268, 166, 312, 20) +
-    glove(162, 316, 14) +
-    limb(300, 268, 344, 312, 20) +
-    glove(348, 316, 14) +
-    limb(234, 340, 232, 412, 22) +
-    limb(286, 340, 288, 412, 22) +
-    PN('M 138 452 L 372 452', 5),
-  ),
-
-  // orangutan — hanging from branch
-  mk('animals-orangutan', 'اورانگوتان', 'Orangutan', 3,
-    P('M 90 120 L 430 120', 8) +
-    PN('M 420 120 C 400 126 380 126 362 120', 6) +
-    P('M 362 120 C 360 140 358 160 356 178', 7) +
-    E(296, 226, 56, 50, 5) +
-    C(326, 158, 40, 6) +
-    eye(310, 148, 12) + eye(342, 148, 12) +
-    DOT(310, 148, 6) + DOT(342, 148, 6) +
-    PN('M 326 174 L 326 180', 5) +
-    smile(326, 186, 24, 10) +
-    P('M 296 132 C 304 118 316 110 332 110 C 336 118 334 126 326 132', 6) +
-    limb(356, 178, 392, 220, 26) +
-    glove(396, 226, 14) +
-    limb(290, 266, 336, 330, 26) +
-    glove(340, 336, 14) +
-    limb(258, 268, 220, 320, 26) +
-    glove(216, 326, 14) +
-    PN('M 138 452 L 372 452', 5),
-  ),
-
-  // gibbon — swinging
-  mk('animals-gibbon', 'گیبون', 'Gibbon', 3,
-    P('M 300 80 L 300 140', 8) +
-    limb(300, 140, 270, 200, 26) +
-    E(258, 208, 48, 46, 5) +
-    C(232, 148, 38, 6) +
-    eye(216, 140, 12) + eye(248, 140, 12) +
-    DOT(216, 140, 6) + DOT(248, 140, 6) +
-    PN('M 232 172 L 232 178', 5) +
-    smile(232, 184, 22, 10) +
-    P('M 204 116 C 210 100 222 90 238 90 C 240 98 238 106 232 112', 6) +
-    limb(210, 254, 130, 300, 26) +
-    glove(126, 306, 15) +
-    limb(298, 254, 340, 260, 26) +
-    glove(344, 266, 15) +
-    limb(232, 254, 236, 320, 22) +
-    limb(286, 254, 296, 320, 22) +
-    PN('M 138 452 L 372 452', 5),
-  ),
-
-  // lemur — sitting tail spiral
-  mk('animals-lemur', 'لمور', 'Lemur', 2,
-    C(250, 170, 44, 6) +
-    C(250, 170, 56, 5) +
-    E(212, 156, 16, 24, 5) +
-    E(288, 156, 16, 24, 5) +
-    eye(226, 158, 12) + eye(274, 158, 12) +
-    DOT(226, 158, 6) + DOT(274, 158, 6) +
-    PN('M 250 182 L 250 188', 5) +
-    smile(250, 194, 22, 10) +
-    blush(222, 196, 9) + blush(278, 196, 9) +
-    E(256, 272, 62, 56, 5) +
-    PN('M 336 286 C 364 276 380 254 378 230 C 376 214 362 206 348 212 M 336 286 C 348 280 356 272 360 262', 7) +
-    PN('M 378 230 L 370 238 M 378 246 L 370 254 M 376 262 L 368 270', 5) +
-    limb(216, 268, 176, 312, 18) +
-    glove(172, 316, 14) +
-    limb(296, 268, 340, 312, 18) +
-    glove(344, 316, 14) +
-    limb(238, 328, 236, 412, 20) +
-    limb(276, 328, 278, 412, 20) +
-    PN('M 138 452 L 372 452', 5),
-  ),
-
-  // baboon — sitting
-  mk('animals-baboon', 'بابون', 'Baboon', 2,
-    C(250, 152, 44, 6) +
-    C(250, 152, 56, 5) +
-    PG([[206, 104], [198, 80], [232, 96]], 5) +
-    PG([[294, 104], [302, 80], [268, 96]], 5) +
-    eye(226, 142, 12) + eye(274, 142, 12) +
-    DOT(226, 142, 6) + DOT(274, 142, 6) +
-    PN('M 250 166 L 250 172', 5) +
-    smile(250, 178, 24, 10) +
-    blush(222, 180, 9) + blush(278, 180, 9) +
-    E(256, 270, 64, 58, 5) +
-    PN('M 232 248 C 246 240 266 240 280 248', 6) +
-    limb(216, 268, 170, 312, 18) +
-    glove(166, 316, 14) +
-    limb(296, 268, 342, 312, 18) +
-    glove(346, 316, 14) +
-    limb(234, 328, 232, 412, 20) +
-    limb(278, 328, 280, 412, 20) +
-    PN('M 138 452 L 372 452', 5),
-  ),
-
-  // tarsier — clinging to branch
-  mk('animals-tarsier', 'طاسیر', 'Tarsier', 2,
-    P('M 90 160 L 430 190', 7) +
-    PN('M 120 190 L 116 250 M 400 190 L 404 250', 6) +
-    E(288, 250, 52, 50, 5) +
-    C(296, 178, 36, 6) +
-    eye(280, 168, 15) + eye(314, 168, 15) +
-    DOT(280, 168, 9) + DOT(314, 168, 9) +
-    P('M 286 198 L 306 198 L 296 210 Z', 5) +
-    PN('M 282 148 C 280 136 284 126 294 120 M 312 148 C 314 136 310 126 300 120', 5) +
-    limb(262, 296, 246, 340, 14) +
-    glove(242, 344, 12) +
-    limb(316, 296, 334, 340, 14) +
-    glove(338, 344, 12) +
-    PN('M 138 452 L 372 452', 5),
+  mk('animals-gazelle', 'غزال', 'Gazelle', 2,
+    '<path d="M 128 462 L 384 462" fill="none" stroke="#303030" stroke-width="8" stroke-l' +
+    'inecap="round" stroke-linejoin="round"/><path d="M 352 396 C 400 392 412 362 396 344' +
+    ' C 414 350 424 382 402 404 C 384 414 362 410 352 396 Z" fill="#FFFFFF" stroke="#3030' +
+    '30" stroke-width="7" stroke-linejoin="round"/><ellipse cx="256" cy="372" rx="116" ry' +
+    '="90" fill="#FFFFFF" stroke="#303030" stroke-width="8"/><ellipse cx="256" cy="390" r' +
+    'x="60" ry="52" fill="#FFFFFF" stroke="#303030" stroke-width="6"/><polygon points="22' +
+    '2.8,100.8 162.8,20.8 168.8,120.8" fill="#FFFFFF" stroke="#303030" stroke-width="7" s' +
+    'troke-linejoin="round"/><polygon points="201.9,89.8 177.6,98.8 174.9,53.8" fill="#FF' +
+    'FFFF" stroke="#303030" stroke-width="5" stroke-linejoin="round"/><polygon points="28' +
+    '9.2,100.8 349.2,20.8 343.2,120.8" fill="#FFFFFF" stroke="#303030" stroke-width="7" s' +
+    'troke-linejoin="round"/><polygon points="310.1,89.8 334.4,98.8 337.1,53.8" fill="#FF' +
+    'FFFF" stroke="#303030" stroke-width="5" stroke-linejoin="round"/><circle cx="256" cy' +
+    '="158" r="112" fill="#FFFFFF" stroke="#303030" stroke-width="8"/><path d="M 196 76 C' +
+    ' 178 30 196 8 222 14" fill="none" stroke="#303030" stroke-width="7" stroke-linecap="' +
+    'round" stroke-linejoin="round"/><path d="M 316 76 C 334 30 316 8 290 14" fill="none"' +
+    ' stroke="#303030" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><' +
+    'circle cx="211" cy="148" r="24" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><c' +
+    'ircle cx="212.92" cy="151.36" r="12" fill="#303030" stroke="none"/><circle cx="220.1' +
+    '2" cy="140.32" r="4.08" fill="#FFFFFF" stroke="none"/><circle cx="301" cy="148" r="2' +
+    '4" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><circle cx="302.92" cy="151.36"' +
+    ' r="12" fill="#303030" stroke="none"/><circle cx="310.12" cy="140.32" r="4.08" fill=' +
+    '"#FFFFFF" stroke="none"/><polygon points="243,184 269,184 256,200" fill="#303030" st' +
+    'roke="#303030" stroke-width="5" stroke-linejoin="round"/><path d="M 236 200 Q 246 21' +
+    '2 256 200 Q 266 212 276 200" fill="none" stroke="#303030" stroke-width="6" stroke-li' +
+    'necap="round" stroke-linejoin="round"/><circle cx="168" cy="194" r="14" fill="#FFFFF' +
+    'F" stroke="#303030" stroke-width="4"/><circle cx="168" cy="194" r="5.6" fill="#FFFFF' +
+    'F" stroke="#303030" stroke-width="4"/><circle cx="344" cy="194" r="14" fill="#FFFFFF' +
+    '" stroke="#303030" stroke-width="4"/><circle cx="344" cy="194" r="5.6" fill="#FFFFFF' +
+    '" stroke="#303030" stroke-width="4"/><ellipse cx="212" cy="446" rx="27" ry="16" fill' +
+    '="#FFFFFF" stroke="#303030" stroke-width="7"/><ellipse cx="300" cy="446" rx="27" ry=' +
+    '"16" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><path d="M 140 430 C 160 424 ' +
+    '180 424 200 430" fill="none" stroke="#303030" stroke-width="5" stroke-linecap="round' +
+    '" stroke-linejoin="round"/><path d="M 320 436 C 340 430 356 430 372 436" fill="none"' +
+    ' stroke="#303030" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>',
   ),
 ]
 
-// =================================================================
-// RODENTS 42-52
-// =================================================================
-
-const ANIMALS_RODENTS: ColoringTemplate[] = [
-  // hamster — holding seed
-  mk('animals-hamster', 'همستر', 'Hamster', 1,
-    C(256, 176, 44, 6) +
-    C(256, 176, 56, 5) +
-    C(224, 124, 16, 5) +
-    C(288, 124, 16, 5) +
-    eye(240, 166, 12) + eye(272, 166, 12) +
-    DOT(240, 166, 6) + DOT(272, 166, 6) +
-    PN('M 256 190 L 256 196', 5) +
-    smile(256, 202, 22, 10) +
-    blush(228, 204, 9) + blush(284, 204, 9) +
-    E(256, 274, 64, 56, 5) +
-    E(228, 286, 24, 30, 5) + E(284, 286, 24, 30, 5) +
-    limb(214, 276, 186, 310, 18) +
-    glove(182, 314, 13) +
-    limb(298, 276, 326, 310, 18) +
-    glove(330, 314, 13) +
-    PN('M 240 316 C 240 326 242 336 246 344 M 272 316 C 272 326 270 336 266 344', 5) +
-    limb(240, 344, 238, 414, 18) +
-    limb(272, 344, 274, 414, 18) +
-    E(234, 420, 20, 9, 5) +
-    E(278, 420, 20, 9, 5) +
-    PN('M 138 452 L 372 452', 5),
-  ),
-
-  // chinchilla — sitting
-  mk('animals-chinchilla', 'چینچیلا', 'Chinchilla', 2,
-    C(256, 176, 44, 6) +
-    C(256, 176, 56, 5) +
-    C(224, 124, 16, 5) +
-    C(288, 124, 16, 5) +
-    eye(240, 166, 12) + eye(272, 166, 12) +
-    PN('M 256 190 L 256 196', 5) +
-    smile(256, 202, 22, 10) +
-    blush(228, 204, 9) + blush(284, 204, 9) +
-    E(256, 274, 62, 56, 5) +
-    PN('M 214 276 C 204 288 200 302 202 318', 6) +
-    PN('M 226 286 C 220 298 220 312 224 326', 5) +
-    limb(214, 276, 170, 310, 18) +
-    glove(166, 314, 14) +
-    limb(298, 276, 342, 310, 18) +
-    glove(346, 314, 14) +
-    limb(238, 330, 236, 412, 20) +
-    limb(276, 330, 278, 412, 20) +
-    E(232, 420, 20, 9, 5) +
-    E(282, 420, 20, 9, 5) +
-    PN('M 138 452 L 372 452', 5),
-  ),
-
-  // capybara — in water
-  mk('animals-capybara', 'کاپیبارا', 'Capybara', 2,
-    P('M 90 350 C 130 342 200 338 260 340 C 320 342 380 340 420 344 L 420 452 L 90 452 Z', 6) +
-    PN('M 110 376 C 150 370 200 370 250 374 M 160 400 C 210 394 270 394 320 398', 5) +
-    E(286, 296, 82, 54, 6) +
-    C(184, 222, 38, 6) +
-    eye(170, 214, 11) + eye(198, 214, 11) +
-    DOT(170, 214, 6) + DOT(198, 214, 6) +
-    P('M 156 236 L 176 236 L 166 248 Z', 5) +
-    C(154, 178, 15, 5) + C(210, 178, 15, 5) +
-    PN('M 252 262 C 262 258 274 258 284 262', 5) +
-    limb(248, 350, 246, 410, 24) +
-    limb(318, 350, 320, 410, 24) +
-    PN('M 138 452 L 372 452', 5),
-  ),
-
-  // guinea pig — eating
-  mk('animals-guinea-pig', 'خوکچه هندی', 'Guinea Pig', 1,
-    E(284, 294, 80, 56, 6) +
-    C(184, 222, 38, 6) +
-    eye(170, 214, 11) + eye(198, 214, 11) +
-    DOT(170, 214, 6) + DOT(198, 214, 6) +
-    P('M 156 238 L 176 238 L 166 250 Z', 5) +
-    C(154, 180, 15, 5) + C(210, 180, 15, 5) +
-    PN('M 250 258 C 260 262 268 268 272 276 M 266 236 C 258 238 250 238 244 236', 5) +
-    R(236, 288, 70, 26, 4, 5) +
-    limb(248, 348, 246, 418, 22) +
-    limb(318, 348, 320, 418, 22) +
-    PN('M 138 452 L 372 452', 5),
-  ),
-
-  // chipmunk — holding nut
-  mk('animals-chipmunk', 'سنجاب راه‌راه', 'Chipmunk', 2,
-    C(256, 176, 44, 6) +
-    C(256, 176, 56, 5) +
-    PG([[216, 124], [208, 100], [236, 114]], 5) +
-    PG([[296, 124], [304, 100], [276, 114]], 5) +
-    eye(240, 166, 12) + eye(272, 166, 12) +
-    DOT(240, 166, 6) + DOT(272, 166, 6) +
-    PN('M 256 190 L 256 196', 5) +
-    smile(256, 202, 22, 10) +
-    blush(228, 204, 9) + blush(284, 204, 9) +
-    E(256, 274, 62, 56, 5) +
-    E(228, 288, 24, 30, 5) +
-    PN('M 266 276 L 276 284 L 268 292 L 278 302', 5) +
-    limb(214, 276, 178, 314, 18) +
-    glove(174, 318, 13) +
-    C(180, 318, 12, 5) +
-    limb(298, 276, 334, 314, 18) +
-    glove(338, 318, 13) +
-    PN('M 238 330 C 238 342 240 354 244 364 M 276 330 C 276 342 276 354 274 364', 5) +
-    limb(240, 364, 238, 414, 18) +
-    limb(274, 364, 276, 414, 18) +
-    E(234, 420, 20, 9, 5) +
-    E(280, 420, 20, 9, 5) +
-    PN('M 138 452 L 372 452', 5),
-  ),
-
-  // prairie dog — at burrow
-  mk('animals-prairie-dog', 'سگ پ Prairie', 'Prairie Dog', 2,
-    P('M 100 320 C 150 306 210 302 270 306 C 320 310 370 308 410 304 L 410 452 L 100 452 Z', 6) +
-    PN('M 140 340 C 150 354 148 372 140 388 C 150 380 160 368 164 356', 5) +
-    C(256, 196, 44, 6) +
-    C(256, 196, 56, 5) +
-    C(224, 144, 16, 5) +
-    C(288, 144, 16, 5) +
-    eye(240, 186, 12) + eye(272, 186, 12) +
-    DOT(240, 186, 6) + DOT(272, 186, 6) +
-    PN('M 256 210 L 256 216', 5) +
-    smile(256, 222, 22, 10) +
-    blush(228, 214, 9) + blush(284, 214, 9) +
-    R(230, 254, 52, 120, 14, 6) +
-    PN('M 246 266 C 246 278 246 290 248 302', 5) +
-    limb(214, 254, 170, 296, 18) +
-    glove(166, 300, 13) +
-    limb(298, 254, 342, 296, 18) +
-    glove(346, 300, 13) +
-    limb(242, 374, 240, 414, 18) +
-    limb(272, 374, 274, 414, 18) +
-    E(236, 420, 20, 9, 5) +
-    E(278, 420, 20, 9, 5) +
-    PN('M 138 452 L 372 452', 5),
-  ),
-
-  // marmot — on rock
-  mk('animals-marmot', 'مارموت', 'Marmot', 2,
-    P('M 110 380 C 150 366 210 362 270 366 C 320 368 370 366 406 374 L 406 452 L 110 452 Z', 6) +
-    PN('M 150 404 L 240 404 M 280 408 L 370 408', 5) +
-    C(256, 176, 44, 6) +
-    C(256, 176, 56, 5) +
-    C(224, 124, 16, 5) +
-    C(288, 124, 16, 5) +
-    eye(240, 166, 12) + eye(272, 166, 12) +
-    DOT(240, 166, 6) + DOT(272, 166, 6) +
-    PN('M 256 190 L 256 196', 5) +
-    smile(256, 202, 22, 10) +
-    blush(228, 204, 9) + blush(284, 204, 9) +
-    E(240, 190, 24, 16, 5) +
-    E(256, 274, 62, 56, 5) +
-    PN('M 252 262 C 262 258 274 258 284 262', 5) +
-    limb(214, 276, 170, 310, 18) +
-    glove(166, 314, 14) +
-    limb(298, 276, 342, 310, 18) +
-    glove(346, 314, 14) +
-    limb(238, 330, 236, 412, 20) +
-    limb(278, 330, 280, 412, 20) +
-    PN('M 138 452 L 372 452', 5),
-  ),
-
-  // muskrat — swimming
-  mk('animals-muskrat', 'موش آبی', 'Muskrat', 2,
-    P('M 100 330 C 140 322 200 320 260 322 C 320 324 380 322 420 326 L 420 452 L 100 452 Z', 6) +
-    PN('M 120 356 C 160 350 210 350 260 354 M 150 384 C 200 378 260 378 310 382', 5) +
-    E(288, 268, 80, 50, 6) +
-    C(182, 198, 38, 6) +
-    eye(168, 190, 11) + eye(198, 190, 11) +
-    DOT(168, 190, 6) + DOT(198, 190, 6) +
-    P('M 152 214 L 172 214 L 162 226 Z', 5) +
-    C(150, 154, 15, 5) + C(208, 154, 15, 5) +
-    PN('M 362 234 C 380 228 392 216 394 202 C 382 208 370 220 364 232', 7) +
-    PN('M 252 236 C 262 232 274 232 284 236', 5) +
-    limb(246, 284, 216, 320, 22) +
-    limb(318, 284, 348, 318, 22) +
-    PN('M 138 452 L 372 452', 5),
-  ),
-
-  // pika — with grass
-  mk('animals-pika', 'پیکا', 'Pika', 2,
-    C(256, 176, 44, 6) +
-    C(256, 176, 56, 5) +
-    C(224, 124, 16, 5) +
-    C(288, 124, 16, 5) +
-    eye(240, 166, 12) + eye(272, 166, 12) +
-    DOT(240, 166, 6) + DOT(272, 166, 6) +
-    PN('M 256 190 L 256 196', 5) +
-    smile(256, 202, 22, 10) +
-    blush(228, 204, 9) + blush(284, 204, 9) +
-    E(256, 274, 62, 56, 5) +
-    PN('M 244 280 C 244 288 244 296 246 304', 5) +
-    PN('M 336 320 C 344 308 356 300 370 296 M 336 320 C 344 314 354 312 364 314', 5) +
-    limb(214, 276, 170, 310, 18) +
-    glove(166, 314, 14) +
-    limb(298, 276, 342, 310, 18) +
-    glove(346, 314, 14) +
-    limb(238, 330, 236, 412, 20) +
-    limb(278, 330, 280, 412, 20) +
-    PN('M 138 452 L 372 452', 5),
-  ),
-
-  // jerboa — jumping
-  mk('animals-jerboa', 'یربوی صحرایی', 'Jerboa', 3,
-    C(256, 176, 44, 6) +
-    C(256, 176, 56, 5) +
-    C(224, 124, 16, 5) +
-    C(288, 124, 16, 5) +
-    eye(240, 166, 12) + eye(272, 166, 12) +
-    DOT(240, 166, 6) + DOT(272, 166, 6) +
-    PN('M 256 190 L 256 196', 5) +
-    smile(256, 202, 22, 10) +
-    blush(228, 204, 9) + blush(284, 204, 9) +
-    E(256, 274, 62, 56, 5) +
-    PN('M 246 280 C 246 290 246 300 248 310', 5) +
-    PN('M 336 300 C 360 296 378 282 384 262 C 370 270 356 284 348 300', 7) +
-    PN('M 384 262 L 402 254 M 384 262 L 398 272', 5) +
-    limb(238, 330, 236, 412, 18) +
-    limb(276, 330, 278, 412, 18) +
-    E(232, 420, 20, 9, 5) +
-    E(282, 420, 20, 9, 5) +
-    PN('M 138 452 L 372 452', 5),
-  ),
-
-  // dormouse — sleeping curled
-  mk('animals-dormouse', 'سنجاب بی‌خاب', 'Dormouse', 2,
-    C(256, 268, 76, 6) +
-    C(196, 220, 38, 6) +
-    C(224, 172, 16, 5) +
-    C(284, 172, 16, 5) +
-    eye(210, 212, 12, 0.5) + eye(244, 210, 12, 0.5) +
-    PN('M 227 240 C 233 236 241 236 247 240', 5) +
-    PN('M 196 184 C 192 174 194 164 204 158 M 248 184 C 252 174 250 164 240 158', 5) +
-    E(256, 268, 74, 74, 5) +
-    PN('M 190 254 C 184 262 182 272 184 282', 6) +
-    limb(210, 342, 206, 396, 18) +
-    limb(276, 342, 280, 396, 18) +
-    PN('M 138 452 L 372 452', 5),
-  ),
-]
-
-// =================================================================
-// SMALL MAMMALS 53-65
-// =================================================================
-
-const ANIMALS_SMALL: ColoringTemplate[] = [
-  // raccoon — washing paws
-  mk('animals-raccoon', 'راکون', 'Raccoon', 2,
-    P('M 90 340 C 130 330 190 326 250 328 C 310 330 370 328 410 334 L 410 452 L 90 452 Z', 6) +
-    PN('M 110 368 C 150 362 200 362 250 366 M 150 394 C 200 388 260 388 310 392', 5) +
-    E(286, 260, 78, 54, 6) +
-    C(184, 190, 40, 6) +
-    PN('M 172 152 L 186 178 L 176 182 M 312 152 L 298 178 L 308 182', 4) +
-    eye(170, 182, 11) + eye(200, 182, 11) +
-    DOT(170, 182, 6) + DOT(200, 182, 6) +
-    PN('M 166 200 L 182 210 L 174 218 M 200 200 L 184 210 L 192 218', 4) +
-    P('M 154 234 L 174 234 L 164 246 Z', 5) +
-    C(152, 172, 15, 5) + C(206, 172, 15, 5) +
-    limb(238, 306, 196, 350, 20) +
-    glove(192, 356, 13) +
-    limb(322, 306, 362, 346, 20) +
-    glove(366, 350, 13) +
-    limb(246, 344, 244, 418, 22) +
-    limb(318, 344, 320, 418, 22) +
-    PN('M 138 452 L 372 452', 5),
-  ),
-
-  // sloth — hanging upside down
-  mk('animals-sloth', 'تنبل', 'Sloth', 3,
-    P('M 90 130 L 430 130', 8) +
-    PN('M 150 130 L 150 170 M 370 130 L 370 170', 6) +
-    E(260, 200, 70, 52, 6) +
-    C(206, 156, 38, 6) +
-    eye(192, 148, 12, 0.5) + eye(222, 148, 12, 0.5) +
-    DOT(192, 148, 6) + DOT(222, 148, 6) +
-    PN('M 184 124 C 190 118 198 116 206 118 M 234 124 C 240 118 248 118 254 122', 5) +
-    P('M 178 172 L 196 172 L 186 184 Z', 5) +
-    PN('M 200 252 C 208 258 218 260 228 258', 5) +
-    limb(310, 236, 330, 180, 26) +
-    glove(332, 174, 14) +
-    limb(198, 252, 178, 200, 26) +
-    glove(174, 194, 14) +
-    limb(216, 248, 214, 190, 26) +
-    glove(212, 184, 14) +
-    limb(292, 252, 316, 200, 26) +
-    glove(318, 194, 14) +
-    PN('M 138 452 L 372 452', 5),
-  ),
-
-  // hedgehog — curled ball
-  mk('animals-hedgehog', 'جوجه‌تیغی', 'Hedgehog', 2,
-    C(250, 260, 96, 6) +
-    PN('M 158 200 C 168 178 188 162 212 156 M 176 176 C 190 152 212 136 238 130 M 196 154 C 212 128 236 108 266 100 M 218 132 C 238 106 264 88 296 80 M 242 112 C 264 88 292 70 326 64', 5) +
-    E(256, 296, 66, 50, 5) +
-    eye(230, 288, 11) + eye(262, 288, 11) +
-    DOT(230, 288, 6) + DOT(262, 288, 6) +
-    P('M 240 316 L 262 316 L 251 328 Z', 5) +
-    PN('M 214 320 C 208 326 206 334 208 342 M 286 320 C 292 326 294 334 292 342', 5) +
-    limb(226, 346, 224, 412, 16) +
-    limb(278, 346, 280, 412, 16) +
-    PN('M 138 452 L 372 452', 5),
-  ),
-
-  // beaver — gnawing wood
-  mk('animals-beaver', 'سگ آبی', 'Beaver', 2,
-    C(240, 186, 44, 6) +
-    C(240, 186, 56, 5) +
-    C(206, 138, 17, 5) +
-    C(274, 138, 17, 5) +
-    eye(222, 176, 12) + eye(258, 176, 12) +
-    DOT(222, 176, 6) + DOT(258, 176, 6) +
-    PN('M 240 200 L 240 206', 5) +
-    smile(240, 212, 22, 10) +
-    blush(214, 214, 9) + blush(266, 214, 9) +
-    PG([[222, 138], [224, 152], [234, 152], [236, 138], [246, 138], [248, 152], [256, 152], [258, 138]], 4) +
-    E(260, 276, 64, 54, 5) +
-    R(300, 330, 120, 30, 8, 6) +
-    PN('M 310 340 L 408 340 M 306 350 L 408 350', 5) +
-    limb(218, 276, 178, 314, 18) +
-    glove(174, 318, 13) +
-    limb(214, 276, 178, 314, 0) +
-    limb(306, 276, 344, 314, 18) +
-    glove(348, 318, 13) +
-    limb(244, 326, 242, 416, 22) +
-    limb(292, 326, 294, 416, 22) +
-    PN('M 138 452 L 372 452', 5),
-  ),
-
-  // otter — floating on back
-  mk('animals-otter', 'سمور آبی', 'Otter', 3,
-    P('M 100 320 C 140 310 200 306 260 308 C 320 310 380 306 420 310 L 420 452 L 100 452 Z', 6) +
-    PN('M 120 356 C 160 350 210 350 260 354 M 160 392 C 210 386 270 386 320 390', 5) +
-    E(256, 262, 72, 50, 6) +
-    C(190, 216, 40, 6) +
-    eye(176, 208, 11) + eye(206, 208, 11) +
-    DOT(176, 208, 6) + DOT(206, 208, 6) +
-    P('M 160 232 L 182 232 L 171 244 Z', 5) +
-    C(160, 174, 15, 5) + C(216, 174, 15, 5) +
-    PN('M 154 238 C 148 246 146 256 148 266', 5) +
-    limb(206, 262, 156, 300, 20) +
-    glove(152, 306, 13) +
-    limb(306, 262, 356, 296, 20) +
-    glove(360, 302, 13) +
-    limb(220, 312, 216, 380, 20) +
-    limb(288, 312, 296, 380, 20) +
-    PN('M 138 452 L 372 452', 5),
-  ),
-
-  // badger — digging
-  mk('animals-badger', 'گورکن', 'Badger', 3,
-    P('M 90 380 C 130 370 180 366 230 368 C 280 370 330 368 370 364 L 370 452 L 90 452 Z', 6) +
-    PN('M 140 396 L 180 396 M 200 396 L 240 396 M 260 396 L 300 396', 5) +
-    E(286, 260, 80, 52, 6) +
-    C(176, 196, 40, 6) +
-    PN('M 162 188 L 174 202 L 166 206 M 194 188 L 182 202 L 190 206', 4) +
-    eye(164, 196, 11) + eye(194, 196, 11) +
-    DOT(164, 196, 6) + DOT(194, 196, 6) +
-    P('M 150 220 L 170 220 L 160 232 Z', 5) +
-    PG([[144, 160], [136, 132], [168, 148]], 5) +
-    PG([[210, 160], [218, 132], [186, 148]], 5) +
-    PN('M 216 200 C 228 210 236 224 238 240', 6) +
-    limb(236, 312, 228, 400, 26) +
-    limb(296, 312, 304, 400, 26) +
-    PN('M 138 452 L 372 452', 5),
-  ),
-
-  // ferret — curled
-  mk('animals-ferret', 'راسو خانگی', 'Ferret', 2,
-    C(250, 190, 44, 6) +
-    C(250, 190, 56, 5) +
-    C(220, 140, 17, 5) +
-    C(282, 140, 17, 5) +
-    eye(234, 178, 12) + eye(268, 178, 12) +
-    PN('M 250 202 L 250 208', 5) +
-    smile(250, 214, 22, 10) +
-    blush(222, 216, 9) + blush(280, 216, 9) +
-    PN('M 228 172 L 232 186 M 274 172 L 270 186', 5) +
-    E(256, 278, 62, 56, 5) +
-    PN('M 318 278 C 342 272 356 258 358 242 C 348 250 336 262 330 274', 7) +
-    PN('M 244 290 C 244 300 246 310 250 320', 5) +
-    limb(214, 276, 170, 312, 18) +
-    glove(166, 316, 14) +
-    limb(298, 276, 342, 312, 18) +
-    glove(346, 316, 14) +
-    limb(240, 334, 238, 412, 20) +
-    limb(278, 334, 280, 412, 20) +
-    PN('M 138 452 L 372 452', 5),
-  ),
-
-  // wolverine — walking
-  mk('animals-wolverine', 'گلوت', 'Wolverine', 2,
-    C(256, 176, 44, 6) +
-    C(256, 176, 56, 5) +
-    PG([[216, 124], [208, 100], [236, 114]], 5) +
-    PG([[296, 124], [304, 100], [276, 114]], 5) +
-    eye(240, 166, 12) + eye(272, 166, 12) +
-    DOT(240, 166, 6) + DOT(272, 166, 6) +
-    PN('M 256 190 L 256 196', 5) +
-    smile(256, 202, 22, 10) +
-    blush(228, 204, 9) + blush(284, 204, 9) +
-    PN('M 240 148 L 240 162 M 254 148 L 250 162 M 266 148 L 276 162', 4) +
-    E(256, 274, 62, 56, 5) +
-    PN('M 232 268 L 232 284 M 252 268 L 252 284 M 272 268 L 272 284', 5) +
-    limb(214, 276, 170, 314, 18) +
-    glove(166, 318, 14) +
-    limb(298, 276, 342, 314, 18) +
-    glove(346, 318, 14) +
-    limb(238, 330, 234, 414, 20) +
-    limb(278, 330, 282, 414, 20) +
-    E(230, 420, 20, 9, 5) +
-    E(284, 420, 20, 9, 5) +
-    PN('M 138 452 L 372 452', 5),
-  ),
-
-  // pine marten — on branch
-  mk('animals-marten', 'سمور جنگلی', 'Pine Marten', 2,
-    P('M 80 200 L 430 170 L 434 190 L 84 220 Z', 6) +
-    PN('M 120 220 L 114 300 M 400 190 L 406 300 M 260 200 L 258 300', 6) +
-    E(288, 166, 62, 32, 5) +
-    C(216, 134, 34, 6) +
-    eye(202, 128, 11) + eye(230, 128, 11) +
-    DOT(202, 128, 6) + DOT(230, 128, 6) +
-    P('M 180 152 L 198 152 L 188 164 Z', 5) +
-    C(184, 96, 16, 5) + C(246, 96, 16, 5) +
-    PN('M 350 174 C 368 168 380 158 386 146 C 374 150 362 158 354 168', 6) +
-    limb(214, 162, 178, 194, 16) +
-    limb(258, 160, 294, 194, 16) +
-    PN('M 138 452 L 372 452', 5),
-  ),
-
-  // honey badger — standing
-  mk('animals-honey-badger', 'گورکن عسلی', 'Honey Badger', 2,
-    C(250, 176, 44, 6) +
-    C(250, 176, 56, 5) +
-    PG([[216, 132], [208, 108], [236, 122]], 5) +
-    PG([[296, 132], [304, 108], [276, 122]], 5) +
-    eye(234, 166, 12) + eye(266, 166, 12) +
-    DOT(234, 166, 6) + DOT(266, 166, 6) +
-    PN('M 250 190 L 250 196', 5) +
-    smile(250, 202, 22, 10) +
-    blush(222, 204, 9) + blush(278, 204, 9) +
-    PN('M 228 152 C 224 142 226 132 236 126 M 274 152 C 278 142 276 132 266 126', 5) +
-    E(256, 274, 62, 56, 5) +
-    PN('M 240 216 C 244 232 244 252 240 270', 6) +
-    limb(214, 276, 170, 312, 18) +
-    glove(166, 316, 14) +
-    limb(298, 276, 342, 312, 18) +
-    glove(346, 316, 14) +
-    limb(238, 330, 236, 412, 20) +
-    limb(278, 330, 280, 412, 20) +
-    PN('M 138 452 L 372 452', 5),
-  ),
-
-  // porcupine — quills up walking
-  mk('animals-porcupine', 'جوجه‌تیغی آمریکایی', 'Porcupine', 2,
-    C(240, 200, 44, 6) +
-    C(240, 200, 56, 5) +
-    C(206, 150, 17, 5) +
-    C(274, 150, 17, 5) +
-    eye(224, 190, 12) + eye(258, 190, 12) +
-    DOT(224, 190, 6) + DOT(258, 190, 6) +
-    PN('M 240 214 L 240 220', 5) +
-    smile(240, 226, 22, 10) +
-    blush(212, 228, 9) + blush(268, 228, 9) +
-    PN('M 216 144 C 204 132 200 118 204 104 M 240 144 C 240 128 246 114 258 104 M 264 144 C 276 132 290 124 306 122 M 290 144 C 304 136 320 132 336 134 M 320 144 C 336 140 352 142 364 150', 6) +
-    E(310, 268, 66, 54, 5) +
-    limb(214, 276, 170, 314, 18) +
-    glove(166, 318, 14) +
-    limb(298, 276, 342, 314, 18) +
-    glove(346, 318, 14) +
-    limb(244, 332, 242, 416, 22) +
-    limb(294, 332, 296, 416, 22) +
-    PN('M 138 452 L 372 452', 5),
-  ),
-
-  // skunk — tail up
-  mk('animals-skunk', 'راسوی گندیده', 'Skunk', 2,
-    C(250, 190, 44, 6) +
-    C(250, 190, 56, 5) +
-    C(216, 140, 17, 5) +
-    C(284, 140, 17, 5) +
-    eye(234, 178, 12) + eye(268, 178, 12) +
-    DOT(234, 178, 6) + DOT(268, 178, 6) +
-    PN('M 250 202 L 250 208', 5) +
-    smile(250, 214, 22, 10) +
-    blush(222, 216, 9) + blush(280, 216, 9) +
-    PN('M 216 148 C 212 138 216 128 226 122 M 286 148 C 290 138 286 128 276 122', 5) +
-    E(256, 274, 62, 56, 5) +
-    PN('M 318 274 C 344 268 364 252 374 230 C 378 218 374 208 364 208 C 356 222 344 240 330 254', 8) +
-    PN('M 374 230 L 380 224 M 364 208 L 370 214', 4) +
-    limb(214, 276, 170, 312, 18) +
-    glove(166, 316, 14) +
-    limb(298, 276, 342, 312, 18) +
-    glove(346, 316, 14) +
-    limb(238, 330, 236, 412, 20) +
-    limb(278, 330, 280, 412, 20) +
-    PN('M 138 452 L 372 452', 5),
-  ),
-
-  // mole — digging
-  mk('animals-mole', 'موش کور', 'Mole', 3,
-    C(250, 190, 44, 6) +
-    C(250, 190, 56, 5) +
-    C(220, 140, 16, 5) +
-    C(282, 140, 16, 5) +
-    eye(232, 178, 12, 0.5) + eye(268, 178, 12, 0.5) +
-    PN('M 250 202 L 250 208', 5) +
-    smile(250, 214, 22, 10) +
-    blush(222, 216, 9) + blush(280, 216, 9) +
-    E(250, 184, 24, 18, 5) +
-    PN('M 238 174 L 238 182 M 250 172 L 250 180 M 262 174 L 262 182', 4) +
-    E(256, 274, 62, 56, 5) +
-    limb(212, 276, 186, 320, 30) +
-    glove(182, 326, 15) +
-    limb(302, 276, 328, 320, 30) +
-    glove(332, 326, 15) +
-    limb(240, 330, 238, 412, 20) +
-    limb(278, 330, 280, 412, 20) +
-    PN('M 138 452 L 372 452', 5),
-  ),
-]
-
-// =================================================================
-// UNUSUAL MAMMALS 66-71
-// =================================================================
-
-const ANIMALS_UNUSUAL: ColoringTemplate[] = [
-  // anteater — tongue out
-  mk('animals-anteater', 'مورچه‌خوار', 'Giant Anteater', 3,
-    E(288, 268, 84, 54, 6) +
-    C(180, 214, 40, 6) +
-    eye(166, 206, 11) + eye(196, 206, 11) +
-    DOT(166, 206, 6) + DOT(196, 206, 6) +
-    PN('M 186 232 C 192 236 202 236 210 232', 5) +
-    P('M 110 210 C 96 214 86 224 84 238 L 106 234 C 100 230 98 224 102 218 Z', 6) +
-    P('M 110 210 C 122 206 138 208 152 218 C 156 228 152 240 142 246 C 146 232 136 220 122 216 Z', 6) +
-    PN('M 142 246 C 148 254 152 264 152 274', 5) +
-    PN('M 348 240 C 364 234 376 224 384 212 M 348 262 L 384 212', 5) +
-    limb(246, 322, 244, 416, 26) +
-    limb(320, 322, 322, 416, 26) +
-    PN('M 138 452 L 372 452', 5),
-  ),
-
-  // armadillo — curled ball
-  mk('animals-armadillo', 'آرمادیلو', 'Armadillo', 2,
-    C(250, 280, 92, 6) +
-    PN('M 158 240 C 168 216 190 200 220 194 M 150 276 C 162 240 194 210 240 196 M 148 312 C 158 268 196 228 252 212 M 154 340 C 158 302 174 268 206 240 M 196 346 C 206 314 228 284 258 262', 5) +
-    E(170, 320, 46, 38, 6) +
-    eye(146, 308, 10, 0.5) +
-    DOT(146, 308, 5) +
-    PN('M 118 320 C 112 316 108 310 106 304', 5) +
-    limb(160, 356, 156, 412, 16) +
-    limb(214, 356, 218, 412, 16) +
-    PN('M 138 452 L 372 452', 5),
-  ),
-
-  // pangolin — curled ball
-  mk('animals-pangolin', 'پنگولین', 'Pangolin', 2,
-    C(250, 280, 92, 6) +
-    PN('M 158 240 C 170 216 192 198 220 190 M 150 276 C 164 244 194 218 232 206 M 148 312 C 162 272 198 240 248 226 M 154 340 C 166 306 200 274 248 258 M 196 346 C 210 318 240 292 276 276', 5) +
-    E(170, 316, 44, 36, 6) +
-    eye(146, 304, 10, 0.5) +
-    DOT(146, 304, 5) +
-    PN('M 116 316 C 110 320 106 326 106 332', 5) +
-    PN('M 152 410 L 144 422 M 160 410 L 164 422', 4) +
-    limb(160, 352, 156, 410, 16) +
-    limb(216, 352, 220, 410, 16) +
-    PN('M 138 452 L 372 452', 5),
-  ),
-
-  // platypus — swimming
-  mk('animals-platypus', 'نوک‌اردکی', 'Platypus', 2,
-    P('M 100 330 C 140 320 200 316 260 318 C 320 320 380 318 420 322 L 420 452 L 100 452 Z', 6) +
-    PN('M 120 360 C 160 354 210 354 260 358 M 160 394 C 210 388 270 388 320 392', 5) +
-    E(284, 282, 80, 54, 6) +
-    C(182, 216, 38, 6) +
-    eye(168, 208, 11) + eye(196, 208, 11) +
-    DOT(168, 208, 6) + DOT(196, 208, 6) +
-    P('M 130 234 C 114 232 100 236 94 246 C 102 256 118 260 134 256 C 144 252 148 242 144 234 Z', 6) +
-    PN('M 134 256 L 156 244', 5) +
-    PN('M 152 174 C 148 164 150 154 160 148 M 206 174 C 210 164 208 154 198 148', 5) +
-    PN('M 366 260 C 380 256 388 246 388 234 C 380 240 372 248 366 256', 6) +
-    limb(248, 336, 234, 378, 24) +
-    limb(318, 336, 332, 378, 24) +
-    limb(248, 342, 246, 418, 22) +
-    limb(318, 342, 320, 418, 22) +
-    PN('M 138 452 L 372 452', 5),
-  ),
-
-  // tapir — drinking
-  mk('animals-tapir', 'تاپیر', 'Tapir', 2,
-    P('M 100 340 C 140 330 200 326 260 328 C 320 330 380 328 420 334 L 420 452 L 100 452 Z', 6) +
-    PN('M 120 372 C 160 366 220 366 280 370', 5) +
-    E(288, 288, 84, 56, 6) +
-    C(180, 214, 40, 6) +
-    eye(166, 206, 11) + eye(196, 206, 11) +
-    DOT(166, 206, 6) + DOT(196, 206, 6) +
-    P('M 152 230 L 172 230 L 162 242 Z', 5) +
-    P('M 148 224 C 140 218 134 210 132 202 C 132 196 138 194 144 198 C 150 202 154 212 154 222', 6) +
-    PN('M 154 222 L 154 234', 5) +
-    PN('M 252 258 C 264 252 278 252 290 258', 5) +
-    limb(248, 344, 246, 420, 28) +
-    limb(320, 344, 322, 420, 28) +
-    PN('M 138 452 L 372 452', 5),
-  ),
-
-  // echidna — foraging
-  mk('animals-echidna', 'اگزیدنا', 'Echidna', 2,
-    P('M 140 290 C 136 240 160 196 210 176 C 260 156 320 160 366 190 C 400 212 416 246 414 286 C 412 304 398 314 380 312 L 140 312 Z', 6) +
-    PN('M 150 250 C 160 230 176 212 196 200 M 170 226 C 182 204 200 186 222 174 M 190 204 C 204 180 224 162 248 152 M 210 184 C 226 162 248 146 274 138', 5) +
-    P('M 140 240 C 126 244 114 254 108 268 C 122 264 136 256 146 246 Z', 6) +
-    E(150, 286, 44, 40, 6) +
-    eye(132, 276, 10) +
-    DOT(132, 276, 5) +
-    P('M 108 294 L 132 294 L 121 306 Z', 5) +
-    limb(196, 312, 194, 368, 18) +
-    limb(300, 312, 302, 368, 18) +
-    PN('M 138 452 L 372 452', 5),
-  ),
-]
-
-// =================================================================
-// AUSTRALIA 72-76
-// =================================================================
-
-const ANIMALS_AUSSIE: ColoringTemplate[] = [
-  // kangaroo — hopping
+const ANIMALS_FRIENDS: ColoringTemplate[] = [
   mk('animals-kangaroo', 'کانگورو', 'Kangaroo', 3,
-    P('M 284 170 C 284 190 286 210 292 230 L 300 270 C 306 300 302 326 288 342 L 292 400 L 316 400 L 314 350 C 322 322 320 290 312 264 C 306 240 304 210 306 186 C 330 180 352 164 362 140 C 374 112 364 80 340 68 C 318 56 292 62 280 82 C 270 96 268 114 274 130', 6) +
-    P('M 274 130 L 236 170 C 216 196 208 228 212 258 C 214 272 226 280 240 276 C 232 264 230 248 236 236 C 244 218 254 198 268 182', 6) +
-    C(268, 60, 38, 6) +
-    eye(252, 50, 11) + eye(282, 50, 11) +
-    DOT(252, 50, 6) + DOT(282, 50, 6) +
-    P('M 246 76 L 264 76 L 255 88 Z', 5) +
-    PG([[238, 30], [228, 6], [258, 22]], 5) +
-    PG([[298, 30], [308, 6], [278, 22]], 5) +
-    E(238, 280, 36, 44, 6) +
-    limb(286, 400, 284, 430, 18) +
-    E(270, 438, 20, 9, 5) +
-    limb(310, 400, 312, 430, 18) +
-    E(316, 438, 20, 9, 5) +
-    PN('M 138 452 L 372 452', 5),
+    '<path d="M 128 470 L 384 470" fill="none" stroke="#303030" stroke-width="8" stroke-l' +
+    'inecap="round" stroke-linejoin="round"/><ellipse cx="256" cy="380" rx="104" ry="92" ' +
+    'fill="#FFFFFF" stroke="#303030" stroke-width="8"/><path d="M 200 372 C 208 442 304 4' +
+    '42 312 372 C 306 428 206 428 200 372 Z" fill="#FFFFFF" stroke="#303030" stroke-width' +
+    '="7" stroke-linejoin="round"/><circle cx="256" cy="408" r="30" fill="#FFFFFF" stroke' +
+    '="#303030" stroke-width="7"/><circle cx="246" cy="402" r="9" fill="#FFFFFF" stroke="' +
+    '#303030" stroke-width="7"/><circle cx="246.72" cy="403.26" r="4.5" fill="#303030" st' +
+    'roke="none"/><circle cx="249.42" cy="399.12" r="3" fill="#FFFFFF" stroke="none"/><ci' +
+    'rcle cx="266" cy="402" r="9" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><circ' +
+    'le cx="266.72" cy="403.26" r="4.5" fill="#303030" stroke="none"/><circle cx="269.42"' +
+    ' cy="399.12" r="3" fill="#FFFFFF" stroke="none"/><circle cx="256" cy="196" r="56" fi' +
+    'll="#FFFFFF" stroke="#303030" stroke-width="8"/><ellipse cx="216" cy="150" rx="20" r' +
+    'y="40" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><ellipse cx="296" cy="150" ' +
+    'rx="20" ry="40" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><circle cx="232" c' +
+    'y="188" r="18" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><circle cx="233.44"' +
+    ' cy="190.52" r="9" fill="#303030" stroke="none"/><circle cx="238.84" cy="182.24" r="' +
+    '3.06" fill="#FFFFFF" stroke="none"/><circle cx="280" cy="188" r="18" fill="#FFFFFF" ' +
+    'stroke="#303030" stroke-width="7"/><circle cx="281.44" cy="190.52" r="9" fill="#3030' +
+    '30" stroke="none"/><circle cx="286.84" cy="182.24" r="3.06" fill="#FFFFFF" stroke="n' +
+    'one"/><ellipse cx="256" cy="224" rx="24" ry="16" fill="#FFFFFF" stroke="#303030" str' +
+    'oke-width="6"/><circle cx="246" cy="222" r="4" fill="#303030" stroke="none"/><circle' +
+    ' cx="266" cy="222" r="4" fill="#303030" stroke="none"/><path d="M 244 240 Q 256 250 ' +
+    '268 240" fill="none" stroke="#303030" stroke-width="6" stroke-linecap="round" stroke' +
+    '-linejoin="round"/><circle cx="208" cy="212" r="11" fill="#FFFFFF" stroke="#303030" ' +
+    'stroke-width="4"/><circle cx="208" cy="212" r="4.4" fill="#FFFFFF" stroke="#303030" ' +
+    'stroke-width="4"/><circle cx="304" cy="212" r="11" fill="#FFFFFF" stroke="#303030" s' +
+    'troke-width="4"/><circle cx="304" cy="212" r="4.4" fill="#FFFFFF" stroke="#303030" s' +
+    'troke-width="4"/><ellipse cx="188" cy="300" rx="26" ry="58" fill="#FFFFFF" stroke="#' +
+    '303030" stroke-width="7"/><ellipse cx="324" cy="300" rx="26" ry="58" fill="#FFFFFF" ' +
+    'stroke="#303030" stroke-width="7"/><ellipse cx="176" cy="452" rx="34" ry="20" fill="' +
+    '#FFFFFF" stroke="#303030" stroke-width="7"/><ellipse cx="336" cy="452" rx="34" ry="2' +
+    '0" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><ellipse cx="216" cy="458" rx="' +
+    '22" ry="13" fill="#FFFFFF" stroke="#303030" stroke-width="6"/><ellipse cx="296" cy="' +
+    '458" rx="22" ry="13" fill="#FFFFFF" stroke="#303030" stroke-width="6"/>',
   ),
-
-  // koala — hugging eucalyptus
-  mk('animals-koala', 'کوالا', 'Koala', 2,
-    R(330, 100, 56, 320, 10, 6) +
-    PN('M 344 140 L 336 200 M 376 170 L 384 230 M 344 240 L 336 300 M 376 270 L 384 330', 5) +
-    E(284, 288, 78, 56, 6) +
-    C(182, 216, 40, 6) +
-    E(146, 178, 20, 28, 6) +
-    E(212, 178, 20, 28, 6) +
-    E(150, 194, 14, 22, 5) +
-    E(208, 194, 14, 22, 5) +
-    eye(166, 208, 12, 0.5) + eye(196, 208, 12, 0.5) +
-    P('M 154 234 L 174 234 L 164 246 Z', 5) +
-    E(188, 232, 20, 16, 5) +
-    limb(232, 258, 306, 268, 26) +
-    glove(310, 272, 14) +
-    limb(236, 306, 318, 322, 26) +
-    glove(322, 326, 14) +
-    limb(250, 344, 252, 414, 22) +
-    limb(296, 344, 294, 414, 22) +
-    PN('M 138 452 L 372 452', 5),
+  mk('animals-sloth', 'تنبل', 'Sloth', 2,
+    '<path d="M 60 118 L 452 118" fill="none" stroke="#303030" stroke-width="10" stroke-l' +
+    'inecap="round" stroke-linejoin="round"/><path d="M 86 118 C 82 96 96 84 114 88 Z" fi' +
+    'll="#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><path d="M 4' +
+    '20 118 C 424 96 410 84 394 88 Z" fill="#FFFFFF" stroke="#303030" stroke-width="6" st' +
+    'roke-linejoin="round"/><path d="M 168 122 C 158 182 162 242 178 272 C 194 298 224 29' +
+    '8 236 272 C 220 260 210 232 206 182 C 204 152 202 130 198 122 Z" fill="#FFFFFF" stro' +
+    'ke="#303030" stroke-width="8" stroke-linejoin="round"/><path d="M 344 122 C 354 182 ' +
+    '350 242 334 272 C 318 298 288 298 276 272 C 292 260 302 232 306 182 C 308 152 310 13' +
+    '0 314 122 Z" fill="#FFFFFF" stroke="#303030" stroke-width="8" stroke-linejoin="round' +
+    '"/><path d="M 194 288 L 190 306 M 206 290 L 204 308 M 218 288 L 220 306 M 298 288 L ' +
+    '302 306 M 310 290 L 312 308 M 322 288 L 320 306" fill="none" stroke="#303030" stroke' +
+    '-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="256" cy="212"' +
+    ' r="64" fill="#FFFFFF" stroke="#303030" stroke-width="8"/><path d="M 206 202 C 216 1' +
+    '90 234 192 240 206 C 232 216 214 218 206 202 Z" fill="#303030" stroke="#303030" stro' +
+    'ke-width="6" stroke-linejoin="round"/><path d="M 306 202 C 296 190 278 192 272 206 C' +
+    ' 280 216 298 218 306 202 Z" fill="#303030" stroke="#303030" stroke-width="6" stroke-' +
+    'linejoin="round"/><circle cx="226" cy="204" r="14" fill="#FFFFFF" stroke="#303030" s' +
+    'troke-width="7"/><circle cx="227.12" cy="205.96" r="7" fill="#303030" stroke="none"/' +
+    '><circle cx="231.32" cy="199.52" r="3" fill="#FFFFFF" stroke="none"/><circle cx="286' +
+    '" cy="204" r="14" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><circle cx="287.' +
+    '12" cy="205.96" r="7" fill="#303030" stroke="none"/><circle cx="291.32" cy="199.52" ' +
+    'r="3" fill="#FFFFFF" stroke="none"/><path d="M 244 238 Q 256 248 268 238" fill="none' +
+    '" stroke="#303030" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>' +
+    '<circle cx="204" cy="228" r="10" fill="#FFFFFF" stroke="#303030" stroke-width="4"/><' +
+    'circle cx="204" cy="228" r="4" fill="#FFFFFF" stroke="#303030" stroke-width="4"/><ci' +
+    'rcle cx="308" cy="228" r="10" fill="#FFFFFF" stroke="#303030" stroke-width="4"/><cir' +
+    'cle cx="308" cy="228" r="4" fill="#FFFFFF" stroke="#303030" stroke-width="4"/><ellip' +
+    'se cx="256" cy="330" rx="62" ry="74" fill="#FFFFFF" stroke="#303030" stroke-width="8' +
+    '"/><path d="M 200 320 C 214 336 298 336 312 320" fill="none" stroke="#303030" stroke' +
+    '-width="5" stroke-linecap="round" stroke-linejoin="round"/>',
   ),
-
-  // wombat — walking
-  mk('animals-wombat', 'وامبت', 'Wombat', 2,
-    E(286, 292, 84, 56, 6) +
-    C(180, 214, 40, 6) +
-    eye(166, 206, 11) + eye(196, 206, 11) +
-    DOT(166, 206, 6) + DOT(196, 206, 6) +
-    P('M 152 230 L 172 230 L 162 242 Z', 5) +
-    C(150, 172, 15, 5) + C(206, 172, 15, 5) +
-    E(184, 184, 14, 18, 5) + C(206, 172, 15, 5) +
-    E(256, 290, 32, 38, 5) +
-    limb(248, 344, 246, 418, 26) +
-    limb(320, 344, 322, 418, 26) +
-    PN('M 138 452 L 372 452', 5),
+  mk('animals-armadillo', 'آرمادیلو', 'Armadillo', 2,
+    '<path d="M 128 458 L 384 458" fill="none" stroke="#303030" stroke-width="8" stroke-l' +
+    'inecap="round" stroke-linejoin="round"/><path d="M 256 152 C 354 152 396 258 388 338' +
+    ' C 382 402 330 434 256 434 C 182 434 130 402 124 338 C 116 258 158 152 256 152 Z" fi' +
+    'll="#FFFFFF" stroke="#303030" stroke-width="8" stroke-linejoin="round"/><path d="M 1' +
+    '56 258 C 220 238 292 238 356 258" fill="none" stroke="#303030" stroke-width="6" stro' +
+    'ke-linecap="round" stroke-linejoin="round"/><path d="M 140 328 C 210 304 302 304 372' +
+    ' 328" fill="none" stroke="#303030" stroke-width="6" stroke-linecap="round" stroke-li' +
+    'nejoin="round"/><path d="M 162 392 C 224 372 288 372 350 392" fill="none" stroke="#3' +
+    '03030" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="' +
+    '256" cy="416" r="44" fill="#FFFFFF" stroke="#303030" stroke-width="8"/><circle cx="2' +
+    '24" cy="388" r="13" fill="#FFFFFF" stroke="#303030" stroke-width="6"/><circle cx="28' +
+    '8" cy="388" r="13" fill="#FFFFFF" stroke="#303030" stroke-width="6"/><circle cx="240' +
+    '" cy="410" r="13" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><circle cx="241.' +
+    '04" cy="411.82" r="6.5" fill="#303030" stroke="none"/><circle cx="244.94" cy="405.84' +
+    '" r="3" fill="#FFFFFF" stroke="none"/><circle cx="272" cy="410" r="13" fill="#FFFFFF' +
+    '" stroke="#303030" stroke-width="7"/><circle cx="273.04" cy="411.82" r="6.5" fill="#' +
+    '303030" stroke="none"/><circle cx="276.94" cy="405.84" r="3" fill="#FFFFFF" stroke="' +
+    'none"/><ellipse cx="256" cy="442" rx="18" ry="10" fill="#FFFFFF" stroke="#303030" st' +
+    'roke-width="6"/><circle cx="250" cy="440" r="4" fill="#303030" stroke="none"/><circl' +
+    'e cx="262" cy="440" r="4" fill="#303030" stroke="none"/><ellipse cx="150" cy="448" r' +
+    'x="22" ry="13" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><ellipse cx="362" c' +
+    'y="448" rx="22" ry="13" fill="#FFFFFF" stroke="#303030" stroke-width="7"/>',
   ),
-
-  // quokka — smiling
-  mk('animals-quokka', 'کوکا', 'Quokka', 2,
-    E(286, 288, 80, 54, 6) +
-    C(182, 214, 38, 6) +
-    eye(168, 206, 12) + eye(196, 206, 12) +
-    DOT(168, 206, 6) + DOT(196, 206, 6) +
-    P('M 154 230 L 172 230 L 163 242 Z', 5) +
-    C(152, 172, 15, 5) + C(206, 172, 15, 5) +
-    E(188, 184, 14, 18, 5) + C(206, 172, 15, 5) +
-    E(256, 290, 32, 38, 5) +
-    PN('M 252 258 C 262 254 274 254 284 258', 5) +
-    PN('M 246 236 C 252 244 262 248 274 248', 6) +
-    limb(250, 342, 248, 418, 24) +
-    limb(320, 342, 322, 418, 24) +
-    PN('M 138 452 L 372 452', 5),
-  ),
-
-  // sugar glider — gliding
-  mk('animals-sugar-glider', 'سنجاب پرنده کوچک', 'Sugar Glider', 3,
-    C(256, 176, 44, 6) +
-    C(256, 176, 56, 5) +
-    PG([[216, 124], [208, 100], [236, 114]], 5) +
-    PG([[296, 124], [304, 100], [276, 114]], 5) +
-    eye(240, 166, 12) + eye(272, 166, 12) +
-    DOT(240, 166, 6) + DOT(272, 166, 6) +
-    PN('M 256 190 L 256 196', 5) +
-    smile(256, 202, 22, 10) +
-    blush(228, 204, 9) + blush(284, 204, 9) +
-    PN('M 234 148 C 230 140 230 132 236 126 M 278 148 C 282 140 282 132 276 126', 5) +
-    P('M 214 250 C 180 220 140 200 96 192 L 100 214 C 130 240 170 258 208 268 Z', 6) +
-    P('M 298 250 C 332 220 372 200 416 192 L 412 214 C 382 240 342 258 304 268 Z', 6) +
-    E(256, 258, 62, 54, 5) +
-    limb(232, 312, 228, 408, 20) +
-    limb(280, 312, 284, 408, 20) +
-    PN('M 138 452 L 372 452', 5),
+  mk('animals-meerkat', 'سوریکات', 'Meerkat', 1,
+    '<path d="M 128 468 L 384 468" fill="none" stroke="#303030" stroke-width="8" stroke-l' +
+    'inecap="round" stroke-linejoin="round"/><rect x="216" y="210" width="80" height="248' +
+    '" rx="34" fill="#FFFFFF" stroke="#303030" stroke-width="8"/><circle cx="256" cy="162' +
+    '" r="52" fill="#FFFFFF" stroke="#303030" stroke-width="8"/><circle cx="214" cy="118"' +
+    ' r="18" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><circle cx="298" cy="118" ' +
+    'r="18" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><circle cx="234" cy="154" r' +
+    '="16" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><circle cx="235.28" cy="156.' +
+    '24" r="8" fill="#303030" stroke="none"/><circle cx="240.08" cy="148.88" r="3" fill="' +
+    '#FFFFFF" stroke="none"/><circle cx="278" cy="154" r="16" fill="#FFFFFF" stroke="#303' +
+    '030" stroke-width="7"/><circle cx="279.28" cy="156.24" r="8" fill="#303030" stroke="' +
+    'none"/><circle cx="284.08" cy="148.88" r="3" fill="#FFFFFF" stroke="none"/><ellipse ' +
+    'cx="256" cy="186" rx="20" ry="12" fill="#FFFFFF" stroke="#303030" stroke-width="6"/>' +
+    '<circle cx="247" cy="184" r="4" fill="#303030" stroke="none"/><circle cx="265" cy="1' +
+    '84" r="4" fill="#303030" stroke="none"/><path d="M 246 200 Q 256 208 266 200" fill="' +
+    'none" stroke="#303030" stroke-width="6" stroke-linecap="round" stroke-linejoin="roun' +
+    'd"/><circle cx="212" cy="178" r="9" fill="#FFFFFF" stroke="#303030" stroke-width="4"' +
+    '/><circle cx="212" cy="178" r="3.6" fill="#FFFFFF" stroke="#303030" stroke-width="4"' +
+    '/><circle cx="300" cy="178" r="9" fill="#FFFFFF" stroke="#303030" stroke-width="4"/>' +
+    '<circle cx="300" cy="178" r="3.6" fill="#FFFFFF" stroke="#303030" stroke-width="4"/>' +
+    '<ellipse cx="196" cy="302" rx="18" ry="42" fill="#FFFFFF" stroke="#303030" stroke-wi' +
+    'dth="7"/><ellipse cx="316" cy="302" rx="18" ry="42" fill="#FFFFFF" stroke="#303030" ' +
+    'stroke-width="7"/><ellipse cx="232" cy="464" rx="22" ry="12" fill="#FFFFFF" stroke="' +
+    '#303030" stroke-width="7"/><ellipse cx="280" cy="464" rx="22" ry="12" fill="#FFFFFF"' +
+    ' stroke="#303030" stroke-width="7"/><path d="M 296 432 C 330 422 340 382 336 342" fi' +
+    'll="none" stroke="#303030" stroke-width="7" stroke-linecap="round" stroke-linejoin="' +
+    'round"/><ellipse cx="336" cy="330" rx="10" ry="16" fill="#303030" stroke="#303030" s' +
+    'troke-width="6"/>',
   ),
 ]
 
-// =================================================================
-// BIRDS 77-90
-// =================================================================
+const ANIMALS_FARM: ColoringTemplate[] = [
+  mk('animals-horse', 'اسب', 'Horse', 2,
+    '<path d="M 128 462 L 384 462" fill="none" stroke="#303030" stroke-width="8" stroke-l' +
+    'inecap="round" stroke-linejoin="round"/><path d="M 350 420 C 444 430 470 380 452 300' +
+    ' C 460 372 430 420 348 404 Z" fill="#FFFFFF" stroke="#303030" stroke-width="8" strok' +
+    'e-linejoin="round"/><ellipse cx="256" cy="372" rx="116" ry="90" fill="#FFFFFF" strok' +
+    'e="#303030" stroke-width="8"/><ellipse cx="256" cy="390" rx="60" ry="52" fill="#FFFF' +
+    'FF" stroke="#303030" stroke-width="6"/><ellipse cx="191.76" cy="54.46" rx="26" ry="6' +
+    '2" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><ellipse cx="191.76" cy="62.52"' +
+    ' rx="13" ry="38.44" fill="#FFFFFF" stroke="#303030" stroke-width="5"/><ellipse cx="3' +
+    '20.24" cy="54.46" rx="26" ry="62" fill="#FFFFFF" stroke="#303030" stroke-width="7"/>' +
+    '<ellipse cx="320.24" cy="62.52" rx="13" ry="38.44" fill="#FFFFFF" stroke="#303030" s' +
+    'troke-width="5"/><circle cx="256" cy="158" r="112" fill="#FFFFFF" stroke="#303030" s' +
+    'troke-width="8"/><circle cx="211" cy="148" r="22" fill="#FFFFFF" stroke="#303030" st' +
+    'roke-width="7"/><circle cx="212.76" cy="151.08" r="11" fill="#303030" stroke="none"/' +
+    '><circle cx="219.36" cy="140.96" r="3.74" fill="#FFFFFF" stroke="none"/><circle cx="' +
+    '301" cy="148" r="22" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><circle cx="3' +
+    '02.76" cy="151.08" r="11" fill="#303030" stroke="none"/><circle cx="309.36" cy="140.' +
+    '96" r="3.74" fill="#FFFFFF" stroke="none"/><ellipse cx="256" cy="198" rx="54" ry="42' +
+    '" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><polygon points="243,184 269,184' +
+    ' 256,199" fill="#303030" stroke="#303030" stroke-width="5" stroke-linejoin="round"/>' +
+    '<path d="M 239 202 Q 247.5 212 256 202 Q 264.5 212 273 202" fill="none" stroke="#303' +
+    '030" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="23' +
+    '8" cy="192" r="5" fill="#303030" stroke="none"/><circle cx="274" cy="192" r="5" fill' +
+    '="#303030" stroke="none"/><circle cx="168" cy="194" r="14" fill="#FFFFFF" stroke="#3' +
+    '03030" stroke-width="4"/><circle cx="168" cy="194" r="5.6" fill="#FFFFFF" stroke="#3' +
+    '03030" stroke-width="4"/><circle cx="344" cy="194" r="14" fill="#FFFFFF" stroke="#30' +
+    '3030" stroke-width="4"/><circle cx="344" cy="194" r="5.6" fill="#FFFFFF" stroke="#30' +
+    '3030" stroke-width="4"/><ellipse cx="212" cy="446" rx="27" ry="16" fill="#FFFFFF" st' +
+    'roke="#303030" stroke-width="7"/><ellipse cx="300" cy="446" rx="27" ry="16" fill="#F' +
+    'FFFFF" stroke="#303030" stroke-width="7"/><path d="M 196 92 C 186 120 188 150 200 17' +
+    '2" fill="none" stroke="#303030" stroke-width="7" stroke-linecap="round" stroke-linej' +
+    'oin="round"/><path d="M 316 92 C 326 120 324 150 312 172" fill="none" stroke="#30303' +
+    '0" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>',
+  ),
+  mk('animals-pony', 'پونی', 'Pony', 1,
+    '<path d="M 128 462 L 384 462" fill="none" stroke="#303030" stroke-width="8" stroke-l' +
+    'inecap="round" stroke-linejoin="round"/><path d="M 350 420 C 444 430 470 380 452 300' +
+    ' C 460 372 430 420 348 404 Z" fill="#FFFFFF" stroke="#303030" stroke-width="8" strok' +
+    'e-linejoin="round"/><ellipse cx="256" cy="372" rx="116" ry="90" fill="#FFFFFF" strok' +
+    'e="#303030" stroke-width="8"/><ellipse cx="256" cy="390" rx="60" ry="52" fill="#FFFF' +
+    'FF" stroke="#303030" stroke-width="6"/><ellipse cx="196.96" cy="54.66" rx="26" ry="6' +
+    '2" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><ellipse cx="196.96" cy="62.72"' +
+    ' rx="13" ry="38.44" fill="#FFFFFF" stroke="#303030" stroke-width="5"/><ellipse cx="3' +
+    '15.04" cy="54.66" rx="26" ry="62" fill="#FFFFFF" stroke="#303030" stroke-width="7"/>' +
+    '<ellipse cx="315.04" cy="62.72" rx="13" ry="38.44" fill="#FFFFFF" stroke="#303030" s' +
+    'troke-width="5"/><circle cx="256" cy="152" r="102" fill="#FFFFFF" stroke="#303030" s' +
+    'troke-width="8"/><circle cx="211" cy="142" r="24" fill="#FFFFFF" stroke="#303030" st' +
+    'roke-width="7"/><circle cx="212.92" cy="145.36" r="12" fill="#303030" stroke="none"/' +
+    '><circle cx="220.12" cy="134.32" r="4.08" fill="#FFFFFF" stroke="none"/><circle cx="' +
+    '301" cy="142" r="24" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><circle cx="3' +
+    '02.92" cy="145.36" r="12" fill="#303030" stroke="none"/><circle cx="310.12" cy="134.' +
+    '32" r="4.08" fill="#FFFFFF" stroke="none"/><ellipse cx="256" cy="192" rx="54" ry="42' +
+    '" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><polygon points="243,178 269,178' +
+    ' 256,193" fill="#303030" stroke="#303030" stroke-width="5" stroke-linejoin="round"/>' +
+    '<path d="M 239 196 Q 247.5 206 256 196 Q 264.5 206 273 196" fill="none" stroke="#303' +
+    '030" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="23' +
+    '8" cy="186" r="5" fill="#303030" stroke="none"/><circle cx="274" cy="186" r="5" fill' +
+    '="#303030" stroke="none"/><circle cx="168" cy="188" r="14" fill="#FFFFFF" stroke="#3' +
+    '03030" stroke-width="4"/><circle cx="168" cy="188" r="5.6" fill="#FFFFFF" stroke="#3' +
+    '03030" stroke-width="4"/><circle cx="344" cy="188" r="14" fill="#FFFFFF" stroke="#30' +
+    '3030" stroke-width="4"/><circle cx="344" cy="188" r="5.6" fill="#FFFFFF" stroke="#30' +
+    '3030" stroke-width="4"/><ellipse cx="212" cy="446" rx="27" ry="16" fill="#FFFFFF" st' +
+    'roke="#303030" stroke-width="7"/><ellipse cx="300" cy="446" rx="27" ry="16" fill="#F' +
+    'FFFFF" stroke="#303030" stroke-width="7"/><circle cx="196" cy="84" r="22" fill="#FFF' +
+    'FFF" stroke="#303030" stroke-width="6"/><circle cx="256" cy="66" r="24" fill="#FFFFF' +
+    'F" stroke="#303030" stroke-width="6"/><circle cx="316" cy="84" r="22" fill="#FFFFFF"' +
+    ' stroke="#303030" stroke-width="6"/><circle cx="150" cy="424" r="20.4" fill="#FFFFFF' +
+    '" stroke="#303030" stroke-width="7"/><path d="M 150 403.6 C 148.3 395.1 148.3 390 15' +
+    '1.7 384.9" fill="none" stroke="#303030" stroke-width="5" stroke-linecap="round" stro' +
+    'ke-linejoin="round"/><path d="M 151.7 391.7 C 165.3 386.6 175.5 391.7 177.2 400.2 C ' +
+    '168.7 403.6 156.8 400.2 151.7 391.7 Z" fill="#FFFFFF" stroke="#303030" stroke-width=' +
+    '"5" stroke-linejoin="round"/>',
+  ),
+  mk('animals-donkey', 'الاغ', 'Donkey', 2,
+    '<path d="M 128 462 L 384 462" fill="none" stroke="#303030" stroke-width="8" stroke-l' +
+    'inecap="round" stroke-linejoin="round"/><path d="M 356 408 C 430 400 444 330 400 292' +
+    ' C 436 318 442 384 356 396" fill="none" stroke="#303030" stroke-width="7" stroke-lin' +
+    'ecap="round" stroke-linejoin="round"/><ellipse cx="256" cy="372" rx="116" ry="90" fi' +
+    'll="#FFFFFF" stroke="#303030" stroke-width="8"/><ellipse cx="256" cy="390" rx="60" r' +
+    'y="52" fill="#FFFFFF" stroke="#303030" stroke-width="6"/><ellipse cx="191.76" cy="46' +
+    '.76" rx="30" ry="76" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><ellipse cx="' +
+    '191.76" cy="56.64" rx="15" ry="47.12" fill="#FFFFFF" stroke="#303030" stroke-width="' +
+    '5"/><ellipse cx="320.24" cy="46.76" rx="30" ry="76" fill="#FFFFFF" stroke="#303030" ' +
+    'stroke-width="7"/><ellipse cx="320.24" cy="56.64" rx="15" ry="47.12" fill="#FFFFFF" ' +
+    'stroke="#303030" stroke-width="5"/><circle cx="256" cy="158" r="112" fill="#FFFFFF" ' +
+    'stroke="#303030" stroke-width="8"/><circle cx="211" cy="148" r="22" fill="#FFFFFF" s' +
+    'troke="#303030" stroke-width="7"/><circle cx="212.76" cy="151.08" r="11" fill="#3030' +
+    '30" stroke="none"/><circle cx="219.36" cy="140.96" r="3.74" fill="#FFFFFF" stroke="n' +
+    'one"/><circle cx="301" cy="148" r="22" fill="#FFFFFF" stroke="#303030" stroke-width=' +
+    '"7"/><circle cx="302.76" cy="151.08" r="11" fill="#303030" stroke="none"/><circle cx' +
+    '="309.36" cy="140.96" r="3.74" fill="#FFFFFF" stroke="none"/><ellipse cx="256" cy="1' +
+    '98" rx="54" ry="42" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><polygon point' +
+    's="243,184 269,184 256,199" fill="#303030" stroke="#303030" stroke-width="5" stroke-' +
+    'linejoin="round"/><path d="M 239 202 Q 247.5 212 256 202 Q 264.5 212 273 202" fill="' +
+    'none" stroke="#303030" stroke-width="6" stroke-linecap="round" stroke-linejoin="roun' +
+    'd"/><circle cx="238" cy="192" r="5" fill="#303030" stroke="none"/><circle cx="274" c' +
+    'y="192" r="5" fill="#303030" stroke="none"/><circle cx="168" cy="194" r="14" fill="#' +
+    'FFFFFF" stroke="#303030" stroke-width="4"/><circle cx="168" cy="194" r="5.6" fill="#' +
+    'FFFFFF" stroke="#303030" stroke-width="4"/><circle cx="344" cy="194" r="14" fill="#F' +
+    'FFFFF" stroke="#303030" stroke-width="4"/><circle cx="344" cy="194" r="5.6" fill="#F' +
+    'FFFFF" stroke="#303030" stroke-width="4"/><ellipse cx="212" cy="446" rx="27" ry="16"' +
+    ' fill="#FFFFFF" stroke="#303030" stroke-width="7"/><ellipse cx="300" cy="446" rx="27' +
+    '" ry="16" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><path d="M 196 330 L 316' +
+    ' 330 M 236 300 L 236 360" fill="none" stroke="#303030" stroke-width="6" stroke-linec' +
+    'ap="round" stroke-linejoin="round"/>',
+  ),
+  mk('animals-cow', 'گاو', 'Cow', 2,
+    '<path d="M 128 462 L 384 462" fill="none" stroke="#303030" stroke-width="8" stroke-l' +
+    'inecap="round" stroke-linejoin="round"/><path d="M 356 408 C 430 400 444 330 400 292' +
+    ' C 436 318 442 384 356 396" fill="none" stroke="#303030" stroke-width="7" stroke-lin' +
+    'ecap="round" stroke-linejoin="round"/><ellipse cx="256" cy="380" rx="128" ry="86" fi' +
+    'll="#FFFFFF" stroke="#303030" stroke-width="8"/><ellipse cx="256" cy="396" rx="70" r' +
+    'y="52" fill="#FFFFFF" stroke="#303030" stroke-width="6"/><circle cx="206" cy="330" r' +
+    '="17" fill="#FFFFFF" stroke="#303030" stroke-width="6"/><circle cx="292" cy="344" r=' +
+    '"17" fill="#FFFFFF" stroke="#303030" stroke-width="6"/><circle cx="244" cy="396" r="' +
+    '17" fill="#FFFFFF" stroke="#303030" stroke-width="6"/><circle cx="322" cy="396" r="1' +
+    '7" fill="#FFFFFF" stroke="#303030" stroke-width="6"/><circle cx="179.84" cy="89.04" ' +
+    'r="34" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><circle cx="179.84" cy="89.' +
+    '04" r="18.7" fill="#FFFFFF" stroke="#303030" stroke-width="5"/><circle cx="332.16" c' +
+    'y="89.04" r="34" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><circle cx="332.1' +
+    '6" cy="89.04" r="18.7" fill="#FFFFFF" stroke="#303030" stroke-width="5"/><circle cx=' +
+    '"256" cy="158" r="112" fill="#FFFFFF" stroke="#303030" stroke-width="8"/><path d="M ' +
+    '174 78 C 148 62 132 66 124 84 C 142 84 158 92 172 100 Z" fill="#FFFFFF" stroke="#303' +
+    '030" stroke-width="7" stroke-linejoin="round"/><path d="M 338 78 C 364 62 380 66 388' +
+    ' 84 C 370 84 354 92 340 100 Z" fill="#FFFFFF" stroke="#303030" stroke-width="7" stro' +
+    'ke-linejoin="round"/><circle cx="211" cy="148" r="24" fill="#FFFFFF" stroke="#303030' +
+    '" stroke-width="7"/><circle cx="212.92" cy="151.36" r="12" fill="#303030" stroke="no' +
+    'ne"/><circle cx="220.12" cy="140.32" r="4.08" fill="#FFFFFF" stroke="none"/><circle ' +
+    'cx="301" cy="148" r="24" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><circle c' +
+    'x="302.92" cy="151.36" r="12" fill="#303030" stroke="none"/><circle cx="310.12" cy="' +
+    '140.32" r="4.08" fill="#FFFFFF" stroke="none"/><ellipse cx="256" cy="202" rx="66" ry' +
+    '="40" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><ellipse cx="256" cy="196" r' +
+    'x="44" ry="24" fill="#FFFFFF" stroke="#303030" stroke-width="6"/><circle cx="238" cy' +
+    '="196" r="6" fill="#303030" stroke="none"/><circle cx="274" cy="196" r="6" fill="#30' +
+    '3030" stroke="none"/><path d="M 243 216 Q 256 226 269 216" fill="none" stroke="#3030' +
+    '30" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="168' +
+    '" cy="194" r="14" fill="#FFFFFF" stroke="#303030" stroke-width="4"/><circle cx="168"' +
+    ' cy="194" r="5.6" fill="#FFFFFF" stroke="#303030" stroke-width="4"/><circle cx="344"' +
+    ' cy="194" r="14" fill="#FFFFFF" stroke="#303030" stroke-width="4"/><circle cx="344" ' +
+    'cy="194" r="5.6" fill="#FFFFFF" stroke="#303030" stroke-width="4"/><ellipse cx="212"' +
+    ' cy="446" rx="27" ry="16" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><ellipse' +
+    ' cx="300" cy="446" rx="27" ry="16" fill="#FFFFFF" stroke="#303030" stroke-width="7"/' +
+    '>',
+  ),
+  mk('animals-bull', 'گاو نر', 'Bull', 2,
+    '<path d="M 128 462 L 384 462" fill="none" stroke="#303030" stroke-width="8" stroke-l' +
+    'inecap="round" stroke-linejoin="round"/><path d="M 356 408 C 430 400 444 330 400 292' +
+    ' C 436 318 442 384 356 396" fill="none" stroke="#303030" stroke-width="7" stroke-lin' +
+    'ecap="round" stroke-linejoin="round"/><ellipse cx="256" cy="380" rx="128" ry="86" fi' +
+    'll="#FFFFFF" stroke="#303030" stroke-width="8"/><ellipse cx="256" cy="396" rx="70" r' +
+    'y="52" fill="#FFFFFF" stroke="#303030" stroke-width="6"/><circle cx="179.84" cy="89.' +
+    '04" r="22" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><circle cx="179.84" cy=' +
+    '"89.04" r="12.1" fill="#FFFFFF" stroke="#303030" stroke-width="5"/><circle cx="332.1' +
+    '6" cy="89.04" r="22" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><circle cx="3' +
+    '32.16" cy="89.04" r="12.1" fill="#FFFFFF" stroke="#303030" stroke-width="5"/><circle' +
+    ' cx="256" cy="158" r="112" fill="#FFFFFF" stroke="#303030" stroke-width="8"/><path d' +
+    '="M 172 84 C 140 58 122 60 116 82 C 140 78 158 90 174 104 Z" fill="#FFFFFF" stroke="' +
+    '#303030" stroke-width="7" stroke-linejoin="round"/><path d="M 340 84 C 372 58 390 60' +
+    ' 396 82 C 372 78 354 90 338 104 Z" fill="#FFFFFF" stroke="#303030" stroke-width="7" ' +
+    'stroke-linejoin="round"/><circle cx="211" cy="148" r="22" fill="#FFFFFF" stroke="#30' +
+    '3030" stroke-width="7"/><circle cx="212.76" cy="151.08" r="11" fill="#303030" stroke' +
+    '="none"/><circle cx="219.36" cy="140.96" r="3.74" fill="#FFFFFF" stroke="none"/><cir' +
+    'cle cx="301" cy="148" r="22" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><circ' +
+    'le cx="302.76" cy="151.08" r="11" fill="#303030" stroke="none"/><circle cx="309.36" ' +
+    'cy="140.96" r="3.74" fill="#FFFFFF" stroke="none"/><path d="M 189 118 L 219 126" fil' +
+    'l="none" stroke="#303030" stroke-width="7" stroke-linecap="round" stroke-linejoin="r' +
+    'ound"/><path d="M 323 118 L 293 126" fill="none" stroke="#303030" stroke-width="7" s' +
+    'troke-linecap="round" stroke-linejoin="round"/><ellipse cx="256" cy="202" rx="66" ry' +
+    '="40" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><ellipse cx="256" cy="196" r' +
+    'x="44" ry="24" fill="#FFFFFF" stroke="#303030" stroke-width="6"/><circle cx="238" cy' +
+    '="196" r="6" fill="#303030" stroke="none"/><circle cx="274" cy="196" r="6" fill="#30' +
+    '3030" stroke="none"/><path d="M 243 216 Q 256 226 269 216" fill="none" stroke="#3030' +
+    '30" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="168' +
+    '" cy="194" r="14" fill="#FFFFFF" stroke="#303030" stroke-width="4"/><circle cx="168"' +
+    ' cy="194" r="5.6" fill="#FFFFFF" stroke="#303030" stroke-width="4"/><circle cx="344"' +
+    ' cy="194" r="14" fill="#FFFFFF" stroke="#303030" stroke-width="4"/><circle cx="344" ' +
+    'cy="194" r="5.6" fill="#FFFFFF" stroke="#303030" stroke-width="4"/><ellipse cx="212"' +
+    ' cy="446" rx="27" ry="16" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><ellipse' +
+    ' cx="300" cy="446" rx="27" ry="16" fill="#FFFFFF" stroke="#303030" stroke-width="7"/' +
+    '><circle cx="256" cy="226" r="12" fill="#FFFFFF" stroke="#303030" stroke-width="6"/>',
+  ),
+  mk('animals-goat', 'بز', 'Goat', 2,
+    '<path d="M 128 462 L 384 462" fill="none" stroke="#303030" stroke-width="8" stroke-l' +
+    'inecap="round" stroke-linejoin="round"/><path d="M 352 396 C 400 392 412 362 396 344' +
+    ' C 414 350 424 382 402 404 C 384 414 362 410 352 396 Z" fill="#FFFFFF" stroke="#3030' +
+    '30" stroke-width="7" stroke-linejoin="round"/><ellipse cx="256" cy="372" rx="116" ry' +
+    '="90" fill="#FFFFFF" stroke="#303030" stroke-width="8"/><ellipse cx="256" cy="390" r' +
+    'x="60" ry="52" fill="#FFFFFF" stroke="#303030" stroke-width="6"/><polygon points="22' +
+    '2.8,100.8 162.8,20.8 168.8,120.8" fill="#FFFFFF" stroke="#303030" stroke-width="7" s' +
+    'troke-linejoin="round"/><polygon points="201.9,89.8 177.6,98.8 174.9,53.8" fill="#FF' +
+    'FFFF" stroke="#303030" stroke-width="5" stroke-linejoin="round"/><polygon points="28' +
+    '9.2,100.8 349.2,20.8 343.2,120.8" fill="#FFFFFF" stroke="#303030" stroke-width="7" s' +
+    'troke-linejoin="round"/><polygon points="310.1,89.8 334.4,98.8 337.1,53.8" fill="#FF' +
+    'FFFF" stroke="#303030" stroke-width="5" stroke-linejoin="round"/><circle cx="256" cy' +
+    '="158" r="112" fill="#FFFFFF" stroke="#303030" stroke-width="8"/><polygon points="19' +
+    '0,74 170,24 206,60" fill="#FFFFFF" stroke="#303030" stroke-width="7" stroke-linejoin' +
+    '="round"/><polygon points="322,74 342,24 306,60" fill="#FFFFFF" stroke="#303030" str' +
+    'oke-width="7" stroke-linejoin="round"/><circle cx="211" cy="148" r="22" fill="#FFFFF' +
+    'F" stroke="#303030" stroke-width="7"/><circle cx="212.76" cy="151.08" r="11" fill="#' +
+    '303030" stroke="none"/><circle cx="219.36" cy="140.96" r="3.74" fill="#FFFFFF" strok' +
+    'e="none"/><circle cx="301" cy="148" r="22" fill="#FFFFFF" stroke="#303030" stroke-wi' +
+    'dth="7"/><circle cx="302.76" cy="151.08" r="11" fill="#303030" stroke="none"/><circl' +
+    'e cx="309.36" cy="140.96" r="3.74" fill="#FFFFFF" stroke="none"/><polygon points="24' +
+    '3,184 269,184 256,200" fill="#303030" stroke="#303030" stroke-width="5" stroke-linej' +
+    'oin="round"/><path d="M 236 200 Q 246 212 256 200 Q 266 212 276 200" fill="none" str' +
+    'oke="#303030" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><circ' +
+    'le cx="168" cy="194" r="14" fill="#FFFFFF" stroke="#303030" stroke-width="4"/><circl' +
+    'e cx="168" cy="194" r="5.6" fill="#FFFFFF" stroke="#303030" stroke-width="4"/><circl' +
+    'e cx="344" cy="194" r="14" fill="#FFFFFF" stroke="#303030" stroke-width="4"/><circle' +
+    ' cx="344" cy="194" r="5.6" fill="#FFFFFF" stroke="#303030" stroke-width="4"/><ellips' +
+    'e cx="212" cy="446" rx="27" ry="16" fill="#FFFFFF" stroke="#303030" stroke-width="7"' +
+    '/><ellipse cx="300" cy="446" rx="27" ry="16" fill="#FFFFFF" stroke="#303030" stroke-' +
+    'width="7"/><polygon points="246,224 266,224 256,266" fill="#FFFFFF" stroke="#303030"' +
+    ' stroke-width="6" stroke-linejoin="round"/>',
+  ),
+  mk('animals-sheep', 'گوسفند', 'Sheep', 2,
+    '<path d="M 128 462 L 384 462" fill="none" stroke="#303030" stroke-width="8" stroke-l' +
+    'inecap="round" stroke-linejoin="round"/><ellipse cx="256" cy="372" rx="116" ry="90" ' +
+    'fill="#FFFFFF" stroke="#303030" stroke-width="8"/><ellipse cx="256" cy="390" rx="60"' +
+    ' ry="52" fill="#FFFFFF" stroke="#303030" stroke-width="6"/><circle cx="180" cy="340"' +
+    ' r="34" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><circle cx="230" cy="312" ' +
+    'r="34" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><circle cx="290" cy="316" r' +
+    '="34" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><circle cx="338" cy="348" r=' +
+    '"34" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><circle cx="200" cy="408" r="' +
+    '34" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><circle cx="268" cy="428" r="3' +
+    '4" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><circle cx="330" cy="408" r="34' +
+    '" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><circle cx="179.84" cy="89.04" r' +
+    '="22" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><circle cx="179.84" cy="89.0' +
+    '4" r="12.1" fill="#FFFFFF" stroke="#303030" stroke-width="5"/><circle cx="332.16" cy' +
+    '="89.04" r="22" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><circle cx="332.16' +
+    '" cy="89.04" r="12.1" fill="#FFFFFF" stroke="#303030" stroke-width="5"/><circle cx="' +
+    '256" cy="158" r="112" fill="#FFFFFF" stroke="#303030" stroke-width="8"/><circle cx="' +
+    '211" cy="148" r="22" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><circle cx="2' +
+    '12.76" cy="151.08" r="11" fill="#303030" stroke="none"/><circle cx="219.36" cy="140.' +
+    '96" r="3.74" fill="#FFFFFF" stroke="none"/><circle cx="301" cy="148" r="22" fill="#F' +
+    'FFFFF" stroke="#303030" stroke-width="7"/><circle cx="302.76" cy="151.08" r="11" fil' +
+    'l="#303030" stroke="none"/><circle cx="309.36" cy="140.96" r="3.74" fill="#FFFFFF" s' +
+    'troke="none"/><polygon points="243,184 269,184 256,200" fill="#303030" stroke="#3030' +
+    '30" stroke-width="5" stroke-linejoin="round"/><path d="M 236 200 Q 246 212 256 200 Q' +
+    ' 266 212 276 200" fill="none" stroke="#303030" stroke-width="6" stroke-linecap="roun' +
+    'd" stroke-linejoin="round"/><circle cx="168" cy="194" r="14" fill="#FFFFFF" stroke="' +
+    '#303030" stroke-width="4"/><circle cx="168" cy="194" r="5.6" fill="#FFFFFF" stroke="' +
+    '#303030" stroke-width="4"/><circle cx="344" cy="194" r="14" fill="#FFFFFF" stroke="#' +
+    '303030" stroke-width="4"/><circle cx="344" cy="194" r="5.6" fill="#FFFFFF" stroke="#' +
+    '303030" stroke-width="4"/><ellipse cx="212" cy="446" rx="27" ry="16" fill="#FFFFFF" ' +
+    'stroke="#303030" stroke-width="7"/><ellipse cx="300" cy="446" rx="27" ry="16" fill="' +
+    '#FFFFFF" stroke="#303030" stroke-width="7"/><circle cx="206" cy="96" r="24" fill="#F' +
+    'FFFFF" stroke="#303030" stroke-width="7"/><circle cx="256" cy="78" r="26" fill="#FFF' +
+    'FFF" stroke="#303030" stroke-width="7"/><circle cx="306" cy="96" r="24" fill="#FFFFF' +
+    'F" stroke="#303030" stroke-width="7"/>',
+  ),
+  mk('animals-lamb', 'بره', 'Lamb', 1,
+    '<path d="M 128 462 L 384 462" fill="none" stroke="#303030" stroke-width="8" stroke-l' +
+    'inecap="round" stroke-linejoin="round"/><ellipse cx="256" cy="372" rx="116" ry="90" ' +
+    'fill="#FFFFFF" stroke="#303030" stroke-width="8"/><ellipse cx="256" cy="390" rx="60"' +
+    ' ry="52" fill="#FFFFFF" stroke="#303030" stroke-width="6"/><circle cx="180" cy="340"' +
+    ' r="34" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><circle cx="230" cy="312" ' +
+    'r="34" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><circle cx="290" cy="316" r' +
+    '="34" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><circle cx="338" cy="348" r=' +
+    '"34" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><circle cx="200" cy="408" r="' +
+    '34" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><circle cx="268" cy="428" r="3' +
+    '4" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><circle cx="330" cy="408" r="34' +
+    '" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><circle cx="185.28" cy="91.68" r' +
+    '="22" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><circle cx="185.28" cy="91.6' +
+    '8" r="12.1" fill="#FFFFFF" stroke="#303030" stroke-width="5"/><circle cx="326.72" cy' +
+    '="91.68" r="22" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><circle cx="326.72' +
+    '" cy="91.68" r="12.1" fill="#FFFFFF" stroke="#303030" stroke-width="5"/><circle cx="' +
+    '256" cy="156" r="104" fill="#FFFFFF" stroke="#303030" stroke-width="8"/><circle cx="' +
+    '211" cy="146" r="22" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><circle cx="2' +
+    '12.76" cy="149.08" r="11" fill="#303030" stroke="none"/><circle cx="219.36" cy="138.' +
+    '96" r="3.74" fill="#FFFFFF" stroke="none"/><circle cx="301" cy="146" r="22" fill="#F' +
+    'FFFFF" stroke="#303030" stroke-width="7"/><circle cx="302.76" cy="149.08" r="11" fil' +
+    'l="#303030" stroke="none"/><circle cx="309.36" cy="138.96" r="3.74" fill="#FFFFFF" s' +
+    'troke="none"/><polygon points="243,182 269,182 256,198" fill="#303030" stroke="#3030' +
+    '30" stroke-width="5" stroke-linejoin="round"/><path d="M 236 198 Q 246 210 256 198 Q' +
+    ' 266 210 276 198" fill="none" stroke="#303030" stroke-width="6" stroke-linecap="roun' +
+    'd" stroke-linejoin="round"/><circle cx="168" cy="192" r="14" fill="#FFFFFF" stroke="' +
+    '#303030" stroke-width="4"/><circle cx="168" cy="192" r="5.6" fill="#FFFFFF" stroke="' +
+    '#303030" stroke-width="4"/><circle cx="344" cy="192" r="14" fill="#FFFFFF" stroke="#' +
+    '303030" stroke-width="4"/><circle cx="344" cy="192" r="5.6" fill="#FFFFFF" stroke="#' +
+    '303030" stroke-width="4"/><ellipse cx="212" cy="446" rx="27" ry="16" fill="#FFFFFF" ' +
+    'stroke="#303030" stroke-width="7"/><ellipse cx="300" cy="446" rx="27" ry="16" fill="' +
+    '#FFFFFF" stroke="#303030" stroke-width="7"/><circle cx="212" cy="102" r="20" fill="#' +
+    'FFFFFF" stroke="#303030" stroke-width="6"/><circle cx="256" cy="88" r="22" fill="#FF' +
+    'FFFF" stroke="#303030" stroke-width="6"/><circle cx="300" cy="102" r="20" fill="#FFF' +
+    'FFF" stroke="#303030" stroke-width="6"/><circle cx="150" cy="402" r="11.7" fill="#FF' +
+    'FFFF" stroke="#303030" stroke-width="5"/><circle cx="167.119" cy="414.438" r="11.7" ' +
+    'fill="#FFFFFF" stroke="#303030" stroke-width="5"/><circle cx="160.58" cy="434.562" r' +
+    '="11.7" fill="#FFFFFF" stroke="#303030" stroke-width="5"/><circle cx="139.42" cy="43' +
+    '4.562" r="11.7" fill="#FFFFFF" stroke="#303030" stroke-width="5"/><circle cx="132.88' +
+    '1" cy="414.438" r="11.7" fill="#FFFFFF" stroke="#303030" stroke-width="5"/><circle c' +
+    'x="150" cy="420" r="8.1" fill="#FFFFFF" stroke="#303030" stroke-width="5"/>',
+  ),
+  mk('animals-pig', 'خوک', 'Pig', 1,
+    '<path d="M 128 462 L 384 462" fill="none" stroke="#303030" stroke-width="8" stroke-l' +
+    'inecap="round" stroke-linejoin="round"/><path d="M 256 278 C 348 278 366 360 358 406' +
+    ' C 348 448 300 462 256 462 C 212 462 164 448 154 406 C 146 360 164 278 256 278 Z" fi' +
+    'll="#FFFFFF" stroke="#303030" stroke-width="8" stroke-linejoin="round"/><ellipse cx=' +
+    '"256" cy="396" rx="58" ry="50" fill="#FFFFFF" stroke="#303030" stroke-width="6"/><ci' +
+    'rcle cx="179.84" cy="89.04" r="34" fill="#FFFFFF" stroke="#303030" stroke-width="7"/' +
+    '><circle cx="179.84" cy="89.04" r="18.7" fill="#FFFFFF" stroke="#303030" stroke-widt' +
+    'h="5"/><circle cx="332.16" cy="89.04" r="34" fill="#FFFFFF" stroke="#303030" stroke-' +
+    'width="7"/><circle cx="332.16" cy="89.04" r="18.7" fill="#FFFFFF" stroke="#303030" s' +
+    'troke-width="5"/><circle cx="256" cy="158" r="112" fill="#FFFFFF" stroke="#303030" s' +
+    'troke-width="8"/><circle cx="211" cy="148" r="24" fill="#FFFFFF" stroke="#303030" st' +
+    'roke-width="7"/><circle cx="212.92" cy="151.36" r="12" fill="#303030" stroke="none"/' +
+    '><circle cx="220.12" cy="140.32" r="4.08" fill="#FFFFFF" stroke="none"/><circle cx="' +
+    '301" cy="148" r="24" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><circle cx="3' +
+    '02.92" cy="151.36" r="12" fill="#303030" stroke="none"/><circle cx="310.12" cy="140.' +
+    '32" r="4.08" fill="#FFFFFF" stroke="none"/><ellipse cx="256" cy="194" rx="40" ry="28' +
+    '" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><circle cx="244" cy="194" r="6" ' +
+    'fill="#303030" stroke="none"/><circle cx="268" cy="194" r="6" fill="#303030" stroke=' +
+    '"none"/><circle cx="168" cy="194" r="14" fill="#FFFFFF" stroke="#303030" stroke-widt' +
+    'h="4"/><circle cx="168" cy="194" r="5.6" fill="#FFFFFF" stroke="#303030" stroke-widt' +
+    'h="4"/><circle cx="344" cy="194" r="14" fill="#FFFFFF" stroke="#303030" stroke-width' +
+    '="4"/><circle cx="344" cy="194" r="5.6" fill="#FFFFFF" stroke="#303030" stroke-width' +
+    '="4"/><ellipse cx="212" cy="446" rx="27" ry="16" fill="#FFFFFF" stroke="#303030" str' +
+    'oke-width="7"/><ellipse cx="300" cy="446" rx="27" ry="16" fill="#FFFFFF" stroke="#30' +
+    '3030" stroke-width="7"/><path d="M 356 400 C 400 396 412 366 396 348 C 386 336 368 3' +
+    '42 372 356 C 376 366 390 364 390 354" fill="none" stroke="#303030" stroke-width="6" ' +
+    'stroke-linecap="round" stroke-linejoin="round"/>',
+  ),
+]
+
+const ANIMALS_SEA: ColoringTemplate[] = [
+  mk('animals-whale', 'نهنگ', 'Whale', 1,
+    '<path d="M 96 446 Q 144 424 192 446 Q 240 468 288 446 Q 336 424 384 446 Q 410 458 42' +
+    '8 452" fill="none" stroke="#303030" stroke-width="7" stroke-linecap="round" stroke-l' +
+    'inejoin="round"/><path d="M 96 340 C 96 250 170 196 268 196 C 356 196 408 250 406 32' +
+    '0 C 405 356 388 388 352 398 L 140 398 C 112 390 96 376 96 340 Z" fill="#FFFFFF" stro' +
+    'ke="#303030" stroke-width="8" stroke-linejoin="round"/><polygon points="402,300 466,' +
+    '250 452,318 466,376 400,344" fill="#FFFFFF" stroke="#303030" stroke-width="8" stroke' +
+    '-linejoin="round"/><path d="M 240 398 C 226 432 286 432 272 398 Z" fill="#FFFFFF" st' +
+    'roke="#303030" stroke-width="7" stroke-linejoin="round"/><circle cx="180" cy="290" r' +
+    '="22" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><circle cx="181.76" cy="293.' +
+    '08" r="11" fill="#303030" stroke="none"/><circle cx="188.36" cy="282.96" r="3.74" fi' +
+    'll="#FFFFFF" stroke="none"/><path d="M 130 330 Q 160 348 196 340" fill="none" stroke' +
+    '="#303030" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><circle ' +
+    'cx="128" cy="330" r="12" fill="#FFFFFF" stroke="#303030" stroke-width="4"/><circle c' +
+    'x="128" cy="330" r="4.8" fill="#FFFFFF" stroke="#303030" stroke-width="4"/><circle c' +
+    'x="232" cy="330" r="12" fill="#FFFFFF" stroke="#303030" stroke-width="4"/><circle cx' +
+    '="232" cy="330" r="4.8" fill="#FFFFFF" stroke="#303030" stroke-width="4"/><path d="M' +
+    ' 268 196 C 266 160 262 130 256 106" fill="none" stroke="#303030" stroke-width="7" st' +
+    'roke-linecap="round" stroke-linejoin="round"/><circle cx="244" cy="84" r="10" fill="' +
+    '#FFFFFF" stroke="#303030" stroke-width="5"/><circle cx="272" cy="78" r="10" fill="#F' +
+    'FFFFF" stroke="#303030" stroke-width="5"/><circle cx="258" cy="56" r="10" fill="#FFF' +
+    'FFF" stroke="#303030" stroke-width="5"/>',
+  ),
+  mk('animals-dolphin', 'دلفین', 'Dolphin', 2,
+    '<path d="M 96 452 Q 144 430 192 452 Q 240 474 288 452 Q 336 430 384 452 Q 410 464 42' +
+    '8 458" fill="none" stroke="#303030" stroke-width="7" stroke-linecap="round" stroke-l' +
+    'inejoin="round"/><path d="M 118 356 C 130 272 206 228 292 242 C 352 254 392 296 398 ' +
+    '342 C 372 322 344 314 322 320 C 352 340 366 366 366 396 L 200 396 C 158 396 128 386 ' +
+    '118 356 Z" fill="#FFFFFF" stroke="#303030" stroke-width="8" stroke-linejoin="round"/' +
+    '><polygon points="396,342 460,296 446,362 460,418 396,392" fill="#FFFFFF" stroke="#3' +
+    '03030" stroke-width="8" stroke-linejoin="round"/><path d="M 268 244 C 276 208 316 20' +
+    '2 334 228 C 314 222 294 230 286 252 Z" fill="#FFFFFF" stroke="#303030" stroke-width=' +
+    '"8" stroke-linejoin="round"/><circle cx="330" cy="298" r="18" fill="#FFFFFF" stroke=' +
+    '"#303030" stroke-width="7"/><circle cx="331.44" cy="300.52" r="9" fill="#303030" str' +
+    'oke="none"/><circle cx="336.84" cy="292.24" r="3.06" fill="#FFFFFF" stroke="none"/><' +
+    'path d="M 148 352 C 130 348 116 336 112 320 C 124 332 138 340 152 340 Z" fill="#FFFF' +
+    'FF" stroke="#303030" stroke-width="7" stroke-linejoin="round"/><path d="M 140 366 Q ' +
+    '162 378 186 372" fill="none" stroke="#303030" stroke-width="6" stroke-linecap="round' +
+    '" stroke-linejoin="round"/><circle cx="278" cy="336" r="10" fill="#FFFFFF" stroke="#' +
+    '303030" stroke-width="4"/><circle cx="278" cy="336" r="4" fill="#FFFFFF" stroke="#30' +
+    '3030" stroke-width="4"/><circle cx="362" cy="336" r="10" fill="#FFFFFF" stroke="#303' +
+    '030" stroke-width="4"/><circle cx="362" cy="336" r="4" fill="#FFFFFF" stroke="#30303' +
+    '0" stroke-width="4"/>',
+  ),
+  mk('animals-shark', 'کوسه', 'Shark', 2,
+    '<path d="M 96 452 Q 144 430 192 452 Q 240 474 288 452 Q 336 430 384 452 Q 410 464 42' +
+    '8 458" fill="none" stroke="#303030" stroke-width="7" stroke-linecap="round" stroke-l' +
+    'inejoin="round"/><path d="M 88 316 C 100 258 180 218 278 226 C 358 234 406 274 414 3' +
+    '18 C 378 298 348 294 328 300 L 150 348 C 116 348 92 340 88 316 Z" fill="#FFFFFF" str' +
+    'oke="#303030" stroke-width="8" stroke-linejoin="round"/><polygon points="410,318 470' +
+    ',268 454,338 468,398 408,368" fill="#FFFFFF" stroke="#303030" stroke-width="8" strok' +
+    'e-linejoin="round"/><path d="M 266 226 C 270 188 310 180 330 204 C 310 200 290 210 2' +
+    '84 234 Z" fill="#FFFFFF" stroke="#303030" stroke-width="8" stroke-linejoin="round"/>' +
+    '<path d="M 198 266 L 202 292 M 224 258 L 228 286 M 250 254 L 254 280" fill="none" st' +
+    'roke="#303030" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><cir' +
+    'cle cx="328" cy="294" r="18" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><circ' +
+    'le cx="329.44" cy="296.52" r="9" fill="#303030" stroke="none"/><circle cx="334.84" c' +
+    'y="288.24" r="3.06" fill="#FFFFFF" stroke="none"/><path d="M 152 346 L 160 330 L 168' +
+    ' 346 L 176 330 L 184 346 L 192 332" fill="none" stroke="#303030" stroke-width="6" st' +
+    'roke-linecap="round" stroke-linejoin="round"/><path d="M 148 352 Q 176 366 210 358" ' +
+    'fill="none" stroke="#303030" stroke-width="6" stroke-linecap="round" stroke-linejoin' +
+    '="round"/>',
+  ),
+  mk('animals-fish', 'ماهی', 'Fish', 1,
+    '<circle cx="180" cy="122" r="14" fill="#FFFFFF" stroke="#303030" stroke-width="5"/><' +
+    'circle cx="214" cy="92" r="10" fill="#FFFFFF" stroke="#303030" stroke-width="5"/><ci' +
+    'rcle cx="148" cy="88" r="8" fill="#FFFFFF" stroke="#303030" stroke-width="5"/><ellip' +
+    'se cx="250" cy="300" rx="128" ry="90" fill="#FFFFFF" stroke="#303030" stroke-width="' +
+    '8"/><polygon points="374,300 450,240 438,300 450,360" fill="#FFFFFF" stroke="#303030' +
+    '" stroke-width="8" stroke-linejoin="round"/><polygon points="214,236 258,180 296,232' +
+    '" fill="#FFFFFF" stroke="#303030" stroke-width="7" stroke-linejoin="round"/><polygon' +
+    ' points="222,366 262,420 300,364" fill="#FFFFFF" stroke="#303030" stroke-width="7" s' +
+    'troke-linejoin="round"/><polygon points="302,300 352,272 352,328" fill="#FFFFFF" str' +
+    'oke="#303030" stroke-width="7" stroke-linejoin="round"/><circle cx="190" cy="282" r=' +
+    '"22" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><circle cx="191.76" cy="285.0' +
+    '8" r="11" fill="#303030" stroke="none"/><circle cx="198.36" cy="274.96" r="3.74" fil' +
+    'l="#FFFFFF" stroke="none"/><path d="M 130 316 Q 148 330 168 322" fill="none" stroke=' +
+    '"#303030" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="' +
+    'M 210 250 C 230 260 250 260 268 250" fill="none" stroke="#303030" stroke-width="5" s' +
+    'troke-linecap="round" stroke-linejoin="round"/><circle cx="146" cy="318" r="11" fill' +
+    '="#FFFFFF" stroke="#303030" stroke-width="4"/><circle cx="146" cy="318" r="4.4" fill' +
+    '="#FFFFFF" stroke="#303030" stroke-width="4"/><circle cx="234" cy="318" r="11" fill=' +
+    '"#FFFFFF" stroke="#303030" stroke-width="4"/><circle cx="234" cy="318" r="4.4" fill=' +
+    '"#FFFFFF" stroke="#303030" stroke-width="4"/>',
+  ),
+  mk('animals-goldfish', 'ماهی طلایی', 'Goldfish', 1,
+    '<circle cx="396" cy="108" r="12" fill="#FFFFFF" stroke="#303030" stroke-width="5"/><' +
+    'circle cx="428" cy="140" r="9" fill="#FFFFFF" stroke="#303030" stroke-width="5"/><el' +
+    'lipse cx="226" cy="292" rx="108" ry="84" fill="#FFFFFF" stroke="#303030" stroke-widt' +
+    'h="8"/><path d="M 330 278 C 416 236 468 258 488 310 C 456 300 436 306 426 320 C 448 ' +
+    '336 456 366 440 390 C 416 380 396 360 384 336 C 368 320 348 306 330 296 Z" fill="#FF' +
+    'FFFF" stroke="#303030" stroke-width="8" stroke-linejoin="round"/><path d="M 208 220 ' +
+    'C 218 178 250 166 280 182 C 258 188 242 206 236 228 Z" fill="#FFFFFF" stroke="#30303' +
+    '0" stroke-width="7" stroke-linejoin="round"/><circle cx="158" cy="274" r="20" fill="' +
+    '#FFFFFF" stroke="#303030" stroke-width="7"/><circle cx="159.6" cy="276.8" r="10" fil' +
+    'l="#303030" stroke="none"/><circle cx="165.6" cy="267.6" r="3.4" fill="#FFFFFF" stro' +
+    'ke="none"/><path d="M 106 300 Q 122 314 140 308" fill="none" stroke="#303030" stroke' +
+    '-width="6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="116" cy="306"' +
+    ' r="10" fill="#FFFFFF" stroke="#303030" stroke-width="4"/><circle cx="116" cy="306" ' +
+    'r="4" fill="#FFFFFF" stroke="#303030" stroke-width="4"/><circle cx="200" cy="306" r=' +
+    '"10" fill="#FFFFFF" stroke="#303030" stroke-width="4"/><circle cx="200" cy="306" r="' +
+    '4" fill="#FFFFFF" stroke="#303030" stroke-width="4"/>',
+  ),
+  mk('animals-clownfish', 'ماهی پری', 'Clownfish', 2,
+    '<circle cx="160" cy="110" r="12" fill="#FFFFFF" stroke="#303030" stroke-width="5"/><' +
+    'circle cx="194" cy="84" r="9" fill="#FFFFFF" stroke="#303030" stroke-width="5"/><ell' +
+    'ipse cx="248" cy="300" rx="124" ry="88" fill="#FFFFFF" stroke="#303030" stroke-width' +
+    '="8"/><path d="M 196 220 C 212 258 212 342 196 380 L 230 386 C 248 342 248 258 230 2' +
+    '14 Z" fill="#FFFFFF" stroke="#303030" stroke-width="7" stroke-linejoin="round"/><pat' +
+    'h d="M 294 218 C 308 258 308 342 294 378 L 322 374 C 338 338 338 258 322 222 Z" fill' +
+    '="#FFFFFF" stroke="#303030" stroke-width="7" stroke-linejoin="round"/><polygon point' +
+    's="368,300 444,246 432,300 444,354" fill="#FFFFFF" stroke="#303030" stroke-width="8"' +
+    ' stroke-linejoin="round"/><circle cx="178" cy="280" r="20" fill="#FFFFFF" stroke="#3' +
+    '03030" stroke-width="7"/><circle cx="179.6" cy="282.8" r="10" fill="#303030" stroke=' +
+    '"none"/><circle cx="185.6" cy="273.6" r="3.4" fill="#FFFFFF" stroke="none"/><path d=' +
+    '"M 120 314 Q 136 326 154 320" fill="none" stroke="#303030" stroke-width="6" stroke-l' +
+    'inecap="round" stroke-linejoin="round"/><circle cx="136" cy="316" r="10" fill="#FFFF' +
+    'FF" stroke="#303030" stroke-width="4"/><circle cx="136" cy="316" r="4" fill="#FFFFFF' +
+    '" stroke="#303030" stroke-width="4"/><circle cx="220" cy="316" r="10" fill="#FFFFFF"' +
+    ' stroke="#303030" stroke-width="4"/><circle cx="220" cy="316" r="4" fill="#FFFFFF" s' +
+    'troke="#303030" stroke-width="4"/>',
+  ),
+  mk('animals-octopus', 'اختاپوس', 'Octopus', 2,
+    '<path d="M 96 456 Q 144 434 192 456 Q 240 478 288 456 Q 336 434 384 456 Q 410 468 42' +
+    '8 462" fill="none" stroke="#303030" stroke-width="7" stroke-linecap="round" stroke-l' +
+    'inejoin="round"/><circle cx="256" cy="212" r="102" fill="#FFFFFF" stroke="#303030" s' +
+    'troke-width="8"/><circle cx="216" cy="202" r="24" fill="#FFFFFF" stroke="#303030" st' +
+    'roke-width="7"/><circle cx="217.92" cy="205.36" r="12" fill="#303030" stroke="none"/' +
+    '><circle cx="225.12" cy="194.32" r="4.08" fill="#FFFFFF" stroke="none"/><circle cx="' +
+    '296" cy="202" r="24" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><circle cx="2' +
+    '97.92" cy="205.36" r="12" fill="#303030" stroke="none"/><circle cx="305.12" cy="194.' +
+    '32" r="4.08" fill="#FFFFFF" stroke="none"/><path d="M 241 250 Q 256 262 271 250" fil' +
+    'l="none" stroke="#303030" stroke-width="6" stroke-linecap="round" stroke-linejoin="r' +
+    'ound"/><circle cx="184" cy="240" r="12" fill="#FFFFFF" stroke="#303030" stroke-width' +
+    '="4"/><circle cx="184" cy="240" r="4.8" fill="#FFFFFF" stroke="#303030" stroke-width' +
+    '="4"/><circle cx="328" cy="240" r="12" fill="#FFFFFF" stroke="#303030" stroke-width=' +
+    '"4"/><circle cx="328" cy="240" r="4.8" fill="#FFFFFF" stroke="#303030" stroke-width=' +
+    '"4"/><path d="M 172 292 C 132 330 118 370 132 402 C 140 420 160 420 164 404 C 154 40' +
+    '0 150 390 154 376 C 160 352 172 330 186 312" fill="none" stroke="#303030" stroke-wid' +
+    'th="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M 214 308 C 198 350 ' +
+    '194 390 206 420 C 214 438 234 436 236 420 C 226 414 222 404 226 388 C 232 360 234 33' +
+    '6 232 314" fill="none" stroke="#303030" stroke-width="9" stroke-linecap="round" stro' +
+    'ke-linejoin="round"/><path d="M 256 314 L 256 430 C 256 448 278 448 278 432" fill="n' +
+    'one" stroke="#303030" stroke-width="9" stroke-linecap="round" stroke-linejoin="round' +
+    '"/><path d="M 298 308 C 314 350 318 390 306 420 C 298 438 278 436 276 420 C 286 414 ' +
+    '290 404 286 388 C 280 360 278 336 280 314" fill="none" stroke="#303030" stroke-width' +
+    '="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M 340 292 C 380 330 39' +
+    '4 370 380 402 C 372 420 352 420 348 404 C 358 400 362 390 358 376 C 352 352 340 330 ' +
+    '326 312" fill="none" stroke="#303030" stroke-width="9" stroke-linecap="round" stroke' +
+    '-linejoin="round"/><circle cx="140" cy="360" r="5" fill="#303030" stroke="none"/><ci' +
+    'rcle cx="206" cy="380" r="5" fill="#303030" stroke="none"/><circle cx="310" cy="380"' +
+    ' r="5" fill="#303030" stroke="none"/><circle cx="372" cy="360" r="5" fill="#303030" ' +
+    'stroke="none"/>',
+  ),
+  mk('animals-jellyfish', 'عروس دریایی', 'Jellyfish', 1,
+    '<path d="M 96 452 Q 144 434 192 452 Q 240 470 288 452 Q 336 434 384 452 Q 408 462 42' +
+    '8 456" fill="none" stroke="#303030" stroke-width="7" stroke-linecap="round" stroke-l' +
+    'inejoin="round"/><path d="M 150 250 C 150 160 200 110 256 110 C 312 110 362 160 362 ' +
+    '250 C 362 288 340 302 256 302 C 172 302 150 288 150 250 Z" fill="#FFFFFF" stroke="#3' +
+    '03030" stroke-width="8" stroke-linejoin="round"/><path d="M 150 250 C 190 262 220 26' +
+    '2 256 250 C 292 238 322 238 362 250" fill="none" stroke="#303030" stroke-width="5" s' +
+    'troke-linecap="round" stroke-linejoin="round"/><path d="M 176 302 C 162 342 190 382 ' +
+    '170 432" fill="none" stroke="#303030" stroke-width="6" stroke-linecap="round" stroke' +
+    '-linejoin="round"/><path d="M 216 302 C 202 342 230 382 210 432" fill="none" stroke=' +
+    '"#303030" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="' +
+    'M 256 302 C 242 342 270 382 250 432" fill="none" stroke="#303030" stroke-width="6" s' +
+    'troke-linecap="round" stroke-linejoin="round"/><path d="M 296 302 C 282 342 310 382 ' +
+    '290 432" fill="none" stroke="#303030" stroke-width="6" stroke-linecap="round" stroke' +
+    '-linejoin="round"/><path d="M 336 302 C 322 342 350 382 330 432" fill="none" stroke=' +
+    '"#303030" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><circle c' +
+    'x="222" cy="210" r="20" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><circle cx' +
+    '="223.6" cy="212.8" r="10" fill="#303030" stroke="none"/><circle cx="229.6" cy="203.' +
+    '6" r="3.4" fill="#FFFFFF" stroke="none"/><circle cx="290" cy="210" r="20" fill="#FFF' +
+    'FFF" stroke="#303030" stroke-width="7"/><circle cx="291.6" cy="212.8" r="10" fill="#' +
+    '303030" stroke="none"/><circle cx="297.6" cy="203.6" r="3.4" fill="#FFFFFF" stroke="' +
+    'none"/><path d="M 244 252 Q 256 262 268 252" fill="none" stroke="#303030" stroke-wid' +
+    'th="6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="196" cy="240" r="' +
+    '11" fill="#FFFFFF" stroke="#303030" stroke-width="4"/><circle cx="196" cy="240" r="4' +
+    '.4" fill="#FFFFFF" stroke="#303030" stroke-width="4"/><circle cx="316" cy="240" r="1' +
+    '1" fill="#FFFFFF" stroke="#303030" stroke-width="4"/><circle cx="316" cy="240" r="4.' +
+    '4" fill="#FFFFFF" stroke="#303030" stroke-width="4"/>',
+  ),
+  mk('animals-crab', 'خرچنگ', 'Crab', 2,
+    '<path d="M 96 452 Q 144 430 192 452 Q 240 474 288 452 Q 336 430 384 452 Q 410 464 42' +
+    '8 458" fill="none" stroke="#303030" stroke-width="7" stroke-linecap="round" stroke-l' +
+    'inejoin="round"/><path d="M 190 380 C 160 410 130 416 106 404 M 176 396 C 152 420 13' +
+    '2 428 116 424" fill="none" stroke="#303030" stroke-width="7" stroke-linecap="round" ' +
+    'stroke-linejoin="round"/><path d="M 322 380 C 352 410 382 416 406 404 M 336 396 C 36' +
+    '0 420 380 428 396 424" fill="none" stroke="#303030" stroke-width="7" stroke-linecap=' +
+    '"round" stroke-linejoin="round"/><line x1="226" y1="258" x2="216" y2="210" stroke="#' +
+    '303030" stroke-width="6" stroke-linecap="round"/><line x1="286" y1="258" x2="296" y2' +
+    '="210" stroke="#303030" stroke-width="6" stroke-linecap="round"/><circle cx="214" cy' +
+    '="196" r="22" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><circle cx="298" cy=' +
+    '"196" r="22" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><circle cx="214" cy="' +
+    '196" r="9" fill="#303030" stroke="none"/><circle cx="298" cy="196" r="9" fill="#3030' +
+    '30" stroke="none"/><ellipse cx="256" cy="330" rx="108" ry="78" fill="#FFFFFF" stroke' +
+    '="#303030" stroke-width="8"/><path d="M 243 350 Q 256 360 269 350" fill="none" strok' +
+    'e="#303030" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><circle' +
+    ' cx="192" cy="342" r="12" fill="#FFFFFF" stroke="#303030" stroke-width="4"/><circle ' +
+    'cx="192" cy="342" r="4.8" fill="#FFFFFF" stroke="#303030" stroke-width="4"/><circle ' +
+    'cx="320" cy="342" r="12" fill="#FFFFFF" stroke="#303030" stroke-width="4"/><circle c' +
+    'x="320" cy="342" r="4.8" fill="#FFFFFF" stroke="#303030" stroke-width="4"/><path d="' +
+    'M 148 298 C 104 278 84 298 90 328 C 96 354 124 358 142 342 C 128 338 122 328 128 318' +
+    ' C 134 308 142 304 148 310 Z" fill="#FFFFFF" stroke="#303030" stroke-width="7" strok' +
+    'e-linejoin="round"/><path d="M 364 298 C 408 278 428 298 422 328 C 416 354 388 358 3' +
+    '70 342 C 384 338 390 328 384 318 C 378 308 370 304 364 310 Z" fill="#FFFFFF" stroke=' +
+    '"#303030" stroke-width="7" stroke-linejoin="round"/>',
+  ),
+  mk('animals-lobster', 'لابستر', 'Lobster', 2,
+    '<path d="M 96 458 Q 144 436 192 458 Q 240 480 288 458 Q 336 436 384 458 Q 410 470 42' +
+    '8 464" fill="none" stroke="#303030" stroke-width="7" stroke-linecap="round" stroke-l' +
+    'inejoin="round"/><ellipse cx="256" cy="352" rx="84" ry="90" fill="#FFFFFF" stroke="#' +
+    '303030" stroke-width="8"/><path d="M 190 302 C 220 294 292 294 322 302 M 186 352 C 2' +
+    '20 344 292 344 326 352 M 192 402 C 224 394 288 394 320 402" fill="none" stroke="#303' +
+    '030" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="2' +
+    '56" cy="222" rx="58" ry="52" fill="#FFFFFF" stroke="#303030" stroke-width="8"/><circ' +
+    'le cx="236" cy="206" r="14" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><circl' +
+    'e cx="237.12" cy="207.96" r="7" fill="#303030" stroke="none"/><circle cx="241.32" cy' +
+    '="201.52" r="3" fill="#FFFFFF" stroke="none"/><circle cx="276" cy="206" r="14" fill=' +
+    '"#FFFFFF" stroke="#303030" stroke-width="7"/><circle cx="277.12" cy="207.96" r="7" f' +
+    'ill="#303030" stroke="none"/><circle cx="281.32" cy="201.52" r="3" fill="#FFFFFF" st' +
+    'roke="none"/><path d="M 236 178 L 220 132 M 276 178 L 292 132" fill="none" stroke="#' +
+    '303030" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><circle cx=' +
+    '"218" cy="124" r="9" fill="#FFFFFF" stroke="#303030" stroke-width="5"/><circle cx="2' +
+    '94" cy="124" r="9" fill="#FFFFFF" stroke="#303030" stroke-width="5"/><path d="M 245 ' +
+    '252 Q 256 260 267 252" fill="none" stroke="#303030" stroke-width="6" stroke-linecap=' +
+    '"round" stroke-linejoin="round"/><path d="M 168 320 C 120 300 96 324 104 356 C 112 3' +
+    '86 144 388 162 370 C 148 364 144 352 150 342 C 156 332 164 328 168 334 Z" fill="#FFF' +
+    'FFF" stroke="#303030" stroke-width="7" stroke-linejoin="round"/><path d="M 344 320 C' +
+    ' 392 300 416 324 408 356 C 400 386 368 388 350 370 C 364 364 368 352 362 342 C 356 3' +
+    '32 348 328 344 334 Z" fill="#FFFFFF" stroke="#303030" stroke-width="7" stroke-linejo' +
+    'in="round"/><path d="M 236 440 L 236 458 M 276 440 L 276 458" fill="none" stroke="#3' +
+    '03030" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>',
+  ),
+  mk('animals-shrimp', 'میگو', 'Shrimp', 2,
+    '<path d="M 96 450 Q 144 428 192 450 Q 240 472 288 450 Q 336 428 384 450 Q 410 462 42' +
+    '8 456" fill="none" stroke="#303030" stroke-width="7" stroke-linecap="round" stroke-l' +
+    'inejoin="round"/><path d="M 142 330 C 152 252 220 212 300 222 C 368 232 408 280 398 ' +
+    '330 C 392 366 358 388 318 384 C 348 366 360 340 348 310 C 334 274 288 258 248 270 C ' +
+    '204 284 180 320 188 360 C 170 352 146 350 142 330 Z" fill="#FFFFFF" stroke="#303030"' +
+    ' stroke-width="8" stroke-linejoin="round"/><ellipse cx="138" cy="302" rx="40" ry="46' +
+    '" fill="#FFFFFF" stroke="#303030" stroke-width="8"/><circle cx="128" cy="290" r="14"' +
+    ' fill="#FFFFFF" stroke="#303030" stroke-width="7"/><circle cx="129.12" cy="291.96" r' +
+    '="7" fill="#303030" stroke="none"/><circle cx="133.32" cy="285.52" r="3" fill="#FFFF' +
+    'FF" stroke="none"/><path d="M 108 264 C 92 242 88 222 92 202" fill="none" stroke="#3' +
+    '03030" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M 1' +
+    '18 258 C 110 234 110 212 116 194" fill="none" stroke="#303030" stroke-width="5" stro' +
+    'ke-linecap="round" stroke-linejoin="round"/><path d="M 300 386 L 296 418 M 330 378 L' +
+    ' 334 410 M 358 360 L 370 388" fill="none" stroke="#303030" stroke-width="6" stroke-l' +
+    'inecap="round" stroke-linejoin="round"/><path d="M 123 320 Q 132 328 141 320" fill="' +
+    'none" stroke="#303030" stroke-width="6" stroke-linecap="round" stroke-linejoin="roun' +
+    'd"/>',
+  ),
+  mk('animals-seahorse', 'اسب دریایی', 'Seahorse', 3,
+    '<path d="M 96 458 Q 144 436 192 458 Q 240 480 288 458 Q 336 436 384 458 Q 410 470 42' +
+    '8 464" fill="none" stroke="#303030" stroke-width="7" stroke-linecap="round" stroke-l' +
+    'inejoin="round"/><ellipse cx="236" cy="152" rx="40" ry="30" fill="#FFFFFF" stroke="#' +
+    '303030" stroke-width="8"/><path d="M 202 140 C 170 138 158 150 160 164 C 162 174 174' +
+    ' 178 186 174 Z" fill="#FFFFFF" stroke="#303030" stroke-width="7" stroke-linejoin="ro' +
+    'und"/><circle cx="242" cy="144" r="13" fill="#FFFFFF" stroke="#303030" stroke-width=' +
+    '"7"/><circle cx="243.04" cy="145.82" r="6.5" fill="#303030" stroke="none"/><circle c' +
+    'x="246.94" cy="139.84" r="3" fill="#FFFFFF" stroke="none"/><path d="M 252 134 C 246 ' +
+    '114 252 98 268 94 C 262 106 262 120 268 132 Z" fill="#FFFFFF" stroke="#303030" strok' +
+    'e-width="6" stroke-linejoin="round"/><path d="M 222 174 C 202 212 204 262 224 298 C ' +
+    '242 328 270 342 298 334 C 332 324 346 290 332 264 C 322 286 302 298 284 290 C 262 28' +
+    '0 252 252 256 222 C 258 200 260 184 252 172 Z" fill="#FFFFFF" stroke="#303030" strok' +
+    'e-width="8" stroke-linejoin="round"/><path d="M 220 232 C 234 228 248 230 258 238 M ' +
+    '216 270 C 230 266 246 268 258 276" fill="none" stroke="#303030" stroke-width="5" str' +
+    'oke-linecap="round" stroke-linejoin="round"/><path d="M 332 264 C 354 272 350 302 32' +
+    '8 306 C 338 314 358 308 362 292 C 366 308 354 324 334 324" fill="none" stroke="#3030' +
+    '30" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M 238 ' +
+    '302 C 222 322 218 342 224 358 C 234 350 246 332 252 316 Z" fill="#FFFFFF" stroke="#3' +
+    '03030" stroke-width="7" stroke-linejoin="round"/>',
+  ),
+  mk('animals-starfish', 'ستارهٔ دریایی', 'Starfish', 1,
+    '<polygon points="256,116 297,209 399,220 323,288 344,387 256,336 168,387 189,288 113' +
+    ',220 215,209" fill="#FFFFFF" stroke="#303030" stroke-width="8" stroke-linejoin="roun' +
+    'd"/><circle cx="230" cy="250" r="16" fill="#FFFFFF" stroke="#303030" stroke-width="7' +
+    '"/><circle cx="231.28" cy="252.24" r="8" fill="#303030" stroke="none"/><circle cx="2' +
+    '36.08" cy="244.88" r="3" fill="#FFFFFF" stroke="none"/><circle cx="282" cy="250" r="' +
+    '16" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><circle cx="283.28" cy="252.24' +
+    '" r="8" fill="#303030" stroke="none"/><circle cx="288.08" cy="244.88" r="3" fill="#F' +
+    'FFFFF" stroke="none"/><path d="M 246 288 Q 256 297 266 288" fill="none" stroke="#303' +
+    '030" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="16' +
+    '0" cy="202" r="5" fill="#303030" stroke="none"/><circle cx="352" cy="202" r="5" fill' +
+    '="#303030" stroke="none"/><circle cx="256" cy="394" r="5" fill="#303030" stroke="non' +
+    'e"/><circle cx="148" cy="328" r="5" fill="#303030" stroke="none"/><circle cx="364" c' +
+    'y="328" r="5" fill="#303030" stroke="none"/><circle cx="212" cy="274" r="10" fill="#' +
+    'FFFFFF" stroke="#303030" stroke-width="4"/><circle cx="212" cy="274" r="4" fill="#FF' +
+    'FFFF" stroke="#303030" stroke-width="4"/><circle cx="300" cy="274" r="10" fill="#FFF' +
+    'FFF" stroke="#303030" stroke-width="4"/><circle cx="300" cy="274" r="4" fill="#FFFFF' +
+    'F" stroke="#303030" stroke-width="4"/><circle cx="120" cy="122" r="12" fill="#FFFFFF' +
+    '" stroke="#303030" stroke-width="5"/><circle cx="396" cy="118" r="10" fill="#FFFFFF"' +
+    ' stroke="#303030" stroke-width="5"/>',
+  ),
+  mk('animals-seal', 'فوک', 'Seal', 1,
+    '<path d="M 118 452 C 130 420 200 412 256 416 C 320 420 380 428 394 452 Z" fill="#FFF' +
+    'FFF" stroke="#303030" stroke-width="8" stroke-linejoin="round"/><path d="M 150 424 C' +
+    ' 140 350 180 290 260 284 C 330 280 380 320 380 370 C 380 400 360 420 330 424 Z" fill' +
+    '="#FFFFFF" stroke="#303030" stroke-width="8" stroke-linejoin="round"/><ellipse cx="1' +
+    '78" cy="300" rx="44" ry="38" fill="#FFFFFF" stroke="#303030" stroke-width="8"/><circ' +
+    'le cx="168" cy="292" r="14" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><circl' +
+    'e cx="169.12" cy="293.96" r="7" fill="#303030" stroke="none"/><circle cx="173.32" cy' +
+    '="287.52" r="3" fill="#FFFFFF" stroke="none"/><polygon points="142,306 158,306 150,3' +
+    '16" fill="#303030" stroke="#303030" stroke-width="5" stroke-linejoin="round"/><line ' +
+    'x1="136" y1="311.8" x2="106" y2="309" stroke="#303030" stroke-width="4" stroke-linec' +
+    'ap="round"/><line x1="136" y1="320.2" x2="106" y2="323" stroke="#303030" stroke-widt' +
+    'h="4" stroke-linecap="round"/><line x1="168" y1="311.8" x2="198" y2="309" stroke="#3' +
+    '03030" stroke-width="4" stroke-linecap="round"/><line x1="168" y1="320.2" x2="198" y' +
+    '2="323" stroke="#303030" stroke-width="4" stroke-linecap="round"/><path d="M 158 322' +
+    ' Q 172 332 188 326" fill="none" stroke="#303030" stroke-width="6" stroke-linecap="ro' +
+    'und" stroke-linejoin="round"/><path d="M 152 424 C 132 430 120 444 122 452 L 170 452' +
+    ' C 162 442 158 432 152 424 Z" fill="#FFFFFF" stroke="#303030" stroke-width="7" strok' +
+    'e-linejoin="round"/><path d="M 320 424 C 340 432 348 444 344 452 L 300 452 C 306 440' +
+    ' 312 430 320 424 Z" fill="#FFFFFF" stroke="#303030" stroke-width="7" stroke-linejoin' +
+    '="round"/><circle cx="136" cy="262" r="32" fill="#FFFFFF" stroke="#303030" stroke-wi' +
+    'dth="7"/><path d="M 136 294 L 146 306" fill="none" stroke="#303030" stroke-width="5"' +
+    ' stroke-linecap="round" stroke-linejoin="round"/>',
+  ),
+  mk('animals-walrus', 'گرمار', 'Walrus', 2,
+    '<path d="M 108 452 C 140 430 200 424 256 424 C 320 424 380 432 404 452 Z" fill="#FFF' +
+    'FFF" stroke="#303030" stroke-width="8" stroke-linejoin="round"/><path d="M 150 428 C' +
+    ' 138 360 176 300 256 296 C 336 292 376 340 372 392 C 370 412 356 426 336 428 Z" fill' +
+    '="#FFFFFF" stroke="#303030" stroke-width="8" stroke-linejoin="round"/><ellipse cx="1' +
+    '80" cy="312" rx="48" ry="42" fill="#FFFFFF" stroke="#303030" stroke-width="8"/><circ' +
+    'le cx="166" cy="300" r="14" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><circl' +
+    'e cx="167.12" cy="301.96" r="7" fill="#303030" stroke="none"/><circle cx="171.32" cy' +
+    '="295.52" r="3" fill="#FFFFFF" stroke="none"/><circle cx="204" cy="300" r="14" fill=' +
+    '"#FFFFFF" stroke="#303030" stroke-width="7"/><circle cx="205.12" cy="301.96" r="7" f' +
+    'ill="#303030" stroke="none"/><circle cx="209.32" cy="295.52" r="3" fill="#FFFFFF" st' +
+    'roke="none"/><ellipse cx="184" cy="334" rx="26" ry="18" fill="#FFFFFF" stroke="#3030' +
+    '30" stroke-width="6"/><circle cx="176" cy="330" r="5" fill="#303030" stroke="none"/>' +
+    '<circle cx="194" cy="330" r="5" fill="#303030" stroke="none"/><path d="M 170 352 L 1' +
+    '66 404 M 200 354 L 200 406" fill="none" stroke="#303030" stroke-width="8" stroke-lin' +
+    'ecap="round" stroke-linejoin="round"/><line x1="158" y1="333.8" x2="132" y2="331" st' +
+    'roke="#303030" stroke-width="4" stroke-linecap="round"/><line x1="158" y1="342.2" x2' +
+    '="132" y2="345" stroke="#303030" stroke-width="4" stroke-linecap="round"/><line x1="' +
+    '210" y1="333.8" x2="236" y2="331" stroke="#303030" stroke-width="4" stroke-linecap="' +
+    'round"/><line x1="210" y1="342.2" x2="236" y2="345" stroke="#303030" stroke-width="4' +
+    '" stroke-linecap="round"/><path d="M 150 428 C 132 436 124 444 126 452 L 168 452 C 1' +
+    '62 442 156 434 150 428 Z" fill="#FFFFFF" stroke="#303030" stroke-width="7" stroke-li' +
+    'nejoin="round"/>',
+  ),
+  mk('animals-turtle', 'لاک‌پشت', 'Turtle', 2,
+    '<path d="M 128 470 L 384 470" fill="none" stroke="#303030" stroke-width="8" stroke-l' +
+    'inecap="round" stroke-linejoin="round"/><path d="M 256 170 C 348 170 396 250 388 330' +
+    ' C 382 400 328 438 256 438 C 184 438 130 400 124 330 C 116 250 164 170 256 170 Z" fi' +
+    'll="#FFFFFF" stroke="#303030" stroke-width="8" stroke-linejoin="round"/><path d="M 2' +
+    '56 212 L 256 262 M 180 252 L 214 284 M 332 252 L 298 284 M 158 322 L 206 314 M 354 3' +
+    '22 L 306 314 M 212 368 L 242 348 M 300 368 L 270 348" fill="none" stroke="#303030" s' +
+    'troke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="256" cy=' +
+    '"300" r="88" fill="#FFFFFF" stroke="#303030" stroke-width="6"/><circle cx="256" cy="' +
+    '452" r="44" fill="#FFFFFF" stroke="#303030" stroke-width="8"/><circle cx="238" cy="4' +
+    '44" r="12" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><circle cx="238.96" cy=' +
+    '"445.68" r="6" fill="#303030" stroke="none"/><circle cx="242.56" cy="440.16" r="3" f' +
+    'ill="#FFFFFF" stroke="none"/><circle cx="274" cy="444" r="12" fill="#FFFFFF" stroke=' +
+    '"#303030" stroke-width="7"/><circle cx="274.96" cy="445.68" r="6" fill="#303030" str' +
+    'oke="none"/><circle cx="278.56" cy="440.16" r="3" fill="#FFFFFF" stroke="none"/><pat' +
+    'h d="M 246 464 Q 256 472 266 464" fill="none" stroke="#303030" stroke-width="6" stro' +
+    'ke-linecap="round" stroke-linejoin="round"/><ellipse cx="146" cy="452" rx="24" ry="1' +
+    '5" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><ellipse cx="366" cy="452" rx="' +
+    '24" ry="15" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><ellipse cx="214" cy="' +
+    '460" rx="20" ry="11" fill="#FFFFFF" stroke="#303030" stroke-width="6"/><ellipse cx="' +
+    '298" cy="460" rx="20" ry="11" fill="#FFFFFF" stroke="#303030" stroke-width="6"/>',
+  ),
+]
+
+const ANIMALS_CREEP: ColoringTemplate[] = [
+  mk('animals-frog', 'قورباغه', 'Frog', 1,
+    '<path d="M 130 452 C 150 434 220 428 256 430 C 300 432 360 438 382 452 Z" fill="#FFF' +
+    'FFF" stroke="#303030" stroke-width="8" stroke-linejoin="round"/><ellipse cx="256" cy' +
+    '="350" rx="118" ry="98" fill="#FFFFFF" stroke="#303030" stroke-width="8"/><ellipse c' +
+    'x="256" cy="382" rx="66" ry="54" fill="#FFFFFF" stroke="#303030" stroke-width="6"/><' +
+    'circle cx="178" cy="220" r="34" fill="#FFFFFF" stroke="#303030" stroke-width="8"/><c' +
+    'ircle cx="334" cy="220" r="34" fill="#FFFFFF" stroke="#303030" stroke-width="8"/><ci' +
+    'rcle cx="178" cy="220" r="22" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><cir' +
+    'cle cx="179.76" cy="223.08" r="11" fill="#303030" stroke="none"/><circle cx="186.36"' +
+    ' cy="212.96" r="3.74" fill="#FFFFFF" stroke="none"/><circle cx="334" cy="220" r="22"' +
+    ' fill="#FFFFFF" stroke="#303030" stroke-width="7"/><circle cx="335.76" cy="223.08" r' +
+    '="11" fill="#303030" stroke="none"/><circle cx="342.36" cy="212.96" r="3.74" fill="#' +
+    'FFFFFF" stroke="none"/><path d="M 176 302 Q 256 338 336 302" fill="none" stroke="#30' +
+    '3030" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="2' +
+    '40" cy="268" r="4" fill="#303030" stroke="none"/><circle cx="272" cy="268" r="4" fil' +
+    'l="#303030" stroke="none"/><circle cx="168" cy="302" r="14" fill="#FFFFFF" stroke="#' +
+    '303030" stroke-width="4"/><circle cx="168" cy="302" r="5.6" fill="#FFFFFF" stroke="#' +
+    '303030" stroke-width="4"/><circle cx="344" cy="302" r="14" fill="#FFFFFF" stroke="#3' +
+    '03030" stroke-width="4"/><circle cx="344" cy="302" r="5.6" fill="#FFFFFF" stroke="#3' +
+    '03030" stroke-width="4"/><path d="M 158 404 C 130 418 122 438 134 450 L 172 450 C 16' +
+    '0 442 158 426 166 414 Z" fill="#FFFFFF" stroke="#303030" stroke-width="7" stroke-lin' +
+    'ejoin="round"/><path d="M 354 404 C 382 418 390 438 378 450 L 340 450 C 352 442 354 ' +
+    '426 346 414 Z" fill="#FFFFFF" stroke="#303030" stroke-width="7" stroke-linejoin="rou' +
+    'nd"/>',
+  ),
+  mk('animals-toad', 'وزغ', 'Toad', 2,
+    '<path d="M 128 458 L 384 458" fill="none" stroke="#303030" stroke-width="8" stroke-l' +
+    'inecap="round" stroke-linejoin="round"/><ellipse cx="256" cy="358" rx="128" ry="92" ' +
+    'fill="#FFFFFF" stroke="#303030" stroke-width="8"/><circle cx="172" cy="232" r="30" f' +
+    'ill="#FFFFFF" stroke="#303030" stroke-width="8"/><circle cx="340" cy="232" r="30" fi' +
+    'll="#FFFFFF" stroke="#303030" stroke-width="8"/><circle cx="172" cy="232" r="20" fil' +
+    'l="#FFFFFF" stroke="#303030" stroke-width="7"/><circle cx="173.6" cy="234.8" r="10" ' +
+    'fill="#303030" stroke="none"/><circle cx="179.6" cy="225.6" r="3.4" fill="#FFFFFF" s' +
+    'troke="none"/><circle cx="340" cy="232" r="20" fill="#FFFFFF" stroke="#303030" strok' +
+    'e-width="7"/><circle cx="341.6" cy="234.8" r="10" fill="#303030" stroke="none"/><cir' +
+    'cle cx="347.6" cy="225.6" r="3.4" fill="#FFFFFF" stroke="none"/><path d="M 164 316 Q' +
+    ' 256 352 348 316" fill="none" stroke="#303030" stroke-width="7" stroke-linecap="roun' +
+    'd" stroke-linejoin="round"/><circle cx="240" cy="280" r="4" fill="#303030" stroke="n' +
+    'one"/><circle cx="272" cy="280" r="4" fill="#303030" stroke="none"/><circle cx="196"' +
+    ' cy="320" r="6" fill="#303030" stroke="none"/><circle cx="320" cy="322" r="6" fill="' +
+    '#303030" stroke="none"/><circle cx="230" cy="402" r="6" fill="#303030" stroke="none"' +
+    '/><circle cx="286" cy="404" r="6" fill="#303030" stroke="none"/><circle cx="164" cy=' +
+    '"316" r="13" fill="#FFFFFF" stroke="#303030" stroke-width="4"/><circle cx="164" cy="' +
+    '316" r="5.2" fill="#FFFFFF" stroke="#303030" stroke-width="4"/><circle cx="348" cy="' +
+    '316" r="13" fill="#FFFFFF" stroke="#303030" stroke-width="4"/><circle cx="348" cy="3' +
+    '16" r="5.2" fill="#FFFFFF" stroke="#303030" stroke-width="4"/><ellipse cx="180" cy="' +
+    '448" rx="26" ry="14" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><ellipse cx="' +
+    '332" cy="448" rx="26" ry="14" fill="#FFFFFF" stroke="#303030" stroke-width="7"/>',
+  ),
+  mk('animals-snake', 'مار', 'Snake', 2,
+    '<ellipse cx="256" cy="360" rx="130" ry="62" fill="#FFFFFF" stroke="#303030" stroke-w' +
+    'idth="8"/><ellipse cx="256" cy="330" rx="104" ry="52" fill="#FFFFFF" stroke="#303030' +
+    '" stroke-width="8"/><ellipse cx="256" cy="306" rx="78" ry="42" fill="#FFFFFF" stroke' +
+    '="#303030" stroke-width="8"/><path d="M 178 282 C 172 224 192 172 238 150 C 272 134 ' +
+    '308 144 316 170 C 322 192 306 208 284 204 C 298 198 304 186 298 174 C 290 158 264 15' +
+    '6 242 170 C 208 190 194 234 200 280 Z" fill="#FFFFFF" stroke="#303030" stroke-width=' +
+    '"8" stroke-linejoin="round"/><ellipse cx="264" cy="162" rx="52" ry="36" fill="#FFFFF' +
+    'F" stroke="#303030" stroke-width="8"/><circle cx="246" cy="154" r="13" fill="#FFFFFF' +
+    '" stroke="#303030" stroke-width="7"/><circle cx="247.04" cy="155.82" r="6.5" fill="#' +
+    '303030" stroke="none"/><circle cx="250.94" cy="149.84" r="3" fill="#FFFFFF" stroke="' +
+    'none"/><circle cx="282" cy="154" r="13" fill="#FFFFFF" stroke="#303030" stroke-width' +
+    '="7"/><circle cx="283.04" cy="155.82" r="6.5" fill="#303030" stroke="none"/><circle ' +
+    'cx="286.94" cy="149.84" r="3" fill="#FFFFFF" stroke="none"/><path d="M 288 178 L 318' +
+    ' 178 M 318 178 L 330 170 M 318 178 L 330 186" fill="none" stroke="#303030" stroke-wi' +
+    'dth="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M 200 356 C 230 348' +
+    ' 282 348 312 356 M 216 326 C 240 320 272 320 296 326" fill="none" stroke="#303030" s' +
+    'troke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="224" cy=' +
+    '"174" r="9" fill="#FFFFFF" stroke="#303030" stroke-width="4"/><circle cx="224" cy="1' +
+    '74" r="3.6" fill="#FFFFFF" stroke="#303030" stroke-width="4"/><circle cx="304" cy="1' +
+    '74" r="9" fill="#FFFFFF" stroke="#303030" stroke-width="4"/><circle cx="304" cy="174' +
+    '" r="3.6" fill="#FFFFFF" stroke="#303030" stroke-width="4"/>',
+  ),
+  mk('animals-lizard', 'مارمولک', 'Lizard', 2,
+    '<path d="M 128 458 L 384 458" fill="none" stroke="#303030" stroke-width="8" stroke-l' +
+    'inecap="round" stroke-linejoin="round"/><path d="M 150 380 C 160 320 210 290 270 296' +
+    ' C 320 302 350 330 352 364 C 350 388 330 404 300 404 L 190 404 C 168 404 148 398 150' +
+    ' 380 Z" fill="#FFFFFF" stroke="#303030" stroke-width="8" stroke-linejoin="round"/><e' +
+    'llipse cx="160" cy="300" rx="40" ry="34" fill="#FFFFFF" stroke="#303030" stroke-widt' +
+    'h="8"/><circle cx="150" cy="292" r="13" fill="#FFFFFF" stroke="#303030" stroke-width' +
+    '="7"/><circle cx="151.04" cy="293.82" r="6.5" fill="#303030" stroke="none"/><circle ' +
+    'cx="154.94" cy="287.84" r="3" fill="#FFFFFF" stroke="none"/><path d="M 136 314 Q 146' +
+    ' 322 156 314" fill="none" stroke="#303030" stroke-width="6" stroke-linecap="round" s' +
+    'troke-linejoin="round"/><path d="M 352 368 C 402 360 428 330 424 296 C 422 274 404 2' +
+    '66 390 276 C 402 280 408 292 404 304 C 398 326 374 344 348 348" fill="none" stroke="' +
+    '#303030" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><polygon p' +
+    'oints="220,298 230,272 244,298" fill="#FFFFFF" stroke="#303030" stroke-width="5" str' +
+    'oke-linejoin="round"/><polygon points="260,298 272,270 286,298" fill="#FFFFFF" strok' +
+    'e="#303030" stroke-width="5" stroke-linejoin="round"/><polygon points="300,304 314,2' +
+    '78 326,308" fill="#FFFFFF" stroke="#303030" stroke-width="5" stroke-linejoin="round"' +
+    '/><path d="M 196 398 C 180 422 172 440 178 452 C 186 444 198 428 208 412 Z" fill="#F' +
+    'FFFFF" stroke="#303030" stroke-width="7" stroke-linejoin="round"/><path d="M 300 404' +
+    ' C 292 428 290 444 298 454 C 306 446 314 428 318 412 Z" fill="#FFFFFF" stroke="#3030' +
+    '30" stroke-width="7" stroke-linejoin="round"/>',
+  ),
+  mk('animals-crocodile', 'کروکودیل', 'Crocodile', 3,
+    '<path d="M 128 458 L 384 458" fill="none" stroke="#303030" stroke-width="8" stroke-l' +
+    'inecap="round" stroke-linejoin="round"/><path d="M 120 340 C 140 300 200 280 270 284' +
+    ' C 330 288 370 310 384 340 C 372 372 340 390 300 390 L 180 390 C 146 388 116 372 120' +
+    ' 340 Z" fill="#FFFFFF" stroke="#303030" stroke-width="8" stroke-linejoin="round"/><p' +
+    'ath d="M 130 320 C 108 312 84 316 72 334 C 62 350 70 366 88 368 C 108 370 126 360 13' +
+    '6 348 Z" fill="#FFFFFF" stroke="#303030" stroke-width="8" stroke-linejoin="round"/><' +
+    'path d="M 76 338 L 96 326 L 108 340 L 122 330" fill="none" stroke="#303030" stroke-w' +
+    'idth="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M 78 356 L 94 366 ' +
+    'L 108 354 L 120 364" fill="none" stroke="#303030" stroke-width="6" stroke-linecap="r' +
+    'ound" stroke-linejoin="round"/><circle cx="96" cy="310" r="12" fill="#FFFFFF" stroke' +
+    '="#303030" stroke-width="6"/><circle cx="122" cy="304" r="10" fill="#FFFFFF" stroke=' +
+    '"#303030" stroke-width="6"/><circle cx="98" cy="308" r="9" fill="#FFFFFF" stroke="#3' +
+    '03030" stroke-width="7"/><circle cx="98.72" cy="309.26" r="4.5" fill="#303030" strok' +
+    'e="none"/><circle cx="101.42" cy="305.12" r="3" fill="#FFFFFF" stroke="none"/><polyg' +
+    'on points="220,286 232,262 246,288" fill="#FFFFFF" stroke="#303030" stroke-width="5"' +
+    ' stroke-linejoin="round"/><polygon points="270,288 284,262 298,290" fill="#FFFFFF" s' +
+    'troke="#303030" stroke-width="5" stroke-linejoin="round"/><polygon points="320,296 3' +
+    '36,272 348,300" fill="#FFFFFF" stroke="#303030" stroke-width="5" stroke-linejoin="ro' +
+    'und"/><path d="M 384 340 C 430 330 456 300 462 268 C 466 310 452 356 400 372 C 394 3' +
+    '60 388 348 384 340 Z" fill="#FFFFFF" stroke="#303030" stroke-width="8" stroke-linejo' +
+    'in="round"/><rect x="200" y="390" width="24" height="56" rx="10" fill="#FFFFFF" stro' +
+    'ke="#303030" stroke-width="7"/><rect x="300" y="390" width="24" height="56" rx="10" ' +
+    'fill="#FFFFFF" stroke="#303030" stroke-width="7"/><ellipse cx="212" cy="450" rx="18"' +
+    ' ry="10" fill="#FFFFFF" stroke="#303030" stroke-width="6"/><ellipse cx="312" cy="450' +
+    '" rx="18" ry="10" fill="#FFFFFF" stroke="#303030" stroke-width="6"/>',
+  ),
+  mk('animals-chameleon', 'آفتاب‌پرست', 'Chameleon', 3,
+    '<path d="M 70 150 L 440 150" fill="none" stroke="#303030" stroke-width="9" stroke-li' +
+    'necap="round" stroke-linejoin="round"/><path d="M 92 150 C 88 130 100 120 116 124 Z"' +
+    ' fill="#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><path d="' +
+    'M 396 150 C 400 132 390 122 376 126 Z" fill="#FFFFFF" stroke="#303030" stroke-width=' +
+    '"6" stroke-linejoin="round"/><path d="M 180 152 C 170 220 186 290 240 312 C 288 330 ' +
+    '340 314 356 276 C 366 250 352 232 332 238 C 348 246 350 262 338 274 C 320 292 284 29' +
+    '2 258 272 C 226 246 216 200 222 152 Z" fill="#FFFFFF" stroke="#303030" stroke-width=' +
+    '"8" stroke-linejoin="round"/><path d="M 356 276 C 390 286 404 262 392 246 C 384 236 ' +
+    '370 242 374 254 C 377 262 386 260 386 252" fill="none" stroke="#303030" stroke-width' +
+    '="7" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="206" cy="192" rx="' +
+    '46" ry="40" fill="#FFFFFF" stroke="#303030" stroke-width="8"/><circle cx="200" cy="1' +
+    '84" r="22" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><circle cx="200" cy="18' +
+    '4" r="9" fill="#303030" stroke="none"/><path d="M 166 206 C 156 212 148 220 144 230 ' +
+    'L 172 234 C 164 226 162 216 166 206 Z" fill="none" stroke="#303030" stroke-width="6"' +
+    ' stroke-linecap="round" stroke-linejoin="round"/><polygon points="250,168 262,146 27' +
+    '6,170" fill="#FFFFFF" stroke="#303030" stroke-width="5" stroke-linejoin="round"/><po' +
+    'lygon points="290,176 304,156 316,182" fill="#FFFFFF" stroke="#303030" stroke-width=' +
+    '"5" stroke-linejoin="round"/><path d="M 180 152 C 174 138 182 128 194 130 C 188 138 ' +
+    '188 146 192 152 Z" fill="#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejoin=' +
+    '"round"/><path d="M 234 152 C 230 138 238 128 250 130 C 244 138 244 146 248 152 Z" f' +
+    'ill="#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><path d="M ' +
+    '173 216 Q 182 224 191 216" fill="none" stroke="#303030" stroke-width="6" stroke-line' +
+    'cap="round" stroke-linejoin="round"/>',
+  ),
+  mk('animals-snail', 'حلزون', 'Snail', 1,
+    '<path d="M 90 448 L 430 448" fill="none" stroke="#303030" stroke-width="7" stroke-li' +
+    'necap="round" stroke-linejoin="round"/><path d="M 140 448 C 130 400 150 372 190 368 ' +
+    'L 330 368 C 370 372 390 400 384 448 Z" fill="#FFFFFF" stroke="#303030" stroke-width=' +
+    '"8" stroke-linejoin="round"/><circle cx="300" cy="282" r="94" fill="#FFFFFF" stroke=' +
+    '"#303030" stroke-width="8"/><path d="M 240 282 a 60 60 0 1 1 120 0 a 44 44 0 1 0 -88' +
+    ' 0 a 28 28 0 1 1 56 0" fill="none" stroke="#303030" stroke-width="6" stroke-linecap=' +
+    '"round" stroke-linejoin="round"/><ellipse cx="170" cy="402" rx="44" ry="34" fill="#F' +
+    'FFFFF" stroke="#303030" stroke-width="8"/><circle cx="160" cy="390" r="12" fill="#FF' +
+    'FFFF" stroke="#303030" stroke-width="7"/><circle cx="160.96" cy="391.68" r="6" fill=' +
+    '"#303030" stroke="none"/><circle cx="164.56" cy="386.16" r="3" fill="#FFFFFF" stroke' +
+    '="none"/><line x1="150" y1="358" x2="140" y2="318" stroke="#303030" stroke-width="6"' +
+    ' stroke-linecap="round"/><circle cx="138" cy="308" r="12" fill="#FFFFFF" stroke="#30' +
+    '3030" stroke-width="6"/><line x1="186" y1="360" x2="196" y2="322" stroke="#303030" s' +
+    'troke-width="6" stroke-linecap="round"/><circle cx="198" cy="312" r="12" fill="#FFFF' +
+    'FF" stroke="#303030" stroke-width="6"/><path d="M 163 418 Q 172 426 181 418" fill="n' +
+    'one" stroke="#303030" stroke-width="6" stroke-linecap="round" stroke-linejoin="round' +
+    '"/>',
+  ),
+]
 
 const ANIMALS_BIRDS: ColoringTemplate[] = [
-  // flamingo — one leg S neck
+  mk('animals-penguin', 'پنگوئن', 'Penguin', 1,
+    '<path d="M 96 452 Q 144 430 192 452 Q 240 474 288 452 Q 336 430 384 452 Q 410 464 42' +
+    '8 458" fill="none" stroke="#303030" stroke-width="7" stroke-linecap="round" stroke-l' +
+    'inejoin="round"/><ellipse cx="256" cy="320" rx="108" ry="128" fill="#FFFFFF" stroke=' +
+    '"#303030" stroke-width="8"/><ellipse cx="256" cy="350" rx="70" ry="88" fill="#FFFFFF' +
+    '" stroke="#303030" stroke-width="6"/><path d="M 148 262 C 130 302 132 352 158 382 C ' +
+    '150 332 156 292 172 264 Z" fill="#FFFFFF" stroke="#303030" stroke-width="7" stroke-l' +
+    'inejoin="round"/><path d="M 364 262 C 382 302 380 352 354 382 C 362 332 356 292 340 ' +
+    '264 Z" fill="#FFFFFF" stroke="#303030" stroke-width="7" stroke-linejoin="round"/><ci' +
+    'rcle cx="256" cy="190" r="76" fill="#FFFFFF" stroke="#303030" stroke-width="8"/><pat' +
+    'h d="M 180 192 C 180 148 214 114 256 114 C 298 114 332 148 332 192 C 332 168 300 142' +
+    ' 256 142 C 212 142 180 168 180 192 Z" fill="#303030" stroke="#303030" stroke-width="' +
+    '6" stroke-linejoin="round"/><circle cx="230" cy="194" r="18" fill="#FFFFFF" stroke="' +
+    '#303030" stroke-width="7"/><circle cx="231.44" cy="196.52" r="9" fill="#303030" stro' +
+    'ke="none"/><circle cx="236.84" cy="188.24" r="3.06" fill="#FFFFFF" stroke="none"/><c' +
+    'ircle cx="282" cy="194" r="18" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><ci' +
+    'rcle cx="283.44" cy="196.52" r="9" fill="#303030" stroke="none"/><circle cx="288.84"' +
+    ' cy="188.24" r="3.06" fill="#FFFFFF" stroke="none"/><polygon points="243,218 269,218' +
+    ' 256,240" fill="#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/>' +
+    '<polygon points="216,452 246,452 240,470 222,470" fill="#FFFFFF" stroke="#303030" st' +
+    'roke-width="6" stroke-linejoin="round"/><polygon points="266,452 296,452 290,470 272' +
+    ',470" fill="#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/>',
+  ),
+  mk('animals-owl', 'جغد', 'Owl', 2,
+    '<path d="M 130 456 L 382 456" fill="none" stroke="#303030" stroke-width="8" stroke-l' +
+    'inecap="round" stroke-linejoin="round"/><ellipse cx="256" cy="320" rx="104" ry="118"' +
+    ' fill="#FFFFFF" stroke="#303030" stroke-width="8"/><circle cx="256" cy="186" r="92" ' +
+    'fill="#FFFFFF" stroke="#303030" stroke-width="8"/><polygon points="182,130 162,76 21' +
+    '8,112" fill="#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><po' +
+    'lygon points="330,130 350,76 294,112" fill="#FFFFFF" stroke="#303030" stroke-width="' +
+    '6" stroke-linejoin="round"/><circle cx="222" cy="176" r="30" fill="#FFFFFF" stroke="' +
+    '#303030" stroke-width="7"/><circle cx="224.4" cy="180.2" r="15" fill="#303030" strok' +
+    'e="none"/><circle cx="233.4" cy="166.4" r="5.1" fill="#FFFFFF" stroke="none"/><circl' +
+    'e cx="290" cy="176" r="30" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><circle' +
+    ' cx="292.4" cy="180.2" r="15" fill="#303030" stroke="none"/><circle cx="301.4" cy="1' +
+    '66.4" r="5.1" fill="#FFFFFF" stroke="none"/><polygon points="244,214 268,214 256,236' +
+    '" fill="#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><path d=' +
+    '"M 196 130 Q 256 118 316 130" fill="none" stroke="#303030" stroke-width="5" stroke-l' +
+    'inecap="round" stroke-linejoin="round"/><path d="M 200 300 L 256 340 L 312 300" fill' +
+    '="none" stroke="#303030" stroke-width="6" stroke-linecap="round" stroke-linejoin="ro' +
+    'und"/><path d="M 212 342 L 256 378 L 300 342" fill="none" stroke="#303030" stroke-wi' +
+    'dth="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="186" cy="260" r=' +
+    '"16" fill="#FFFFFF" stroke="#303030" stroke-width="5"/><circle cx="326" cy="260" r="' +
+    '16" fill="#FFFFFF" stroke="#303030" stroke-width="5"/><path d="M 232 438 L 232 456 M' +
+    ' 280 438 L 280 456" fill="none" stroke="#303030" stroke-width="7" stroke-linecap="ro' +
+    'und" stroke-linejoin="round"/>',
+  ),
+  mk('animals-parrot', 'طوطی', 'Parrot', 2,
+    '<path d="M 140 460 L 390 460" fill="none" stroke="#303030" stroke-width="9" stroke-l' +
+    'inecap="round" stroke-linejoin="round"/><polygon points="414,380 470,318 460,398 416' +
+    ',430" fill="#FFFFFF" stroke="#303030" stroke-width="7" stroke-linejoin="round"/><ell' +
+    'ipse cx="256" cy="340" rx="96" ry="104" fill="#FFFFFF" stroke="#303030" stroke-width' +
+    '="8"/><path d="M 286 298.6 C 352.6 313 356.2 379.6 298.6 403 C 278.8 376 277 325.6 2' +
+    '86 298.6 Z" fill="#FFFFFF" stroke="#303030" stroke-width="7" stroke-linejoin="round"' +
+    '/><circle cx="256" cy="190" r="66" fill="#FFFFFF" stroke="#303030" stroke-width="8"/' +
+    '><polygon points="218,134 234,96 254,128" fill="#FFFFFF" stroke="#303030" stroke-wid' +
+    'th="6" stroke-linejoin="round"/><polygon points="294,134 310,92 328,124" fill="#FFFF' +
+    'FF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><polygon points="256,' +
+    '126 272,88 290,124" fill="#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejoin' +
+    '="round"/><circle cx="232" cy="182" r="16" fill="#FFFFFF" stroke="#303030" stroke-wi' +
+    'dth="7"/><circle cx="233.28" cy="184.24" r="8" fill="#303030" stroke="none"/><circle' +
+    ' cx="238.08" cy="176.88" r="3" fill="#FFFFFF" stroke="none"/><circle cx="280" cy="18' +
+    '2" r="16" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><circle cx="281.28" cy="' +
+    '184.24" r="8" fill="#303030" stroke="none"/><circle cx="286.08" cy="176.88" r="3" fi' +
+    'll="#FFFFFF" stroke="none"/><path d="M 268 204 C 300 208 312 228 300 248 C 292 238 2' +
+    '76 234 262 236 Z" fill="#FFFFFF" stroke="#303030" stroke-width="7" stroke-linejoin="' +
+    'round"/><path d="M 226 380 L 226 458 M 286 380 L 286 458" fill="none" stroke="#30303' +
+    '0" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="210"' +
+    ' cy="208" r="10" fill="#FFFFFF" stroke="#303030" stroke-width="4"/><circle cx="210" ' +
+    'cy="208" r="4" fill="#FFFFFF" stroke="#303030" stroke-width="4"/><circle cx="302" cy' +
+    '="208" r="10" fill="#FFFFFF" stroke="#303030" stroke-width="4"/><circle cx="302" cy=' +
+    '"208" r="4" fill="#FFFFFF" stroke="#303030" stroke-width="4"/>',
+  ),
   mk('animals-flamingo', 'فلامینگو', 'Flamingo', 2,
-    E(300, 240, 60, 54, 6) +
-    P('M 350 264 C 366 280 376 300 374 318 C 372 336 362 348 350 352 L 344 344 C 356 336 362 324 360 308 C 358 290 348 274 336 262', 6) +
-    C(258, 130, 34, 6) +
-    eye(246, 122, 11) +
-    DOT(246, 122, 6) +
-    P('M 232 138 C 234 128 242 122 254 122 L 254 132 L 246 134 Z', 5) +
-    PN('M 240 90 L 246 116 M 268 88 L 260 114', 5) +
-    P('M 240 184 C 210 200 184 228 176 260 C 174 272 182 280 194 278 C 206 254 226 234 250 222', 7) +
-    PN('M 250 222 L 268 250', 6) +
-    limb(318, 350, 318, 440, 14) +
-    PN('M 300 440 L 336 440', 5) +
-    limb(284, 350, 282, 420, 14) +
-    PN('M 270 420 L 296 420', 5) +
-    PN('M 138 452 L 372 452', 5),
+    '<path d="M 96 460 Q 144 438 192 460 Q 240 482 288 460 Q 336 438 384 460 Q 410 472 42' +
+    '8 466" fill="none" stroke="#303030" stroke-width="7" stroke-linecap="round" stroke-l' +
+    'inejoin="round"/><ellipse cx="300" cy="350" rx="92" ry="70" fill="#FFFFFF" stroke="#' +
+    '303030" stroke-width="8"/><path d="M 322 312 C 352 292 362 262 352 232 C 344 202 322' +
+    ' 182 298 182 C 276 182 264 198 268 216 C 272 234 288 240 302 234 Z" fill="#FFFFFF" s' +
+    'troke="#303030" stroke-width="8" stroke-linejoin="round"/><ellipse cx="262" cy="192"' +
+    ' rx="30" ry="24" fill="#FFFFFF" stroke="#303030" stroke-width="8"/><circle cx="256" ' +
+    'cy="184" r="12" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><circle cx="256.96' +
+    '" cy="185.68" r="6" fill="#303030" stroke="none"/><circle cx="260.56" cy="180.16" r=' +
+    '"3" fill="#FFFFFF" stroke="none"/><path d="M 236 198 C 222 206 220 218 232 224 C 240' +
+    ' 220 246 212 248 204 Z" fill="#FFFFFF" stroke="#303030" stroke-width="6" stroke-line' +
+    'join="round"/><path d="M 340 330 C 380 320 400 340 396 366 C 380 356 358 356 344 364' +
+    ' Z" fill="#FFFFFF" stroke="#303030" stroke-width="7" stroke-linejoin="round"/><path ' +
+    'd="M 280 418 L 280 460 M 280 440 L 266 462" fill="none" stroke="#303030" stroke-widt' +
+    'h="7" stroke-linecap="round" stroke-linejoin="round"/>',
   ),
-
-  // ostrich — running
-  mk('animals-ostrich', 'شترمرغ', 'Ostrich', 3,
-    E(300, 220, 56, 66, 6) +
-    C(258, 122, 32, 6) +
-    eye(244, 114, 11) +
-    DOT(244, 114, 6) +
-    P('M 228 132 C 230 122 240 116 252 118 L 252 128 L 246 130 Z', 5) +
-    PN('M 246 88 L 252 66 M 270 88 L 262 66', 6) +
-    PN('M 252 66 L 240 60 M 252 66 L 262 60', 5) +
-    PN('M 300 286 C 300 320 300 354 302 386', 7) +
-    PN('M 302 386 L 312 396 M 302 386 L 294 396 M 302 386 L 302 398', 5) +
-    PN('M 272 286 C 274 318 278 348 286 376', 7) +
-    PN('M 286 376 L 296 384 M 286 376 L 278 384 M 286 376 L 286 388', 5) +
-    PN('M 262 156 C 250 168 244 184 244 200 M 336 156 C 350 170 356 186 354 202', 6) +
-    PN('M 138 452 L 372 452', 5),
+  mk('animals-duck', 'اردک', 'Duck', 1,
+    '<path d="M 96 452 Q 144 430 192 452 Q 240 474 288 452 Q 336 430 384 452 Q 410 464 42' +
+    '8 458" fill="none" stroke="#303030" stroke-width="7" stroke-linecap="round" stroke-l' +
+    'inejoin="round"/><polygon points="330,372 398,340 392,396 326,408" fill="#FFFFFF" st' +
+    'roke="#303030" stroke-width="7" stroke-linejoin="round"/><ellipse cx="246" cy="350" ' +
+    'rx="96" ry="84" fill="#FFFFFF" stroke="#303030" stroke-width="8"/><path d="M 300 310' +
+    ' C 360 300 380 340 366 372 C 348 356 322 352 304 362 Z" fill="#FFFFFF" stroke="#3030' +
+    '30" stroke-width="7" stroke-linejoin="round"/><circle cx="216" cy="210" r="62" fill=' +
+    '"#FFFFFF" stroke="#303030" stroke-width="8"/><circle cx="194" cy="200" r="14" fill="' +
+    '#FFFFFF" stroke="#303030" stroke-width="7"/><circle cx="195.12" cy="201.96" r="7" fi' +
+    'll="#303030" stroke="none"/><circle cx="199.32" cy="195.52" r="3" fill="#FFFFFF" str' +
+    'oke="none"/><circle cx="238" cy="200" r="14" fill="#FFFFFF" stroke="#303030" stroke-' +
+    'width="7"/><circle cx="239.12" cy="201.96" r="7" fill="#303030" stroke="none"/><circ' +
+    'le cx="243.32" cy="195.52" r="3" fill="#FFFFFF" stroke="none"/><polygon points="188,' +
+    '221 244,221 236,243 196,243" fill="#FFFFFF" stroke="#303030" stroke-width="6" stroke' +
+    '-linejoin="round"/><circle cx="172" cy="226" r="10" fill="#FFFFFF" stroke="#303030" ' +
+    'stroke-width="4"/><circle cx="172" cy="226" r="4" fill="#FFFFFF" stroke="#303030" st' +
+    'roke-width="4"/><circle cx="260" cy="226" r="10" fill="#FFFFFF" stroke="#303030" str' +
+    'oke-width="4"/><circle cx="260" cy="226" r="4" fill="#FFFFFF" stroke="#303030" strok' +
+    'e-width="4"/>',
   ),
-
-  // emu — walking
-  mk('animals-emu', 'امو', 'Emu', 2,
-    E(300, 224, 54, 70, 6) +
-    C(258, 126, 30, 6) +
-    eye(246, 118, 11) +
-    DOT(246, 118, 6) +
-    P('M 230 136 C 232 126 242 120 254 122 L 254 132 L 248 134 Z', 5) +
-    PN('M 250 92 L 258 70 M 272 92 L 262 70', 5) +
-    PN('M 258 70 L 248 66 M 258 70 L 266 66', 5) +
-    PN('M 300 294 C 300 326 302 356 306 386', 7) +
-    PN('M 306 386 L 316 394 M 306 386 L 298 394 M 306 386 L 306 398', 5) +
-    PN('M 272 292 C 274 322 278 350 284 378', 7) +
-    PN('M 284 378 L 294 386 M 284 378 L 276 386 M 284 378 L 284 390', 5) +
-    PN('M 258 158 C 248 170 244 184 244 198 M 342 158 C 352 172 356 188 354 204', 6) +
-    PN('M 244 108 L 252 104 M 268 108 L 260 104', 4) +
-    PN('M 138 452 L 372 452', 5),
+  mk('animals-duckling', 'جوجهٔ اردک', 'Duckling', 1,
+    '<path d="M 96 448 Q 144 426 192 448 Q 240 470 288 448 Q 336 426 384 448 Q 410 460 42' +
+    '8 454" fill="none" stroke="#303030" stroke-width="7" stroke-linecap="round" stroke-l' +
+    'inejoin="round"/><ellipse cx="246" cy="360" rx="76" ry="66" fill="#FFFFFF" stroke="#' +
+    '303030" stroke-width="8"/><polygon points="318,380 366,362 360,400 314,406" fill="#F' +
+    'FFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><circle cx="210" c' +
+    'y="250" r="48" fill="#FFFFFF" stroke="#303030" stroke-width="8"/><path d="M 162 232 ' +
+    'C 164 196 186 172 212 170 C 238 168 258 190 258 222 L 244 208 L 232 224 L 218 206 L ' +
+    '204 222 L 190 206 L 176 222 Z" fill="#FFFFFF" stroke="#303030" stroke-width="6" stro' +
+    'ke-linejoin="round"/><circle cx="192" cy="246" r="12" fill="#FFFFFF" stroke="#303030' +
+    '" stroke-width="7"/><circle cx="192.96" cy="247.68" r="6" fill="#303030" stroke="non' +
+    'e"/><circle cx="196.56" cy="242.16" r="3" fill="#FFFFFF" stroke="none"/><circle cx="' +
+    '228" cy="246" r="12" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><circle cx="2' +
+    '28.96" cy="247.68" r="6" fill="#303030" stroke="none"/><circle cx="232.56" cy="242.1' +
+    '6" r="3" fill="#FFFFFF" stroke="none"/><polygon points="190,264 230,264 222,280 198,' +
+    '280" fill="#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><path' +
+    ' d="M 216 336 C 250 330 280 340 292 356" fill="none" stroke="#303030" stroke-width="' +
+    '6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="174" cy="262" r="9" f' +
+    'ill="#FFFFFF" stroke="#303030" stroke-width="4"/><circle cx="174" cy="262" r="3.6" f' +
+    'ill="#FFFFFF" stroke="#303030" stroke-width="4"/><circle cx="246" cy="262" r="9" fil' +
+    'l="#FFFFFF" stroke="#303030" stroke-width="4"/><circle cx="246" cy="262" r="3.6" fil' +
+    'l="#FFFFFF" stroke="#303030" stroke-width="4"/>',
   ),
-
-  // kiwi — foraging
-  mk('animals-kiwi', 'کیوی', 'Kiwi Bird', 2,
-    E(290, 280, 62, 54, 6) +
-    C(262, 216, 28, 6) +
-    eye(250, 208, 11) +
-    DOT(250, 208, 6) +
-    P('M 230 232 C 234 230 240 230 246 234 L 396 238 C 406 240 406 252 396 254 L 244 256 C 230 254 222 246 224 236 Z', 6) +
-    PN('M 396 246 L 404 244', 4) +
-    PN('M 250 178 C 246 168 248 158 256 152 M 282 178 C 286 168 284 158 276 152', 5) +
-    PN('M 262 334 C 264 362 268 388 274 410', 7) +
-    PN('M 274 410 L 284 418 M 274 410 L 266 418 M 274 410 L 274 422', 5) +
-    limb(298, 334, 300, 410, 12) +
-    PN('M 288 410 L 312 410', 5) +
-    PN('M 138 452 L 372 452', 5),
+  mk('animals-chicken', 'مرغ', 'Chicken', 1,
+    '<path d="M 128 456 L 384 456" fill="none" stroke="#303030" stroke-width="8" stroke-l' +
+    'inecap="round" stroke-linejoin="round"/><polygon points="330,360 400,320 394,380 324' +
+    ',396" fill="#FFFFFF" stroke="#303030" stroke-width="7" stroke-linejoin="round"/><ell' +
+    'ipse cx="250" cy="350" rx="94" ry="92" fill="#FFFFFF" stroke="#303030" stroke-width=' +
+    '"8"/><path d="M 300 306 C 356 298 374 340 358 372 C 342 356 318 352 302 360 Z" fill=' +
+    '"#FFFFFF" stroke="#303030" stroke-width="7" stroke-linejoin="round"/><circle cx="214' +
+    '" cy="218" r="58" fill="#FFFFFF" stroke="#303030" stroke-width="8"/><polygon points=' +
+    '"190,170 198,144 206,170 214,144 222,170 230,144 238,170" fill="#FFFFFF" stroke="#30' +
+    '3030" stroke-width="6" stroke-linejoin="round"/><circle cx="194" cy="208" r="14" fil' +
+    'l="#FFFFFF" stroke="#303030" stroke-width="7"/><circle cx="195.12" cy="209.96" r="7"' +
+    ' fill="#303030" stroke="none"/><circle cx="199.32" cy="203.52" r="3" fill="#FFFFFF" ' +
+    'stroke="none"/><circle cx="234" cy="208" r="14" fill="#FFFFFF" stroke="#303030" stro' +
+    'ke-width="7"/><circle cx="235.12" cy="209.96" r="7" fill="#303030" stroke="none"/><c' +
+    'ircle cx="239.32" cy="203.52" r="3" fill="#FFFFFF" stroke="none"/><polygon points="2' +
+    '02,232 226,232 214,252" fill="#FFFFFF" stroke="#303030" stroke-width="6" stroke-line' +
+    'join="round"/><circle cx="214" cy="268" r="12" fill="#FFFFFF" stroke="#303030" strok' +
+    'e-width="5"/><path d="M 232 442 L 232 456 M 278 442 L 278 456" fill="none" stroke="#' +
+    '303030" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><circle cx=' +
+    '"172" cy="226" r="10" fill="#FFFFFF" stroke="#303030" stroke-width="4"/><circle cx="' +
+    '172" cy="226" r="4" fill="#FFFFFF" stroke="#303030" stroke-width="4"/><circle cx="25' +
+    '6" cy="226" r="10" fill="#FFFFFF" stroke="#303030" stroke-width="4"/><circle cx="256' +
+    '" cy="226" r="4" fill="#FFFFFF" stroke="#303030" stroke-width="4"/>',
   ),
-
-  // puffin — fish in beak
-  mk('animals-puffin', 'پافین', 'Puffin', 2,
-    E(296, 250, 52, 62, 6) +
-    C(258, 152, 32, 6) +
-    eye(246, 144, 11) +
-    DOT(246, 144, 6) +
-    P('M 230 160 C 234 148 248 140 266 140 L 318 146 C 330 148 330 158 318 162 L 268 170 C 254 172 244 176 230 160 Z', 6) +
-    P('M 318 148 L 356 158 C 366 162 364 170 354 170 L 318 162 Z', 6) +
-    PN('M 356 158 L 372 148 L 376 162 L 364 166', 5) +
-    PN('M 232 100 L 244 116 M 284 100 L 274 116', 5) +
-    P('M 264 292 C 250 302 240 316 238 332 L 238 368 L 268 368 L 268 322 C 272 306 274 296 272 288', 6) +
-    PN('M 328 292 C 342 302 352 316 354 332 L 354 368 L 324 368 L 324 322 C 320 306 318 296 320 288', 6) +
-    limb(238, 368, 236, 406, 12) +
-    limb(324, 368, 326, 406, 12) +
-    PN('M 222 406 L 250 406 M 312 406 L 340 406', 5) +
-    PN('M 138 452 L 372 452', 5),
+  mk('animals-chick', 'جوجه', 'Chick', 1,
+    '<path d="M 128 452 L 384 452" fill="none" stroke="#303030" stroke-width="8" stroke-l' +
+    'inecap="round" stroke-linejoin="round"/><path d="M 168 452 C 160 420 176 398 210 392' +
+    ' L 302 392 C 336 398 352 420 344 452 Z" fill="#FFFFFF" stroke="#303030" stroke-width' +
+    '="7" stroke-linejoin="round"/><path d="M 168 422 L 188 406 L 208 422 L 228 406 L 248' +
+    ' 422 L 268 406 L 288 422 L 308 406 L 328 422" fill="none" stroke="#303030" stroke-wi' +
+    'dth="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="256" cy="300" r=' +
+    '"64" fill="#FFFFFF" stroke="#303030" stroke-width="8"/><circle cx="196" cy="254" r="' +
+    '18" fill="#FFFFFF" stroke="#303030" stroke-width="6"/><circle cx="316" cy="254" r="1' +
+    '8" fill="#FFFFFF" stroke="#303030" stroke-width="6"/><circle cx="234" cy="288" r="14' +
+    '" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><circle cx="235.12" cy="289.96" ' +
+    'r="7" fill="#303030" stroke="none"/><circle cx="239.32" cy="283.52" r="3" fill="#FFF' +
+    'FFF" stroke="none"/><circle cx="278" cy="288" r="14" fill="#FFFFFF" stroke="#303030"' +
+    ' stroke-width="7"/><circle cx="279.12" cy="289.96" r="7" fill="#303030" stroke="none' +
+    '"/><circle cx="283.32" cy="283.52" r="3" fill="#FFFFFF" stroke="none"/><polygon poin' +
+    'ts="246,312 266,312 256,328" fill="#FFFFFF" stroke="#303030" stroke-width="6" stroke' +
+    '-linejoin="round"/><polygon points="243,248 249.5,226 256,248 262.5,226 269,248" fil' +
+    'l="#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><circle cx="2' +
+    '10" cy="318" r="10" fill="#FFFFFF" stroke="#303030" stroke-width="4"/><circle cx="21' +
+    '0" cy="318" r="4" fill="#FFFFFF" stroke="#303030" stroke-width="4"/><circle cx="302"' +
+    ' cy="318" r="10" fill="#FFFFFF" stroke="#303030" stroke-width="4"/><circle cx="302" ' +
+    'cy="318" r="4" fill="#FFFFFF" stroke="#303030" stroke-width="4"/>',
   ),
-
-  // pelican — pouch full
-  mk('animals-pelican', 'پلیکان', 'Pelican', 2,
-    E(296, 240, 52, 62, 6) +
-    C(258, 150, 32, 6) +
-    eye(246, 142, 11) +
-    DOT(246, 142, 6) +
-    P('M 228 164 C 230 152 244 144 262 144 L 276 148 L 384 188 C 396 194 394 208 382 210 L 276 208 C 260 206 246 196 240 184 Z', 6) +
-    P('M 276 208 C 286 224 288 240 282 254 C 278 262 270 264 264 258 C 268 244 270 228 266 214 Z', 6) +
-    PN('M 382 200 L 388 206', 4) +
-    PN('M 230 118 L 244 134 M 284 118 L 272 134', 5) +
-    P('M 268 292 C 254 304 244 320 242 338 L 244 374 L 276 374 L 276 326 C 280 312 280 298 276 288', 6) +
-    PN('M 328 292 C 342 304 352 320 354 338 L 356 374 L 326 374 L 326 326 C 322 312 320 298 320 288', 6) +
-    limb(244, 374, 242, 408, 12) +
-    limb(326, 374, 328, 408, 12) +
-    PN('M 228 408 L 256 408 M 312 408 L 340 408', 5) +
-    PN('M 138 452 L 372 452', 5),
+  mk('animals-rooster', 'خروس', 'Rooster', 2,
+    '<path d="M 128 456 L 384 456" fill="none" stroke="#303030" stroke-width="8" stroke-l' +
+    'inecap="round" stroke-linejoin="round"/><path d="M 330 380 C 420 350 448 270 414 226' +
+    '" fill="none" stroke="#303030" stroke-width="8" stroke-linecap="round" stroke-linejo' +
+    'in="round"/><polygon points="398,232 438,214 414,250" fill="#FFFFFF" stroke="#303030' +
+    '" stroke-width="6" stroke-linejoin="round"/><polygon points="420,268 456,258 428,292' +
+    '" fill="#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><ellipse' +
+    ' cx="250" cy="356" rx="92" ry="88" fill="#FFFFFF" stroke="#303030" stroke-width="8"/' +
+    '><path d="M 280 310.9 C 342.9 324.5 346.3 387.4 291.9 409.5 C 273.2 384 271.5 336.4 ' +
+    '280 310.9 Z" fill="#FFFFFF" stroke="#303030" stroke-width="7" stroke-linejoin="round' +
+    '"/><circle cx="214" cy="214" r="58" fill="#FFFFFF" stroke="#303030" stroke-width="8"' +
+    '/><polygon points="188.5,166 197,136 205.5,166 214,136 222.5,166 231,136 239.5,166" ' +
+    'fill="#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><circle cx' +
+    '="194" cy="204" r="14" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><circle cx=' +
+    '"195.12" cy="205.96" r="7" fill="#303030" stroke="none"/><circle cx="199.32" cy="199' +
+    '.52" r="3" fill="#FFFFFF" stroke="none"/><circle cx="234" cy="204" r="14" fill="#FFF' +
+    'FFF" stroke="#303030" stroke-width="7"/><circle cx="235.12" cy="205.96" r="7" fill="' +
+    '#303030" stroke="none"/><circle cx="239.32" cy="199.52" r="3" fill="#FFFFFF" stroke=' +
+    '"none"/><polygon points="201,228 227,228 214,248" fill="#FFFFFF" stroke="#303030" st' +
+    'roke-width="6" stroke-linejoin="round"/><circle cx="196" cy="262" r="13" fill="#FFFF' +
+    'FF" stroke="#303030" stroke-width="5"/><circle cx="232" cy="262" r="13" fill="#FFFFF' +
+    'F" stroke="#303030" stroke-width="5"/><path d="M 230 444 L 230 456 M 282 444 L 282 4' +
+    '56" fill="none" stroke="#303030" stroke-width="6" stroke-linecap="round" stroke-line' +
+    'join="round"/><circle cx="172" cy="222" r="10" fill="#FFFFFF" stroke="#303030" strok' +
+    'e-width="4"/><circle cx="172" cy="222" r="4" fill="#FFFFFF" stroke="#303030" stroke-' +
+    'width="4"/><circle cx="256" cy="222" r="10" fill="#FFFFFF" stroke="#303030" stroke-w' +
+    'idth="4"/><circle cx="256" cy="222" r="4" fill="#FFFFFF" stroke="#303030" stroke-wid' +
+    'th="4"/>',
   ),
-
-  // stork — flying
-  mk('animals-stork', 'لک‌لک', 'Stork', 3,
-    E(280, 270, 46, 46, 6) +
-    C(262, 178, 30, 6) +
-    eye(250, 170, 11) +
-    DOT(250, 170, 6) +
-    P('M 232 188 C 234 178 244 172 258 172 L 268 176 L 378 196 C 388 198 388 206 378 208 L 264 210 C 250 210 238 202 232 194 Z', 6) +
-    PN('M 378 198 L 384 202', 4) +
-    P('M 280 216 C 240 220 196 240 160 274 C 140 296 130 320 128 344 C 130 352 138 354 146 348 C 168 322 200 300 240 284 C 262 274 284 264 304 258', 7) +
-    PN('M 128 344 L 118 356 M 146 348 L 138 360', 5) +
-    P('M 304 258 C 336 250 366 250 396 258 L 392 276 C 366 270 340 270 314 276', 7) +
-    limb(280, 316, 278, 386, 12) +
-    PN('M 264 386 L 292 386', 5) +
-    limb(300, 316, 304, 386, 12) +
-    PN('M 292 386 L 318 386', 5) +
-    PN('M 138 452 L 372 452', 5),
+  mk('animals-turkey', 'بوقلمون', 'Turkey', 3,
+    '<polygon points="171.428,369.218 60.5439,328.86 83.5602,283.688 181.387,349.673" fil' +
+    'l="#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><circle cx="1' +
+    '23.24" cy="332.355" r="7" fill="#303030" stroke="none"/><polygon points="181.387,349' +
+    '.673 83.5602,283.688 116.821,245.426 195.778,333.117" fill="#FFFFFF" stroke="#303030' +
+    '" stroke-width="6" stroke-linejoin="round"/><circle cx="143.548" cy="302.247" r="7" ' +
+    'fill="#303030" stroke="none"/><polygon points="195.778,333.117 116.821,245.426 158.3' +
+    '5,216.347 213.748,320.535" fill="#FFFFFF" stroke="#303030" stroke-width="6" stroke-l' +
+    'inejoin="round"/><circle cx="170.537" cy="277.946" r="7" fill="#303030" stroke="none' +
+    '"/><polygon points="213.748,320.535 158.35,216.347 205.68,198.178 234.227,312.673" f' +
+    'ill="#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><circle cx=' +
+    '"202.603" cy="260.897" r="7" fill="#303030" stroke="none"/><polygon points="234.227,' +
+    '312.673 205.68,198.178 256,192 256,310" fill="#FFFFFF" stroke="#303030" stroke-width' +
+    '="6" stroke-linejoin="round"/><circle cx="237.841" cy="252.111" r="7" fill="#303030"' +
+    ' stroke="none"/><polygon points="256,310 256,192 306.32,198.178 277.773,312.673" fil' +
+    'l="#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><circle cx="2' +
+    '74.159" cy="252.111" r="7" fill="#303030" stroke="none"/><polygon points="277.773,31' +
+    '2.673 306.32,198.178 353.65,216.347 298.252,320.535" fill="#FFFFFF" stroke="#303030"' +
+    ' stroke-width="6" stroke-linejoin="round"/><circle cx="309.397" cy="260.897" r="7" f' +
+    'ill="#303030" stroke="none"/><ellipse cx="256" cy="360" rx="82" ry="96" fill="#FFFFF' +
+    'F" stroke="#303030" stroke-width="8"/><circle cx="256" cy="232" r="56" fill="#FFFFFF' +
+    '" stroke="#303030" stroke-width="8"/><circle cx="236" cy="224" r="13" fill="#FFFFFF"' +
+    ' stroke="#303030" stroke-width="7"/><circle cx="237.04" cy="225.82" r="6.5" fill="#3' +
+    '03030" stroke="none"/><circle cx="240.94" cy="219.84" r="3" fill="#FFFFFF" stroke="n' +
+    'one"/><circle cx="276" cy="224" r="13" fill="#FFFFFF" stroke="#303030" stroke-width=' +
+    '"7"/><circle cx="277.04" cy="225.82" r="6.5" fill="#303030" stroke="none"/><circle c' +
+    'x="280.94" cy="219.84" r="3" fill="#FFFFFF" stroke="none"/><polygon points="245,248 ' +
+    '267,248 256,266" fill="#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="r' +
+    'ound"/><path d="M 250 268 C 246 294 262 298 266 278 C 262 274 254 272 250 268 Z" fil' +
+    'l="#FFFFFF" stroke="#303030" stroke-width="5" stroke-linejoin="round"/><path d="M 23' +
+    '6 456 L 236 472 M 276 456 L 276 472" fill="none" stroke="#303030" stroke-width="6" s' +
+    'troke-linecap="round" stroke-linejoin="round"/><circle cx="214" cy="240" r="9" fill=' +
+    '"#FFFFFF" stroke="#303030" stroke-width="4"/><circle cx="214" cy="240" r="3.6" fill=' +
+    '"#FFFFFF" stroke="#303030" stroke-width="4"/><circle cx="298" cy="240" r="9" fill="#' +
+    'FFFFFF" stroke="#303030" stroke-width="4"/><circle cx="298" cy="240" r="3.6" fill="#' +
+    'FFFFFF" stroke="#303030" stroke-width="4"/>',
   ),
-
-  // vulture — perched
-  mk('animals-vulture', 'کرکس', 'Vulture', 2,
-    E(296, 240, 52, 62, 6) +
-    C(258, 148, 30, 6) +
-    eye(248, 140, 11) +
-    DOT(248, 140, 6) +
-    P('M 226 158 C 228 148 240 142 254 144 L 254 154 L 246 156 Z', 5) +
-    PN('M 254 154 L 292 164 L 322 176 C 330 180 328 188 320 188 L 282 180 C 268 174 258 166 254 158', 5) +
-    PN('M 230 116 L 244 132 M 284 116 L 272 132', 5) +
-    P('M 270 292 C 256 306 246 322 244 340 L 244 374 L 276 374 L 276 328 C 280 314 280 300 278 290', 6) +
-    PN('M 328 292 C 342 306 352 322 354 340 L 356 374 L 326 374 L 326 328 C 322 314 320 300 320 290', 6) +
-    limb(244, 374, 242, 408, 12) +
-    limb(326, 374, 328, 408, 12) +
-    PN('M 228 408 L 256 408 M 312 408 L 340 408', 5) +
-    PN('M 138 452 L 372 452', 5),
-  ),
-
-  // peacock — full tail fan
   mk('animals-peacock', 'طاووس', 'Peacock', 3,
-    E(270, 260, 52, 60, 6) +
-    C(240, 150, 32, 6) +
-    eye(228, 142, 11) +
-    DOT(228, 142, 6) +
-    P('M 206 160 C 208 150 216 144 228 144 L 228 154 L 220 156 Z', 5) +
-    PN('M 210 116 L 220 96 M 244 112 L 252 92 M 272 116 L 282 96', 5) +
-    PN('M 220 96 L 212 86 M 252 92 L 246 82 M 282 96 L 292 86', 5) +
-    C(322, 250, 34, 5) + C(388, 240, 34, 5) + C(300, 310, 34, 5) + C(368, 306, 34, 5) +
-    C(322, 250, 18, 4) + C(388, 240, 18, 4) + C(300, 310, 18, 4) + C(368, 306, 18, 4) +
-    star(322, 250, 12) + star(388, 240, 12) + star(300, 310, 12) + star(368, 306, 12) +
-    limb(254, 318, 250, 408, 12) +
-    limb(286, 318, 290, 408, 12) +
-    PN('M 236 408 L 262 408 M 278 408 L 304 408', 5) +
-    PN('M 138 452 L 372 452', 5),
+    '<path d="M 90 420 C 100 240 180 130 256 118 C 332 130 412 240 422 420" fill="none" s' +
+    'troke="#303030" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><pa' +
+    'th d="M 111.111 261.177 L 55.0874 246.166" fill="none" stroke="#303030" stroke-width' +
+    '="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="55.0874" cy="246.16' +
+    '6" r="20" fill="#FFFFFF" stroke="#303030" stroke-width="6"/><circle cx="55.0874" cy=' +
+    '"246.166" r="8" fill="#303030" stroke="none"/><path d="M 126.096 225 L 75.8667 196" ' +
+    'fill="none" stroke="#303030" stroke-width="5" stroke-linecap="round" stroke-linejoin' +
+    '="round"/><circle cx="75.8667" cy="196" r="20" fill="#FFFFFF" stroke="#303030" strok' +
+    'e-width="6"/><circle cx="75.8667" cy="196" r="8" fill="#303030" stroke="none"/><path' +
+    ' d="M 149.934 193.934 L 108.922 152.922" fill="none" stroke="#303030" stroke-width="' +
+    '5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="108.922" cy="152.922"' +
+    ' r="20" fill="#FFFFFF" stroke="#303030" stroke-width="6"/><circle cx="108.922" cy="1' +
+    '52.922" r="8" fill="#303030" stroke="none"/><path d="M 181 170.096 L 152 119.867" fi' +
+    'll="none" stroke="#303030" stroke-width="5" stroke-linecap="round" stroke-linejoin="' +
+    'round"/><circle cx="152" cy="119.867" r="20" fill="#FFFFFF" stroke="#303030" stroke-' +
+    'width="6"/><circle cx="152" cy="119.867" r="8" fill="#303030" stroke="none"/><path d' +
+    '="M 217.177 155.111 L 202.166 99.0874" fill="none" stroke="#303030" stroke-width="5"' +
+    ' stroke-linecap="round" stroke-linejoin="round"/><circle cx="202.166" cy="99.0874" r' +
+    '="20" fill="#FFFFFF" stroke="#303030" stroke-width="6"/><circle cx="202.166" cy="99.' +
+    '0874" r="8" fill="#303030" stroke="none"/><path d="M 256 150 L 256 92" fill="none" s' +
+    'troke="#303030" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><ci' +
+    'rcle cx="256" cy="92" r="20" fill="#FFFFFF" stroke="#303030" stroke-width="6"/><circ' +
+    'le cx="256" cy="92" r="8" fill="#303030" stroke="none"/><path d="M 294.823 155.111 L' +
+    ' 309.834 99.0874" fill="none" stroke="#303030" stroke-width="5" stroke-linecap="roun' +
+    'd" stroke-linejoin="round"/><circle cx="309.834" cy="99.0874" r="20" fill="#FFFFFF" ' +
+    'stroke="#303030" stroke-width="6"/><circle cx="309.834" cy="99.0874" r="8" fill="#30' +
+    '3030" stroke="none"/><ellipse cx="256" cy="380" rx="66" ry="84" fill="#FFFFFF" strok' +
+    'e="#303030" stroke-width="8"/><path d="M 282 344.4 C 326.4 354 328.8 398.4 290.4 414' +
+    ' C 277.2 396 276 362.4 282 344.4 Z" fill="#FFFFFF" stroke="#303030" stroke-width="7"' +
+    ' stroke-linejoin="round"/><circle cx="256" cy="262" r="50" fill="#FFFFFF" stroke="#3' +
+    '03030" stroke-width="8"/><circle cx="238" cy="254" r="12" fill="#FFFFFF" stroke="#30' +
+    '3030" stroke-width="7"/><circle cx="238.96" cy="255.68" r="6" fill="#303030" stroke=' +
+    '"none"/><circle cx="242.56" cy="250.16" r="3" fill="#FFFFFF" stroke="none"/><circle ' +
+    'cx="274" cy="254" r="12" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><circle c' +
+    'x="274.96" cy="255.68" r="6" fill="#303030" stroke="none"/><circle cx="278.56" cy="2' +
+    '50.16" r="3" fill="#FFFFFF" stroke="none"/><polygon points="246,276 266,276 256,292"' +
+    ' fill="#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><path d="' +
+    'M 236 214 L 228 186 M 256 212 L 256 182 M 276 214 L 284 186" fill="none" stroke="#30' +
+    '3030" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="2' +
+    '28" cy="180" r="8" fill="#FFFFFF" stroke="#303030" stroke-width="5"/><circle cx="256' +
+    '" cy="176" r="8" fill="#FFFFFF" stroke="#303030" stroke-width="5"/><circle cx="284" ' +
+    'cy="180" r="8" fill="#FFFFFF" stroke="#303030" stroke-width="5"/><path d="M 238 462 ' +
+    'L 238 478 M 274 462 L 274 478" fill="none" stroke="#303030" stroke-width="6" stroke-' +
+    'linecap="round" stroke-linejoin="round"/><circle cx="220" cy="268" r="9" fill="#FFFF' +
+    'FF" stroke="#303030" stroke-width="4"/><circle cx="220" cy="268" r="3.6" fill="#FFFF' +
+    'FF" stroke="#303030" stroke-width="4"/><circle cx="292" cy="268" r="9" fill="#FFFFFF' +
+    '" stroke="#303030" stroke-width="4"/><circle cx="292" cy="268" r="3.6" fill="#FFFFFF' +
+    '" stroke="#303030" stroke-width="4"/>',
   ),
-
-  // parrot — on perch
-  mk('animals-parrot', 'طوطی', 'Parrot', 3,
-    E(300, 250, 50, 62, 6) +
-    C(258, 140, 32, 6) +
-    eye(246, 132, 11) +
-    DOT(246, 132, 6) +
-    P('M 226 148 C 228 138 238 132 252 132 C 262 132 270 138 272 146 L 262 148 C 254 146 244 146 236 150 Z', 6) +
-    PN('M 262 148 C 276 148 292 152 306 162 L 292 172 C 280 164 268 158 258 156', 5) +
-    PN('M 230 108 L 244 124 M 286 108 L 274 124', 5) +
-    P('M 254 240 C 216 228 184 206 168 178 L 210 190 C 228 200 246 214 260 232', 7) +
-    PN('M 342 240 C 380 228 408 206 424 178 C 428 206 416 240 384 262 C 368 272 352 276 342 272', 7) +
-    PN('M 322 312 C 320 340 318 368 318 394', 7) +
-    PN('M 318 394 L 328 400 M 318 394 L 310 400 M 318 394 L 318 404', 5) +
-    limb(298, 312, 296, 394, 12) +
-    PN('M 282 394 L 310 394', 5) +
-    PN('M 138 452 L 372 452', 5),
+  mk('animals-toucan', 'توکان', 'Toucan', 2,
+    '<path d="M 140 462 L 384 462" fill="none" stroke="#303030" stroke-width="8" stroke-l' +
+    'inecap="round" stroke-linejoin="round"/><ellipse cx="256" cy="350" rx="88" ry="100" ' +
+    'fill="#FFFFFF" stroke="#303030" stroke-width="8"/><path d="M 284 307.2 C 343.2 320 3' +
+    '46.4 379.2 295.2 400 C 277.6 376 276 331.2 284 307.2 Z" fill="#FFFFFF" stroke="#3030' +
+    '30" stroke-width="7" stroke-linejoin="round"/><circle cx="238" cy="200" r="58" fill=' +
+    '"#FFFFFF" stroke="#303030" stroke-width="8"/><circle cx="226" cy="190" r="16" fill="' +
+    '#FFFFFF" stroke="#303030" stroke-width="7"/><circle cx="227.28" cy="192.24" r="8" fi' +
+    'll="#303030" stroke="none"/><circle cx="232.08" cy="184.88" r="3" fill="#FFFFFF" str' +
+    'oke="none"/><path d="M 288 186 C 350 176 404 196 412 224 C 404 234 380 238 356 236 C' +
+    ' 322 232 298 220 288 206 Z" fill="#FFFFFF" stroke="#303030" stroke-width="7" stroke-' +
+    'linejoin="round"/><path d="M 290 210 C 320 226 356 236 390 238 C 380 258 344 266 312' +
+    ' 256 C 296 248 288 230 290 210 Z" fill="#FFFFFF" stroke="#303030" stroke-width="6" s' +
+    'troke-linejoin="round"/><polygon points="240,148 256,122 274,150" fill="#FFFFFF" str' +
+    'oke="#303030" stroke-width="5" stroke-linejoin="round"/><path d="M 226 300 L 226 460' +
+    ' M 270 300 L 270 460" fill="none" stroke="#303030" stroke-width="6" stroke-linecap="' +
+    'round" stroke-linejoin="round"/><circle cx="200" cy="216" r="9" fill="#FFFFFF" strok' +
+    'e="#303030" stroke-width="4"/><circle cx="200" cy="216" r="3.6" fill="#FFFFFF" strok' +
+    'e="#303030" stroke-width="4"/><circle cx="276" cy="216" r="9" fill="#FFFFFF" stroke=' +
+    '"#303030" stroke-width="4"/><circle cx="276" cy="216" r="3.6" fill="#FFFFFF" stroke=' +
+    '"#303030" stroke-width="4"/>',
   ),
-
-  // macaw — flying
-  mk('animals-macaw', 'ماکائو', 'Macaw', 3,
-    E(300, 252, 50, 64, 6) +
-    C(256, 140, 32, 6) +
-    eye(244, 132, 11) +
-    DOT(244, 132, 6) +
-    P('M 224 148 C 226 138 236 132 250 132 C 262 132 272 138 274 146 L 262 150 C 254 146 244 146 236 150 Z', 6) +
-    PN('M 274 148 C 288 148 302 152 314 162 L 300 172 C 288 164 276 158 268 156', 5) +
-    PN('M 228 108 L 242 124 M 286 108 L 274 124', 5) +
-    PN('M 232 112 L 240 104 M 280 112 L 272 104', 4) +
-    P('M 254 240 C 214 226 182 202 168 172 L 212 186 C 230 198 248 214 262 232', 7) +
-    PN('M 344 240 C 384 226 414 202 430 172 C 436 202 422 240 388 264 C 372 274 356 278 344 274', 7) +
-    PN('M 324 316 C 322 344 320 372 320 396', 7) +
-    PN('M 320 396 L 330 402 M 320 396 L 312 402 M 320 396 L 320 406', 5) +
-    limb(300, 316, 296, 394, 12) +
-    PN('M 282 394 L 310 394', 5) +
-    PN('M 138 452 L 372 452', 5),
+  mk('animals-eagle', 'عقاب', 'Eagle', 2,
+    '<path d="M 166 300 C 110 260 70 280 60 330 C 110 320 140 330 160 350 Z" fill="#FFFFF' +
+    'F" stroke="#303030" stroke-width="7" stroke-linejoin="round"/><path d="M 346 300 C 4' +
+    '02 260 442 280 452 330 C 402 320 372 330 352 350 Z" fill="#FFFFFF" stroke="#303030" ' +
+    'stroke-width="7" stroke-linejoin="round"/><path d="M 92 316 L 138 322 M 112 300 L 15' +
+    '0 314 M 420 316 L 374 322 M 400 300 L 362 314" fill="none" stroke="#303030" stroke-w' +
+    'idth="4" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="256" cy="360" ' +
+    'rx="82" ry="92" fill="#FFFFFF" stroke="#303030" stroke-width="8"/><ellipse cx="256" ' +
+    'cy="388" rx="48" ry="56" fill="#FFFFFF" stroke="#303030" stroke-width="6"/><circle c' +
+    'x="256" cy="216" r="62" fill="#FFFFFF" stroke="#303030" stroke-width="8"/><path d="M' +
+    ' 210 196 L 244 206 M 302 196 L 268 206" fill="none" stroke="#303030" stroke-width="7' +
+    '" stroke-linecap="round" stroke-linejoin="round"/><circle cx="234" cy="212" r="14" f' +
+    'ill="#FFFFFF" stroke="#303030" stroke-width="7"/><circle cx="235.12" cy="213.96" r="' +
+    '7" fill="#303030" stroke="none"/><circle cx="239.32" cy="207.52" r="3" fill="#FFFFFF' +
+    '" stroke="none"/><circle cx="278" cy="212" r="14" fill="#FFFFFF" stroke="#303030" st' +
+    'roke-width="7"/><circle cx="279.12" cy="213.96" r="7" fill="#303030" stroke="none"/>' +
+    '<circle cx="283.32" cy="207.52" r="3" fill="#FFFFFF" stroke="none"/><path d="M 238 2' +
+    '40 Q 256 232 278 240 Q 290 242 286 256 Q 280 276 262 278 Q 244 272 238 240 Z" fill="' +
+    '#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><path d="M 236 4' +
+    '52 L 236 470 M 276 452 L 276 470" fill="none" stroke="#303030" stroke-width="6" stro' +
+    'ke-linecap="round" stroke-linejoin="round"/><polygon points="220,470 246,470 238,484' +
+    '" fill="#FFFFFF" stroke="#303030" stroke-width="5" stroke-linejoin="round"/><polygon' +
+    ' points="262,470 288,470 280,484" fill="#FFFFFF" stroke="#303030" stroke-width="5" s' +
+    'troke-linejoin="round"/>',
   ),
-
-  // swan — swimming
-  mk('animals-swan', 'قو', 'Swan', 3,
-    P('M 90 340 C 140 332 220 328 300 330 C 340 332 380 330 410 334 L 410 452 L 90 452 Z', 6) +
-    PN('M 110 374 C 150 368 210 368 260 372 M 150 404 C 200 398 260 398 310 402', 5) +
-    E(300, 300, 88, 48, 6) +
-    P('M 262 170 C 262 200 268 230 282 252', 7) +
-    C(246, 130, 36, 6) +
-    eye(232, 122, 11) +
-    DOT(232, 122, 6) +
-    P('M 208 140 C 210 130 220 124 234 124 L 266 126 L 262 136 L 234 134 Z', 6) +
-    PN('M 266 126 L 284 130 L 276 142 L 262 138', 6) +
-    P('M 240 164 C 218 190 204 222 204 254 C 204 286 222 306 254 312', 7) +
-    PN('M 254 312 L 226 318 L 218 326', 6) +
-    P('M 374 292 C 390 296 400 306 398 318 C 396 328 386 334 374 334', 6) +
-    PN('M 138 452 L 372 452', 5),
+  mk('animals-sparrow', 'گنجشک', 'Sparrow', 1,
+    '<path d="M 128 452 L 384 452" fill="none" stroke="#303030" stroke-width="8" stroke-l' +
+    'inecap="round" stroke-linejoin="round"/><circle cx="200" cy="470" r="5" fill="#30303' +
+    '0" stroke="none"/><circle cx="224" cy="464" r="4" fill="#303030" stroke="none"/><cir' +
+    'cle cx="310" cy="468" r="5" fill="#303030" stroke="none"/><polygon points="320,366 3' +
+    '86,344 378,396 316,402" fill="#FFFFFF" stroke="#303030" stroke-width="6" stroke-line' +
+    'join="round"/><ellipse cx="244" cy="342" rx="78" ry="74" fill="#FFFFFF" stroke="#303' +
+    '030" stroke-width="8"/><path d="M 288 312 C 336 306 352 342 340 370 C 326 356 304 35' +
+    '2 290 360 Z" fill="#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round' +
+    '"/><circle cx="204" cy="232" r="50" fill="#FFFFFF" stroke="#303030" stroke-width="8"' +
+    '/><circle cx="186" cy="224" r="12" fill="#FFFFFF" stroke="#303030" stroke-width="7"/' +
+    '><circle cx="186.96" cy="225.68" r="6" fill="#303030" stroke="none"/><circle cx="190' +
+    '.56" cy="220.16" r="3" fill="#FFFFFF" stroke="none"/><circle cx="222" cy="224" r="12' +
+    '" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><circle cx="222.96" cy="225.68" ' +
+    'r="6" fill="#303030" stroke="none"/><circle cx="226.56" cy="220.16" r="3" fill="#FFF' +
+    'FFF" stroke="none"/><polygon points="195,248 213,248 204,264" fill="#FFFFFF" stroke=' +
+    '"#303030" stroke-width="6" stroke-linejoin="round"/><path d="M 170 300 C 178 284 192' +
+    ' 278 206 282" fill="none" stroke="#303030" stroke-width="4" stroke-linecap="round" s' +
+    'troke-linejoin="round"/><path d="M 226 416 L 226 440 M 268 416 L 268 440" fill="none' +
+    '" stroke="#303030" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>' +
+    '<circle cx="168" cy="240" r="9" fill="#FFFFFF" stroke="#303030" stroke-width="4"/><c' +
+    'ircle cx="168" cy="240" r="3.6" fill="#FFFFFF" stroke="#303030" stroke-width="4"/><c' +
+    'ircle cx="240" cy="240" r="9" fill="#FFFFFF" stroke="#303030" stroke-width="4"/><cir' +
+    'cle cx="240" cy="240" r="3.6" fill="#FFFFFF" stroke="#303030" stroke-width="4"/>',
+  ),
+  mk('animals-pigeon', 'کبوتر', 'Pigeon', 1,
+    '<path d="M 128 454 L 384 454" fill="none" stroke="#303030" stroke-width="8" stroke-l' +
+    'inecap="round" stroke-linejoin="round"/><polygon points="330,380 410,356 400,412 324' +
+    ',420" fill="#FFFFFF" stroke="#303030" stroke-width="7" stroke-linejoin="round"/><ell' +
+    'ipse cx="252" cy="348" rx="84" ry="88" fill="#FFFFFF" stroke="#303030" stroke-width=' +
+    '"8"/><ellipse cx="252" cy="372" rx="52" ry="56" fill="#FFFFFF" stroke="#303030" stro' +
+    'ke-width="6"/><path d="M 282 307.2 C 341.2 320 344.4 379.2 293.2 400 C 275.6 376 274' +
+    ' 331.2 282 307.2 Z" fill="#FFFFFF" stroke="#303030" stroke-width="7" stroke-linejoin' +
+    '="round"/><circle cx="238" cy="218" r="50" fill="#FFFFFF" stroke="#303030" stroke-wi' +
+    'dth="8"/><circle cx="221" cy="210" r="12" fill="#FFFFFF" stroke="#303030" stroke-wid' +
+    'th="7"/><circle cx="221.96" cy="211.68" r="6" fill="#303030" stroke="none"/><circle ' +
+    'cx="225.56" cy="206.16" r="3" fill="#FFFFFF" stroke="none"/><circle cx="255" cy="210' +
+    '" r="12" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><circle cx="255.96" cy="2' +
+    '11.68" r="6" fill="#303030" stroke="none"/><circle cx="259.56" cy="206.16" r="3" fil' +
+    'l="#FFFFFF" stroke="none"/><polygon points="230,234 246,234 238,248" fill="#FFFFFF" ' +
+    'stroke="#303030" stroke-width="6" stroke-linejoin="round"/><polygon points="196,254 ' +
+    '216,240 222,262 204,272" fill="#FFFFFF" stroke="#303030" stroke-width="5" stroke-lin' +
+    'ejoin="round"/><path d="M 224 436 L 224 454 M 272 436 L 272 454" fill="none" stroke=' +
+    '"#303030" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><circle c' +
+    'x="204" cy="230" r="9" fill="#FFFFFF" stroke="#303030" stroke-width="4"/><circle cx=' +
+    '"204" cy="230" r="3.6" fill="#FFFFFF" stroke="#303030" stroke-width="4"/><circle cx=' +
+    '"272" cy="230" r="9" fill="#FFFFFF" stroke="#303030" stroke-width="4"/><circle cx="2' +
+    '72" cy="230" r="3.6" fill="#FFFFFF" stroke="#303030" stroke-width="4"/>',
+  ),
+  mk('animals-swan', 'قو', 'Swan', 2,
+    '<path d="M 96 452 Q 144 430 192 452 Q 240 474 288 452 Q 336 430 384 452 Q 410 464 42' +
+    '8 458" fill="none" stroke="#303030" stroke-width="7" stroke-linecap="round" stroke-l' +
+    'inejoin="round"/><path d="M 150 380 C 150 330 200 300 260 300 C 330 300 380 330 378 ' +
+    '380 C 376 412 340 428 260 428 C 190 428 150 412 150 380 Z" fill="#FFFFFF" stroke="#3' +
+    '03030" stroke-width="8" stroke-linejoin="round"/><path d="M 170 330 C 160 280 162 22' +
+    '0 178 180 C 190 150 214 138 236 148 C 252 156 254 174 244 186 C 232 198 222 216 218 ' +
+    '240 C 212 276 214 310 222 336 Z" fill="#FFFFFF" stroke="#303030" stroke-width="8" st' +
+    'roke-linejoin="round"/><ellipse cx="230" cy="156" rx="34" ry="26" fill="#FFFFFF" str' +
+    'oke="#303030" stroke-width="8"/><circle cx="224" cy="148" r="12" fill="#FFFFFF" stro' +
+    'ke="#303030" stroke-width="7"/><circle cx="224.96" cy="149.68" r="6" fill="#303030" ' +
+    'stroke="none"/><circle cx="228.56" cy="144.16" r="3" fill="#FFFFFF" stroke="none"/><' +
+    'polygon points="206,152 176,162 206,172" fill="#FFFFFF" stroke="#303030" stroke-widt' +
+    'h="6" stroke-linejoin="round"/><path d="M 180 372 C 220 384 300 384 344 372" fill="n' +
+    'one" stroke="#303030" stroke-width="5" stroke-linecap="round" stroke-linejoin="round' +
+    '"/><path d="M 330 320 C 366 306 384 330 378 356 C 362 346 340 344 326 350 Z" fill="#' +
+    'FFFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/>',
+  ),
+  mk('animals-stork', 'لک‌لک', 'Stork', 2,
+    '<path d="M 128 460 L 384 460" fill="none" stroke="#303030" stroke-width="8" stroke-l' +
+    'inecap="round" stroke-linejoin="round"/><path d="M 158 178 L 132 150" fill="none" st' +
+    'roke="#303030" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><pat' +
+    'h d="M 96 128 C 110 106 150 102 166 124 C 158 146 116 150 96 128 Z" fill="#FFFFFF" s' +
+    'troke="#303030" stroke-width="7" stroke-linejoin="round"/><path d="M 122 110 L 130 1' +
+    '48 M 148 114 L 138 148" fill="none" stroke="#303030" stroke-width="4" stroke-linecap' +
+    '="round" stroke-linejoin="round"/><circle cx="150" cy="200" r="42" fill="#FFFFFF" st' +
+    'roke="#303030" stroke-width="8"/><circle cx="142" cy="192" r="11" fill="#FFFFFF" str' +
+    'oke="#303030" stroke-width="7"/><circle cx="142.88" cy="193.54" r="5.5" fill="#30303' +
+    '0" stroke="none"/><circle cx="146.18" cy="188.48" r="3" fill="#FFFFFF" stroke="none"' +
+    '/><path d="M 186 192 L 140 158 L 132 170 L 178 212 Z" fill="#FFFFFF" stroke="#303030' +
+    '" stroke-width="6" stroke-linejoin="round"/><path d="M 168 238 C 182 282 192 330 196' +
+    ' 360 C 198 376 190 382 178 380" fill="none" stroke="#303030" stroke-width="8" stroke' +
+    '-linecap="round" stroke-linejoin="round"/><ellipse cx="262" cy="388" rx="86" ry="60"' +
+    ' fill="#FFFFFF" stroke="#303030" stroke-width="8"/><path d="M 300 352 C 340 344 358 ' +
+    '368 348 394 C 334 382 312 380 300 388 Z" fill="#FFFFFF" stroke="#303030" stroke-widt' +
+    'h="6" stroke-linejoin="round"/><path d="M 240 446 L 236 460 M 300 444 L 304 460" fil' +
+    'l="none" stroke="#303030" stroke-width="5" stroke-linecap="round" stroke-linejoin="r' +
+    'ound"/>',
+  ),
+  mk('animals-woodpecker', 'دارکوب', 'Woodpecker', 2,
+    '<rect x="356" y="96" width="66" height="372" rx="12" fill="#FFFFFF" stroke="#303030"' +
+    ' stroke-width="8"/><path d="M 372 140 C 390 160 390 190 372 210 M 410 250 C 394 270 ' +
+    '394 300 410 320 M 374 360 C 392 380 392 404 376 420" fill="none" stroke="#303030" st' +
+    'roke-width="5" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="250" cy=' +
+    '"330" rx="74" ry="80" fill="#FFFFFF" stroke="#303030" stroke-width="8"/><path d="M 2' +
+    '88 296 C 322 288 338 314 330 340 C 316 330 296 330 282 342 Z" fill="#FFFFFF" stroke=' +
+    '"#303030" stroke-width="6" stroke-linejoin="round"/><circle cx="244" cy="208" r="52"' +
+    ' fill="#FFFFFF" stroke="#303030" stroke-width="8"/><polygon points="206,174 194,136 ' +
+    '228,158" fill="#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><' +
+    'polygon points="234,160 228,120 260,150" fill="#FFFFFF" stroke="#303030" stroke-widt' +
+    'h="6" stroke-linejoin="round"/><circle cx="232" cy="200" r="14" fill="#FFFFFF" strok' +
+    'e="#303030" stroke-width="7"/><circle cx="233.12" cy="201.96" r="7" fill="#303030" s' +
+    'troke="none"/><circle cx="237.32" cy="195.52" r="3" fill="#FFFFFF" stroke="none"/><p' +
+    'ath d="M 288 208 L 354 216 L 352 230 L 288 226 Z" fill="#FFFFFF" stroke="#303030" st' +
+    'roke-width="6" stroke-linejoin="round"/><polygon points="296,404 344,424 328,448 286' +
+    ',422" fill="#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><pat' +
+    'h d="M 240 452 L 240 466" fill="none" stroke="#303030" stroke-width="6" stroke-linec' +
+    'ap="round" stroke-linejoin="round"/><circle cx="210" cy="222" r="8" fill="#FFFFFF" s' +
+    'troke="#303030" stroke-width="4"/><circle cx="210" cy="222" r="3.2" fill="#FFFFFF" s' +
+    'troke="#303030" stroke-width="4"/><circle cx="278" cy="222" r="8" fill="#FFFFFF" str' +
+    'oke="#303030" stroke-width="4"/><circle cx="278" cy="222" r="3.2" fill="#FFFFFF" str' +
+    'oke="#303030" stroke-width="4"/>',
+  ),
+  mk('animals-ostrich', 'شترمرغ', 'Ostrich', 3,
+    '<path d="M 128 468 L 384 468" fill="none" stroke="#303030" stroke-width="8" stroke-l' +
+    'inecap="round" stroke-linejoin="round"/><ellipse cx="256" cy="320" rx="96" ry="88" f' +
+    'ill="#FFFFFF" stroke="#303030" stroke-width="8"/><circle cx="190" cy="290" r="26" fi' +
+    'll="#FFFFFF" stroke="#303030" stroke-width="6"/><circle cx="322" cy="300" r="26" fil' +
+    'l="#FFFFFF" stroke="#303030" stroke-width="6"/><circle cx="256" cy="262" r="26" fill' +
+    '="#FFFFFF" stroke="#303030" stroke-width="6"/><path d="M 320 340 C 360 330 380 300 3' +
+    '82 260 C 384 220 376 190 366 172" fill="none" stroke="#303030" stroke-width="8" stro' +
+    'ke-linecap="round" stroke-linejoin="round"/><ellipse cx="366" cy="156" rx="30" ry="2' +
+    '4" fill="#FFFFFF" stroke="#303030" stroke-width="8"/><circle cx="360" cy="148" r="12' +
+    '" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><circle cx="360.96" cy="149.68" ' +
+    'r="6" fill="#303030" stroke="none"/><circle cx="364.56" cy="144.16" r="3" fill="#FFF' +
+    'FFF" stroke="none"/><polygon points="344,160 322,168 344,178" fill="#FFFFFF" stroke=' +
+    '"#303030" stroke-width="6" stroke-linejoin="round"/><path d="M 210 406 L 202 468 M 2' +
+    '14 436 L 196 452" fill="none" stroke="#303030" stroke-width="6" stroke-linecap="roun' +
+    'd" stroke-linejoin="round"/><path d="M 302 406 L 310 468 M 306 436 L 324 452" fill="' +
+    'none" stroke="#303030" stroke-width="6" stroke-linecap="round" stroke-linejoin="roun' +
+    'd"/><path d="M 170 350 C 140 360 130 380 138 396 C 156 388 172 376 180 362 Z" fill="' +
+    '#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/>',
   ),
 ]
 
-// =================================================================
-// REPTILES 91-97
-// =================================================================
-
-const ANIMALS_REPTILES: ColoringTemplate[] = [
-  // crocodile — in water
-  mk('animals-crocodile', 'کروکودیل', 'Crocodile', 3,
-    P('M 96 280 C 120 260 160 246 210 242 C 270 236 340 242 396 258 C 420 264 432 274 430 288 C 428 300 412 308 390 308 L 140 308 C 112 308 96 296 96 280 Z', 6) +
-    P('M 396 258 C 416 246 438 242 458 248 L 470 262 C 472 272 464 280 452 280 L 410 280 Z', 6) +
-    PN('M 440 248 L 444 258 M 452 252 L 454 262 M 462 258 L 464 268', 4) +
-    C(230, 258, 15, 6) +
-    PN('M 224 254 C 228 250 236 250 240 254', 4) +
-    DOT(230, 258, 6) +
-    PN('M 118 268 C 140 276 180 280 224 280 M 250 280 C 290 282 330 280 370 274', 5) +
-    PN('M 150 308 L 156 360 L 148 368 L 176 368 L 180 360 M 230 308 L 240 356 L 234 366 L 262 366 L 266 356 M 310 308 L 320 354 L 314 364 L 342 364 L 346 354 M 370 306 L 382 350 L 376 360 L 404 360', 6) +
-    PN('M 140 368 L 176 368 M 226 366 L 262 366 M 306 364 L 342 364 M 368 360 L 404 360', 5) +
-    PN('M 138 452 L 372 452', 5),
+const ANIMALS_BUGS: ColoringTemplate[] = [
+  mk('animals-bee', 'زنبور', 'Bee', 1,
+    '<circle cx="120" cy="150" r="6" fill="#FFFFFF" stroke="#303030" stroke-width="4"/><c' +
+    'ircle cx="150" cy="126" r="6" fill="#FFFFFF" stroke="#303030" stroke-width="4"/><cir' +
+    'cle cx="184" cy="114" r="6" fill="#FFFFFF" stroke="#303030" stroke-width="4"/><ellip' +
+    'se cx="206" cy="176" rx="44" ry="30" fill="#FFFFFF" stroke="#303030" stroke-width="7' +
+    '"/><ellipse cx="300" cy="174" rx="44" ry="30" fill="#FFFFFF" stroke="#303030" stroke' +
+    '-width="7"/><ellipse cx="256" cy="300" rx="108" ry="92" fill="#FFFFFF" stroke="#3030' +
+    '30" stroke-width="8"/><path d="M 190 218 C 206 260 206 340 190 382 L 226 386 C 244 3' +
+    '40 244 260 226 214 Z" fill="#303030" stroke="#303030" stroke-width="7" stroke-linejo' +
+    'in="round"/><path d="M 292 218 C 306 260 306 340 292 382 L 324 378 C 340 338 340 262' +
+    ' 324 214 Z" fill="#303030" stroke="#303030" stroke-width="7" stroke-linejoin="round"' +
+    '/><polygon points="256,392 268,422 244,422" fill="#303030" stroke="#303030" stroke-w' +
+    'idth="6" stroke-linejoin="round"/><path d="M 206 148 C 200 130 188 122 174 124 M 300' +
+    ' 148 C 306 130 318 122 332 124" fill="none" stroke="#303030" stroke-width="5" stroke' +
+    '-linecap="round" stroke-linejoin="round"/><circle cx="174" cy="120" r="8" fill="#FFF' +
+    'FFF" stroke="#303030" stroke-width="5"/><circle cx="332" cy="120" r="8" fill="#FFFFF' +
+    'F" stroke="#303030" stroke-width="5"/><circle cx="222" cy="250" r="20" fill="#FFFFFF' +
+    '" stroke="#303030" stroke-width="7"/><circle cx="223.6" cy="252.8" r="10" fill="#303' +
+    '030" stroke="none"/><circle cx="229.6" cy="243.6" r="3.4" fill="#FFFFFF" stroke="non' +
+    'e"/><circle cx="290" cy="250" r="20" fill="#FFFFFF" stroke="#303030" stroke-width="7' +
+    '"/><circle cx="291.6" cy="252.8" r="10" fill="#303030" stroke="none"/><circle cx="29' +
+    '7.6" cy="243.6" r="3.4" fill="#FFFFFF" stroke="none"/><path d="M 245 292 Q 256 301 2' +
+    '67 292" fill="none" stroke="#303030" stroke-width="6" stroke-linecap="round" stroke-' +
+    'linejoin="round"/><circle cx="198" cy="282" r="11" fill="#FFFFFF" stroke="#303030" s' +
+    'troke-width="4"/><circle cx="198" cy="282" r="4.4" fill="#FFFFFF" stroke="#303030" s' +
+    'troke-width="4"/><circle cx="314" cy="282" r="11" fill="#FFFFFF" stroke="#303030" st' +
+    'roke-width="4"/><circle cx="314" cy="282" r="4.4" fill="#FFFFFF" stroke="#303030" st' +
+    'roke-width="4"/>',
   ),
-
-  // snake — slither
-  mk('animals-snake', 'مار', 'Snake', 2,
-    PN('M 90 200 C 110 180 140 180 160 200 C 180 220 210 220 230 200 C 250 180 280 180 300 200 C 320 220 350 220 370 200 C 388 182 410 186 422 202 C 430 214 426 228 414 234', 7) +
-    C(90, 200, 28, 6) +
-    eye(80, 190, 10) +
-    DOT(80, 190, 5) +
-    PN('M 82 214 C 88 218 96 218 102 214', 4) +
-    PN('M 78 226 C 92 228 106 224 116 214', 5) +
-    PN('M 414 234 C 420 244 418 254 410 260 C 402 266 394 266 388 260', 6) +
-    PN('M 138 452 L 372 452', 5),
+  mk('animals-butterfly', 'پروانه', 'Butterfly', 2,
+    '<circle cx="200" cy="96" r="10" fill="#FFFFFF" stroke="#303030" stroke-width="5"/><c' +
+    'ircle cx="312" cy="96" r="10" fill="#FFFFFF" stroke="#303030" stroke-width="5"/><pat' +
+    'h d="M 244 180 C 230 140 220 110 206 98 M 268 180 C 282 140 292 110 306 98" fill="no' +
+    'ne" stroke="#303030" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"' +
+    '/><path d="M 236 200 C 160 120 60 130 70 220 C 76 280 150 300 232 270 Z" fill="#FFFF' +
+    'FF" stroke="#303030" stroke-width="8" stroke-linejoin="round"/><path d="M 276 200 C ' +
+    '352 120 452 130 442 220 C 436 280 362 300 280 270 Z" fill="#FFFFFF" stroke="#303030"' +
+    ' stroke-width="8" stroke-linejoin="round"/><path d="M 238 268 C 170 300 130 360 160 ' +
+    '410 C 190 446 250 420 262 350 Z" fill="#FFFFFF" stroke="#303030" stroke-width="8" st' +
+    'roke-linejoin="round"/><path d="M 274 268 C 342 300 382 360 352 410 C 322 446 262 42' +
+    '0 250 350 Z" fill="#FFFFFF" stroke="#303030" stroke-width="8" stroke-linejoin="round' +
+    '"/><circle cx="160" cy="210" r="34" fill="#FFFFFF" stroke="#303030" stroke-width="6"' +
+    '/><circle cx="352" cy="210" r="34" fill="#FFFFFF" stroke="#303030" stroke-width="6"/' +
+    '><circle cx="200" cy="370" r="26" fill="#FFFFFF" stroke="#303030" stroke-width="6"/>' +
+    '<circle cx="312" cy="370" r="26" fill="#FFFFFF" stroke="#303030" stroke-width="6"/><' +
+    'ellipse cx="256" cy="240" rx="24" ry="66" fill="#FFFFFF" stroke="#303030" stroke-wid' +
+    'th="7"/><circle cx="256" cy="170" r="26" fill="#FFFFFF" stroke="#303030" stroke-widt' +
+    'h="7"/><circle cx="246" cy="164" r="8" fill="#FFFFFF" stroke="#303030" stroke-width=' +
+    '"7"/><circle cx="246.64" cy="165.12" r="4" fill="#303030" stroke="none"/><circle cx=' +
+    '"249.04" cy="161.44" r="3" fill="#FFFFFF" stroke="none"/><circle cx="266" cy="164" r' +
+    '="8" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><circle cx="266.64" cy="165.1' +
+    '2" r="4" fill="#303030" stroke="none"/><circle cx="269.04" cy="161.44" r="3" fill="#' +
+    'FFFFFF" stroke="none"/><circle cx="256" cy="300" r="6" fill="#303030" stroke="none"/' +
+    '><circle cx="256" cy="330" r="6" fill="#303030" stroke="none"/><circle cx="256" cy="' +
+    '360" r="6" fill="#303030" stroke="none"/>',
   ),
-
-  // lizard — basking
-  mk('animals-lizard', 'مارمولک', 'Lizard', 2,
-    E(280, 274, 78, 46, 6) +
-    C(180, 218, 34, 6) +
-    eye(168, 210, 10) +
-    DOT(168, 210, 5) +
-    P('M 140 236 C 130 240 124 248 124 258 L 140 254 C 136 248 136 242 140 236 Z', 6) +
-    PN('M 124 258 L 142 246', 5) +
-    PN('M 358 252 C 378 242 400 240 418 248 C 432 256 436 270 428 280 C 420 288 406 288 396 280 C 384 270 372 260 358 252', 7) +
-    limb(230, 316, 226, 380, 16) +
-    limb(258, 316, 262, 380, 16) +
-    limb(296, 314, 300, 380, 16) +
-    limb(324, 314, 328, 380, 16) +
-    PN('M 216 380 L 236 380 M 254 380 L 272 380 M 292 380 L 310 380 M 322 380 L 340 380', 5) +
-    PN('M 138 452 L 372 452', 5),
+  mk('animals-ladybug', 'کفشدوزک', 'Ladybug', 1,
+    '<path d="M 180 130 C 172 112 178 96 194 92 M 332 130 C 340 112 334 96 318 92" fill="' +
+    'none" stroke="#303030" stroke-width="5" stroke-linecap="round" stroke-linejoin="roun' +
+    'd"/><circle cx="196" cy="90" r="9" fill="#FFFFFF" stroke="#303030" stroke-width="5"/' +
+    '><circle cx="316" cy="90" r="9" fill="#FFFFFF" stroke="#303030" stroke-width="5"/><c' +
+    'ircle cx="256" cy="190" r="56" fill="#FFFFFF" stroke="#303030" stroke-width="8"/><ci' +
+    'rcle cx="236" cy="180" r="14" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><cir' +
+    'cle cx="237.12" cy="181.96" r="7" fill="#303030" stroke="none"/><circle cx="241.32" ' +
+    'cy="175.52" r="3" fill="#FFFFFF" stroke="none"/><circle cx="276" cy="180" r="14" fil' +
+    'l="#FFFFFF" stroke="#303030" stroke-width="7"/><circle cx="277.12" cy="181.96" r="7"' +
+    ' fill="#303030" stroke="none"/><circle cx="281.32" cy="175.52" r="3" fill="#FFFFFF" ' +
+    'stroke="none"/><path d="M 246 210 Q 256 218 266 210" fill="none" stroke="#303030" st' +
+    'roke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M 130 320 C ' +
+    '130 240 180 200 256 200 C 332 200 382 240 382 320 C 382 400 332 440 256 440 C 180 44' +
+    '0 130 400 130 320 Z" fill="#FFFFFF" stroke="#303030" stroke-width="8" stroke-linejoi' +
+    'n="round"/><path d="M 256 200 L 256 440" fill="none" stroke="#303030" stroke-width="' +
+    '7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="196" cy="270" r="18" ' +
+    'fill="#303030" stroke="none"/><circle cx="316" cy="270" r="18" fill="#303030" stroke' +
+    '="none"/><circle cx="170" cy="340" r="16" fill="#303030" stroke="none"/><circle cx="' +
+    '342" cy="340" r="16" fill="#303030" stroke="none"/><circle cx="256" cy="300" r="15" ' +
+    'fill="#303030" stroke="none"/><circle cx="210" cy="390" r="14" fill="#303030" stroke' +
+    '="none"/><circle cx="302" cy="390" r="14" fill="#303030" stroke="none"/>',
   ),
-
-  // chameleon — curled tail on branch
-  mk('animals-chameleon', 'آفتاب‌پرست', 'Chameleon', 3,
-    P('M 90 190 L 430 160', 7) +
-    PN('M 120 190 L 116 250 M 400 160 L 404 220', 6) +
-    P('M 120 268 C 130 240 170 220 230 218 L 330 218 C 370 220 398 240 406 266 C 410 280 402 292 388 294 L 150 298 C 130 298 116 286 120 268 Z', 6) +
-    PN('M 200 218 C 210 208 224 202 238 202 C 234 210 230 216 224 220 M 280 218 C 290 210 302 206 314 206 C 310 214 306 220 300 224 M 344 220 C 354 212 366 208 378 208', 5) +
-    C(170, 234, 26, 6) +
-    E(158, 228, 16, 18, 5) +
-    eye(158, 228, 9, 0.5) +
-    PN('M 146 258 C 152 264 162 266 172 262', 5) +
-    PN('M 406 266 C 414 276 414 288 406 296 C 396 290 388 282 384 272', 7) +
-    PN('M 406 296 C 404 306 396 312 386 312', 5) +
-    PN('M 170 298 L 166 356 M 200 300 L 204 356 M 230 298 L 236 356', 6) +
-    PN('M 156 356 L 176 356 M 192 356 L 212 356 M 224 356 L 246 356', 5) +
-    PN('M 138 452 L 372 452', 5),
+  mk('animals-dragonfly', 'سنجاقک', 'Dragonfly', 2,
+    '<ellipse cx="256" cy="150" rx="30" ry="24" fill="#FFFFFF" stroke="#303030" stroke-wi' +
+    'dth="8"/><circle cx="242" cy="142" r="12" fill="#FFFFFF" stroke="#303030" stroke-wid' +
+    'th="7"/><circle cx="242.96" cy="143.68" r="6" fill="#303030" stroke="none"/><circle ' +
+    'cx="246.56" cy="138.16" r="3" fill="#FFFFFF" stroke="none"/><circle cx="270" cy="142' +
+    '" r="12" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><circle cx="270.96" cy="1' +
+    '43.68" r="6" fill="#303030" stroke="none"/><circle cx="274.56" cy="138.16" r="3" fil' +
+    'l="#FFFFFF" stroke="none"/><ellipse cx="256" cy="240" rx="20" ry="84" fill="#FFFFFF"' +
+    ' stroke="#303030" stroke-width="7"/><path d="M 244 200 L 268 200 M 244 240 L 268 240' +
+    ' M 244 280 L 268 280" fill="none" stroke="#303030" stroke-width="5" stroke-linecap="' +
+    'round" stroke-linejoin="round"/><path d="M 256 324 C 256 360 250 390 240 410" fill="' +
+    'none" stroke="#303030" stroke-width="7" stroke-linecap="round" stroke-linejoin="roun' +
+    'd"/><ellipse cx="150" cy="210" rx="84" ry="26" fill="#FFFFFF" stroke="#303030" strok' +
+    'e-width="7"/><ellipse cx="362" cy="210" rx="84" ry="26" fill="#FFFFFF" stroke="#3030' +
+    '30" stroke-width="7"/><ellipse cx="160" cy="266" rx="74" ry="22" fill="#FFFFFF" stro' +
+    'ke="#303030" stroke-width="7"/><ellipse cx="352" cy="266" rx="74" ry="22" fill="#FFF' +
+    'FFF" stroke="#303030" stroke-width="7"/><path d="M 84 210 L 216 210 M 296 210 L 428 ' +
+    '210" fill="none" stroke="#303030" stroke-width="4" stroke-linecap="round" stroke-lin' +
+    'ejoin="round"/>',
   ),
-
-  // iguana — basking
-  mk('animals-iguana', 'ایگوانا', 'Iguana', 3,
-    P('M 116 272 C 130 240 180 218 250 216 L 340 216 C 374 218 402 234 414 258 C 420 272 414 286 400 290 L 150 300 C 126 300 112 288 116 272 Z', 6) +
-    PG([[238, 218], [248, 196], [260, 218]], 5) +
-    PG([[276, 216], [286, 194], [298, 216]], 5) +
-    PG([[314, 214], [324, 192], [336, 214]], 5) +
-    C(180, 240, 32, 6) +
-    eye(168, 232, 11) +
-    DOT(168, 232, 6) +
-    P('M 148 232 C 146 222 148 212 156 206 L 162 224 C 156 226 152 230 148 232 Z', 6) +
-    PN('M 156 206 L 162 224', 5) +
-    PN('M 236 260 C 252 252 270 250 288 254 M 240 286 C 256 280 274 280 292 286', 5) +
-    PN('M 180 300 L 176 366 M 212 302 L 214 366 M 246 300 L 250 366', 6) +
-    PN('M 166 366 L 186 366 M 202 366 L 222 366 M 238 366 L 260 366', 5) +
-    PN('M 138 452 L 372 452', 5),
+  mk('animals-spider', 'عنکبوت', 'Spider', 2,
+    '<path d="M 452 64 L 452 190 M 452 64 L 344 64 M 452 64 L 366 128 M 452 64 L 414 168 ' +
+    'M 452 64 L 330 108" fill="none" stroke="#303030" stroke-width="4" stroke-linecap="ro' +
+    'und" stroke-linejoin="round"/><path d="M 388 84 C 400 120 420 150 448 172 M 366 64 C' +
+    ' 380 110 408 148 452 118" fill="none" stroke="#303030" stroke-width="4" stroke-linec' +
+    'ap="round" stroke-linejoin="round"/><circle cx="256" cy="300" r="84" fill="#FFFFFF" ' +
+    'stroke="#303030" stroke-width="8"/><circle cx="256" cy="190" r="52" fill="#FFFFFF" s' +
+    'troke="#303030" stroke-width="8"/><circle cx="238" cy="182" r="13" fill="#FFFFFF" st' +
+    'roke="#303030" stroke-width="7"/><circle cx="239.04" cy="183.82" r="6.5" fill="#3030' +
+    '30" stroke="none"/><circle cx="242.94" cy="177.84" r="3" fill="#FFFFFF" stroke="none' +
+    '"/><circle cx="274" cy="182" r="13" fill="#FFFFFF" stroke="#303030" stroke-width="7"' +
+    '/><circle cx="275.04" cy="183.82" r="6.5" fill="#303030" stroke="none"/><circle cx="' +
+    '278.94" cy="177.84" r="3" fill="#FFFFFF" stroke="none"/><path d="M 247 210 Q 256 218' +
+    ' 265 210" fill="none" stroke="#303030" stroke-width="6" stroke-linecap="round" strok' +
+    'e-linejoin="round"/><path d="M 176 262 C 120 242 90 212 80 172" fill="none" stroke="' +
+    '#303030" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M' +
+    ' 170 292 C 110 292 80 282 60 252" fill="none" stroke="#303030" stroke-width="7" stro' +
+    'ke-linecap="round" stroke-linejoin="round"/><path d="M 172 322 C 116 332 90 352 78 3' +
+    '82" fill="none" stroke="#303030" stroke-width="7" stroke-linecap="round" stroke-line' +
+    'join="round"/><path d="M 186 352 C 140 382 120 412 116 442" fill="none" stroke="#303' +
+    '030" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M 336' +
+    ' 262 C 392 242 422 212 432 172" fill="none" stroke="#303030" stroke-width="7" stroke' +
+    '-linecap="round" stroke-linejoin="round"/><path d="M 342 292 C 402 292 432 282 452 2' +
+    '52" fill="none" stroke="#303030" stroke-width="7" stroke-linecap="round" stroke-line' +
+    'join="round"/><path d="M 340 322 C 396 332 422 352 434 382" fill="none" stroke="#303' +
+    '030" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M 326' +
+    ' 352 C 372 382 392 412 396 442" fill="none" stroke="#303030" stroke-width="7" stroke' +
+    '-linecap="round" stroke-linejoin="round"/>',
   ),
-
-  // gecko — on wall
-  mk('animals-gecko', 'ژکو', 'Gecko', 2,
-    E(280, 276, 72, 44, 6) +
-    C(178, 222, 34, 6) +
-    eye(166, 214, 12, 0.5) +
-    P('M 138 240 C 128 244 122 252 122 262 L 140 256 C 134 250 134 244 138 240 Z', 6) +
-    PN('M 140 256 L 158 244', 5) +
-    PN('M 352 252 C 372 244 392 244 408 254 C 420 262 424 276 418 286 C 410 296 394 298 380 292 C 368 286 358 270 352 252', 7) +
-    PN('M 418 286 C 414 296 406 302 396 304', 5) +
-    limb(238, 316, 222, 380, 16) +
-    limb(268, 316, 268, 380, 16) +
-    limb(298, 314, 314, 380, 16) +
-    limb(326, 314, 340, 380, 16) +
-    PN('M 214 380 L 230 380 M 260 380 L 278 380 M 306 380 L 322 380 M 332 380 L 350 380', 5) +
-    PN('M 138 452 L 372 452', 5),
-  ),
-
-  // komodo dragon — walking
-  mk('animals-komodo-dragon', 'اژدهای کومودو', 'Komodo Dragon', 3,
-    E(288, 288, 88, 54, 6) +
-    P('M 148 234 C 132 230 120 234 114 246 C 122 254 138 258 154 254 C 150 248 148 240 148 234 Z', 6) +
-    C(180, 212, 40, 6) +
-    eye(164, 204, 11) + eye(196, 204, 11) +
-    DOT(164, 204, 6) + DOT(196, 204, 6) +
-    P('M 152 230 L 172 230 L 162 244 Z', 5) +
-    PN('M 244 250 C 258 242 276 238 294 240 M 248 284 C 262 276 280 272 298 274', 5) +
-    limb(250, 342, 246, 414, 26) +
-    limb(318, 342, 320, 414, 26) +
-    PN('M 230 414 L 262 414 M 302 414 L 334 414', 5) +
-    PN('M 138 452 L 372 452', 5),
-  ),
-]
-
-// =================================================================
-// LARGE 98-100
-// =================================================================
-
-const ANIMALS_LARGE: ColoringTemplate[] = [
-  // moose — in lake
-  mk('animals-moose', 'گوزن دماغ‌دار', 'Moose', 3,
-    P('M 100 360 C 150 352 220 348 290 352 C 330 354 370 352 400 348 L 400 452 L 100 452 Z', 6) +
-    PN('M 120 388 C 160 382 220 382 280 386 M 150 418 C 200 412 260 412 310 416', 5) +
-    E(288, 288, 88, 56, 6) +
-    C(176, 210, 42, 6) +
-    eye(160, 202, 11) + eye(192, 202, 11) +
-    DOT(160, 202, 6) + DOT(192, 202, 6) +
-    P('M 146 230 C 140 240 136 252 138 264 C 144 262 152 254 156 244 Z', 6) +
-    P('M 138 264 C 132 260 128 254 128 248', 5) +
-    PG([[148, 168], [128, 138], [140, 112], [156, 140], [162, 112], [172, 140], [168, 168]], 6) +
-    limb(248, 340, 246, 424, 26) +
-    limb(322, 340, 324, 424, 26) +
-    PN('M 138 452 L 372 452', 5),
-  ),
-
-  // caribou — antlers
-  mk('animals-caribou', 'گوزن شمالی', 'Caribou', 3,
-    E(288, 288, 88, 56, 6) +
-    C(176, 208, 42, 6) +
-    eye(160, 200, 11) + eye(192, 200, 11) +
-    DOT(160, 200, 6) + DOT(192, 200, 6) +
-    P('M 148 226 L 170 226 L 159 240 Z', 5) +
-    PN('M 164 166 C 152 152 138 146 122 148 C 128 154 140 160 152 164', 6) +
-    PN('M 180 166 C 192 152 206 146 220 148 C 214 154 202 160 190 164', 6) +
-    PN('M 122 148 C 114 136 112 122 118 110 C 124 120 126 134 124 146', 5) +
-    PN('M 220 148 C 228 136 226 122 216 110 C 210 120 212 134 218 146', 5) +
-    PN('M 124 110 L 138 104 M 216 110 L 202 104', 4) +
-    PN('M 252 256 C 266 248 284 244 302 246', 5) +
-    limb(248, 342, 246, 424, 26) +
-    limb(322, 342, 324, 424, 26) +
-    PN('M 138 452 L 372 452', 5),
-  ),
-
-  // camel — desert
-  mk('animals-camel', 'شتر', 'Camel', 3,
-    E(288, 288, 90, 54, 6) +
-    P('M 252 152 C 254 128 262 106 280 92 C 296 80 316 84 326 100 C 334 114 334 130 326 144 L 316 164 L 312 186 L 308 216 L 304 244', 6) +
-    C(288, 90, 38, 6) +
-    eye(274, 80, 11) + eye(304, 80, 11) +
-    DOT(274, 80, 6) + DOT(304, 80, 6) +
-    P('M 276 108 L 296 108 L 286 120 Z', 5) +
-    PG([[266, 56], [274, 40], [288, 56]], 5) +
-    PG([[300, 54], [308, 38], [322, 54]], 5) +
-    PN('M 276 44 C 272 34 274 24 282 18 M 292 42 C 296 32 294 24 286 18', 5) +
-    P('M 320 148 C 336 142 352 144 364 156 C 358 168 344 174 330 172', 6) +
-    P('M 246 260 C 228 276 214 298 208 322 C 204 340 210 354 226 358 C 218 340 222 318 236 300 C 248 284 262 272 276 264', 6) +
-    limb(258, 342, 256, 426, 26) +
-    limb(330, 342, 332, 426, 26) +
-    PN('M 138 452 L 372 452', 5),
+  mk('animals-ant', 'مورچه', 'Ant', 1,
+    '<path d="M 256 96 C 300 60 360 66 380 104 C 344 128 292 124 256 96 Z" fill="#FFFFFF"' +
+    ' stroke="#303030" stroke-width="7" stroke-linejoin="round"/><path d="M 262 94 L 366 ' +
+    '100" fill="none" stroke="#303030" stroke-width="4" stroke-linecap="round" stroke-lin' +
+    'ejoin="round"/><circle cx="256" cy="170" r="34" fill="#FFFFFF" stroke="#303030" stro' +
+    'ke-width="8"/><circle cx="244" cy="162" r="9" fill="#FFFFFF" stroke="#303030" stroke' +
+    '-width="7"/><circle cx="244.72" cy="163.26" r="4.5" fill="#303030" stroke="none"/><c' +
+    'ircle cx="247.42" cy="159.12" r="3" fill="#FFFFFF" stroke="none"/><circle cx="268" c' +
+    'y="162" r="9" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><circle cx="268.72" ' +
+    'cy="163.26" r="4.5" fill="#303030" stroke="none"/><circle cx="271.42" cy="159.12" r=' +
+    '"3" fill="#FFFFFF" stroke="none"/><path d="M 234 146 C 222 128 210 120 196 122 M 278' +
+    ' 146 C 290 128 302 120 316 122" fill="none" stroke="#303030" stroke-width="5" stroke' +
+    '-linecap="round" stroke-linejoin="round"/><circle cx="196" cy="118" r="8" fill="#FFF' +
+    'FFF" stroke="#303030" stroke-width="5"/><circle cx="316" cy="118" r="8" fill="#FFFFF' +
+    'F" stroke="#303030" stroke-width="5"/><ellipse cx="256" cy="260" rx="30" ry="42" fil' +
+    'l="#FFFFFF" stroke="#303030" stroke-width="8"/><ellipse cx="256" cy="360" rx="44" ry' +
+    '="52" fill="#FFFFFF" stroke="#303030" stroke-width="8"/><path d="M 236 286 C 200 300' +
+    ' 180 320 170 344 M 276 286 C 312 300 332 320 342 344" fill="none" stroke="#303030" s' +
+    'troke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M 232 340 C' +
+    ' 200 356 184 376 176 400 M 280 340 C 312 356 328 376 336 400" fill="none" stroke="#3' +
+    '03030" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M 2' +
+    '40 390 C 216 404 204 420 200 438 M 272 390 C 296 404 308 420 312 438" fill="none" st' +
+    'roke="#303030" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>',
   ),
 ]
 
 const ANIMALS_MORE: ColoringTemplate[] = [
-  // eagle
-  mk('animals-eagle', 'عقاب', 'Eagle', 3,
-    E(290, 246, 48, 56, 6) +
-    C(242, 152, 32, 6) +
-    eye(230, 144, 11) +
-    DOT(230, 144, 6) +
-    P('M 210 158 C 212 148 222 142 236 142 L 248 146 L 240 156 Z', 5) +
-    P('M 248 150 L 288 158 C 298 162 296 170 288 170 L 254 164 Z', 5) +
-    PN('M 230 112 L 244 128 M 276 112 L 264 128', 5) +
-    P('M 266 236 C 230 228 196 232 168 252 C 148 266 136 286 134 306 C 134 314 142 318 150 314 C 168 296 196 280 228 274 C 200 296 180 324 172 352 C 170 362 178 368 188 364 C 210 340 236 312 262 292', 7) +
-    P('M 316 236 C 352 228 388 232 416 252 C 436 266 448 286 446 306 C 446 314 438 318 430 314 C 412 296 384 280 352 274 C 380 296 400 324 408 352 C 410 362 402 368 392 364 C 370 340 344 312 318 292', 7) +
-    limb(282, 302, 280, 346, 12) +
-    limb(312, 302, 314, 346, 12) +
-    PN('M 266 346 L 294 346 M 302 346 L 326 346', 5) +
-    PN('M 138 452 L 372 452', 5),
+  mk('animals-mole', 'موش کور', 'Mole', 1,
+    '<path d="M 128 452 L 384 452" fill="none" stroke="#303030" stroke-width="8" stroke-l' +
+    'inecap="round" stroke-linejoin="round"/><path d="M 170 452 C 190 430 230 420 256 422' +
+    ' C 290 424 330 432 344 452" fill="none" stroke="#303030" stroke-width="6" stroke-lin' +
+    'ecap="round" stroke-linejoin="round"/><circle cx="200" cy="430" r="5" fill="#303030"' +
+    ' stroke="none"/><circle cx="300" cy="428" r="5" fill="#303030" stroke="none"/><circl' +
+    'e cx="256" cy="414" r="5" fill="#303030" stroke="none"/><ellipse cx="256" cy="340" r' +
+    'x="104" ry="100" fill="#FFFFFF" stroke="#303030" stroke-width="8"/><circle cx="256" ' +
+    'cy="218" r="72" fill="#FFFFFF" stroke="#303030" stroke-width="8"/><circle cx="220" c' +
+    'y="196" r="7" fill="#303030" stroke="none"/><circle cx="292" cy="196" r="7" fill="#3' +
+    '03030" stroke="none"/><ellipse cx="256" cy="240" rx="34" ry="24" fill="#FFFFFF" stro' +
+    'ke="#303030" stroke-width="7"/><circle cx="256" cy="236" r="7" fill="#303030" stroke' +
+    '="none"/><line x1="222" y1="235.8" x2="192" y2="233" stroke="#303030" stroke-width="' +
+    '4" stroke-linecap="round"/><line x1="222" y1="244.2" x2="192" y2="247" stroke="#3030' +
+    '30" stroke-width="4" stroke-linecap="round"/><line x1="290" y1="235.8" x2="320" y2="' +
+    '233" stroke="#303030" stroke-width="4" stroke-linecap="round"/><line x1="290" y1="24' +
+    '4.2" x2="320" y2="247" stroke="#303030" stroke-width="4" stroke-linecap="round"/><el' +
+    'lipse cx="180" cy="400" rx="26" ry="20" fill="#FFFFFF" stroke="#303030" stroke-width' +
+    '="7"/><ellipse cx="332" cy="400" rx="26" ry="20" fill="#FFFFFF" stroke="#303030" str' +
+    'oke-width="7"/><ellipse cx="220" cy="442" rx="22" ry="12" fill="#FFFFFF" stroke="#30' +
+    '3030" stroke-width="7"/><ellipse cx="292" cy="442" rx="22" ry="12" fill="#FFFFFF" st' +
+    'roke="#303030" stroke-width="7"/>',
   ),
-
-  // heron
-  mk('animals-heron', 'حواصیل', 'Heron', 3,
-    E(300, 240, 50, 62, 6) +
-    C(258, 156, 28, 6) +
-    eye(246, 148, 11) +
-    DOT(246, 148, 6) +
-    P('M 234 166 C 236 156 248 150 262 150 L 274 154 L 382 174 C 390 176 390 184 382 186 L 268 190 C 254 190 240 182 234 174 Z', 6) +
-    PN('M 382 176 C 382 180 380 184 378 186', 4) +
-    PN('M 232 122 L 246 138 M 286 122 L 274 138', 5) +
-    P('M 270 292 C 256 306 246 322 244 340 L 246 376 L 276 376 L 276 328 C 276 328 276 314 278 290', 6) +
-    PN('M 328 292 C 342 306 352 322 354 340 L 356 376 L 326 376 L 326 328 C 322 314 320 300 320 290', 6) +
-    limb(246, 376, 244, 412, 12) +
-    limb(326, 376, 328, 412, 12) +
-    PN('M 230 412 L 258 412 M 312 412 L 340 412', 5) +
-    PN('M 138 452 L 372 452', 5),
-  ),
-
-  // ibex
-  mk('animals-ibex', 'بزکوهی', 'Ibex', 3,
-    E(288, 288, 88, 56, 6) +
-    C(176, 210, 40, 6) +
-    eye(160, 202, 11) + eye(192, 202, 11) +
-    DOT(160, 202, 6) + DOT(192, 202, 6) +
-    P('M 148 228 L 170 228 L 158 242 Z', 5) +
-    PN('M 164 168 C 154 158 142 152 130 152 C 136 158 148 164 158 168', 6) +
-    PN('M 180 168 C 190 158 202 152 214 152 C 208 158 196 164 186 168', 6) +
-    PN('M 130 152 C 122 146 116 138 116 130 C 122 136 128 144 130 152', 5) +
-    PN('M 214 152 C 222 146 228 138 228 130 C 222 136 216 144 214 152', 5) +
-    PN('M 252 256 C 266 248 284 244 302 246', 5) +
-    limb(248, 342, 246, 424, 26) +
-    limb(322, 342, 324, 424, 26) +
-    PN('M 138 452 L 372 452', 5),
+  mk('animals-porcupine', 'پورکوپاین', 'Porcupine', 2,
+    '<path d="M 128 462 L 384 462" fill="none" stroke="#303030" stroke-width="8" stroke-l' +
+    'inecap="round" stroke-linejoin="round"/><path d="M 256 278 C 348 278 366 360 358 406' +
+    ' C 348 448 300 462 256 462 C 212 462 164 448 154 406 C 146 360 164 278 256 278 Z" fi' +
+    'll="#FFFFFF" stroke="#303030" stroke-width="8" stroke-linejoin="round"/><ellipse cx=' +
+    '"256" cy="396" rx="58" ry="50" fill="#FFFFFF" stroke="#303030" stroke-width="6"/><po' +
+    'lygon points="145.112,335.855 149.423,275.855 173.112,335.855" fill="#FFFFFF" stroke' +
+    '="#303030" stroke-width="6" stroke-linejoin="round"/><polygon points="163.031,317.59' +
+    '7 169.134,257.597 191.031,317.597" fill="#FFFFFF" stroke="#303030" stroke-width="6" ' +
+    'stroke-linejoin="round"/><polygon points="186.37,303.623 194.807,243.623 214.37,303.' +
+    '623" fill="#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><poly' +
+    'gon points="213.528,294.891 224.68,234.891 241.528,294.891" fill="#FFFFFF" stroke="#' +
+    '303030" stroke-width="6" stroke-linejoin="round"/><polygon points="242.64,292.001 25' +
+    '6.704,232.001 270.64,292.001" fill="#FFFFFF" stroke="#303030" stroke-width="6" strok' +
+    'e-linejoin="round"/><polygon points="271.708,295.152 288.679,235.152 299.708,295.152' +
+    '" fill="#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><polygon' +
+    ' points="298.737,304.127 318.411,244.127 326.737,304.127" fill="#FFFFFF" stroke="#30' +
+    '3030" stroke-width="6" stroke-linejoin="round"/><polygon points="321.872,318.31 343.' +
+    '859,258.31 349.872,318.31" fill="#FFFFFF" stroke="#303030" stroke-width="6" stroke-l' +
+    'inejoin="round"/><polygon points="339.524,336.728 363.276,276.728 367.524,336.728" f' +
+    'ill="#FFFFFF" stroke="#303030" stroke-width="6" stroke-linejoin="round"/><circle cx=' +
+    '"190.72" cy="104.32" r="22" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><circl' +
+    'e cx="190.72" cy="104.32" r="12.1" fill="#FFFFFF" stroke="#303030" stroke-width="5"/' +
+    '><circle cx="321.28" cy="104.32" r="22" fill="#FFFFFF" stroke="#303030" stroke-width' +
+    '="7"/><circle cx="321.28" cy="104.32" r="12.1" fill="#FFFFFF" stroke="#303030" strok' +
+    'e-width="5"/><circle cx="256" cy="164" r="96" fill="#FFFFFF" stroke="#303030" stroke' +
+    '-width="8"/><circle cx="211" cy="154" r="22" fill="#FFFFFF" stroke="#303030" stroke-' +
+    'width="7"/><circle cx="212.76" cy="157.08" r="11" fill="#303030" stroke="none"/><cir' +
+    'cle cx="219.36" cy="146.96" r="3.74" fill="#FFFFFF" stroke="none"/><circle cx="301" ' +
+    'cy="154" r="22" fill="#FFFFFF" stroke="#303030" stroke-width="7"/><circle cx="302.76' +
+    '" cy="157.08" r="11" fill="#303030" stroke="none"/><circle cx="309.36" cy="146.96" r' +
+    '="3.74" fill="#FFFFFF" stroke="none"/><ellipse cx="256" cy="200" rx="40" ry="28" fil' +
+    'l="#FFFFFF" stroke="#303030" stroke-width="7"/><circle cx="244" cy="200" r="6" fill=' +
+    '"#303030" stroke="none"/><circle cx="268" cy="200" r="6" fill="#303030" stroke="none' +
+    '"/><circle cx="168" cy="200" r="14" fill="#FFFFFF" stroke="#303030" stroke-width="4"' +
+    '/><circle cx="168" cy="200" r="5.6" fill="#FFFFFF" stroke="#303030" stroke-width="4"' +
+    '/><circle cx="344" cy="200" r="14" fill="#FFFFFF" stroke="#303030" stroke-width="4"/' +
+    '><circle cx="344" cy="200" r="5.6" fill="#FFFFFF" stroke="#303030" stroke-width="4"/' +
+    '><ellipse cx="212" cy="446" rx="27" ry="16" fill="#FFFFFF" stroke="#303030" stroke-w' +
+    'idth="7"/><ellipse cx="300" cy="446" rx="27" ry="16" fill="#FFFFFF" stroke="#303030"' +
+    ' stroke-width="7"/>',
   ),
 ]
 
 export const ANIMALS_TEMPLATES: ColoringTemplate[] = [
-  ...ANIMALS_BIGCATS,
-  ...ANIMALS_WILD,
-  ...ANIMALS_AFRICA,
-  ...ANIMALS_PRIMATES,
-  ...ANIMALS_RODENTS,
-  ...ANIMALS_SMALL,
-  ...ANIMALS_UNUSUAL,
-  ...ANIMALS_AUSSIE,
-  ...ANIMALS_BIRDS,
-  ...ANIMALS_REPTILES,
-  ...ANIMALS_LARGE,
-  ...ANIMALS_MORE,
+  ...ANIMALS_PETS, ...ANIMALS_WOOD, ...ANIMALS_WILD, ...ANIMALS_FRIENDS, ...ANIMALS_FARM,
+  ...ANIMALS_SEA, ...ANIMALS_CREEP, ...ANIMALS_BIRDS, ...ANIMALS_BUGS, ...ANIMALS_MORE,
 ]
