@@ -4,7 +4,32 @@ A fully-offline coloring game for kids (2000 drawings across 20 categories), bui
 Next.js 16 + TypeScript + Tailwind + shadcn/ui, shipped as **two localized Android APKs**
 via Capacitor.
 
+## What's new in v2.22 / تازه‌های نسخه ۲.۲۲
+
+- **دسته ۵ «استیک‌من‌های بامزه» fully re-drawn in mascot style**: all 100 drawings now use
+  the app mascot design (halo head, capsule limbs, rounded-rect body with 3 buttons,
+  sparkle stars) — each stickman doing a **different activity** with a unique prop:
+  painter with brush+palette, soccer/basketball/tennis/baseball/golf/bowling players,
+  archer, cyclist, runner, jumper, dancer, singer, guitarist, drummer, pianist,
+  violinist, trumpeter, flutist, rope skipper, hula hooper, weightlifter, karate kid,
+  skateboarder, swimmer, mountain climber, reader, writer, thinker, sleepy head, chef,
+  baker, doctor, firefighter, police, astronaut, angel, fairy, wizard, pirate, knight,
+  ninja, superhero, king, clown, cowboy, skier, snowboarder, surfer, fisherman,
+  gardener, photographer, hiker, tourist, teacher, student, baby with balloon, grandma,
+  grandpa, mom, dad, kite flyer, balloon seller, ice cream seller, popcorn seller,
+  cooking chef, easel painter, selfie taker, gamer, coder, yoga, meditation, stretching,
+  push-up, high five, thumbs up, celebrating, winner, medal, heart friend, blowing
+  kiss, laughing, surprised, cool guy, detective, scientist, sweeper, washer, shopper,
+  box carrier, hammerer, sawyer, roller painter, watering helper, ladder climber, cart
+  pusher, horse rider, bird feeder — every drawing is a **single shape** with **no
+  duplicates** (ids, names, SVG structure all unique).
+  Source: `src/lib/templates-stickman.ts` (validated by `scripts/stickman-check.ts`).
+- The 10 old generated stickman items in templates-core.ts have been removed —
+  this category is now fully hand-curated (100 drawings).
+- versionCode 33 / versionName 2.22.
+
 ## What's new in v2.21 / تازه‌های نسخه ۲.۲۱
+
 
 - **دسته ۱ «حیوانات بامزه» completely re-composed**: all 100 drawings got **new scenes and
   poses** — tiger prowling, leopard lying on a branch, cheetah running, jaguar swimming,

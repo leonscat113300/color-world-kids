@@ -21,6 +21,7 @@ import { PARTY_TEMPLATES } from './templates-party'
 import { FARM_TEMPLATES } from './templates-farm'
 import { CASTLE_TEMPLATES } from './templates-castle'
 import { VEHICLES_TEMPLATES } from './templates-vehicles'
+import { STICKMAN_TEMPLATES } from './templates-stickman'
 import { ANIMALS_TEMPLATES } from './templates-animals'
 
 export type CategoryId =
@@ -107,9 +108,10 @@ const buildAll = (): ColoringTemplate[] => {
   const CASTLE_IDS = new Set(CASTLE_TEMPLATES.map((t) => t.id))
   const VEHICLES_IDS = new Set(VEHICLES_TEMPLATES.map((t) => t.id))
   const ANIMALS_IDS = new Set(ANIMALS_TEMPLATES.map((t) => t.id))
+  const STICKMAN_IDS = new Set(STICKMAN_TEMPLATES.map((t) => t.id))
   const curated: ColoringTemplate[] = []
   const curatedSeen = new Map<string, Set<string>>()
-  for (const t of [...MAGIC_TEMPLATES, ...NATURE_TEMPLATES, ...FOOD_TEMPLATES, ...SHAPES_TEMPLATES, ...BIRDS_TEMPLATES, ...SEA_TEMPLATES, ...INSECTS_TEMPLATES, ...DINO_TEMPLATES, ...WEATHER_TEMPLATES, ...SPACE_TEMPLATES, ...SPORTS_TEMPLATES, ...MUSIC_TEMPLATES, ...CLOTHES_TEMPLATES, ...SCHOOL_TEMPLATES, ...PARTY_TEMPLATES, ...FARM_TEMPLATES, ...CASTLE_TEMPLATES, ...VEHICLES_TEMPLATES, ...ANIMALS_TEMPLATES, ...CORE_TEMPLATES, ...EXTRA_TEMPLATES]) {
+  for (const t of [...MAGIC_TEMPLATES, ...NATURE_TEMPLATES, ...FOOD_TEMPLATES, ...SHAPES_TEMPLATES, ...BIRDS_TEMPLATES, ...SEA_TEMPLATES, ...INSECTS_TEMPLATES, ...DINO_TEMPLATES, ...WEATHER_TEMPLATES, ...SPACE_TEMPLATES, ...SPORTS_TEMPLATES, ...MUSIC_TEMPLATES, ...CLOTHES_TEMPLATES, ...SCHOOL_TEMPLATES, ...PARTY_TEMPLATES, ...FARM_TEMPLATES, ...CASTLE_TEMPLATES, ...VEHICLES_TEMPLATES, ...ANIMALS_TEMPLATES, ...STICKMAN_TEMPLATES, ...CORE_TEMPLATES, ...EXTRA_TEMPLATES]) {
     if (t.category === 'magic' && !MAGIC_IDS.has(t.id)) continue
     if (t.category === 'nature' && !NATURE_IDS.has(t.id)) continue
     if (t.category === 'food' && !FOOD_IDS.has(t.id)) continue
@@ -129,6 +131,7 @@ const buildAll = (): ColoringTemplate[] => {
     if (t.category === 'castle' && !CASTLE_IDS.has(t.id)) continue
     if (t.category === 'vehicles' && !VEHICLES_IDS.has(t.id)) continue
     if (t.category === 'animals' && !ANIMALS_IDS.has(t.id)) continue
+    if (t.category === 'stickman' && !STICKMAN_IDS.has(t.id)) continue
     const skel = skeletonOf(t.svg)
     const set = curatedSeen.get(t.category) ?? new Set<string>()
     if (set.has(skel)) continue
@@ -179,7 +182,7 @@ export const categoryPreview = (cat: string): ColoringTemplate => {
     magic: 'magic-unicorn',
     nature: 'nature-sun-smile',
     food: 'food-ice-cream-cone',
-    stickman: 'stick-painter',
+    stickman: 'stick-brush',
     shapes: 'shapes-circle-buddy',
     birds: 'birds-sparrow',
     sea: 'sea-clownfish',
@@ -196,6 +199,7 @@ export const categoryPreview = (cat: string): ColoringTemplate => {
     castle: 'castle-fortress',
     vehicles: 'vehicle-fire-truck',
     animals: 'animals-lion',
+    stickman: 'stick-brush',
     dino: 'dino-g1',
     weather: 'weather-g1',
     space: 'space-g1',
